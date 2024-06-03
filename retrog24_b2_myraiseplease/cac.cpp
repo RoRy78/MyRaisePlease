@@ -1,6 +1,6 @@
 #include "cac.h"
 
-CaC::CaC(int aRange, int aDamage):Armes(aDamage), itsRange(aRange) {}
+CaC::CaC(std::string aName, QRect aSprite, int aRange, int aDamage):Armes(aName, aSprite, aDamage), itsRange(aRange) {}
 
 int CaC::getItsRange()
 {

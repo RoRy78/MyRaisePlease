@@ -1,6 +1,6 @@
 #include "dist.h"
 
-Dist::Dist(float aSpeed, int aDamage):Armes(aDamage), itsSpeed(aSpeed) {}
+Dist::Dist(std::string aName, QRect aSprite, float aSpeed, int aDamage):Armes(aName, aSprite, aDamage), itsSpeed(aSpeed) {}
 
 float Dist::getItsSpeed()
 {
