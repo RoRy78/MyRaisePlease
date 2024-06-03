@@ -1,0 +1,63 @@
+QT       += core gui
+
+greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
+
+CONFIG += c++17
+
+# You can make your code fail to compile if it uses deprecated APIs.
+# In order to do so, uncomment the following line.
+#DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
+
+SOURCES += \
+    armes.cpp \
+    avatar.cpp \
+    boss.cpp \
+    buff.cpp \
+    cac_ennemi.cpp \
+    cell.cpp \
+    consommable.cpp \
+    dist.cpp \
+    dist_ennemi.cpp \
+    ennemi.cpp \
+    etage.cpp \
+    game.cpp \
+    hero.cpp \
+    inventaire.cpp \
+    items.cpp \
+    main.cpp \
+    gui.cpp \
+    marchand.cpp \
+    menu.cpp \
+    munitions.cpp \
+    pause.cpp \
+    qobstacle.cpp \
+    salle.cpp
+
+HEADERS += \
+    armes.h \
+    avatar.h \
+    boss.h \
+    buff.h \
+    cac_ennemi.h \
+    cell.h \
+    consommable.h \
+    dist.h \
+    dist_ennemi.h \
+    ennemi.h \
+    etage.h \
+    game.h \
+    gui.h \
+    hero.h \
+    inventaire.h \
+    items.h \
+    marchand.h \
+    menu.h \
+    munitions.h \
+    pause.h \
+    qobstacle.h \
+    salle.h
+
+# Default rules for deployment.
+qnx: target.path = /tmp/$${TARGET}/bin
+else: unix:!android: target.path = /opt/$${TARGET}/bin
+!isEmpty(target.path): INSTALLS += target
