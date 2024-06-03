@@ -21,10 +21,10 @@ private:
 public:
     GAME(QObject* anObject);
     ~GAME();
-    const int getItsWidth();
-    const int getItsHeight();
-    const Hero* getItsHero();
-    const std::vector<etage*> * getItsEtages();
+    int getItsWidth();
+    int getItsHeight();
+    Hero* getItsHero();
+    std::vector<etage*> * getItsEtages();
 
 private slots:
 
