@@ -99,6 +99,172 @@ OBJECTS       = armes.o \
 		qobstacle.o \
 		salle.o \
 		moc_gui.o
+<<<<<<< HEAD
+DIST          = ../../../TQ/6.6.1/macos/mkspecs/features/spec_pre.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/device_config.prf \
+		../../../TQ/6.6.1/macos/mkspecs/common/unix.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/mac.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/macx.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/sanitize.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/gcc-base.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/gcc-base-mac.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/clang.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/clang-mac.conf \
+		../../../TQ/6.6.1/macos/mkspecs/qconfig.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_ext_freetype.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_ext_libjpeg.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_ext_libpng.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_concurrent.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_concurrent_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_core.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_core_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_dbus.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_dbus_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_designer.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_designer_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_designercomponents_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_devicediscovery_support_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_example_icons_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_fb_support_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_freetype_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_gui.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_gui_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_harfbuzz_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_help.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_help_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_jpeg_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsanimation.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsanimation_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsfolderlistmodel.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsfolderlistmodel_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsqmlmodels.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsqmlmodels_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssettings.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssettings_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssharedimage.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssharedimage_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labswavefrontmesh.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labswavefrontmesh_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_linguist.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_linguist_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_network.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_network_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_opengl.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_opengl_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_openglwidgets.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_openglwidgets_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_packetprotocol_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_png_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_printsupport.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_printsupport_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatch_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchconversionsprivate.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchconversionsprivate_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchgeneratorsprivate.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchgeneratorsprivate_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qml.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qml_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcompiler.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcompiler_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcore.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcore_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmldebug_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmldom_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlintegration.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlintegration_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmllocalstorage.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmllocalstorage_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlls_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlmodels.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlmodels_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltest.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltest_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltoolingsettings_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltyperegistrar_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlworkerscript.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlworkerscript_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlxmllistmodel.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlxmllistmodel_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quick.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quick_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2impl.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2impl_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrolstestutilsprivate_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2quickimpl.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2quickimpl_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2utils.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2utils_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickeffects_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicklayouts.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicklayouts_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickparticles_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickshapes_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicktemplates2.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicktemplates2_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicktestutilsprivate_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickwidgets.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickwidgets_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_sql.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_sql_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svg.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svg_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svgwidgets.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svgwidgets_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_testlib.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_testlib_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_tools_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_uiplugin.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_uitools.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_uitools_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_widgets.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_widgets_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_xml.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_xml_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwinbluetoothpermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwincalendarpermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwincamerapermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwincontactspermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwinlocationpermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwinmicrophonepermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/features/qt_functions.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/qt_config.prf \
+		../../../TQ/6.6.1/macos/mkspecs/macx-clang/qmake.conf \
+		../../../TQ/6.6.1/macos/mkspecs/features/spec_post.prf \
+		../retrog24_b2_myraiseplease/.qmake.stash \
+		../../../TQ/6.6.1/macos/mkspecs/features/exclusive_builds.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/sdk.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/toolchain.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/toolchain.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/default_pre.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/default_pre.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/resolve_config.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/default_post.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/default_post.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/objective_c.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/qml_debug.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/mac.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/warn_on.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/permissions.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/qt.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/resources_functions.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/resources.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/moc.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/unix/opengl.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/uic.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/unix/thread.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/qmake_use.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/file_copies.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/rez.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/asset_catalogs.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/testcase_targets.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/exceptions.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/yacc.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/lex.prf \
+=======
 DIST          = ../../../Qt/6.6.0/macos/mkspecs/features/spec_pre.prf \
 		../../../Qt/6.6.0/macos/mkspecs/features/device_config.prf \
 		../../../Qt/6.6.0/macos/mkspecs/common/unix.conf \
@@ -418,6 +584,7 @@ DIST          = ../../../Qt/6.6.0/macos/mkspecs/features/spec_pre.prf \
 		../../../Qt/6.6.0/macos/mkspecs/features/exceptions.prf \
 		../../../Qt/6.6.0/macos/mkspecs/features/yacc.prf \
 		../../../Qt/6.6.0/macos/mkspecs/features/lex.prf \
+>>>>>>> origin/Ennemi
 		../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro ../retrog24_b2_myraiseplease/armes.h \
 		../retrog24_b2_myraiseplease/avatar.h \
 		../retrog24_b2_myraiseplease/boss.h \
@@ -468,9 +635,15 @@ TARGET        = retrog24_b2_myraiseplease.app/Contents/MacOS/retrog24_b2_myraise
 
 ####### Custom Variables
 EXPORT_QMAKE_MAC_SDK = macosx
+<<<<<<< HEAD
+EXPORT_QMAKE_MAC_SDK_VERSION = 14.0
+EXPORT_QMAKE_XCODE_DEVELOPER_PATH = /Library/Developer/CommandLineTools
+EXPORT__QMAKE_STASH_ = /Users/esteban/Desktop/retrog24_b2_myraiseplease/build-retrog24_b2_myraiseplease-Bureau_arm_darwin_generic_mach_o_64bit-Debug/.qmake.stash
+=======
 EXPORT_QMAKE_MAC_SDK_VERSION = 14.2
 EXPORT_QMAKE_XCODE_DEVELOPER_PATH = /Applications/Xcode.app/Contents/Developer
 EXPORT__QMAKE_STASH_ = 
+>>>>>>> origin/Ennemi
 EXPORT_VALID_ARCHS = x86_64 arm64
 EXPORT_DEFAULT_ARCHS = arm64
 EXPORT_ARCHS = $(filter $(EXPORT_VALID_ARCHS), $(if $(ARCHS), $(ARCHS), $(if $(EXPORT_DEFAULT_ARCHS), $(EXPORT_DEFAULT_ARCHS), $(EXPORT_VALID_ARCHS))))
@@ -486,6 +659,172 @@ retrog24_b2_myraiseplease.app/Contents/MacOS/retrog24_b2_myraiseplease:  $(OBJEC
 	@test -d retrog24_b2_myraiseplease.app/Contents/MacOS/ || mkdir -p retrog24_b2_myraiseplease.app/Contents/MacOS/
 	$(LINK) $(LFLAGS) -o $(TARGET)  $(OBJECTS) $(OBJCOMP) $(LIBS)
 
+<<<<<<< HEAD
+Makefile: ../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro ../../../TQ/6.6.1/macos/mkspecs/macx-clang/qmake.conf ../../../TQ/6.6.1/macos/mkspecs/features/spec_pre.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/device_config.prf \
+		../../../TQ/6.6.1/macos/mkspecs/common/unix.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/mac.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/macx.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/sanitize.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/gcc-base.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/gcc-base-mac.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/clang.conf \
+		../../../TQ/6.6.1/macos/mkspecs/common/clang-mac.conf \
+		../../../TQ/6.6.1/macos/mkspecs/qconfig.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_ext_freetype.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_ext_libjpeg.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_ext_libpng.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_concurrent.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_concurrent_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_core.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_core_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_dbus.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_dbus_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_designer.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_designer_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_designercomponents_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_devicediscovery_support_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_example_icons_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_fb_support_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_freetype_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_gui.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_gui_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_harfbuzz_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_help.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_help_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_jpeg_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsanimation.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsanimation_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsfolderlistmodel.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsfolderlistmodel_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsqmlmodels.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsqmlmodels_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssettings.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssettings_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssharedimage.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssharedimage_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labswavefrontmesh.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labswavefrontmesh_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_linguist.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_linguist_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_network.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_network_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_opengl.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_opengl_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_openglwidgets.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_openglwidgets_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_packetprotocol_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_png_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_printsupport.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_printsupport_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatch_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchconversionsprivate.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchconversionsprivate_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchgeneratorsprivate.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchgeneratorsprivate_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qml.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qml_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcompiler.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcompiler_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcore.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcore_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmldebug_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmldom_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlintegration.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlintegration_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmllocalstorage.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmllocalstorage_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlls_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlmodels.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlmodels_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltest.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltest_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltoolingsettings_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltyperegistrar_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlworkerscript.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlworkerscript_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlxmllistmodel.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlxmllistmodel_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quick.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quick_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2impl.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2impl_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrolstestutilsprivate_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2quickimpl.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2quickimpl_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2utils.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2utils_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickeffects_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicklayouts.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicklayouts_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickparticles_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickshapes_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicktemplates2.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicktemplates2_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicktestutilsprivate_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickwidgets.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickwidgets_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_sql.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_sql_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svg.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svg_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svgwidgets.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svgwidgets_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_testlib.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_testlib_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_tools_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_uiplugin.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_uitools.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_uitools_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_widgets.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_widgets_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_xml.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_xml_private.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwinbluetoothpermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwincalendarpermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwincamerapermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwincontactspermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwinlocationpermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwinmicrophonepermission.pri \
+		../../../TQ/6.6.1/macos/mkspecs/features/qt_functions.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/qt_config.prf \
+		../../../TQ/6.6.1/macos/mkspecs/macx-clang/qmake.conf \
+		../../../TQ/6.6.1/macos/mkspecs/features/spec_post.prf \
+		.qmake.stash \
+		../../../TQ/6.6.1/macos/mkspecs/features/exclusive_builds.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/sdk.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/toolchain.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/toolchain.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/default_pre.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/default_pre.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/resolve_config.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/default_post.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/default_post.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/objective_c.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/qml_debug.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/mac.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/warn_on.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/permissions.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/qt.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/resources_functions.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/resources.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/moc.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/unix/opengl.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/uic.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/unix/thread.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/qmake_use.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/file_copies.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/rez.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/mac/asset_catalogs.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/testcase_targets.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/exceptions.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/yacc.prf \
+		../../../TQ/6.6.1/macos/mkspecs/features/lex.prf \
+=======
 Makefile: ../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro ../../../Qt/6.6.0/macos/mkspecs/macx-clang/qmake.conf ../../../Qt/6.6.0/macos/mkspecs/features/spec_pre.prf \
 		../../../Qt/6.6.0/macos/mkspecs/features/device_config.prf \
 		../../../Qt/6.6.0/macos/mkspecs/common/unix.conf \
@@ -805,11 +1144,178 @@ Makefile: ../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro ../../../Qt
 		../../../Qt/6.6.0/macos/mkspecs/features/exceptions.prf \
 		../../../Qt/6.6.0/macos/mkspecs/features/yacc.prf \
 		../../../Qt/6.6.0/macos/mkspecs/features/lex.prf \
+>>>>>>> origin/Ennemi
 		../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro \
 		../../../Qt/6.6.0/macos/lib/QtWidgets.framework/Resources/QtWidgets.prl \
 		../../../Qt/6.6.0/macos/lib/QtGui.framework/Resources/QtGui.prl \
 		../../../Qt/6.6.0/macos/lib/QtCore.framework/Resources/QtCore.prl
 	$(QMAKE) -o Makefile ../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro -spec macx-clang CONFIG+=debug CONFIG+=qml_debug
+<<<<<<< HEAD
+../../../TQ/6.6.1/macos/mkspecs/features/spec_pre.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/device_config.prf:
+../../../TQ/6.6.1/macos/mkspecs/common/unix.conf:
+../../../TQ/6.6.1/macos/mkspecs/common/mac.conf:
+../../../TQ/6.6.1/macos/mkspecs/common/macx.conf:
+../../../TQ/6.6.1/macos/mkspecs/common/sanitize.conf:
+../../../TQ/6.6.1/macos/mkspecs/common/gcc-base.conf:
+../../../TQ/6.6.1/macos/mkspecs/common/gcc-base-mac.conf:
+../../../TQ/6.6.1/macos/mkspecs/common/clang.conf:
+../../../TQ/6.6.1/macos/mkspecs/common/clang-mac.conf:
+../../../TQ/6.6.1/macos/mkspecs/qconfig.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_ext_freetype.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_ext_libjpeg.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_ext_libpng.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_concurrent.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_concurrent_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_core.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_core_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_dbus.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_dbus_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_designer.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_designer_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_designercomponents_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_devicediscovery_support_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_example_icons_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_fb_support_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_freetype_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_gui.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_gui_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_harfbuzz_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_help.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_help_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_jpeg_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsanimation.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsanimation_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsfolderlistmodel.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsfolderlistmodel_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsqmlmodels.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labsqmlmodels_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssettings.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssettings_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssharedimage.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labssharedimage_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labswavefrontmesh.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_labswavefrontmesh_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_linguist.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_linguist_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_network.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_network_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_opengl.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_opengl_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_openglwidgets.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_openglwidgets_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_packetprotocol_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_png_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_printsupport.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_printsupport_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatch_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchconversionsprivate.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchconversionsprivate_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchgeneratorsprivate.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qdoccatchgeneratorsprivate_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qml.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qml_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcompiler.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcompiler_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcore.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlcore_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmldebug_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmldom_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlintegration.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlintegration_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmllocalstorage.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmllocalstorage_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlls_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlmodels.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlmodels_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltest.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltest_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltoolingsettings_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmltyperegistrar_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlworkerscript.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlworkerscript_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlxmllistmodel.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_qmlxmllistmodel_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quick.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quick_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2impl.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrols2impl_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickcontrolstestutilsprivate_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2quickimpl.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2quickimpl_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2utils.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickdialogs2utils_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickeffects_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicklayouts.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicklayouts_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickparticles_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickshapes_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicktemplates2.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicktemplates2_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quicktestutilsprivate_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickwidgets.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_quickwidgets_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_sql.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_sql_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svg.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svg_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svgwidgets.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_svgwidgets_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_testlib.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_testlib_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_tools_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_uiplugin.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_uitools.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_uitools_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_widgets.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_widgets_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_xml.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_lib_xml_private.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwinbluetoothpermission.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwincalendarpermission.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwincamerapermission.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwincontactspermission.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwinlocationpermission.pri:
+../../../TQ/6.6.1/macos/mkspecs/modules/qt_plugin_qdarwinmicrophonepermission.pri:
+../../../TQ/6.6.1/macos/mkspecs/features/qt_functions.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/qt_config.prf:
+../../../TQ/6.6.1/macos/mkspecs/macx-clang/qmake.conf:
+../../../TQ/6.6.1/macos/mkspecs/features/spec_post.prf:
+.qmake.stash:
+../../../TQ/6.6.1/macos/mkspecs/features/exclusive_builds.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/mac/sdk.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/toolchain.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/mac/toolchain.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/default_pre.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/mac/default_pre.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/resolve_config.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/default_post.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/mac/default_post.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/mac/objective_c.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/qml_debug.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/mac/mac.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/warn_on.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/permissions.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/qt.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/resources_functions.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/resources.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/moc.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/unix/opengl.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/uic.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/unix/thread.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/qmake_use.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/file_copies.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/mac/rez.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/mac/asset_catalogs.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/testcase_targets.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/exceptions.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/yacc.prf:
+../../../TQ/6.6.1/macos/mkspecs/features/lex.prf:
+=======
 ../../../Qt/6.6.0/macos/mkspecs/features/spec_pre.prf:
 ../../../Qt/6.6.0/macos/mkspecs/features/device_config.prf:
 ../../../Qt/6.6.0/macos/mkspecs/common/unix.conf:
@@ -1129,6 +1635,7 @@ Makefile: ../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro ../../../Qt
 ../../../Qt/6.6.0/macos/mkspecs/features/exceptions.prf:
 ../../../Qt/6.6.0/macos/mkspecs/features/yacc.prf:
 ../../../Qt/6.6.0/macos/mkspecs/features/lex.prf:
+>>>>>>> origin/Ennemi
 ../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro:
 ../../../Qt/6.6.0/macos/lib/QtWidgets.framework/Resources/QtWidgets.prl:
 ../../../Qt/6.6.0/macos/lib/QtGui.framework/Resources/QtGui.prl:
@@ -1168,6 +1675,7 @@ clean: compiler_clean
 
 distclean: clean 
 	-$(DEL_FILE) -r retrog24_b2_myraiseplease.app
+	-$(DEL_FILE) .qmake.stash
 	-$(DEL_FILE) Makefile
 
 
@@ -1190,10 +1698,26 @@ compiler_moc_header_make_all: moc_gui.cpp
 compiler_moc_header_clean:
 	-$(DEL_FILE) moc_gui.cpp
 moc_gui.cpp: ../retrog24_b2_myraiseplease/gui.h \
+<<<<<<< HEAD
+		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/QWidget \
+		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QPainter \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qpainter.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qevent.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QTimer \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qtimer.h \
+		../retrog24_b2_myraiseplease/game.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QObject \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qobject.h \
+		../../../TQ/6.6.1/macos/libexec/moc
+	/Users/esteban/TQ/6.6.1/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=199711L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=15 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/esteban/TQ/6.6.1/macos/mkspecs/macx-clang -I/Users/esteban/Desktop/retrog24_b2_myraiseplease/retrog24_b2_myraiseplease -I/Users/esteban/TQ/6.6.1/macos/lib/QtWidgets.framework/Headers -I/Users/esteban/TQ/6.6.1/macos/lib/QtGui.framework/Headers -I/Users/esteban/TQ/6.6.1/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/15.0.0/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/esteban/TQ/6.6.1/macos/lib ../retrog24_b2_myraiseplease/gui.h -o moc_gui.cpp
+=======
 		../../../Qt/6.6.0/macos/lib/QtWidgets.framework/Headers/QWidget \
 		../../../Qt/6.6.0/macos/lib/QtWidgets.framework/Headers/qwidget.h \
 		../../../Qt/6.6.0/macos/libexec/moc
 	/Users/arthur/Qt/6.6.0/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=199711L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=15 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/arthur/Qt/6.6.0/macos/mkspecs/macx-clang -I/Users/arthur/Documents/retrog24_b2_myraiseplease/retrog24_b2_myraiseplease -I/Users/arthur/Qt/6.6.0/macos/lib/QtWidgets.framework/Headers -I/Users/arthur/Qt/6.6.0/macos/lib/QtGui.framework/Headers -I/Users/arthur/Qt/6.6.0/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/15.0.0/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/arthur/Qt/6.6.0/macos/lib ../retrog24_b2_myraiseplease/gui.h -o moc_gui.cpp
+>>>>>>> origin/Ennemi
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -1240,16 +1764,25 @@ dist.o: ../retrog24_b2_myraiseplease/dist.cpp ../retrog24_b2_myraiseplease/dist.
 dist_ennemi.o: ../retrog24_b2_myraiseplease/dist_ennemi.cpp ../retrog24_b2_myraiseplease/dist_ennemi.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dist_ennemi.o ../retrog24_b2_myraiseplease/dist_ennemi.cpp
 
+<<<<<<< HEAD
+ennemi.o: ../retrog24_b2_myraiseplease/ennemi.cpp ../retrog24_b2_myraiseplease/ennemi.h
+=======
 ennemi.o: ../retrog24_b2_myraiseplease/ennemi.cpp ../retrog24_b2_myraiseplease/ennemi.h \
 		../retrog24_b2_myraiseplease/avatar.h
+>>>>>>> origin/Ennemi
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o ennemi.o ../retrog24_b2_myraiseplease/ennemi.cpp
 
 etage.o: ../retrog24_b2_myraiseplease/etage.cpp ../retrog24_b2_myraiseplease/etage.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o etage.o ../retrog24_b2_myraiseplease/etage.cpp
 
 game.o: ../retrog24_b2_myraiseplease/game.cpp ../retrog24_b2_myraiseplease/game.h \
+<<<<<<< HEAD
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QObject \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qobject.h
+=======
 		../../../Qt/6.6.0/macos/lib/QtCore.framework/Headers/QObject \
 		../../../Qt/6.6.0/macos/lib/QtCore.framework/Headers/qobject.h
+>>>>>>> origin/Ennemi
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o game.o ../retrog24_b2_myraiseplease/game.cpp
 
 hero.o: ../retrog24_b2_myraiseplease/hero.cpp ../retrog24_b2_myraiseplease/hero.h
@@ -1262,6 +1795,35 @@ items.o: ../retrog24_b2_myraiseplease/items.cpp ../retrog24_b2_myraiseplease/ite
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o items.o ../retrog24_b2_myraiseplease/items.cpp
 
 main.o: ../retrog24_b2_myraiseplease/main.cpp ../retrog24_b2_myraiseplease/gui.h \
+<<<<<<< HEAD
+		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/QWidget \
+		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QPainter \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qpainter.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qevent.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QTimer \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qtimer.h \
+		../retrog24_b2_myraiseplease/game.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QObject \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qobject.h \
+		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/QApplication \
+		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/qapplication.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../retrog24_b2_myraiseplease/main.cpp
+
+gui.o: ../retrog24_b2_myraiseplease/gui.cpp ../retrog24_b2_myraiseplease/gui.h \
+		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/QWidget \
+		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QPainter \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qpainter.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qevent.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QTimer \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qtimer.h \
+		../retrog24_b2_myraiseplease/game.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QObject \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qobject.h
+=======
 		../../../Qt/6.6.0/macos/lib/QtWidgets.framework/Headers/QWidget \
 		../../../Qt/6.6.0/macos/lib/QtWidgets.framework/Headers/qwidget.h \
 		../../../Qt/6.6.0/macos/lib/QtWidgets.framework/Headers/QApplication \
@@ -1271,6 +1833,7 @@ main.o: ../retrog24_b2_myraiseplease/main.cpp ../retrog24_b2_myraiseplease/gui.h
 gui.o: ../retrog24_b2_myraiseplease/gui.cpp ../retrog24_b2_myraiseplease/gui.h \
 		../../../Qt/6.6.0/macos/lib/QtWidgets.framework/Headers/QWidget \
 		../../../Qt/6.6.0/macos/lib/QtWidgets.framework/Headers/qwidget.h
+>>>>>>> origin/Ennemi
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o gui.o ../retrog24_b2_myraiseplease/gui.cpp
 
 marchand.o: ../retrog24_b2_myraiseplease/marchand.cpp ../retrog24_b2_myraiseplease/marchand.h
