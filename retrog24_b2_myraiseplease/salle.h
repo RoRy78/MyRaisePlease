@@ -4,10 +4,10 @@
 class Salle
 {
     int itsNumber;
-    bool StateOpen;
+    bool itsEnemiesClear;
     Cell itsCells[7][12];
 public:
-    Salle(int number, bool enemiesClear, Cell cells);
+    Salle(int number, bool enemiesClear);
     void Open();
     bool getItsState();
     int getItsNumber();

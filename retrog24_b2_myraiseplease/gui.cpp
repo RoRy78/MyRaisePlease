@@ -6,7 +6,11 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     :QWidget(parent), itsGame(aGame)
 {
     // Set the fixed size of the GUI widget
+<<<<<<< HEAD
+    setFixedSize(1900, 1056);
+=======
     setFixedSize(itsGame->getItsWidth(), itsGame->getItsHeight());
+>>>>>>> origin/Dev
 
     // Create and start the timer for updating the GUI
     itsTimer = new QTimer(this);
@@ -20,7 +24,9 @@ void GUI::paintEvent(QPaintEvent *event)
 
     QPainter painter(this);
 
+    drawSalle(&painter);
     drawHero(&painter);
+
 }
 
 void GUI::keyPressEvent(QKeyEvent * event)
@@ -87,7 +93,9 @@ void GUI::drawHero(QPainter *aPainter)
 
 void GUI::drawSalle(QPainter *aPainter)
 {
-
+    QPixmap pixmap;
+    if(!pixmap.load(":/images/salle1_étage1.png")) exit(EXIT_FAILURE);
+    aPainter->drawPixmap(0,0,1900,1056,pixmap);
 }
 
 void GUI::drawEnnemi(QPainter *aPainter)
