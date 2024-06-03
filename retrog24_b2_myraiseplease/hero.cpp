@@ -1,7 +1,7 @@
 #include "hero.h"
 
 Hero::Hero()
-    :Avatar(QRect(0,0,100,100), 10, 6),itsMaxHealth(6), itsXSpeed(0), itsYSpeed(0), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(false)
+    :Avatar(QRect(100,100,16,32), 8, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(false)
 {
 
 }
@@ -9,8 +9,8 @@ Hero::Hero()
 void Hero::updatePosition()
 {
     // Update horizontal speed based on movement flags
-    itsXSpeed = itsRight - itsLeft;
-    itsYSpeed = itsUp - itsDown;
+    itsXSpeed = itsSpeed * (itsRight - itsLeft);
+    itsYSpeed = itsSpeed * (itsDown - itsUp);
 
     // Move the avatar by the adjusted speeds
     itsAvatar.translate(itsXSpeed, itsYSpeed);

@@ -12,6 +12,11 @@ GAME::GAME(QObject *anObject):QObject{anObject}
 
     itsEtages = new std::vector<etage*>;
 
+    itsTimer = new QTimer(this);
+    connect(itsTimer, SIGNAL(timeout()), this, SLOT(gameLoop()));
+    itsTimer->start(10);
+
+
 }
 
 GAME::~GAME()
@@ -19,9 +24,9 @@ GAME::~GAME()
 
 }
 
-void GAME::GameLoop()
+void GAME::gameLoop()
 {
-    //itsHero->updatePosition();
+    itsHero->updatePosition();
 }
 
 int GAME::getItsWidth() const
