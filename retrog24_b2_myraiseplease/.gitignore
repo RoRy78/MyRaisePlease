@@ -22,6 +22,8 @@ core
 tags
 .DS_Store
 .directory
+build*
+*.user
 *.debug
 Makefile*
 *.prl

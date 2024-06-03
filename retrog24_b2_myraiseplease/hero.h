@@ -1,6 +1,8 @@
 #ifndef HERO_H
 #define HERO_H
 
+#include "items.h"
+
 class Hero
 {
 private:
