@@ -6,12 +6,16 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     :QWidget(parent), itsGame(aGame)
 {
     // Set the fixed size of the GUI widget
+<<<<<<< HEAD
     setFixedSize(1900, 1056);
+=======
+    setFixedSize(itsGame->getItsWidth(), itsGame->getItsHeight());
+>>>>>>> origin/Dev
 
     // Create and start the timer for updating the GUI
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
-    itsTimer->start(40); // Update every 40 milliseconds. 25 times per second
+    itsTimer->start(10); // Update every 40 milliseconds. 25 times per second
 }
 
 void GUI::paintEvent(QPaintEvent *event)
@@ -27,13 +31,54 @@ void GUI::paintEvent(QPaintEvent *event)
 
 void GUI::keyPressEvent(QKeyEvent * event)
 {
+    if (event->key() == Qt::Key_Right)
+    {
+        itsGame->getItsHero()->moveRight(true);
 
+        itsGame->getItsHero()->moveUp(false);
+        itsGame->getItsHero()->moveDown(false);
+    }
+    if (event->key() == Qt::Key_Left)
+    {
+        itsGame->getItsHero()->moveLeft(true);
+
+        itsGame->getItsHero()->moveUp(false);
+        itsGame->getItsHero()->moveDown(false);
+    }
+    if (event->key() == Qt::Key_Up)
+    {
+        itsGame->getItsHero()->moveUp(true);
+
+        itsGame->getItsHero()->moveLeft(false);
+        itsGame->getItsHero()->moveRight(false);
+    }
+    if (event->key() == Qt::Key_Down)
+    {
+        itsGame->getItsHero()->moveDown(true);
+
+        itsGame->getItsHero()->moveLeft(false);
+        itsGame->getItsHero()->moveRight(false);
+    }
 }
 
 void GUI::keyReleaseEvent(QKeyEvent *event)
 {
-
-
+    if (event->key() == Qt::Key_Right)
+    {
+        itsGame->getItsHero()->moveRight(false);
+    }
+    if (event->key() == Qt::Key_Left)
+    {
+        itsGame->getItsHero()->moveLeft(false);
+    }
+    if (event->key() == Qt::Key_Up)
+    {
+        itsGame->getItsHero()->moveUp(false);
+    }
+    if (event->key() == Qt::Key_Down)
+    {
+        itsGame->getItsHero()->moveDown(false);
+    }
 }
 
 void GUI::drawHero(QPainter *aPainter)

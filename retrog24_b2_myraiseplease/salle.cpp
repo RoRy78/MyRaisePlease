@@ -15,7 +15,6 @@ Salle::Salle(int number, bool enemiesClear)
             }
         }
     }
-
 }
 
 void Salle::Open()
