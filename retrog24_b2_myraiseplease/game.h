@@ -19,7 +19,7 @@ private:
 
 
 public:
-    GAME(QObject* anObject);
+    GAME(QObject* anObject = nullptr);
     ~GAME();
     int getItsWidth();
     int getItsHeight();

@@ -19,6 +19,11 @@ GAME::~GAME()
 
 }
 
+void GAME::GameLoop()
+{
+    itsHero->updatePosition();
+}
+
 int GAME::getItsWidth()
 {
     return itsWidth;
@@ -38,3 +43,4 @@ std::vector<etage *> *GAME::getItsEtages()
 {
     return itsEtages;
 }
+
