@@ -1,10 +1,17 @@
 #ifndef DIST_H
 #define DIST_H
 
-class Dist
+#include "armes.h"
+#include "munitions.h"
+
+class Dist : public Armes
 {
+private:
+    float itsSpeed;
+    Munitions * itsMunitions;
 public:
-    Dist();
+    Dist(float aSpeed, int aDamage);
+    float getItsSpeed();
 };
 
 #endif // DIST_H

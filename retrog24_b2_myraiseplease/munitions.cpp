@@ -1,3 +1,3 @@
 #include "munitions.h"
 
-Munitions::Munitions() {}
+Munitions::Munitions(int aDamage, std::string aName, QRect aSprite):Items(aName, aSprite), itsDamage(aDamage) {}

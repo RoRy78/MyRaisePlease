@@ -1,10 +1,15 @@
 #ifndef ARMES_H
 #define ARMES_H
 
-class Armes
+#include "items.h"
+
+class Armes : public Items
 {
+protected:
+    int itsDamage;
 public:
-    Armes();
+    Armes(int aDamage);
+    int getItsDamage();
 };
 
 #endif // ARMES_H

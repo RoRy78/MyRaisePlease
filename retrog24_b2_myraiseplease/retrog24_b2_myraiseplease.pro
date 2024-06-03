@@ -13,6 +13,7 @@ SOURCES += \
     avatar.cpp \
     boss.cpp \
     buff.cpp \
+    cac.cpp \
     cac_ennemi.cpp \
     cell.cpp \
     consommable.cpp \
@@ -29,8 +30,8 @@ SOURCES += \
     marchand.cpp \
     menu.cpp \
     munitions.cpp \
+    obstacle.cpp \
     pause.cpp \
-    qobstacle.cpp \
     salle.cpp
 
 HEADERS += \
@@ -38,6 +39,7 @@ HEADERS += \
     avatar.h \
     boss.h \
     buff.h \
+    cac.h \
     cac_ennemi.h \
     cell.h \
     consommable.h \
@@ -53,8 +55,8 @@ HEADERS += \
     marchand.h \
     menu.h \
     munitions.h \
+    obstacle.h \
     pause.h \
-    qobstacle.h \
     salle.h
 
 # Default rules for deployment.
