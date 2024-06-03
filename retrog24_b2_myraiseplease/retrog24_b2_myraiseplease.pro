@@ -13,6 +13,7 @@ SOURCES += \
     avatar.cpp \
     boss.cpp \
     buff.cpp \
+    cac.cpp \
     cac_ennemi.cpp \
     cell.cpp \
     consommable.cpp \
@@ -38,6 +39,7 @@ HEADERS += \
     avatar.h \
     boss.h \
     buff.h \
+    cac.h \
     cac_ennemi.h \
     cell.h \
     consommable.h \
