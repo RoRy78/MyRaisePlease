@@ -1,7 +1,9 @@
 #include "hero.h"
 
+#include <QDebug>
+
 Hero::Hero()
-    :Avatar(QRect(100,100,16,32), 8, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(false)
+    :Avatar(QRect(600,400,96,96), 5, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(false)
 {
 
 }
@@ -12,6 +14,7 @@ void Hero::updatePosition()
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
     itsYSpeed = itsSpeed * (itsDown - itsUp);
 
+    qDebug() << itsAvatar.x() << ":" << itsAvatar.y();
     // Move the avatar by the adjusted speeds
     itsAvatar.translate(itsXSpeed, itsYSpeed);
 }

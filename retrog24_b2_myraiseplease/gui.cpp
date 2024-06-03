@@ -25,31 +25,27 @@ void GUI::paintEvent(QPaintEvent *event)
 
 void GUI::keyPressEvent(QKeyEvent * event)
 {
-    if (event->key() == Qt::Key_Right)
+    if (event->key() == Qt::Key_Right && itsGame->getItsHero()->getItsAvatar().x()<=18*16*6-itsGame->getItsHero()->getItsAvatar().width())
     {
         itsGame->getItsHero()->moveRight(true);
-
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
     }
-    if (event->key() == Qt::Key_Left)
+    if (event->key() == Qt::Key_Left && itsGame->getItsHero()->getItsAvatar().x()>=6*16*6)
     {
         itsGame->getItsHero()->moveLeft(true);
-
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
     }
-    if (event->key() == Qt::Key_Up)
+    if (event->key() == Qt::Key_Up && itsGame->getItsHero()->getItsAvatar().y()>=2*16*6)
     {
         itsGame->getItsHero()->moveUp(true);
-
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
     }
-    if (event->key() == Qt::Key_Down)
+    if (event->key() == Qt::Key_Down && itsGame->getItsHero()->getItsAvatar().y()<=9*16*6-itsGame->getItsHero()->getItsAvatar().height())
     {
         itsGame->getItsHero()->moveDown(true);
-
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
     }
