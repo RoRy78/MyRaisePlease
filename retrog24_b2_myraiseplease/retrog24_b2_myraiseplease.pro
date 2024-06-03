@@ -29,8 +29,8 @@ SOURCES += \
     marchand.cpp \
     menu.cpp \
     munitions.cpp \
+    obstacle.cpp \
     pause.cpp \
-    qobstacle.cpp \
     salle.cpp
 
 HEADERS += \
@@ -53,8 +53,8 @@ HEADERS += \
     marchand.h \
     menu.h \
     munitions.h \
+    obstacle.h \
     pause.h \
-    qobstacle.h \
     salle.h
 
 # Default rules for deployment.
