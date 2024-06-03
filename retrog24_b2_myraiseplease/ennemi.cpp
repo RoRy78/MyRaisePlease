@@ -20,4 +20,8 @@ void Ennemi::dropItems()
 
 }
 
-Ennemi::Ennemi(int damage) {}
+Ennemi::Ennemi(int damage, QRect aAvatar, float aSpeed, int aHealth) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage)
+{
+
+}
+

@@ -1,10 +1,14 @@
 #ifndef MUNITIONS_H
 #define MUNITIONS_H
 
-class Munitions
+#include "items.h"
+
+class Munitions : public Items
 {
+private:
+    int itsDamage;
 public:
-    Munitions();
+    Munitions(int aDamage, std::string aName, QRect aSprite);
 };
 
 #endif // MUNITIONS_H

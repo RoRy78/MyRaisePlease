@@ -37,7 +37,7 @@ MOVE          = mv -f
 TAR           = tar -cf
 COMPRESS      = gzip -9f
 DISTNAME      = retrog24_b2_myraiseplease1.0.0
-DISTDIR = /Users/jlengron/retrog24_b2_myraiseplease/build-retrog24_b2_myraiseplease-Qt_6_5_3_for_macOS-Debug/.tmp/retrog24_b2_myraiseplease1.0.0
+DISTDIR = /Users/jlengron/Downloads/retrog24_b2_myraiseplease/build-retrog24_b2_myraiseplease-Qt_6_5_3_for_macOS-Debug/.tmp/retrog24_b2_myraiseplease1.0.0
 LINK          = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++
 LFLAGS        = -stdlib=libc++ -headerpad_max_install_names $(EXPORT_ARCH_ARGS) -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk -mmacosx-version-min=11.0 -Wl,-rpath,@executable_path/../Frameworks -Wl,-rpath,/Applications/Qt/6.5.3/macos/lib
 LIBS          = $(SUBLIBS) -F/Applications/Qt/6.5.3/macos/lib -framework QtWidgets -framework QtGui -framework AppKit -framework ImageIO -framework Metal -framework QtCore -framework IOKit -framework DiskArbitration -framework AGL -framework OpenGL   
@@ -311,7 +311,7 @@ EXPORT_VALID_ARCHS = x86_64 arm64
 EXPORT_DEFAULT_ARCHS = x86_64
 EXPORT_ARCHS = $(filter $(EXPORT_VALID_ARCHS), $(if $(ARCHS), $(ARCHS), $(if $(EXPORT_DEFAULT_ARCHS), $(EXPORT_DEFAULT_ARCHS), $(EXPORT_VALID_ARCHS))))
 EXPORT_ARCH_ARGS = $(foreach arch, $(if $(EXPORT_ARCHS), $(EXPORT_ARCHS), $(EXPORT_VALID_ARCHS)), -arch $(arch))
-EXPORT__PRO_FILE_ = /Users/jlengron/retrog24_b2_myraiseplease/retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro
+EXPORT__PRO_FILE_ = /Users/jlengron/Downloads/retrog24_b2_myraiseplease/retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro
 
 
 include /Applications/Qt/6.5.3/macos/mkspecs/features/mac/sdk.mk
@@ -700,8 +700,15 @@ compiler_moc_header_clean:
 moc_gui.cpp: ../retrog24_b2_myraiseplease/gui.h \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qevent.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qtimer.h \
+		../retrog24_b2_myraiseplease/game.h \
 		/Applications/Qt/6.5.3/macos/libexec/moc
-	/Applications/Qt/6.5.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=199711L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=15 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Applications/Qt/6.5.3/macos/mkspecs/macx-clang -I/Users/jlengron/retrog24_b2_myraiseplease/retrog24_b2_myraiseplease -I/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/15.0.0/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Applications/Qt/6.5.3/macos/lib ../retrog24_b2_myraiseplease/gui.h -o moc_gui.cpp
+	/Applications/Qt/6.5.3/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=199711L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=15 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Applications/Qt/6.5.3/macos/mkspecs/macx-clang -I/Users/jlengron/Downloads/retrog24_b2_myraiseplease/retrog24_b2_myraiseplease -I/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers -I/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/15.0.0/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.2.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Applications/Qt/6.5.3/macos/lib ../retrog24_b2_myraiseplease/gui.h -o moc_gui.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -724,7 +731,9 @@ compiler_clean: compiler_moc_header_clean
 armes.o: ../retrog24_b2_myraiseplease/armes.cpp ../retrog24_b2_myraiseplease/armes.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o armes.o ../retrog24_b2_myraiseplease/armes.cpp
 
-avatar.o: ../retrog24_b2_myraiseplease/avatar.cpp ../retrog24_b2_myraiseplease/avatar.h
+avatar.o: ../retrog24_b2_myraiseplease/avatar.cpp ../retrog24_b2_myraiseplease/avatar.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QRect \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qrect.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o avatar.o ../retrog24_b2_myraiseplease/avatar.cpp
 
 boss.o: ../retrog24_b2_myraiseplease/boss.cpp ../retrog24_b2_myraiseplease/boss.h
@@ -748,18 +757,23 @@ dist.o: ../retrog24_b2_myraiseplease/dist.cpp ../retrog24_b2_myraiseplease/dist.
 dist_ennemi.o: ../retrog24_b2_myraiseplease/dist_ennemi.cpp ../retrog24_b2_myraiseplease/dist_ennemi.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dist_ennemi.o ../retrog24_b2_myraiseplease/dist_ennemi.cpp
 
-ennemi.o: ../retrog24_b2_myraiseplease/ennemi.cpp ../retrog24_b2_myraiseplease/ennemi.h
+ennemi.o: ../retrog24_b2_myraiseplease/ennemi.cpp ../retrog24_b2_myraiseplease/ennemi.h \
+		../retrog24_b2_myraiseplease/avatar.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QRect \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qrect.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o ennemi.o ../retrog24_b2_myraiseplease/ennemi.cpp
 
 etage.o: ../retrog24_b2_myraiseplease/etage.cpp ../retrog24_b2_myraiseplease/etage.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o etage.o ../retrog24_b2_myraiseplease/etage.cpp
 
-game.o: ../retrog24_b2_myraiseplease/game.cpp ../retrog24_b2_myraiseplease/game.h \
-		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QObject \
-		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qobject.h
+game.o: ../retrog24_b2_myraiseplease/game.cpp ../retrog24_b2_myraiseplease/game.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o game.o ../retrog24_b2_myraiseplease/game.cpp
 
-hero.o: ../retrog24_b2_myraiseplease/hero.cpp ../retrog24_b2_myraiseplease/hero.h
+hero.o: ../retrog24_b2_myraiseplease/hero.cpp ../retrog24_b2_myraiseplease/hero.h \
+		../retrog24_b2_myraiseplease/items.h \
+		../retrog24_b2_myraiseplease/avatar.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QRect \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qrect.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o hero.o ../retrog24_b2_myraiseplease/hero.cpp
 
 inventaire.o: ../retrog24_b2_myraiseplease/inventaire.cpp ../retrog24_b2_myraiseplease/inventaire.h
@@ -771,13 +785,27 @@ items.o: ../retrog24_b2_myraiseplease/items.cpp ../retrog24_b2_myraiseplease/ite
 main.o: ../retrog24_b2_myraiseplease/main.cpp ../retrog24_b2_myraiseplease/gui.h \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QWidget \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qevent.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qtimer.h \
+		../retrog24_b2_myraiseplease/game.h \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QApplication \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qapplication.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../retrog24_b2_myraiseplease/main.cpp
 
 gui.o: ../retrog24_b2_myraiseplease/gui.cpp ../retrog24_b2_myraiseplease/gui.h \
 		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/QWidget \
-		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h
+		/Applications/Qt/6.5.3/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QPainter \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qpainter.h \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		/Applications/Qt/6.5.3/macos/lib/QtGui.framework/Headers/qevent.h \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/QTimer \
+		/Applications/Qt/6.5.3/macos/lib/QtCore.framework/Headers/qtimer.h \
+		../retrog24_b2_myraiseplease/game.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o gui.o ../retrog24_b2_myraiseplease/gui.cpp
 
 marchand.o: ../retrog24_b2_myraiseplease/marchand.cpp ../retrog24_b2_myraiseplease/marchand.h
