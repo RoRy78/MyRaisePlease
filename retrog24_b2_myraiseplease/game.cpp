@@ -5,8 +5,8 @@ GAME::GAME(QObject *anObject):QObject{anObject}
 
 
 {
-    itsWidth = 800;
-    itsHeight = 800;
+    itsWidth = 1900;
+    itsHeight = 1056;
 
     itsHero = new Hero();
 

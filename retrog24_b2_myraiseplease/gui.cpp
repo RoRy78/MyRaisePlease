@@ -6,11 +6,8 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     :QWidget(parent), itsGame(aGame)
 {
     // Set the fixed size of the GUI widget
-<<<<<<< HEAD
-    setFixedSize(1900, 1056);
-=======
     setFixedSize(itsGame->getItsWidth(), itsGame->getItsHeight());
->>>>>>> origin/Dev
+
 
     // Create and start the timer for updating the GUI
     itsTimer = new QTimer(this);
