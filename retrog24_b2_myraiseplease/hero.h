@@ -2,8 +2,10 @@
 #define HERO_H
 
 #include "items.h"
+#include "avatar.h"
 
-class Hero
+
+class Hero : public Avatar
 {
 private:
     int itsMaxHealth;
@@ -14,6 +16,9 @@ private:
     bool itsUp;
     bool itsDown;
     bool itsAnimation;
+
+
+
 public:
     Hero();
     // void updatePosition();
