@@ -1,10 +1,13 @@
 #ifndef HERO_H
 #define HERO_H
 
+#include "list"
+
 #include "items.h"
 #include "avatar.h"
 #include "cac.h"
 #include "dist.h"
+#include "obstacle.h"
 
 
 class Hero : public Avatar
@@ -23,7 +26,7 @@ private:
 
 public:
     Hero();
-    void updatePosition();
+    void updatePosition(std::list<Obstacle *>* someObstacles);
     void melee_attack(CaC * arme);
     void distance_attack(Dist * arme);
     void moveUp(bool enable);

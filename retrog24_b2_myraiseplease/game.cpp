@@ -19,10 +19,7 @@ GAME::GAME(QObject *anObject):QObject{anObject}
 
 }
 
-GAME::~GAME()
-{
-
-}
+GAME::~GAME() {}
 
 void GAME::gameLoop()
 {

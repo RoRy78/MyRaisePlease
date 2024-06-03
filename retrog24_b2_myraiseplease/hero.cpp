@@ -8,13 +8,14 @@ Hero::Hero()
 
 }
 
-void Hero::updatePosition()
+void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
 {
     // Update horizontal speed based on movement flags
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
     itsYSpeed = itsSpeed * (itsDown - itsUp);
 
-    qDebug() << itsAvatar.x() << ":" << itsAvatar.y();
+    // Check for collisions with obstacles
+
     // Move the avatar by the adjusted speeds
     itsAvatar.translate(itsXSpeed, itsYSpeed);
 }

@@ -1,9 +1,6 @@
 #include "obstacle.h"
 
-Obstacle::Obstacle()
-{
-
-}
+Obstacle::Obstacle(State aState, int aX, int aY, int aWidth, int aHeight):itsAvatar(QRect(aX, aY, aWidth, aHeight)), itsState(aState) {}
 
 QRect Obstacle::getRect()
 {
