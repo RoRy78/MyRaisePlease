@@ -2,8 +2,8 @@
 #define ARMES_H
 
 #include <QRect>
-
-#include "string"
+#include <iostream>
+using namespace std;
 
 #include "items.h"
 
@@ -12,7 +12,7 @@ class Armes : public Items
 protected:
     int itsDamage;
 public:
-    Armes(std::string aName, QRect aSprite, int aDamage);
+    Armes(string aName, QRect aSprite, int aDamage);
     int getItsDamage();
 };
 

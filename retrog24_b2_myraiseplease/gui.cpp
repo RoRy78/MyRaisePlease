@@ -3,6 +3,7 @@
 
 
 GUI::GUI(GAME *aGame, QWidget *parent)
+    :QWidget(parent), itsGame(aGame)
 {
     // Set the fixed size of the GUI widget
     setFixedSize(300, 400);

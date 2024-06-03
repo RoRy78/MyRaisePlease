@@ -21,25 +21,25 @@ GAME::~GAME()
 
 void GAME::GameLoop()
 {
-    itsHero->updatePosition();
+    //itsHero->updatePosition();
 }
 
-int GAME::getItsWidth()
+int GAME::getItsWidth() const
 {
     return itsWidth;
 }
 
-int GAME::getItsHeight()
+int GAME::getItsHeight() const
 {
     return itsHeight;
 }
 
-Hero* GAME::getItsHero()
+Hero* GAME::getItsHero() const
 {
     return itsHero;
 }
 
-std::vector<etage *> *GAME::getItsEtages()
+std::vector<etage *> *GAME::getItsEtages() const
 {
     return itsEtages;
 }
