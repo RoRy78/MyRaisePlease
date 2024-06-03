@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <vector>
+#include <QTimer>
 #include "etage.h"
 #include "hero.h"
 
@@ -17,6 +18,8 @@ private:
     std::vector<etage*> * itsEtages;
     Hero * itsHero;
 
+    QTimer* itsTimer;
+
 
 public:
     GAME(QObject* anObject = nullptr);
@@ -28,7 +31,7 @@ public:
 
 private slots:
 
-    void GameLoop();
+    void gameLoop();
 };
 
 #endif // GAME_H
