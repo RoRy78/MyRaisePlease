@@ -1,5 +1,18 @@
 #include "hero.h"
 
+<<<<<<< HEAD
+Hero::Hero() {}
+
+// void Hero::melee_attack(Cac *arme)
+// {
+
+// }
+
+// void Hero::distance_attack(Dist *arme)
+// {
+
+// }
+=======
 Hero::Hero()
     :Avatar(QRect(0,0,100,100), 10, 6),itsMaxHealth(6), itsXSpeed(0), itsYSpeed(0), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(false)
 {
@@ -85,3 +98,4 @@ void Hero::buy()
 {
 
 }
+>>>>>>> origin/hero

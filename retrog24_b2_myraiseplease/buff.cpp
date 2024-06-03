@@ -1,3 +1,4 @@
 #include "buff.h"
 
-Buff::Buff() {}
+Buff::Buff(int anEffect, std::string aName, QRect aSprite):Items(aName, aSprite), itsEffect(anEffect) {}
+
