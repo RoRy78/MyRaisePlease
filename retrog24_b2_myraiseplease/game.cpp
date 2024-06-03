@@ -1,5 +1,5 @@
 #include "game.h"
-
+#include "hero.h"
 
 GAME::GAME(QObject *anObject):QObject{anObject}
 
@@ -19,22 +19,22 @@ GAME::~GAME()
 
 }
 
-const int GAME::getItsWidth()
+int GAME::getItsWidth()
 {
     return itsWidth;
 }
 
-const int GAME::getItsHeight()
+int GAME::getItsHeight()
 {
     return itsHeight;
 }
 
-const Hero *GAME::getItsHero()
+Hero* GAME::getItsHero()
 {
     return itsHero;
 }
 
-const std::vector<etage *> *GAME::getItsEtages()
+std::vector<etage *> *GAME::getItsEtages()
 {
     return itsEtages;
 }

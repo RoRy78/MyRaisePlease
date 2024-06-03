@@ -15,7 +15,11 @@ GUI::GUI(GAME *aGame, QWidget *parent)
 
 void GUI::paintEvent(QPaintEvent *event)
 {
+    Q_UNUSED(event);
 
+    QPainter painter(this);
+
+    drawHero(&painter);
 }
 
 void GUI::keyPressEvent(QKeyEvent * event)
@@ -31,6 +35,11 @@ void GUI::keyReleaseEvent(QKeyEvent *event)
 
 void GUI::drawHero(QPainter *aPainter)
 {
+    aPainter->setPen(Qt::blue);
+    aPainter->setBrush(Qt::SolidPattern);
+
+    QRect heroRect = itsGame->getItsHero()->getItsAvatar();
+    aPainter->drawRect(heroRect);
 
 }
 
