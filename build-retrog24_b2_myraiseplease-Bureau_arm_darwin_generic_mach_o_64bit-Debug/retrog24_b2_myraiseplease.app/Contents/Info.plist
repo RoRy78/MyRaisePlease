@@ -11,7 +11,11 @@
 	<key>CFBundleIconFile</key>
 	<string></string>
 	<key>CFBundleIdentifier</key>
+<<<<<<< HEAD
+	<string>com.yourcompany.retrog24-b2-myraiseplease</string>
+=======
 	<string>biteman.retrog24-b2-myraiseplease</string>
+>>>>>>> origin/items
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleSignature</key>
