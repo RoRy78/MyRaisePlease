@@ -1,3 +1,13 @@
 #include "avatar.h"
 
-Avatar::Avatar() {}
+Avatar::Avatar(QRect aAvatar, float aSpeed, int aHealth):itsAvatar(aAvatar), itsSpeed(aSpeed), itsHealth(aHealth) {}
+
+QRect Avatar::getItsAvatar()
+{
+    return itsAvatar;
+}
+
+int Avatar::getItsHealth()
+{
+    return itsHealth;
+}
