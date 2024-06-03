@@ -21,8 +21,30 @@ void GUI::paintEvent(QPaintEvent *event)
 
     QPainter painter(this);
 
+    for(etage* anEtage : *itsGame->getItsEtages())
+    {
+        for(Salle* aSalle: *anEtage->getItsSalles())
+        {
+            for(Ennemi * anEnnemi: *aSalle->getItsEnnemis() )
+            {
+                anEnnemi->updatePosition();
+                drawEnnemi(&painter, aSalle->getItsEnnemis());
+            }
+        }
+    }
     drawSalle(&painter);
     drawHero(&painter);
+
+    for(etage* anEtage : * itsGame->getItsEtages())
+    {
+        for(Salle* aSalle: *anEtage->getItsSalles())
+        {
+            drawEnnemi(&painter, aSalle->getItsEnnemis());
+        }
+    }
+
+
+
 
 }
 
@@ -92,13 +114,24 @@ void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
     if(!pixmap.load(":/images/salle1_étage1.png")) exit(EXIT_FAILURE);
-    aPainter->drawPixmap(0,0,1900,1056,pixmap);
+            aPainter->drawPixmap(0,0,1900,1056,pixmap);
 }
 
-void GUI::drawEnnemi(QPainter *aPainter)
+void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 {
 
+    for (Ennemi* ennemi : *ennemis)
+    {
+        aPainter->setPen(Qt::red);
+        aPainter->setBrush(Qt::SolidPattern);
+
+        QRect heroRect = ennemi->getItsAvatar();
+        aPainter->drawRect(heroRect);
+
+    }
 }
+
+
 
 void GUI::drawMarchand(QPainter *aPainter)
 {
