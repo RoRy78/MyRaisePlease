@@ -8,7 +8,7 @@ class CaC : public Armes
 private:
     int itsRange;
 public:
-    CaC(int aRange, int aDamage);
+    CaC(std::string aName, QRect aSprite, int aRange, int aDamage);
     int getItsRange();
 };
 

@@ -10,7 +10,7 @@ private:
     float itsSpeed;
     Munitions * itsMunitions;
 public:
-    Dist(float aSpeed, int aDamage);
+    Dist(std::string aName, QRect aSprite, float aSpeed, int aDamage);
     float getItsSpeed();
 };
 
