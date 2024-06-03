@@ -52,10 +52,52 @@ OBJECTS_DIR   = ./
 
 ####### Files
 
-SOURCES       = ../retrog24_b2_myraiseplease/main.cpp \
-		../retrog24_b2_myraiseplease/gui.cpp moc_gui.cpp
-OBJECTS       = main.o \
+SOURCES       = ../retrog24_b2_myraiseplease/armes.cpp \
+		../retrog24_b2_myraiseplease/avatar.cpp \
+		../retrog24_b2_myraiseplease/boss.cpp \
+		../retrog24_b2_myraiseplease/buff.cpp \
+		../retrog24_b2_myraiseplease/cac_ennemi.cpp \
+		../retrog24_b2_myraiseplease/cell.cpp \
+		../retrog24_b2_myraiseplease/consommable.cpp \
+		../retrog24_b2_myraiseplease/dist.cpp \
+		../retrog24_b2_myraiseplease/dist_ennemi.cpp \
+		../retrog24_b2_myraiseplease/ennemi.cpp \
+		../retrog24_b2_myraiseplease/etage.cpp \
+		../retrog24_b2_myraiseplease/game.cpp \
+		../retrog24_b2_myraiseplease/hero.cpp \
+		../retrog24_b2_myraiseplease/inventaire.cpp \
+		../retrog24_b2_myraiseplease/items.cpp \
+		../retrog24_b2_myraiseplease/main.cpp \
+		../retrog24_b2_myraiseplease/gui.cpp \
+		../retrog24_b2_myraiseplease/marchand.cpp \
+		../retrog24_b2_myraiseplease/menu.cpp \
+		../retrog24_b2_myraiseplease/munitions.cpp \
+		../retrog24_b2_myraiseplease/pause.cpp \
+		../retrog24_b2_myraiseplease/qobstacle.cpp \
+		../retrog24_b2_myraiseplease/salle.cpp moc_gui.cpp
+OBJECTS       = armes.o \
+		avatar.o \
+		boss.o \
+		buff.o \
+		cac_ennemi.o \
+		cell.o \
+		consommable.o \
+		dist.o \
+		dist_ennemi.o \
+		ennemi.o \
+		etage.o \
+		game.o \
+		hero.o \
+		inventaire.o \
+		items.o \
+		main.o \
 		gui.o \
+		marchand.o \
+		menu.o \
+		munitions.o \
+		pause.o \
+		qobstacle.o \
+		salle.o \
 		moc_gui.o
 DIST          = ../../../TQ/6.6.1/macos/mkspecs/features/spec_pre.prf \
 		../../../TQ/6.6.1/macos/mkspecs/features/device_config.prf \
@@ -191,6 +233,7 @@ DIST          = ../../../TQ/6.6.1/macos/mkspecs/features/spec_pre.prf \
 		../../../TQ/6.6.1/macos/mkspecs/features/qt_config.prf \
 		../../../TQ/6.6.1/macos/mkspecs/macx-clang/qmake.conf \
 		../../../TQ/6.6.1/macos/mkspecs/features/spec_post.prf \
+		../retrog24_b2_myraiseplease/.qmake.stash \
 		../../../TQ/6.6.1/macos/mkspecs/features/exclusive_builds.prf \
 		../../../TQ/6.6.1/macos/mkspecs/features/mac/sdk.prf \
 		../../../TQ/6.6.1/macos/mkspecs/features/toolchain.prf \
@@ -220,8 +263,50 @@ DIST          = ../../../TQ/6.6.1/macos/mkspecs/features/spec_pre.prf \
 		../../../TQ/6.6.1/macos/mkspecs/features/exceptions.prf \
 		../../../TQ/6.6.1/macos/mkspecs/features/yacc.prf \
 		../../../TQ/6.6.1/macos/mkspecs/features/lex.prf \
-		../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro ../retrog24_b2_myraiseplease/gui.h ../retrog24_b2_myraiseplease/main.cpp \
-		../retrog24_b2_myraiseplease/gui.cpp
+		../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro ../retrog24_b2_myraiseplease/armes.h \
+		../retrog24_b2_myraiseplease/avatar.h \
+		../retrog24_b2_myraiseplease/boss.h \
+		../retrog24_b2_myraiseplease/buff.h \
+		../retrog24_b2_myraiseplease/cac_ennemi.h \
+		../retrog24_b2_myraiseplease/cell.h \
+		../retrog24_b2_myraiseplease/consommable.h \
+		../retrog24_b2_myraiseplease/dist.h \
+		../retrog24_b2_myraiseplease/dist_ennemi.h \
+		../retrog24_b2_myraiseplease/ennemi.h \
+		../retrog24_b2_myraiseplease/etage.h \
+		../retrog24_b2_myraiseplease/game.h \
+		../retrog24_b2_myraiseplease/gui.h \
+		../retrog24_b2_myraiseplease/hero.h \
+		../retrog24_b2_myraiseplease/inventaire.h \
+		../retrog24_b2_myraiseplease/items.h \
+		../retrog24_b2_myraiseplease/marchand.h \
+		../retrog24_b2_myraiseplease/menu.h \
+		../retrog24_b2_myraiseplease/munitions.h \
+		../retrog24_b2_myraiseplease/pause.h \
+		../retrog24_b2_myraiseplease/qobstacle.h \
+		../retrog24_b2_myraiseplease/salle.h ../retrog24_b2_myraiseplease/armes.cpp \
+		../retrog24_b2_myraiseplease/avatar.cpp \
+		../retrog24_b2_myraiseplease/boss.cpp \
+		../retrog24_b2_myraiseplease/buff.cpp \
+		../retrog24_b2_myraiseplease/cac_ennemi.cpp \
+		../retrog24_b2_myraiseplease/cell.cpp \
+		../retrog24_b2_myraiseplease/consommable.cpp \
+		../retrog24_b2_myraiseplease/dist.cpp \
+		../retrog24_b2_myraiseplease/dist_ennemi.cpp \
+		../retrog24_b2_myraiseplease/ennemi.cpp \
+		../retrog24_b2_myraiseplease/etage.cpp \
+		../retrog24_b2_myraiseplease/game.cpp \
+		../retrog24_b2_myraiseplease/hero.cpp \
+		../retrog24_b2_myraiseplease/inventaire.cpp \
+		../retrog24_b2_myraiseplease/items.cpp \
+		../retrog24_b2_myraiseplease/main.cpp \
+		../retrog24_b2_myraiseplease/gui.cpp \
+		../retrog24_b2_myraiseplease/marchand.cpp \
+		../retrog24_b2_myraiseplease/menu.cpp \
+		../retrog24_b2_myraiseplease/munitions.cpp \
+		../retrog24_b2_myraiseplease/pause.cpp \
+		../retrog24_b2_myraiseplease/qobstacle.cpp \
+		../retrog24_b2_myraiseplease/salle.cpp
 QMAKE_TARGET  = retrog24_b2_myraiseplease
 DESTDIR       = 
 TARGET        = retrog24_b2_myraiseplease.app/Contents/MacOS/retrog24_b2_myraiseplease
@@ -230,7 +315,7 @@ TARGET        = retrog24_b2_myraiseplease.app/Contents/MacOS/retrog24_b2_myraise
 EXPORT_QMAKE_MAC_SDK = macosx
 EXPORT_QMAKE_MAC_SDK_VERSION = 14.0
 EXPORT_QMAKE_XCODE_DEVELOPER_PATH = /Library/Developer/CommandLineTools
-EXPORT__QMAKE_STASH_ = 
+EXPORT__QMAKE_STASH_ = /Users/esteban/Desktop/retrog24_b2_myraiseplease/build-retrog24_b2_myraiseplease-Bureau_arm_darwin_generic_mach_o_64bit-Debug/.qmake.stash
 EXPORT_VALID_ARCHS = x86_64 arm64
 EXPORT_DEFAULT_ARCHS = arm64
 EXPORT_ARCHS = $(filter $(EXPORT_VALID_ARCHS), $(if $(ARCHS), $(ARCHS), $(if $(EXPORT_DEFAULT_ARCHS), $(EXPORT_DEFAULT_ARCHS), $(EXPORT_VALID_ARCHS))))
@@ -380,6 +465,7 @@ Makefile: ../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro ../../../TQ
 		../../../TQ/6.6.1/macos/mkspecs/features/qt_config.prf \
 		../../../TQ/6.6.1/macos/mkspecs/macx-clang/qmake.conf \
 		../../../TQ/6.6.1/macos/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		../../../TQ/6.6.1/macos/mkspecs/features/exclusive_builds.prf \
 		../../../TQ/6.6.1/macos/mkspecs/features/mac/sdk.prf \
 		../../../TQ/6.6.1/macos/mkspecs/features/toolchain.prf \
@@ -548,6 +634,7 @@ Makefile: ../retrog24_b2_myraiseplease/retrog24_b2_myraiseplease.pro ../../../TQ
 ../../../TQ/6.6.1/macos/mkspecs/features/qt_config.prf:
 ../../../TQ/6.6.1/macos/mkspecs/macx-clang/qmake.conf:
 ../../../TQ/6.6.1/macos/mkspecs/features/spec_post.prf:
+.qmake.stash:
 ../../../TQ/6.6.1/macos/mkspecs/features/exclusive_builds.prf:
 ../../../TQ/6.6.1/macos/mkspecs/features/mac/sdk.prf:
 ../../../TQ/6.6.1/macos/mkspecs/features/toolchain.prf:
@@ -605,8 +692,8 @@ dist: distdir FORCE
 distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
-	$(COPY_FILE) --parents ../retrog24_b2_myraiseplease/gui.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../retrog24_b2_myraiseplease/main.cpp ../retrog24_b2_myraiseplease/gui.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../retrog24_b2_myraiseplease/armes.h ../retrog24_b2_myraiseplease/avatar.h ../retrog24_b2_myraiseplease/boss.h ../retrog24_b2_myraiseplease/buff.h ../retrog24_b2_myraiseplease/cac_ennemi.h ../retrog24_b2_myraiseplease/cell.h ../retrog24_b2_myraiseplease/consommable.h ../retrog24_b2_myraiseplease/dist.h ../retrog24_b2_myraiseplease/dist_ennemi.h ../retrog24_b2_myraiseplease/ennemi.h ../retrog24_b2_myraiseplease/etage.h ../retrog24_b2_myraiseplease/game.h ../retrog24_b2_myraiseplease/gui.h ../retrog24_b2_myraiseplease/hero.h ../retrog24_b2_myraiseplease/inventaire.h ../retrog24_b2_myraiseplease/items.h ../retrog24_b2_myraiseplease/marchand.h ../retrog24_b2_myraiseplease/menu.h ../retrog24_b2_myraiseplease/munitions.h ../retrog24_b2_myraiseplease/pause.h ../retrog24_b2_myraiseplease/qobstacle.h ../retrog24_b2_myraiseplease/salle.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../retrog24_b2_myraiseplease/armes.cpp ../retrog24_b2_myraiseplease/avatar.cpp ../retrog24_b2_myraiseplease/boss.cpp ../retrog24_b2_myraiseplease/buff.cpp ../retrog24_b2_myraiseplease/cac_ennemi.cpp ../retrog24_b2_myraiseplease/cell.cpp ../retrog24_b2_myraiseplease/consommable.cpp ../retrog24_b2_myraiseplease/dist.cpp ../retrog24_b2_myraiseplease/dist_ennemi.cpp ../retrog24_b2_myraiseplease/ennemi.cpp ../retrog24_b2_myraiseplease/etage.cpp ../retrog24_b2_myraiseplease/game.cpp ../retrog24_b2_myraiseplease/hero.cpp ../retrog24_b2_myraiseplease/inventaire.cpp ../retrog24_b2_myraiseplease/items.cpp ../retrog24_b2_myraiseplease/main.cpp ../retrog24_b2_myraiseplease/gui.cpp ../retrog24_b2_myraiseplease/marchand.cpp ../retrog24_b2_myraiseplease/menu.cpp ../retrog24_b2_myraiseplease/munitions.cpp ../retrog24_b2_myraiseplease/pause.cpp ../retrog24_b2_myraiseplease/qobstacle.cpp ../retrog24_b2_myraiseplease/salle.cpp $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -616,6 +703,7 @@ clean: compiler_clean
 
 distclean: clean 
 	-$(DEL_FILE) -r retrog24_b2_myraiseplease.app
+	-$(DEL_FILE) .qmake.stash
 	-$(DEL_FILE) Makefile
 
 
@@ -640,6 +728,15 @@ compiler_moc_header_clean:
 moc_gui.cpp: ../retrog24_b2_myraiseplease/gui.h \
 		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/QWidget \
 		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QPainter \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qpainter.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qevent.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QTimer \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qtimer.h \
+		../retrog24_b2_myraiseplease/game.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QObject \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qobject.h \
 		../../../TQ/6.6.1/macos/libexec/moc
 	/Users/esteban/TQ/6.6.1/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=199711L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=15 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/esteban/TQ/6.6.1/macos/mkspecs/macx-clang -I/Users/esteban/Desktop/retrog24_b2_myraiseplease/retrog24_b2_myraiseplease -I/Users/esteban/TQ/6.6.1/macos/lib/QtWidgets.framework/Headers -I/Users/esteban/TQ/6.6.1/macos/lib/QtGui.framework/Headers -I/Users/esteban/TQ/6.6.1/macos/lib/QtCore.framework/Headers -I. -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -I/Library/Developer/CommandLineTools/usr/lib/clang/15.0.0/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -I/Library/Developer/CommandLineTools/usr/include -F/Users/esteban/TQ/6.6.1/macos/lib ../retrog24_b2_myraiseplease/gui.h -o moc_gui.cpp
 
@@ -661,17 +758,100 @@ compiler_clean: compiler_moc_header_clean
 
 ####### Compile
 
+armes.o: ../retrog24_b2_myraiseplease/armes.cpp ../retrog24_b2_myraiseplease/armes.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o armes.o ../retrog24_b2_myraiseplease/armes.cpp
+
+avatar.o: ../retrog24_b2_myraiseplease/avatar.cpp ../retrog24_b2_myraiseplease/avatar.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o avatar.o ../retrog24_b2_myraiseplease/avatar.cpp
+
+boss.o: ../retrog24_b2_myraiseplease/boss.cpp ../retrog24_b2_myraiseplease/boss.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o boss.o ../retrog24_b2_myraiseplease/boss.cpp
+
+buff.o: ../retrog24_b2_myraiseplease/buff.cpp ../retrog24_b2_myraiseplease/buff.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o buff.o ../retrog24_b2_myraiseplease/buff.cpp
+
+cac_ennemi.o: ../retrog24_b2_myraiseplease/cac_ennemi.cpp ../retrog24_b2_myraiseplease/cac_ennemi.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o cac_ennemi.o ../retrog24_b2_myraiseplease/cac_ennemi.cpp
+
+cell.o: ../retrog24_b2_myraiseplease/cell.cpp ../retrog24_b2_myraiseplease/cell.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o cell.o ../retrog24_b2_myraiseplease/cell.cpp
+
+consommable.o: ../retrog24_b2_myraiseplease/consommable.cpp ../retrog24_b2_myraiseplease/consommable.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o consommable.o ../retrog24_b2_myraiseplease/consommable.cpp
+
+dist.o: ../retrog24_b2_myraiseplease/dist.cpp ../retrog24_b2_myraiseplease/dist.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dist.o ../retrog24_b2_myraiseplease/dist.cpp
+
+dist_ennemi.o: ../retrog24_b2_myraiseplease/dist_ennemi.cpp ../retrog24_b2_myraiseplease/dist_ennemi.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o dist_ennemi.o ../retrog24_b2_myraiseplease/dist_ennemi.cpp
+
+ennemi.o: ../retrog24_b2_myraiseplease/ennemi.cpp ../retrog24_b2_myraiseplease/ennemi.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o ennemi.o ../retrog24_b2_myraiseplease/ennemi.cpp
+
+etage.o: ../retrog24_b2_myraiseplease/etage.cpp ../retrog24_b2_myraiseplease/etage.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o etage.o ../retrog24_b2_myraiseplease/etage.cpp
+
+game.o: ../retrog24_b2_myraiseplease/game.cpp ../retrog24_b2_myraiseplease/game.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QObject \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qobject.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o game.o ../retrog24_b2_myraiseplease/game.cpp
+
+hero.o: ../retrog24_b2_myraiseplease/hero.cpp ../retrog24_b2_myraiseplease/hero.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o hero.o ../retrog24_b2_myraiseplease/hero.cpp
+
+inventaire.o: ../retrog24_b2_myraiseplease/inventaire.cpp ../retrog24_b2_myraiseplease/inventaire.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o inventaire.o ../retrog24_b2_myraiseplease/inventaire.cpp
+
+items.o: ../retrog24_b2_myraiseplease/items.cpp ../retrog24_b2_myraiseplease/items.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o items.o ../retrog24_b2_myraiseplease/items.cpp
+
 main.o: ../retrog24_b2_myraiseplease/main.cpp ../retrog24_b2_myraiseplease/gui.h \
 		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/QWidget \
 		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QPainter \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qpainter.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qevent.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QTimer \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qtimer.h \
+		../retrog24_b2_myraiseplease/game.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QObject \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qobject.h \
 		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/QApplication \
 		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/qapplication.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../retrog24_b2_myraiseplease/main.cpp
 
 gui.o: ../retrog24_b2_myraiseplease/gui.cpp ../retrog24_b2_myraiseplease/gui.h \
 		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/QWidget \
-		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/qwidget.h
+		../../../TQ/6.6.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QPainter \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qpainter.h \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/QKeyEvent \
+		../../../TQ/6.6.1/macos/lib/QtGui.framework/Headers/qevent.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QTimer \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qtimer.h \
+		../retrog24_b2_myraiseplease/game.h \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/QObject \
+		../../../TQ/6.6.1/macos/lib/QtCore.framework/Headers/qobject.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o gui.o ../retrog24_b2_myraiseplease/gui.cpp
+
+marchand.o: ../retrog24_b2_myraiseplease/marchand.cpp ../retrog24_b2_myraiseplease/marchand.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o marchand.o ../retrog24_b2_myraiseplease/marchand.cpp
+
+menu.o: ../retrog24_b2_myraiseplease/menu.cpp ../retrog24_b2_myraiseplease/menu.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o menu.o ../retrog24_b2_myraiseplease/menu.cpp
+
+munitions.o: ../retrog24_b2_myraiseplease/munitions.cpp ../retrog24_b2_myraiseplease/munitions.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o munitions.o ../retrog24_b2_myraiseplease/munitions.cpp
+
+pause.o: ../retrog24_b2_myraiseplease/pause.cpp ../retrog24_b2_myraiseplease/pause.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o pause.o ../retrog24_b2_myraiseplease/pause.cpp
+
+qobstacle.o: ../retrog24_b2_myraiseplease/qobstacle.cpp ../retrog24_b2_myraiseplease/qobstacle.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o qobstacle.o ../retrog24_b2_myraiseplease/qobstacle.cpp
+
+salle.o: ../retrog24_b2_myraiseplease/salle.cpp ../retrog24_b2_myraiseplease/salle.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o salle.o ../retrog24_b2_myraiseplease/salle.cpp
 
 moc_gui.o: moc_gui.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_gui.o moc_gui.cpp

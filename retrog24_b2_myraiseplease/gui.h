@@ -2,13 +2,57 @@
 #define GUI_H
 
 #include <QWidget>
+#include <QPainter>
+#include <QKeyEvent>
+#include <QTimer>
+#include "game.h"
 
 class GUI : public QWidget
 {
     Q_OBJECT
 
+private :
+    GAME* itsGame; /**< Pointer to the game object. */
+    QTimer* itsTimer; /**< Pointer to the timer for updating the GUI. */
+    bool keySpacePressed = false; /**< Flag indicating whether the space key is pressed. */
 public:
-    GUI(QWidget *parent = nullptr);
+    GUI(GAME* aGame, QWidget *parent = nullptr);
     ~GUI();
+
+
+protected :
+
+    /**
+     * @brief Overrides the paint event to draw the GUI components.
+     *
+     * @param event The paint event.
+     */
+    void paintEvent(QPaintEvent *event) override;
+
+    /**
+     * @brief Overrides the key press event to handle user input.
+     *
+     * @param event The key event.
+     */
+    void keyPressEvent(QKeyEvent * event) override;
+
+    /**
+     * @brief Overrides the key release event to handle user input.
+     *
+     * @param event The key event.
+     */
+    void keyReleaseEvent(QKeyEvent *event) override;
+
+private:
+    void drawHero(QPainter* aPainter);
+
+    void drawSalle(QPainter* aPainter);
+
+    void drawEnnemi(QPainter* aPainter);
+
+    void drawMarchand(QPainter* aPainter);
+
+    void drawMunition(QPainter* aPainter);
+
 };
 #endif // GUI_H
