@@ -5,6 +5,7 @@
 class Cell
 {
 public:
+    Cell();
     void setItsObstacle(Obstacle * obstacle);
 };
 
