@@ -20,6 +20,11 @@ enum dir{
     UP,
     DOWN
 };
+enum animation{
+    IDLE,
+    POS1,
+    POS2
+};
 
 class Hero : public Avatar
 {
@@ -33,7 +38,7 @@ private:
     bool itsLeft;
     bool itsUp;
     bool itsDown;
-    bool itsAnimation;
+    animation itsAnimation;
     dir itsDirection=DOWN;
 
     CaC * itsCaCWeaponEquipped;
@@ -53,12 +58,12 @@ public:
     void moveDown(bool enable);
     void moveRight(bool enable);
     void moveLeft(bool enable);
-    void setItsAnimation(bool animation);
+    void setItsAnimation(animation animation);
 
     int getItsXSpeed();
     int getItsYSpeed();
     dir getItsDirection();
-
+    animation getItsAnimation();
 
     void setItsDirection(dir);
 
