@@ -17,6 +17,7 @@ public:
     void Open();
     bool getItsState();
     int getItsNumber();
+    void updateEnnemies();
     std::list<Ennemi*> * getItsEnnemis();
 };
 

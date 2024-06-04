@@ -1,5 +1,8 @@
 #include "hero.h"
-Hero::Hero():Avatar(QRect(600,400,96,96), 12, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(IDLE) {}
+
+#include <QDebug>
+
+Hero::Hero():Avatar(QRect(600,400,96,96), 12, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(false), itsCaCWeaponEquipped(CaC("poing", QRect(0, 0, 0 ,0), 1, 1)) {}
 
 void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
 {
@@ -128,11 +131,8 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         // Continue adjusting position until no collision is detected
         if(!intersection.isEmpty())
         {
-            ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
-            if(ennemy->getItsHealth() <=0)
-            {
-                delete ennemy;
-            }
+            ennemy->getHurt(itsCaCWeaponEquipped.getItsDamage());
+            cout << ennemy->getItsHealth();
         }
     }
 }
