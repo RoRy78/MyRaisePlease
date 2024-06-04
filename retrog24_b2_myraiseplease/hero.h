@@ -36,7 +36,7 @@ private:
     bool itsAnimation;
     dir itsDirection=DOWN;
 
-    CaC * itsCaCWeaponEquipped;
+    CaC itsCaCWeaponEquipped;
     Dist * itsDistWeaponEquipped;
 
     vector<Armes *> itsArmes;

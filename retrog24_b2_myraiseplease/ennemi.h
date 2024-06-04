@@ -21,8 +21,6 @@ public:
     virtual bool IsAttacking();
     virtual int getItsDirection();
     
-    void getHurt(int aDamage);
-    
 };
 
 #endif // ENNEMI_H
