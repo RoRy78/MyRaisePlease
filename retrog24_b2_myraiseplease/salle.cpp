@@ -48,3 +48,12 @@ std::list<Ennemi *> *Salle::getItsEnnemis()
 {
     return itsEnnemis;
 }
+
+void Salle::updateEnnemies()
+{
+    for (Ennemi* ennemy : *itsEnnemis)
+    {
+        if(ennemy->getItsHealth() <= 0)
+            itsEnnemis->remove(ennemy);
+    }
+}

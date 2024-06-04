@@ -22,8 +22,6 @@ public:
     virtual int getItsDirection();
     virtual void add_point(int x, int y);
     
-    void getHurt(int aDamage);
-    
 };
 
 #endif // ENNEMI_H

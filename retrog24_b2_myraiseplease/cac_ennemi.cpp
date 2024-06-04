@@ -117,3 +117,4 @@ void CaC_Ennemi::dropItems()
 {
     // Implémentation de la fonction de drop d'objets
 }
+
