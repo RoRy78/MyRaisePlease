@@ -43,6 +43,8 @@ public:
     int getItsXSpeed();
     int getItsYSpeed();
 
+    void setItsHealth(int damage);
+
     void useConsommable();
     void collect(Items * item);
     void interact();

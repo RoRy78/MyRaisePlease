@@ -1,21 +1,36 @@
 #include "ennemi.h"
 
-void Ennemi::attack()
+void Ennemi::attack(Hero* aHero)
 {
 
 }
 
-void Ennemi::updatePosition()
+void Ennemi::updatePosition(Hero *aHero)
 {
 
 }
 
-bool Ennemi::heroDetection()
+bool Ennemi::heroDetection(Hero* aHero)
 {
 
 }
 
 void Ennemi::dropItems()
+{
+
+}
+
+void Ennemi::setIsAttacking(bool attacking)
+{
+
+}
+
+bool Ennemi::IsAttacking()
+{
+
+}
+
+int Ennemi::getItsDirection()
 {
 
 }

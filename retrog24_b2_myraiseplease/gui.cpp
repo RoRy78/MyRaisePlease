@@ -21,19 +21,6 @@ void GUI::paintEvent(QPaintEvent *event)
 
     QPainter painter(this);
 
-    for(etage* anEtage : *itsGame->getItsEtages())
-    {
-        for(Salle* aSalle: *anEtage->getItsSalles())
-        {
-            for(Ennemi * anEnnemi: *aSalle->getItsEnnemis() )
-            {
-
-
-                drawEnnemi(&painter, aSalle->getItsEnnemis());
-
-            }
-        }
-    }
     drawSalle(&painter);
     drawHero(&painter);
 
@@ -100,9 +87,6 @@ void GUI::keyReleaseEvent(QKeyEvent *event)
 
 void GUI::drawHero(QPainter *aPainter)
 {
-    //aPainter->setPen(Qt::blue);
-    //aPainter->setBrush(Qt::SolidPattern);
-
     QPixmap pixmap;
     if(!pixmap.load(":/images/hero.png")) exit(EXIT_FAILURE);
 
@@ -115,7 +99,7 @@ void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
     if(!pixmap.load(":/images/salle1_étage1.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(0,0,1900,1056,pixmap);
+            aPainter->drawPixmap(2*16*6,0,16*16*6,1056  ,pixmap);
 }
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
@@ -123,12 +107,23 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 
     for (Ennemi* ennemi : *ennemis)
     {
-        aPainter->setPen(Qt::red);
-        aPainter->setBrush(Qt::SolidPattern);
+        QPixmap pixmap;
+        if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
+        QRect ennemiRect = ennemi->getItsAvatar();
+        aPainter->drawPixmap(ennemiRect, pixmap);
 
-        QRect heroRect = ennemi->getItsAvatar();
-        aPainter->drawRect(heroRect);
-
+        if (ennemi->IsAttacking())
+        {
+            aPainter->setPen(QPen(Qt::green));
+            switch (ennemi->getItsDirection())
+            {
+            case 0: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 50, 50); break;
+            case 20: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 50, 50); break;
+            case 40: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 50, 50); break;
+            case 60: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 50, 50); break;
+            default: break;
+            }
+        }
     }
 }
 
