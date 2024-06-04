@@ -1,16 +1,16 @@
 #include "ennemi.h"
 
-void Ennemi::attack()
+void Ennemi::attack(Hero* aHero)
 {
 
 }
 
-void Ennemi::updatePosition()
+void Ennemi::updatePosition(Hero *aHero)
 {
 
 }
 
-bool Ennemi::heroDetection()
+bool Ennemi::heroDetection(Hero* aHero)
 {
 
 }
@@ -20,8 +20,27 @@ void Ennemi::dropItems()
 
 }
 
+void Ennemi::setIsAttacking(bool attacking)
+{
+
+}
+
+bool Ennemi::IsAttacking()
+{
+
+}
+
+int Ennemi::getItsDirection()
+{
+
+}
+
 Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID)
 {
 
 }
 
+void Ennemi::getHurt(int aDamage)
+{
+    itsHealth -= aDamage;
+}

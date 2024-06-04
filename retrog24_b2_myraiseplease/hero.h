@@ -1,6 +1,7 @@
 #ifndef HERO_H
 #define HERO_H
 
+#include "vector"
 #include "list"
 
 #include "items.h"
@@ -8,6 +9,10 @@
 #include "cac.h"
 #include "dist.h"
 #include "obstacle.h"
+#include "ennemi.h"
+
+
+class Ennemi;
 
 enum dir{
     RIGHT,
@@ -36,6 +41,9 @@ private:
     animation itsAnimation;
     dir itsDirection=DOWN;
 
+    CaC * itsCaCWeaponEquipped;
+    Dist * itsDistWeaponEquipped;
+
     vector<Armes *> itsArmes;
     vector<Items *> itsItems;
 
@@ -43,7 +51,7 @@ private:
 public:
     Hero();
     void updatePosition(std::list<Obstacle *>* someObstacles);
-    void melee_attack(CaC * arme);
+    void melee_attack(std::list<Ennemi*> *);
     void distance_attack(Dist * arme);
 
     void moveUp(bool enable);
@@ -58,6 +66,8 @@ public:
     animation getItsAnimation();
 
     void setItsDirection(dir);
+
+    void setItsHealth(int damage);
 
     void useConsommable();
     void collect(Items * item);
