@@ -21,15 +21,32 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(gameLoop()));
     itsTimer->start(10);
 
-    Obstacle *rect1 = new Obstacle(FIXED, 0, 0, 20*16*6, 2*16*6);
-    Obstacle *rect2 = new Obstacle(FIXED, 0, 9*16*6, 20*16*6, 2*16*6);
-    Obstacle *rect3 = new Obstacle(FIXED, 0, 2*16*6, 6*16*6, 7*16*6);
-    Obstacle *rect4 = new Obstacle(FIXED, 18*16*6, 2*16*6, 2*16*6, 7*16*6);
 
-    someObstacles->push_back(rect1);
-    someObstacles->push_back(rect2);
-    someObstacles->push_back(rect3);
-    someObstacles->push_back(rect4);
+    Obstacle *hg1 = new Obstacle(FIXED, 0, 0, 11.5*16*6, 2*16*6); //haut-gauche 1
+    Obstacle *hg2 = new Obstacle(FIXED, 0, 2*16*6, 6*16*6, 3*16*6); //haut-gauche 2
+
+    Obstacle *bg1 = new Obstacle(FIXED, 0, 9*16*6, 11.5*16*6, 2*16*6); //bas-gauche 1
+    Obstacle *bg2 = new Obstacle(FIXED, 0, 6*16*6, 6*16*6, 3*16*6); //bas-gauche 2
+
+    Obstacle *hd1 = new Obstacle(FIXED, 12.5*16*6, 0, 7.5*16*6, 2*16*6); //haut-doite 1
+    Obstacle *hd2 = new Obstacle(FIXED, 18*16*6, 2*16*6, 2*16*6, 3*16*6); //haut-droite 2
+
+    Obstacle *bd1 = new Obstacle(FIXED, 12.5*16*6, 9*16*6, 7.5*16*6, 2*16*6); //bas-doite 1
+    Obstacle *bd2 = new Obstacle(FIXED, 18*16*6, 6*16*6, 2*16*6, 3*16*6); //bas-droite 2
+
+    //Obstacle *rect1 = new Obstacle(FIXED, 0, 0, 20*16*6, 2*16*6); //haut
+    //Obstacle *rect2 = new Obstacle(FIXED, 0, 9*16*6, 20*16*6, 2*16*6); //bas
+    //Obstacle *rect3 = new Obstacle(FIXED, 0, 2*16*6, 6*16*6, 7*16*6); //gauche
+    //Obstacle *rect4 = new Obstacle(FIXED, 18*16*6, 2*16*6, 2*16*6, 7*16*6); //droite
+
+    someObstacles->push_back(hg1);
+    someObstacles->push_back(hg2);
+    someObstacles->push_back(bg1);
+    someObstacles->push_back(bg2);
+    someObstacles->push_back(hd1);
+    someObstacles->push_back(hd2);
+    someObstacles->push_back(bd1);
+    someObstacles->push_back(bd2);
 }
 
 GAME::~GAME() {}

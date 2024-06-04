@@ -3,6 +3,7 @@
 #include "cell.h"
 #include "ennemi.h"
 #include <list>
+#include <map>
 #include "cac_ennemi.h"
 
 class Salle
@@ -11,6 +12,7 @@ class Salle
     bool itsEnemiesClear;
     Cell itsCells[7][12];
     std::list<Ennemi*> * itsEnnemis;
+    std::map<std::string, bool> doors{{"North", true}, {"East", false}, {"South", false}, {"West", true}};
 
 public:
     Salle(int number, bool enemiesClear);

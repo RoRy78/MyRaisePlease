@@ -1,5 +1,5 @@
 #include "hero.h"
-Hero::Hero():Avatar(QRect(600,400,96,96), 12, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(IDLE) {}
+Hero::Hero():Avatar(QRect(600,400,80,80), 12, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(IDLE) {}
 
 void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
 {
