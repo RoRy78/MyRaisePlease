@@ -20,7 +20,7 @@ void Ennemi::dropItems()
 
 }
 
-Ennemi::Ennemi(int damage, QRect aAvatar, float aSpeed, int aHealth) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage)
+Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID)
 {
 
 }

@@ -4,6 +4,7 @@
 class Ennemi : public Avatar
 {
 protected:
+    int itsID;
     int itsDamage;
     int itsHealth;
 public:
@@ -11,7 +12,7 @@ public:
     virtual void updatePosition();
     virtual bool heroDetection();
     virtual void dropItems();
-    Ennemi(int damage, QRect aAvatar, float aSpeed, int aHealth);
+    Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
 };
 
 #endif // ENNEMI_H
