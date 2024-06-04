@@ -22,22 +22,17 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     itsTimer->start(10);
 
 
-    Obstacle *hg1 = new Obstacle(FIXED, 0, 0, 11.5*16*6, 2*16*6); //haut-gauche 1
-    Obstacle *hg2 = new Obstacle(FIXED, 0, 2*16*6, 6*16*6, 3*16*6); //haut-gauche 2
+    Obstacle *hg1 = new Obstacle(FIXED, 0, 0, 11.5*itsWidth/20, 2*itsHeight/11); //haut-gauche 1
+    Obstacle *hg2 = new Obstacle(FIXED, 0, 2*itsHeight/11, 6*itsWidth/20, 3*itsHeight/11); //haut-gauche 2
 
-    Obstacle *bg1 = new Obstacle(FIXED, 0, 9*16*6, 11.5*16*6, 2*16*6); //bas-gauche 1
-    Obstacle *bg2 = new Obstacle(FIXED, 0, 6*16*6, 6*16*6, 3*16*6); //bas-gauche 2
+    Obstacle *bg1 = new Obstacle(FIXED, 0, 9*itsHeight/11, 11.5*itsWidth/20, 2*itsHeight/11); //bas-gauche 1
+    Obstacle *bg2 = new Obstacle(FIXED, 0, 6*itsHeight/11, 6*itsWidth/20, 3*itsHeight/11); //bas-gauche 2
 
-    Obstacle *hd1 = new Obstacle(FIXED, 12.5*16*6, 0, 7.5*16*6, 2*16*6); //haut-doite 1
-    Obstacle *hd2 = new Obstacle(FIXED, 18*16*6, 2*16*6, 2*16*6, 3*16*6); //haut-droite 2
+    Obstacle *hd1 = new Obstacle(FIXED, 12.5*itsWidth/20, 0, 7.5*itsWidth/20, 2*itsHeight/11); //haut-doite 1
+    Obstacle *hd2 = new Obstacle(FIXED, 18*itsWidth/20, 2*itsHeight/11, 2*itsWidth/20, 3*itsHeight/11); //haut-droite 2
 
-    Obstacle *bd1 = new Obstacle(FIXED, 12.5*16*6, 9*16*6, 7.5*16*6, 2*16*6); //bas-doite 1
-    Obstacle *bd2 = new Obstacle(FIXED, 18*16*6, 6*16*6, 2*16*6, 3*16*6); //bas-droite 2
-
-    //Obstacle *rect1 = new Obstacle(FIXED, 0, 0, 20*16*6, 2*16*6); //haut
-    //Obstacle *rect2 = new Obstacle(FIXED, 0, 9*16*6, 20*16*6, 2*16*6); //bas
-    //Obstacle *rect3 = new Obstacle(FIXED, 0, 2*16*6, 6*16*6, 7*16*6); //gauche
-    //Obstacle *rect4 = new Obstacle(FIXED, 18*16*6, 2*16*6, 2*16*6, 7*16*6); //droite
+    Obstacle *bd1 = new Obstacle(FIXED, 12.5*itsWidth/20, 9*itsHeight/11, 7.5*itsWidth/20, 2*itsHeight/11); //bas-doite 1
+    Obstacle *bd2 = new Obstacle(FIXED, 18*itsWidth/20, 6*itsHeight/11, 2*itsWidth/20, 3*itsHeight/11); //bas-droite 2
 
     someObstacles->push_back(hg1);
     someObstacles->push_back(hg2);
