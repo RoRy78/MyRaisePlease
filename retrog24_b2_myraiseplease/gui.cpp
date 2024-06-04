@@ -57,24 +57,28 @@ void GUI::keyPressEvent(QKeyEvent * event)
         itsGame->getItsHero()->moveRight(true);
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
+        itsGame->getItsHero()->setItsDirection(RIGHT);
     }
     if (event->key() == Qt::Key_Left)
     {
         itsGame->getItsHero()->moveLeft(true);
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
+        itsGame->getItsHero()->setItsDirection(LEFT);
     }
     if (event->key() == Qt::Key_Up)
     {
         itsGame->getItsHero()->moveUp(true);
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
+        itsGame->getItsHero()->setItsDirection(UP);
     }
     if (event->key() == Qt::Key_Down)
     {
         itsGame->getItsHero()->moveDown(true);
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
+        itsGame->getItsHero()->setItsDirection(DOWN);
     }
 }
 
@@ -105,22 +109,22 @@ void GUI::drawHero(QPainter *aPainter)
 
     QPixmap pixmap;
     QRect heroRect = itsGame->getItsHero()->getItsAvatar();
-    if (itsGame->getItsHero()->getItsDown())
+    if (itsGame->getItsHero()->getItsDirection()==DOWN)
     {
         if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(heroRect, pixmap);
     }
-    else if (itsGame->getItsHero()->getItsUp())
+    else if (itsGame->getItsHero()->getItsDirection()==UP)
     {
         if(!pixmap.load(":/images/heroBack.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(heroRect, pixmap);
     }
-    else if (itsGame->getItsHero()->getItsRight())
+    else if (itsGame->getItsHero()->getItsDirection()==RIGHT)
     {
         if(!pixmap.load(":/images/heroRight.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(heroRect, pixmap);
     }
-    else if (itsGame->getItsHero()->getItsLeft())
+    else if (itsGame->getItsHero()->getItsDirection()==LEFT)
     {
         if(!pixmap.load(":/images/heroLeft.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(heroRect, pixmap);

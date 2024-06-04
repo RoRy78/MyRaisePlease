@@ -9,6 +9,12 @@
 #include "dist.h"
 #include "obstacle.h"
 
+enum dir{
+    RIGHT,
+    LEFT,
+    UP,
+    DOWN
+};
 
 class Hero : public Avatar
 {
@@ -23,6 +29,7 @@ private:
     bool itsUp;
     bool itsDown;
     bool itsAnimation;
+    dir itsDirection=DOWN;
 
     vector<Armes *> itsArmes;
     vector<Items *> itsItems;
@@ -42,10 +49,10 @@ public:
 
     int getItsXSpeed();
     int getItsYSpeed();
-    bool getItsRight();
-    bool getItsLeft();
-    bool getItsUp();
-    bool getItsDown();
+    dir getItsDirection();
+
+
+    void setItsDirection(dir);
 
     void useConsommable();
     void collect(Items * item);

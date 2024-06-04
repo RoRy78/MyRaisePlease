@@ -1,5 +1,5 @@
 #include "hero.h"
-Hero::Hero():Avatar(QRect(600,400,96,96), 5, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(false) {}
+Hero::Hero():Avatar(QRect(600,400,96,96), 12, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(false) {}
 
 void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
 {
@@ -89,24 +89,14 @@ int Hero::getItsYSpeed()
     return itsYSpeed;
 }
 
-bool Hero::getItsRight()
+dir Hero::getItsDirection()
 {
-    return itsRight;
+    return itsDirection;
 }
 
-bool Hero::getItsLeft()
+void Hero::setItsDirection(dir dir)
 {
-    return itsLeft;
-}
-
-bool Hero::getItsUp()
-{
-    return itsUp;
-}
-
-bool Hero::getItsDown()
-{
-    return itsDown;
+    itsDirection = dir;
 }
 
 
