@@ -1,7 +1,4 @@
 #include "hero.h"
-
-#include <QPainter>
-
 Hero::Hero():Avatar(QRect(600,400,96,96), 12, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(false) {}
 
 void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
@@ -90,6 +87,16 @@ int Hero::getItsXSpeed()
 int Hero::getItsYSpeed()
 {
     return itsYSpeed;
+}
+
+dir Hero::getItsDirection()
+{
+    return itsDirection;
+}
+
+void Hero::setItsDirection(dir dir)
+{
+    itsDirection = dir;
 }
 
 

@@ -1,6 +1,9 @@
 <RCC>
     <qresource prefix="/images">
-        <file>hero.png</file>
         <file>salle1_étage1.png</file>
+        <file>heroBack.png</file>
+        <file>heroFront.png</file>
+        <file>heroLeft.png</file>
+        <file>heroRight.png</file>
     </qresource>
 </RCC>
