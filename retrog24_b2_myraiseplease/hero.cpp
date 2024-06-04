@@ -77,7 +77,7 @@ void Hero::moveLeft(bool enable)
     itsLeft = enable;
 }
 
-void Hero::setItsAnimation(bool animation)
+void Hero::setItsAnimation(animation animation)
 {
     itsAnimation = animation;
 }
@@ -100,6 +100,11 @@ void Hero::setItsHealth(int damage)
 dir Hero::getItsDirection()
 {
     return itsDirection;
+}
+
+animation Hero::getItsAnimation()
+{
+    return itsAnimation;
 }
 
 void Hero::setItsDirection(dir dir)

@@ -6,5 +6,12 @@
         <file>heroFront.png</file>
         <file>heroLeft.png</file>
         <file>heroRight.png</file>
+        <file>heroLeftVariant.png</file>
+        <file>heroRightVariant.png</file>
+        <file>Salle1.png</file>
+        <file>heroFrontVariant1.png</file>
+        <file>heroFrontVariant2.png</file>
+        <file>heroBackVariant1.png</file>
+        <file>heroBackVariant2.png</file>
     </qresource>
 </RCC>
