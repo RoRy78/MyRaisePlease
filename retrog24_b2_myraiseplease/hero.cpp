@@ -89,6 +89,26 @@ int Hero::getItsYSpeed()
     return itsYSpeed;
 }
 
+bool Hero::getItsRight()
+{
+    return itsRight;
+}
+
+bool Hero::getItsLeft()
+{
+    return itsLeft;
+}
+
+bool Hero::getItsUp()
+{
+    return itsUp;
+}
+
+bool Hero::getItsDown()
+{
+    return itsDown;
+}
+
 
 void Hero::melee_attack(CaC *arme)
 {

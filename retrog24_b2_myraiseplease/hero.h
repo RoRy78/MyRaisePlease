@@ -42,6 +42,10 @@ public:
 
     int getItsXSpeed();
     int getItsYSpeed();
+    bool getItsRight();
+    bool getItsLeft();
+    bool getItsUp();
+    bool getItsDown();
 
     void useConsommable();
     void collect(Items * item);

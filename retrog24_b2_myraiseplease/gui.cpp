@@ -104,10 +104,33 @@ void GUI::drawHero(QPainter *aPainter)
     //aPainter->setBrush(Qt::SolidPattern);
 
     QPixmap pixmap;
-    if(!pixmap.load(":/images/hero.png")) exit(EXIT_FAILURE);
-
     QRect heroRect = itsGame->getItsHero()->getItsAvatar();
-    aPainter->drawPixmap(heroRect, pixmap);
+    if (itsGame->getItsHero()->getItsDown())
+    {
+        if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(heroRect, pixmap);
+    }
+    else if (itsGame->getItsHero()->getItsUp())
+    {
+        if(!pixmap.load(":/images/heroBack.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(heroRect, pixmap);
+    }
+    else if (itsGame->getItsHero()->getItsRight())
+    {
+        if(!pixmap.load(":/images/heroRight.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(heroRect, pixmap);
+    }
+    else if (itsGame->getItsHero()->getItsLeft())
+    {
+        if(!pixmap.load(":/images/heroLeft.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(heroRect, pixmap);
+    }
+    else
+    {
+        if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(heroRect, pixmap);
+    }
+
 
 }
 
