@@ -55,28 +55,24 @@ void GUI::keyPressEvent(QKeyEvent * event)
     if (event->key() == Qt::Key_Right)
     {
         itsGame->getItsHero()->moveRight(true);
-
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
     }
     if (event->key() == Qt::Key_Left)
     {
         itsGame->getItsHero()->moveLeft(true);
-
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
     }
     if (event->key() == Qt::Key_Up)
     {
         itsGame->getItsHero()->moveUp(true);
-
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
     }
     if (event->key() == Qt::Key_Down)
     {
         itsGame->getItsHero()->moveDown(true);
-
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
     }
