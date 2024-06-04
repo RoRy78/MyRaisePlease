@@ -59,6 +59,8 @@ public:
 
     void setItsDirection(dir);
 
+    void setItsHealth(int damage);
+
     void useConsommable();
     void collect(Items * item);
     void interact();

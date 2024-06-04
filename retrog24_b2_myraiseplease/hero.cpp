@@ -89,6 +89,11 @@ int Hero::getItsYSpeed()
     return itsYSpeed;
 }
 
+void Hero::setItsHealth(int damage)
+{
+    itsHealth -= damage;
+}
+
 dir Hero::getItsDirection()
 {
     return itsDirection;
@@ -98,7 +103,6 @@ void Hero::setItsDirection(dir dir)
 {
     itsDirection = dir;
 }
-
 
 void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
 {
