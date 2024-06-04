@@ -15,6 +15,12 @@ Salle::Salle(int number, bool enemiesClear)
             }
         }
     }
+
+    itsEnnemis = new std::list<Ennemi*>;
+    QRect ennemi(500,500,50,50);
+    //CaC_Ennemi * anEnnemi = new CaC_Ennemi(2,ennemi,2.5,2);
+    CaC_Ennemi * anEnnemi = new CaC_Ennemi(1,2,ennemi,2.5,2);
+    itsEnnemis->push_back(anEnnemi);
 }
 
 void Salle::Open()
@@ -30,4 +36,9 @@ bool Salle::getItsState()
 int Salle::getItsNumber()
 {
     return itsNumber;
+}
+
+std::list<Ennemi *> *Salle::getItsEnnemis()
+{
+    return itsEnnemis;
 }

@@ -1,10 +1,17 @@
 #ifndef ETAGE_H
 #define ETAGE_H
 
+#include <string>
+#include "salle.h"
+#include <list>
 class etage
 {
+    std::string itsName;
+    int itsNumber;
+    std::list<Salle*>* itsSalles;
 public:
-    etage();
+    etage(std::string name, int number);
+    std::list<Salle*>* getItsSalles();
 };
 
 #endif // ETAGE_H

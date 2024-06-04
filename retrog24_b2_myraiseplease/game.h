@@ -28,6 +28,7 @@ public:
     int getItsHeight() const;
     Hero* getItsHero() const;
     std::vector<etage*> * getItsEtages() const;
+    QTimer* getItsTimer() const;
 
 private slots:
 
