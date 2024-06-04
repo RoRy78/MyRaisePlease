@@ -11,6 +11,9 @@
 #include "obstacle.h"
 #include "ennemi.h"
 
+
+class Ennemi;
+
 enum dir{
     RIGHT,
     LEFT,

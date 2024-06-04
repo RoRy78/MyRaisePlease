@@ -2,6 +2,8 @@
 #define ENNEMI_H
 #include "avatar.h"
 #include "hero.h"
+
+class Hero;
 class Ennemi : public Avatar
 {
 protected:
