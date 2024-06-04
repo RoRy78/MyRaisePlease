@@ -124,6 +124,10 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         if(!intersection.isEmpty())
         {
             ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
+            if(ennemy->getItsHealth() <=0)
+            {
+                delete ennemy;
+            }
         }
     }
 }

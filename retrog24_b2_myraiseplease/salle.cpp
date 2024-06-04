@@ -38,6 +38,8 @@ int Salle::getItsNumber()
     return itsNumber;
 }
 
+
+
 std::list<Ennemi *> *Salle::getItsEnnemis()
 {
     return itsEnnemis;
