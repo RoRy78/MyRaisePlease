@@ -19,7 +19,11 @@ Salle::Salle(int number, bool enemiesClear)
     itsEnnemis = new std::list<Ennemi*>;
     QRect ennemi(1460,290,90,90);
     //CaC_Ennemi * anEnnemi = new CaC_Ennemi(2,ennemi,2.5,2);
-    CaC_Ennemi * anEnnemi = new CaC_Ennemi(1,2,ennemi,2.5,2);
+    CaC_Ennemi * anEnnemi = new CaC_Ennemi(1,1,ennemi,2.5,2);
+    anEnnemi->add_point(ennemi.x(),ennemi.y());
+    anEnnemi->add_point(ennemi.x(),ennemi.y()+100);
+    anEnnemi->add_point(ennemi.x()-100,ennemi.y()+100);
+    anEnnemi->add_point(ennemi.x()-100,ennemi.y());
     itsEnnemis->push_back(anEnnemi);
 }
 

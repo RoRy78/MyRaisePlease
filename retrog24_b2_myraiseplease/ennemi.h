@@ -20,6 +20,7 @@ public:
     virtual void setIsAttacking(bool attacking);
     virtual bool IsAttacking();
     virtual int getItsDirection();
+    virtual void add_point(int x, int y);
     
     void getHurt(int aDamage);
     
