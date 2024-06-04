@@ -17,10 +17,10 @@ void CaC_Ennemi::updatePosition()
 
         switch(direction)
         {
-    case 0 : itsAvatar.translate(0,1); direction = 1 ; break;
-    case 1 : itsAvatar.translate(-1,0); direction = 2 ;break;
-    case 2 : itsAvatar.translate(0,-1); direction = 3 ;break;
-    case 3 : itsAvatar.translate(1,0); direction = 0 ;break;
+    case 0 ... 19 : itsAvatar.translate(0,11); direction++ ; break;
+    case 20 ... 39 : itsAvatar.translate(-11,0); direction++ ;break;
+    case 40 ... 59 : itsAvatar.translate(0,-11); direction++ ;break;
+    case 60 ... 79 : itsAvatar.translate(11,0); direction++; if (direction > 79) direction = 0 ;break;
         }
 
 

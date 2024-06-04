@@ -64,3 +64,8 @@ std::vector<etage *> *GAME::getItsEtages() const
     return itsEtages;
 }
 
+QTimer *GAME::getItsTimer() const
+{
+    return itsTimer;
+}
+

@@ -27,8 +27,10 @@ void GUI::paintEvent(QPaintEvent *event)
         {
             for(Ennemi * anEnnemi: *aSalle->getItsEnnemis() )
             {
-                anEnnemi->updatePosition();
+
+
                 drawEnnemi(&painter, aSalle->getItsEnnemis());
+
             }
         }
     }
