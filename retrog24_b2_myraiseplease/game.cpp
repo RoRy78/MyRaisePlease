@@ -1,9 +1,10 @@
 #include "game.h"
 #include "hero.h"
+#include "obstacle.h"
+
+std::list<Obstacle *>* someObstacles = new std::list<Obstacle *>;
 
 GAME::GAME(QObject *anObject):QObject{anObject}
-
-
 {
     itsWidth = 1920;
     itsHeight = 1056;
@@ -16,14 +17,22 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(gameLoop()));
     itsTimer->start(10);
 
+    Obstacle *rect1 = new Obstacle(FIXED, 0, 0, 20*16*6, 2*16*6);
+    Obstacle *rect2 = new Obstacle(FIXED, 0, 9*16*6, 20*16*6, 2*16*6);
+    Obstacle *rect3 = new Obstacle(FIXED, 0, 2*16*6, 6*16*6, 7*16*6);
+    Obstacle *rect4 = new Obstacle(FIXED, 18*16*6, 2*16*6, 2*16*6, 7*16*6);
 
+    someObstacles->push_back(rect1);
+    someObstacles->push_back(rect2);
+    someObstacles->push_back(rect3);
+    someObstacles->push_back(rect4);
 }
 
 GAME::~GAME() {}
 
 void GAME::gameLoop()
 {
-    itsHero->updatePosition();
+    itsHero->updatePosition(someObstacles);
 }
 
 int GAME::getItsWidth() const
