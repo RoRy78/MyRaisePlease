@@ -8,6 +8,7 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     // Set the fixed size of the GUI widget
     setFixedSize(itsGame->getItsWidth(), itsGame->getItsHeight());
 
+
     // Create and start the timer for updating the GUI
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
@@ -20,30 +21,56 @@ void GUI::paintEvent(QPaintEvent *event)
 
     QPainter painter(this);
 
+    for(etage* anEtage : *itsGame->getItsEtages())
+    {
+        for(Salle* aSalle: *anEtage->getItsSalles())
+        {
+            for(Ennemi * anEnnemi: *aSalle->getItsEnnemis() )
+            {
+
+
+                drawEnnemi(&painter, aSalle->getItsEnnemis());
+
+            }
+        }
+    }
+    drawSalle(&painter);
     drawHero(&painter);
+
+    for(etage* anEtage : * itsGame->getItsEtages())
+    {
+        for(Salle* aSalle: *anEtage->getItsSalles())
+        {
+            drawEnnemi(&painter, aSalle->getItsEnnemis());
+        }
+    }
+
+
+
+
 }
 
 void GUI::keyPressEvent(QKeyEvent * event)
 {
-    if (event->key() == Qt::Key_Right && itsGame->getItsHero()->getItsAvatar().x()<=18*16*6-itsGame->getItsHero()->getItsAvatar().width())
+    if (event->key() == Qt::Key_Right)
     {
         itsGame->getItsHero()->moveRight(true);
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
     }
-    if (event->key() == Qt::Key_Left && itsGame->getItsHero()->getItsAvatar().x()>=6*16*6)
+    if (event->key() == Qt::Key_Left)
     {
         itsGame->getItsHero()->moveLeft(true);
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
     }
-    if (event->key() == Qt::Key_Up && itsGame->getItsHero()->getItsAvatar().y()>=2*16*6)
+    if (event->key() == Qt::Key_Up)
     {
         itsGame->getItsHero()->moveUp(true);
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
     }
-    if (event->key() == Qt::Key_Down && itsGame->getItsHero()->getItsAvatar().y()<=9*16*6-itsGame->getItsHero()->getItsAvatar().height())
+    if (event->key() == Qt::Key_Down)
     {
         itsGame->getItsHero()->moveDown(true);
         itsGame->getItsHero()->moveLeft(false);
@@ -73,23 +100,39 @@ void GUI::keyReleaseEvent(QKeyEvent *event)
 
 void GUI::drawHero(QPainter *aPainter)
 {
-    aPainter->setPen(Qt::blue);
-    aPainter->setBrush(Qt::SolidPattern);
+    //aPainter->setPen(Qt::blue);
+    //aPainter->setBrush(Qt::SolidPattern);
+
+    QPixmap pixmap;
+    if(!pixmap.load(":/images/hero.png")) exit(EXIT_FAILURE);
 
     QRect heroRect = itsGame->getItsHero()->getItsAvatar();
-    aPainter->drawRect(heroRect);
+    aPainter->drawPixmap(heroRect, pixmap);
 
 }
 
 void GUI::drawSalle(QPainter *aPainter)
 {
-
+    QPixmap pixmap;
+    if(!pixmap.load(":/images/salle1_étage1.png")) exit(EXIT_FAILURE);
+            aPainter->drawPixmap(0,0,1900,1056,pixmap);
 }
 
-void GUI::drawEnnemi(QPainter *aPainter)
+void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 {
 
+    for (Ennemi* ennemi : *ennemis)
+    {
+        aPainter->setPen(Qt::red);
+        aPainter->setBrush(Qt::SolidPattern);
+
+        QRect heroRect = ennemi->getItsAvatar();
+        aPainter->drawRect(heroRect);
+
+    }
 }
+
+
 
 void GUI::drawMarchand(QPainter *aPainter)
 {
