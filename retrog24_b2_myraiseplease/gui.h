@@ -14,11 +14,11 @@ class GUI : public QWidget
 private :
     GAME* itsGame; /**< Pointer to the game object. */
     QTimer* itsTimer; /**< Pointer to the timer for updating the GUI. */
+    QTimer* animationTimer;
     bool keySpacePressed = false; /**< Flag indicating whether the space key is pressed. */
 public:
     GUI(GAME* aGame, QWidget *parent = nullptr);
     ~GUI();
-
 
 protected :
 
@@ -53,6 +53,9 @@ private:
     void drawMarchand(QPainter* aPainter);
 
     void drawMunition(QPainter* aPainter);
+
+public slots:
+    void animate();
 
 };
 #endif // GUI_H
