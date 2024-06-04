@@ -40,3 +40,7 @@ Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : A
 
 }
 
+void Ennemi::getHurt(int aDamage)
+{
+    itsHealth -= aDamage;
+}

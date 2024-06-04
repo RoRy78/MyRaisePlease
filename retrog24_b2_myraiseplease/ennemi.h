@@ -9,6 +9,8 @@ protected:
     int itsDamage;
     int itsHealth;
 public:
+    Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
+    
     virtual void attack(Hero* aHero);
     virtual void updatePosition(Hero *aHero);
     virtual bool heroDetection(Hero* aHero);
@@ -16,7 +18,9 @@ public:
     virtual void setIsAttacking(bool attacking);
     virtual bool IsAttacking();
     virtual int getItsDirection();
-    Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
+    
+    void getHurt(int aDamage);
+    
 };
 
 #endif // ENNEMI_H

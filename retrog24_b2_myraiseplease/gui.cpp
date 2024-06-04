@@ -44,24 +44,28 @@ void GUI::keyPressEvent(QKeyEvent * event)
         itsGame->getItsHero()->moveRight(true);
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
+        itsGame->getItsHero()->setItsDirection(RIGHT);
     }
     if (event->key() == Qt::Key_Left)
     {
         itsGame->getItsHero()->moveLeft(true);
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
+        itsGame->getItsHero()->setItsDirection(LEFT);
     }
     if (event->key() == Qt::Key_Up)
     {
         itsGame->getItsHero()->moveUp(true);
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
+        itsGame->getItsHero()->setItsDirection(UP);
     }
     if (event->key() == Qt::Key_Down)
     {
         itsGame->getItsHero()->moveDown(true);
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
+        itsGame->getItsHero()->setItsDirection(DOWN);
     }
 }
 
@@ -85,13 +89,44 @@ void GUI::keyReleaseEvent(QKeyEvent *event)
     }
 }
 
+void GUI::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton)
+    {
+        itsGame->getItsHero()->melee_attack(itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsEnnemis());
+    }
+}
+
 void GUI::drawHero(QPainter *aPainter)
 {
     QPixmap pixmap;
-    if(!pixmap.load(":/images/hero.png")) exit(EXIT_FAILURE);
-
     QRect heroRect = itsGame->getItsHero()->getItsAvatar();
-    aPainter->drawPixmap(heroRect, pixmap);
+    if (itsGame->getItsHero()->getItsDirection()==DOWN)
+    {
+        if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(heroRect, pixmap);
+    }
+    else if (itsGame->getItsHero()->getItsDirection()==UP)
+    {
+        if(!pixmap.load(":/images/heroBack.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(heroRect, pixmap);
+    }
+    else if (itsGame->getItsHero()->getItsDirection()==RIGHT)
+    {
+        if(!pixmap.load(":/images/heroRight.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(heroRect, pixmap);
+    }
+    else if (itsGame->getItsHero()->getItsDirection()==LEFT)
+    {
+        if(!pixmap.load(":/images/heroLeft.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(heroRect, pixmap);
+    }
+    else
+    {
+        if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(heroRect, pixmap);
+    }
+
 
 }
 
