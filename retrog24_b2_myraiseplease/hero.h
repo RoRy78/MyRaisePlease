@@ -11,21 +11,27 @@ class Hero : public Avatar
 {
 private:
     int itsMaxHealth;
+
     int itsXSpeed;
     int itsYSpeed;
+
     bool itsRight;
     bool itsLeft;
     bool itsUp;
     bool itsDown;
     bool itsAnimation;
 
+    vector<Armes *> itsArmes;
+    vector<Items *> itsItems;
 
 
 public:
     Hero();
     void updatePosition();
+
     void melee_attack(CaC * arme);
     void distance_attack(Dist * arme);
+
     void moveUp(bool enable);
     void moveDown(bool enable);
     void moveRight(bool enable);
