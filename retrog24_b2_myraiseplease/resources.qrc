@@ -10,5 +10,7 @@
         <file>Salle1.png</file>
         <file>heroFrontVariant1.png</file>
         <file>heroFrontVariant2.png</file>
+        <file>heroBackVariant1.png</file>
+        <file>heroBackVariant2.png</file>
     </qresource>
 </RCC>

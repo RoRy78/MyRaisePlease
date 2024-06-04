@@ -125,12 +125,12 @@ void GUI::drawHero(QPainter *aPainter)
     {
         if(itsGame->getItsHero()->getItsAnimation()==POS1)
         {
-            if(!pixmap.load(":/images/heroBack.png")) exit(EXIT_FAILURE);
+            if(!pixmap.load(":/images/heroBackVariant1.png")) exit(EXIT_FAILURE);
             aPainter->drawPixmap(heroRect, pixmap);
         }
         else if(itsGame->getItsHero()->getItsAnimation()==POS2)
         {
-            if(!pixmap.load(":/images/heroBack.png")) exit(EXIT_FAILURE);
+            if(!pixmap.load(":/images/heroBackVariant2.png")) exit(EXIT_FAILURE);
             aPainter->drawPixmap(heroRect, pixmap);
         }
         else if(itsGame->getItsHero()->getItsAnimation()==IDLE)
