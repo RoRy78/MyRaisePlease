@@ -98,6 +98,14 @@ void GUI::keyReleaseEvent(QKeyEvent *event)
     }
 }
 
+void GUI::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton)
+    {
+        itsGame->getItsHero()->melee_attack(itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsEnnemis());
+    }
+}
+
 void GUI::drawHero(QPainter *aPainter)
 {
     //aPainter->setPen(Qt::blue);

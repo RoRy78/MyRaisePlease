@@ -43,6 +43,13 @@ protected :
      */
     void keyReleaseEvent(QKeyEvent *event) override;
 
+    /**
+     * @brief Overrides the mouse release event to handle user input.
+     *
+     * @param event The mouse event.
+     */
+    void mouseReleaseEvent(QMouseEvent *event) override;
+
 private:
     void drawHero(QPainter* aPainter);
 
