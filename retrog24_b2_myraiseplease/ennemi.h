@@ -12,6 +12,7 @@ public:
     virtual void updatePosition();
     virtual bool heroDetection();
     virtual void dropItems();
+    void getHurt(int aDamage);
     Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
 };
 
