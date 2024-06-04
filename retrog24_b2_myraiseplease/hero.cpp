@@ -1,7 +1,7 @@
 #include "hero.h"
 
 Hero::Hero()
-    :Avatar(QRect(100,100,16,32), 8, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(false)
+    :Avatar(QRect(100,100,96,96), 12, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(false)
 {
 
 }

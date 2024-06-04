@@ -80,11 +80,14 @@ void GUI::keyReleaseEvent(QKeyEvent *event)
 
 void GUI::drawHero(QPainter *aPainter)
 {
-    aPainter->setPen(Qt::blue);
-    aPainter->setBrush(Qt::SolidPattern);
+    //aPainter->setPen(Qt::blue);
+    //aPainter->setBrush(Qt::SolidPattern);
+
+    QPixmap pixmap;
+    if(!pixmap.load(":/images/hero.png")) exit(EXIT_FAILURE);
 
     QRect heroRect = itsGame->getItsHero()->getItsAvatar();
-    aPainter->drawRect(heroRect);
+    aPainter->drawPixmap(heroRect, pixmap);
 
 }
 
