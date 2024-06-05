@@ -97,11 +97,24 @@ std::list<Ennemi *> *Salle::getItsEnnemis()
 
 void Salle::updateEnnemies()
 {
+    int nbOfDead = 0;
     for (Ennemi* ennemy : *itsEnnemis)
     {
-        if(ennemy->getItsHealth() <= 0)
-            itsEnnemis->remove(ennemy);
+        if(ennemy->getItsEtat())
+        {
+            if(ennemy->getItsHealth() <= 0)
+            {
+                ennemy->setItsEtat();
+                nbOfDead++;
+
+            }
+        }
+
+            //itsEnnemis->remove(ennemy);
     }
-    if (itsEnnemis->empty())
+    if (nbOfDead == itsEnnemis->size())
+    {
         itsEnemiesClear=true;
+    }
+
 }
