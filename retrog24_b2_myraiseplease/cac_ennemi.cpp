@@ -4,25 +4,32 @@
 
 CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
 {
+   detectionTimer.invalidate();
+    attackCooldownTimer.invalidate();
 }
 
 void CaC_Ennemi::attack(Hero* aHero)
 {
-    QRect detectionZone;
-    switch(direction)
-    {
-    case 0: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 96, itsAvatar.width(), itsAvatar.height()); break;
-    case 20: detectionZone = QRect(itsAvatar.x() - 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-    case 40: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 96, itsAvatar.width(), itsAvatar.height()); break;
-    case 60: detectionZone = QRect(itsAvatar.x() + 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-    default: return;
-    }
 
-    if (detectionZone.intersects(aHero->getItsAvatar())) {
-        aHero->setItsHealth(itsDamage);
-        isAttacking = true;
-        attackTimer.start();  // Démarrer le timer d'attaque
-    }
+        QRect detectionZone;
+        switch(direction)
+        {
+        case 0: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 96, itsAvatar.width(), itsAvatar.height()); break;
+        case 20: detectionZone = QRect(itsAvatar.x() - 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        case 40: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 96, itsAvatar.width(), itsAvatar.height()); break;
+        case 60: detectionZone = QRect(itsAvatar.x() + 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        default: return;
+        }
+
+        if (detectionZone.intersects(aHero->getItsAvatar())) {
+            aHero->setItsHealth(itsDamage);
+            isAttacking = true;
+            attackCooldownTimer.start();
+            detectionTimer.invalidate();
+            // Reset the timer after the attack
+        }
+
+
 }
 
 
@@ -75,8 +82,13 @@ void CaC_Ennemi::updatePosition(Hero* aHero)
 
         direction = (direction + 1) % 80;
 
-        if(heroDetection(aHero)) {
+        if (heroDetection(aHero)) {
             attack(aHero);
+        }
+    } else {
+        if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) {
+            isAttacking = false;
+            attackCooldownTimer.invalidate();
         }
     }
 
@@ -96,13 +108,24 @@ bool CaC_Ennemi::heroDetection(Hero* aHero)
     }
 
     if (detectionZone.intersects(aHero->getItsAvatar())) {
+        /*if()
         isAttacking = true;
-        attackTimer.start();  // Démarrer le timer d'attaque
+        attackTimer.start();
+        attackDelayTimer.start(1000);        // Démarrer le timer d'attaque
         return true;
     } else {
         isAttacking = false;
-        return false;
+        return false;*/
+        if (!detectionTimer.isValid() || detectionTimer.elapsed() >= 1000) {
+            detectionTimer.start();  // Start the timer
+            return true;
+        }
     }
+    else {
+        detectionTimer.invalidate();  // Invalidate the timer if hero is not in detection zone
+    }
+    return false;
+
 }
 
 void CaC_Ennemi::setIsAttacking(bool attacking)
@@ -113,13 +136,15 @@ void CaC_Ennemi::setIsAttacking(bool attacking)
 bool CaC_Ennemi::IsAttacking()
 {
     // Vérifier si le temps d'attaque est écoulé (disons 1 seconde)
-    return isAttacking && attackTimer.elapsed() < 5000;
+   return detectionTimer.isValid() && detectionTimer.elapsed() < 5000;
+
 }
 
 int CaC_Ennemi::getItsDirection()
 {
     return direction;
 }
+
 
 void CaC_Ennemi::dropItems()
 {

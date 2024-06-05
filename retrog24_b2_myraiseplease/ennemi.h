@@ -21,6 +21,7 @@ protected:
 public:
     Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
     etat getItsEtat();
+    int getItsID();
     virtual void setItsEtat();
     virtual void attack(Hero* aHero);
     virtual void updatePosition(Hero *aHero);
