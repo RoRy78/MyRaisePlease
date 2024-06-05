@@ -163,6 +163,13 @@ void GUI::drawHero(QPainter *aPainter)
         }
 
     }
+
+    if (itsGame->getItsHero()->itsAttackTimeElapsed() > 500)
+    {
+        itsGame->getItsHero()->setItsAttacking(false);
+        itsGame->getItsHero()->getItsAttackTimer().invalidate();
+    }
+
    // drawing the image
     aPainter->drawPixmap(heroRect, pixmap);
 
@@ -209,8 +216,6 @@ void GUI::drawHero(QPainter *aPainter)
         aPainter->setBrush(QBrush(Qt::black));
         aPainter->drawRect(0,0,1900,1200);
     }
-
-
 }
 
 void GUI::drawSalle(QPainter *aPainter)

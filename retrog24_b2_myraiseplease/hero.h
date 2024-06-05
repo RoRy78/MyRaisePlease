@@ -49,6 +49,7 @@ private:
 
     hurtState hurt=SAFE;
     QElapsedTimer itsTimer;
+    QElapsedTimer itsAttackTimer;
 
     animation itsAnimation;
     dir itsDirection=DOWN;
@@ -82,6 +83,11 @@ public:
     QElapsedTimer getItsTimer();
     void startItsTimer();
     qint64 itsTimeElapsed();
+
+    void setItsAttacking(bool isAttacking);
+
+    QElapsedTimer getItsAttackTimer();
+    qint64 itsAttackTimeElapsed();
 
 
     void setItsDirection(dir);
