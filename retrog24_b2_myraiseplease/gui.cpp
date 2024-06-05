@@ -9,11 +9,13 @@ GUI::GUI(GAME *aGame, QWidget *parent)
 
     // Create and start the timer for updating the GUI
     itsTimer = new QTimer(this);
-    animationTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
+    itsTimer->start(10); // Update every 10 milliseconds.
+
+    // Create and start the timer for updating the animation of the hero
+    animationTimer = new QTimer(this);
     connect(animationTimer, SIGNAL(timeout()), this, SLOT(animate()));
-    itsTimer->start(10); // Update every 40 milliseconds. 25 times per second
-    animationTimer->start(200);
+    animationTimer->start(200); // Update every 200 milliseconds.
 }
 
 void GUI::paintEvent(QPaintEvent *event)
@@ -179,6 +181,14 @@ void GUI::drawHero(QPainter *aPainter)
         if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(heroRect, pixmap);
     }
+
+    if(itsGame->getItsHero()->getItsHealth() <= 0)
+    {
+        aPainter->setPen(QPen(Qt::black));
+        aPainter->setBrush(QBrush(Qt::black));
+        aPainter->drawRect(0,0,1900,1200);
+    }
+
 }
 
 void GUI::drawSalle(QPainter *aPainter)
@@ -205,14 +215,15 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             aPainter->setPen(QPen(Qt::green));
             switch (ennemi->getItsDirection())
             {
-            case 0: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 50, 50); break;
-            case 20: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 50, 50); break;
-            case 40: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 50, 50); break;
-            case 60: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 50, 50); break;
+            case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
+            case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
+            case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
+            case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
             default: break;
             }
         }
     }
+
 }
 
 

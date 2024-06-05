@@ -4,14 +4,24 @@
 #include "ennemi.h"
 #include "hero.h"
 #include <QElapsedTimer>
+#include <vector>
+#include <cmath>
+#include <QPoint>
+
+
+
 class CaC_Ennemi : public Ennemi
 {
 private:
     int direction;
     bool isAttacking;
     QElapsedTimer attackTimer;
+    std::vector<QPoint> chemin;
+    int currentIndex;
+
 public:
     CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth)  ;
+    void add_point(int x, int y);
     void attack(Hero* aHero);
     void updatePosition(Hero *aHero);
     bool heroDetection(Hero* aHero);
