@@ -76,9 +76,21 @@ GAME::~GAME() {}
 
 void GAME::gameLoop()
 {
+
+
+    
+
+    //itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
+
     itsObstacles->insert(itsObstacles->end(), itsEtages->at(0)->getItsSalles()->front()->getItsObstacles()->begin(), itsEtages->at(0)->getItsSalles()->front()->getItsObstacles()->end());
     itsHero->updatePosition(itsObstacles);
     itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
+
+    if (itsHero->isShooting())
+    {
+        itsHero->updateProjoPosition(itsObstacles, itsEtages->at(0)->getItsSalles()->front()->getItsEnnemis());
+    }
+
 
     for(etage* anEtage : *itsEtages)
     {
