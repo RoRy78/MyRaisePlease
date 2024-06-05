@@ -236,8 +236,32 @@ void GUI::drawSalle(QPainter *aPainter)
     QPixmap pixmap;
     if(!pixmap.load(":/images/salle1_étage1.png")) exit(EXIT_FAILURE);
             aPainter->drawPixmap(4  *16*6,0,16*16*6,1056  ,pixmap);
-    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
-    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
+    itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsNumber();
+    for(int i=0; i<7; ++i)
+            {
+
+        for(int j=0; j<12; ++j)
+        {
+            CellType myCell;
+            myCell=itsGame->getItsEtages()->at(0)->getItsSalles()->at(0)->getItsCells().at(i).at(j);
+
+            if (myCell == BOOKSHELF)
+            {
+                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*96,(2+j)*96, 96, 96,pixmap);
+            }
+            if (myCell == PLANT)
+            {
+
+            }
+            if (myCell == TABLE)
+            {
+
+            }
+        }
+            }
+//    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+//    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
 }
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
