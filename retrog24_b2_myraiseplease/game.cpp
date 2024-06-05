@@ -44,8 +44,10 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     someObstacles->push_back(hd2);
     someObstacles->push_back(bd1);
     someObstacles->push_back(bd2);
-}
 
+    Obstacle *bookshelf=new Obstacle(FIXED,6*16*8,6*16*2, 90, 90);
+    someObstacles->push_back(bookshelf);
+}
 GAME::~GAME() {}
 
 void GAME::gameLoop()

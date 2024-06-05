@@ -13,5 +13,9 @@
         <file>heroFrontVariant2.png</file>
         <file>heroBackVariant1.png</file>
         <file>heroBackVariant2.png</file>
+        <file>bookshelf.png</file>
+        <file>bookshelf2.png</file>
+        <file>BureauOrdiDown.png</file>
+        <file>BureauOrdiLeft.png</file>
     </qresource>
 </RCC>
