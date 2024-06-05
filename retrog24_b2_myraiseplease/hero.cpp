@@ -1,8 +1,10 @@
 #include "hero.h"
 
+
 #include <QDebug>
 
 Hero::Hero():Avatar(QRect(600,400,96,96), 12, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(POS1), itsCaCWeaponEquipped(CaC("poing", QRect(0, 0, 0 ,0), 1, 1)) {}
+
 
 void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
 {
