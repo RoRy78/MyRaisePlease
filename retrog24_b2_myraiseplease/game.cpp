@@ -9,6 +9,8 @@ GAME::GAME(QObject *anObject):QObject{anObject}
 {
     itsWidth = 1920;
     itsHeight = 1056;
+    int widthTile=itsWidth/20;
+    int heightTile=itsHeight/11;
 
     itsHero = new Hero();
 
@@ -22,17 +24,17 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     itsTimer->start(10);
 
 
-    Obstacle *hg1 = new Obstacle(FIXED, 0, 0, 11.5*itsWidth/20, 2*itsHeight/11); //haut-gauche 1
-    Obstacle *hg2 = new Obstacle(FIXED, 0, 2*itsHeight/11, 6*itsWidth/20, 3*itsHeight/11); //haut-gauche 2
+    Obstacle *hg1 = new Obstacle(FIXED, 0, 0, 11.5*widthTile, 2*heightTile); //haut-gauche 1
+    Obstacle *hg2 = new Obstacle(FIXED, 0, 2*heightTile, 6*widthTile, 3*heightTile); //haut-gauche 2
 
-    Obstacle *bg1 = new Obstacle(FIXED, 0, 9*itsHeight/11, 11.5*itsWidth/20, 2*itsHeight/11); //bas-gauche 1
-    Obstacle *bg2 = new Obstacle(FIXED, 0, 6*itsHeight/11, 6*itsWidth/20, 3*itsHeight/11); //bas-gauche 2
+    Obstacle *bg1 = new Obstacle(FIXED, 0, 9*heightTile, 11.5*widthTile, 2*heightTile); //bas-gauche 1
+    Obstacle *bg2 = new Obstacle(FIXED, 0, 6*heightTile, 6*widthTile, 3*heightTile); //bas-gauche 2
 
-    Obstacle *hd1 = new Obstacle(FIXED, 12.5*itsWidth/20, 0, 7.5*itsWidth/20, 2*itsHeight/11); //haut-doite 1
-    Obstacle *hd2 = new Obstacle(FIXED, 18*itsWidth/20, 2*itsHeight/11, 2*itsWidth/20, 3*itsHeight/11); //haut-droite 2
+    Obstacle *hd1 = new Obstacle(FIXED, 12.5*widthTile, 0, 7.5*widthTile, 2*heightTile); //haut-doite 1
+    Obstacle *hd2 = new Obstacle(FIXED, 18*widthTile, 2*heightTile, 2*widthTile, 3*heightTile); //haut-droite 2
 
-    Obstacle *bd1 = new Obstacle(FIXED, 12.5*itsWidth/20, 9*itsHeight/11, 7.5*itsWidth/20, 2*itsHeight/11); //bas-doite 1
-    Obstacle *bd2 = new Obstacle(FIXED, 18*itsWidth/20, 6*itsHeight/11, 2*itsWidth/20, 3*itsHeight/11); //bas-droite 2
+    Obstacle *bd1 = new Obstacle(FIXED, 12.5*widthTile, 9*heightTile, 7.5*widthTile, 2*heightTile/11); //bas-doite 1
+    Obstacle *bd2 = new Obstacle(FIXED, 18*widthTile, 6*heightTile, 2*widthTile, 3*heightTile/11); //bas-droite 2
 
     someObstacles->push_back(hg1);
     someObstacles->push_back(hg2);
