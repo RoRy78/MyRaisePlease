@@ -31,23 +31,29 @@ private:
 
 public:
     CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth)  ;
-    void add_point(int x, int y);
-    void setItsEtat();
-    void attack(Hero* aHero);
+
+    // définition des fonctions virtuelles
+
     void updatePosition(Hero *aHero);
+    void attack(Hero* aHero);
     bool heroDetection(Hero* aHero);
     void dropItems();
-    void setIsAttacking(bool attacking);
-    bool IsAttacking();
-    int getItsDirection();
-
-    ennemiHurtState isHurt();
-    QElapsedTimer getItsHurtTimer();
+    void add_point(int x, int y);
     void startItsHurtTimer();
     qint64 itsTimeHurtElapsed();
 
-    void setItsHurt(ennemiHurtState hurtState);
+        // getters
+    int getItsDirection();
+    bool IsAttacking();
+    QElapsedTimer getItsHurtTimer();
+    ennemiHurtState isHurt();
 
+
+        // setters
+    void setIsAttacking(bool attacking);
+    void getHurt(int damage);
+    void setItsHurt(ennemiHurtState hurtState);
+    void setItsEtat();
 
 };
 #endif // CAC_ENNEMI_H

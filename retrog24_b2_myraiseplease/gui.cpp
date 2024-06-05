@@ -1,5 +1,6 @@
 #include "gui.h"
 #include <string>
+#include <QDebug>
 
 GUI::GUI(GAME *aGame, QWidget *parent)
     :QWidget(parent), itsGame(aGame)
@@ -279,16 +280,15 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 
     for (Ennemi* ennemi : *ennemis)
     {
-        QPixmap pixmap;
         if(ennemi->getItsEtat() == ALIVE)
         {
-
+            QPixmap pixmap;
             QRect ennemiRect = ennemi->getItsAvatar();
+
             if(ennemi->getItsID() == 1)
             {
-
                 if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
-                aPainter->drawPixmap(ennemiRect, pixmap);
+
             }
             else
             {
@@ -323,6 +323,8 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                     pixmap = QPixmap::fromImage(image);
                 }
             }
+
+            aPainter->drawPixmap(ennemiRect, pixmap);
 
             if (ennemi->IsAttacking())
             {

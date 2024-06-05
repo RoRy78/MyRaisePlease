@@ -1,7 +1,5 @@
 #include "cac_ennemi.h"
-
-
-
+#include <QDebug>
 CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
 {
    detectionTimer.invalidate();
@@ -131,6 +129,12 @@ bool CaC_Ennemi::heroDetection(Hero* aHero)
 void CaC_Ennemi::setIsAttacking(bool attacking)
 {
     isAttacking = attacking;
+}
+
+void CaC_Ennemi::getHurt(int aDamage)
+{
+    itsHealth -= aDamage;
+    hurt = E_HURTING;
 }
 
 bool CaC_Ennemi::IsAttacking()

@@ -30,25 +30,29 @@ protected:
 
 public:
     Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
-    etat getItsEtat();
-    int getItsID();
-    virtual void setItsEtat();
-    virtual void attack(Hero* aHero);
+
     virtual void updatePosition(Hero *aHero);
+    virtual void attack(Hero* aHero);   
     virtual bool heroDetection(Hero* aHero);
     virtual void dropItems();
-    virtual void setIsAttacking(bool attacking);
-    virtual bool IsAttacking();
-    virtual int getItsDirection();
     virtual void add_point(int x, int y);
-
-    virtual QElapsedTimer getItsHurtTimer();
     virtual void startItsHurtTimer();
     virtual qint64 itsTimeHurtElapsed();
+
+    // getters
+    etat getItsEtat();
+    int getItsID();
+    virtual int getItsDirection();
+    virtual bool IsAttacking();
+    virtual QElapsedTimer getItsHurtTimer();
     virtual ennemiHurtState isHurt();
 
+
+    // setters
+    virtual void setIsAttacking(bool attacking);
+    virtual void getHurt(int damage);
     virtual void setItsHurt(ennemiHurtState hurtState);
-    
+    virtual void setItsEtat();
 };
 
 #endif // ENNEMI_H
