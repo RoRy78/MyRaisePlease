@@ -97,6 +97,12 @@ int Hero::getItsYSpeed()
 void Hero::setItsHealth(int damage)
 {
     itsHealth -= damage;
+    hurt = HURTING;
+}
+
+void Hero::setItsHurt(hurtState hurtstate)
+{
+    hurt = hurtstate;
 }
 
 dir Hero::getItsDirection()
@@ -107,6 +113,26 @@ dir Hero::getItsDirection()
 animation Hero::getItsAnimation()
 {
     return itsAnimation;
+}
+
+hurtState Hero::isHurt()
+{
+    return hurt;
+}
+
+QElapsedTimer Hero::getItsTimer()
+{
+    return itsTimer;
+}
+
+void Hero::startItsTimer()
+{
+    itsTimer.start();
+}
+
+qint64 Hero::itsTimeElapsed()
+{
+    return itsTimer.elapsed();
 }
 
 void Hero::setItsDirection(dir dir)
