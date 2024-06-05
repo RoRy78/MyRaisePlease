@@ -6,7 +6,6 @@ CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHeal
 {
 }
 
-
 void CaC_Ennemi::attack(Hero* aHero)
 {
     QRect detectionZone;

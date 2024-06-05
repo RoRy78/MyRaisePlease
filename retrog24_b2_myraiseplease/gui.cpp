@@ -207,6 +207,10 @@ void GUI::drawHero(QPainter *aPainter)
         
     }
 
+    aPainter->setPen(QPen(Qt::green, 2));
+    QRect rect(0, 0, 170, 45);
+    aPainter->drawText(rect, Qt::AlignCenter, tr("Qt by\nNokia"));
+
     if(itsGame->getItsHero()->getItsHealth() <= 0)
     {
         aPainter->setPen(QPen(Qt::black));
@@ -228,6 +232,13 @@ void GUI::drawSalle(QPainter *aPainter)
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 {
+    if(ennemis->empty())
+    {
+        aPainter->setPen(QPen(Qt::black));
+        aPainter->setBrush(QBrush(Qt::black));
+        aPainter->drawRect(0,0,1900,1200);
+        return;
+    }
 
     for (Ennemi* ennemi : *ennemis)
     {
