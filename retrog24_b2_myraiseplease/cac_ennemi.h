@@ -9,10 +9,13 @@ class CaC_Ennemi : public Ennemi
 private:
     int direction;
     bool isAttacking;
+    int currentIndex;
     QElapsedTimer attackTimer;
+    vector<QPoint> chemin;
 public:
     CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth)  ;
     void attack(Hero* aHero);
+    void add_point(int x, int y);
     void updatePosition(Hero *aHero);
     bool heroDetection(Hero* aHero);
     void dropItems();

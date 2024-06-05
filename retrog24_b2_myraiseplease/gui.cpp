@@ -179,6 +179,14 @@ void GUI::drawHero(QPainter *aPainter)
         if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(heroRect, pixmap);
     }
+
+    if(itsGame->getItsHero()->getItsHealth() <= 0)
+    {
+        aPainter->setPen(QPen(Qt::black));
+        aPainter->setBrush(QBrush(Qt::black));
+        aPainter->drawRect(0,0,1900,1200);
+    }
+
 }
 
 void GUI::drawSalle(QPainter *aPainter)
