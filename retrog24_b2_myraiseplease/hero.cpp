@@ -1,9 +1,10 @@
 #include "hero.h"
 
-#include <QElapsedTimer>
+
 #include <QDebug>
 
 Hero::Hero():Avatar(QRect(600,400,96,96), 12, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(POS1), itsCaCWeaponEquipped(CaC("poing", QRect(0, 0, 0 ,0), 1, 1)) {}
+
 
 void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
 {
@@ -96,6 +97,12 @@ int Hero::getItsYSpeed()
 void Hero::setItsHealth(int damage)
 {
     itsHealth -= damage;
+    hurt = HURTING;
+}
+
+void Hero::setItsHurt(hurtState hurtstate)
+{
+    hurt = hurtstate;
 }
 
 dir Hero::getItsDirection()
@@ -106,6 +113,26 @@ dir Hero::getItsDirection()
 animation Hero::getItsAnimation()
 {
     return itsAnimation;
+}
+
+hurtState Hero::isHurt()
+{
+    return hurt;
+}
+
+QElapsedTimer Hero::getItsTimer()
+{
+    return itsTimer;
+}
+
+void Hero::startItsTimer()
+{
+    itsTimer.start();
+}
+
+qint64 Hero::itsTimeElapsed()
+{
+    return itsTimer.elapsed();
 }
 
 void Hero::setItsDirection(dir dir)

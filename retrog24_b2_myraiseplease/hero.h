@@ -3,6 +3,7 @@
 
 #include "vector"
 #include "list"
+#include "QElapsedTimer"
 
 #include "items.h"
 #include "avatar.h"
@@ -26,6 +27,13 @@ enum animation{
     POS2
 };
 
+enum hurtState
+{
+    SAFE,
+    HURTING,
+    HURT
+};
+
 class Hero : public Avatar
 {
 private:
@@ -38,6 +46,10 @@ private:
     bool itsLeft;
     bool itsUp;
     bool itsDown;
+
+    hurtState hurt=SAFE;
+    QElapsedTimer itsTimer;
+
     animation itsAnimation;
     dir itsDirection=DOWN;
     bool itsAttacking = false;
@@ -65,10 +77,17 @@ public:
     int getItsYSpeed();
     dir getItsDirection();
     animation getItsAnimation();
+    hurtState isHurt();
+
+    QElapsedTimer getItsTimer();
+    void startItsTimer();
+    qint64 itsTimeElapsed();
+
 
     void setItsDirection(dir);
-
     void setItsHealth(int damage);
+    void setItsHurt(hurtState hurtState);
+
 
     void useConsommable();
     void collect(Items * item);

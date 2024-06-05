@@ -9,11 +9,13 @@ GUI::GUI(GAME *aGame, QWidget *parent)
 
     // Create and start the timer for updating the GUI
     itsTimer = new QTimer(this);
-    animationTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
+    itsTimer->start(10); // Update every 10 milliseconds.
+
+    // Create and start the timer for updating the animation of the hero
+    animationTimer = new QTimer(this);
     connect(animationTimer, SIGNAL(timeout()), this, SLOT(animate()));
-    itsTimer->start(10); // Update every 40 milliseconds. 25 times per second
-    animationTimer->start(200);
+    animationTimer->start(200); // Update every 200 milliseconds.
 }
 
 void GUI::paintEvent(QPaintEvent *event)
@@ -102,47 +104,72 @@ void GUI::drawHero(QPainter *aPainter)
 {
     QPixmap pixmap;
     QRect heroRect = itsGame->getItsHero()->getItsAvatar();
-    if (itsGame->getItsHero()->getItsDirection()==DOWN)
-    {
-        if(itsGame->getItsHero()->getItsAnimation()==POS1)
-        {
-            if(!pixmap.load(":/images/heroFrontVariant1.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
-        }
-        else if(itsGame->getItsHero()->getItsAnimation()==POS2)
-        {
-            if(!pixmap.load(":/images/heroFrontVariant2.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
-        }
-        else if(itsGame->getItsHero()->getItsAnimation()==IDLE)
-        {
-            if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
-        }
-        if(itsGame->getItsHero()->isAttacking())
-        {
-            QRect attackRect(heroRect.x(), heroRect.y()+96, 96, 96);
-            aPainter->setBrush(Qt::SolidPattern);
-            aPainter->drawRect(attackRect);
-        }
+
+    const QString images[4][3] = {
+        {":/images/heroFront.png", ":/images/heroFrontVariant1.png", ":/images/heroFrontVariant2.png"},
+        {":/images/heroBack.png", ":/images/heroBackVariant1.png", ":/images/heroBackVariant2.png"},
+        {":/images/heroLeft.png", ":/images/heroLeft.png", ":/images/heroLeftVariant.png"},
+        {":/images/heroRight.png", ":/images/heroRight.png", ":/images/heroRightVariant.png"}
+    };
+
+
+    int directionIndex = 0;
+    switch (itsGame->getItsHero()->getItsDirection()) {
+        case UP: directionIndex = 1; break;
+        case LEFT: directionIndex = 2; break;
+        case RIGHT: directionIndex = 3; break;
+        case DOWN:
+        default: directionIndex = 0; break;
     }
-    else if (itsGame->getItsHero()->getItsDirection()==UP)
+
+    int animationIndex = 0;
+    switch (itsGame->getItsHero()->getItsAnimation()) {
+        case POS1: animationIndex = 1; break;
+        case POS2: animationIndex = 2; break;
+        case IDLE:
+        default: animationIndex = 0; break;
+    }
+
+    if (!pixmap.load(images[directionIndex][animationIndex]))
     {
-        if(itsGame->getItsHero()->getItsAnimation()==POS1)
+        exit(EXIT_FAILURE);
+        cout << "Erreur de chargement de l'image" << endl;
+    }
+
+    // checking state of an ennemy attack
+    if(!(itsGame->getItsHero()->isHurt()==SAFE))
+    {
+        // hero just attacked
+        if(itsGame->getItsHero()->isHurt()==HURTING)
         {
-            if(!pixmap.load(":/images/heroBackVariant1.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
+            itsGame->getItsHero()->startItsTimer();
+            itsGame->getItsHero()->setItsHurt(HURT);
         }
-        else if(itsGame->getItsHero()->getItsAnimation()==POS2)
+        // hero waiting 1 second to stop the animation
+        else if (itsGame->getItsHero()->isHurt()==HURT)
         {
-            if(!pixmap.load(":/images/heroBackVariant2.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
+            if (itsGame->getItsHero()->itsTimeElapsed() > 500)
+            {
+                itsGame->getItsHero()->setItsHurt(SAFE);
+                itsGame->getItsHero()->getItsTimer().invalidate();
+            }
+
+            // filtering the image
+            QImage image = pixmap.toImage();
+            QPainter imagePainter(&image);
+            QColor redFilter(255, 0, 0, 75);
+            imagePainter.setCompositionMode(QPainter::CompositionMode_SourceAtop);
+            imagePainter.fillRect(image.rect(), redFilter);
+            imagePainter.end();
+            pixmap = QPixmap::fromImage(image);
         }
-        else if(itsGame->getItsHero()->getItsAnimation()==IDLE)
-        {
-            if(!pixmap.load(":/images/heroBack.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
-        }
+
+    }
+   // drawing the image
+    aPainter->drawPixmap(heroRect, pixmap);
+
+    if(itsGame->getItsHero()->getItsDirection()==UP)
+    {
         if(itsGame->getItsHero()->isAttacking())
         {
             QRect attackRect(heroRect.x(), heroRect.y()-96, 96, 96);
@@ -152,21 +179,6 @@ void GUI::drawHero(QPainter *aPainter)
     }
     else if (itsGame->getItsHero()->getItsDirection()==RIGHT)
     {
-        if(itsGame->getItsHero()->getItsAnimation()==POS1)
-        {
-            if(!pixmap.load(":/images/heroRight.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
-        }
-        else if(itsGame->getItsHero()->getItsAnimation()==POS2)
-        {
-            if(!pixmap.load(":/images/heroRightVariant.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
-        }
-        else if(itsGame->getItsHero()->getItsAnimation()==IDLE)
-        {
-            if(!pixmap.load(":/images/heroRight.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
-        }
         if(itsGame->getItsHero()->isAttacking())
         {
             QRect attackRect(heroRect.x()+96, heroRect.y(), 96, 96);
@@ -175,22 +187,7 @@ void GUI::drawHero(QPainter *aPainter)
         }
     }
     else if (itsGame->getItsHero()->getItsDirection()==LEFT)
-    {
-        if(itsGame->getItsHero()->getItsAnimation()==POS1)
-        {
-            if(!pixmap.load(":/images/heroLeft.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
-        }
-        else if(itsGame->getItsHero()->getItsAnimation()==POS2)
-        {
-            if(!pixmap.load(":/images/heroLeftVariant.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
-        }
-        else if(itsGame->getItsHero()->getItsAnimation()==IDLE)
-        {
-            if(!pixmap.load(":/images/heroLeft.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(heroRect, pixmap);
-        }
+    {        
         if(itsGame->getItsHero()->isAttacking())
         {
             QRect attackRect(heroRect.x()-96, heroRect.y(), 96, 96);
@@ -200,15 +197,24 @@ void GUI::drawHero(QPainter *aPainter)
     }
     else
     {
-        if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
-        aPainter->drawPixmap(heroRect, pixmap);
         if(itsGame->getItsHero()->isAttacking())
         {
             heroRect.adjust(heroRect.x(), heroRect.y()+96, 96, 96);
             aPainter->setBrush(Qt::SolidPattern);
             aPainter->drawRect(heroRect);
         }
+
+        
     }
+
+    if(itsGame->getItsHero()->getItsHealth() <= 0)
+    {
+        aPainter->setPen(QPen(Qt::black));
+        aPainter->setBrush(QBrush(Qt::black));
+        aPainter->drawRect(0,0,1900,1200);
+    }
+
+
 }
 
 void GUI::drawSalle(QPainter *aPainter)
@@ -216,6 +222,8 @@ void GUI::drawSalle(QPainter *aPainter)
     QPixmap pixmap;
     if(!pixmap.load(":/images/salle1_étage1.png")) exit(EXIT_FAILURE);
             aPainter->drawPixmap(4  *16*6,0,16*16*6,1056  ,pixmap);
+    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
 }
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
@@ -233,16 +241,16 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             aPainter->setPen(QPen(Qt::green));
             switch (ennemi->getItsDirection())
             {
-            case 0: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 50, 50); break;
-            case 20: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 50, 50); break;
-            case 40: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 50, 50); break;
-            case 60: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 50, 50); break;
+            case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
+            case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
+            case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
+            case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
             default: break;
             }
         }
     }
-}
 
+}
 
 
 void GUI::drawMarchand(QPainter *aPainter)
