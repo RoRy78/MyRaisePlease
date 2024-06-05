@@ -1,10 +1,25 @@
 #include "hero.h"
 
-
 #include <QDebug>
 
-Hero::Hero():Avatar(QRect(600,400,96,96), 12, 6),itsMaxHealth(6), itsXSpeed(false), itsYSpeed(false), itsRight(false), itsLeft(false), itsUp(false), itsDown(false), itsAnimation(POS1), itsCaCWeaponEquipped(CaC("poing", QRect(0, 0, 0 ,0), 1, 1)) {}
+Hero::Hero()
+    : Avatar(QRect(600, 400, 96, 96), 12, 6),
+    itsMaxHealth(6),
+    itsXSpeed(false),
+    itsYSpeed(false),
+    itsRight(false),
+    itsLeft(false),
+    itsUp(false),
+    itsDown(false),
+    itsAnimation(POS1),
+    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 1)),
+    itsDistWeaponEquipped(new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2)) {}
 
+Hero::~Hero()
+{
+    delete itsCaCWeaponEquipped;
+    delete itsDistWeaponEquipped;
+}
 
 void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
 {
@@ -52,6 +67,69 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
 
     // Move the avatar by the adjusted speeds
     itsAvatar.translate(itsXSpeed, itsYSpeed);
+}
+
+void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies)
+{
+    // Check for collisions with obstacles
+    for (Obstacle* obstacle : *someObstacles)
+    {
+        // Create a fictive avatar to predict collisions
+        QRect fictiveAvatar = *itsProjo;
+
+        switch(itsProjoDirection)
+        {
+        case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+        case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+        case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
+        case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+        }
+
+        // Find the intersection between the fictive avatar and the obstacle
+        QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
+        // Continue adjusting position until no collision is detected
+        if(!intersection.isEmpty())
+            delete itsProjo;
+    }
+
+    for (Ennemi* ennemi : *someEnnemies)
+    {
+        // Create a fictive avatar to predict collisions
+        QRect fictiveAvatar = *itsProjo;
+
+        switch(itsProjoDirection)
+        {
+        case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+        case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+        case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
+        case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+        }
+
+        // Find the intersection between the fictive avatar and the obstacle
+        QRect intersection = fictiveAvatar.intersected(ennemi->getItsAvatar());
+
+        // Continue adjusting position until no collision is detected
+        if(!intersection.isEmpty())
+        {
+            ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
+            delete itsProjo;
+        }
+    }
+
+    switch(itsProjoDirection)
+    {
+    case 0: itsProjo->translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+    case 1: itsProjo->translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+    case 2: itsProjo->translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
+    case 3: itsProjo->translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+    }
+}
+
+void Hero::distance_attack()
+{
+    cout << "distance_attack";
+    itsProjoDirection = itsDirection;
+    itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
 }
 
 /**
@@ -168,7 +246,6 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         // Create a fictive avatar to simulate the range
         QRect fictiveAvatar = vect.at(itsDirection);
 
-        qDebug() << ennemy->getItsHealth();
         itsAttacking = true;
         itsAttackTimer.start();
         // Find the intersection between the fictive avatar and the obstacle
@@ -176,7 +253,7 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         // Continue adjusting position until no collision is detected
         if(!intersection.isEmpty())
         {
-            ennemy->getHurt(itsCaCWeaponEquipped.getItsDamage());
+            ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
             if(ennemy->getItsHealth() <= 0)
                 ennemy->setItsEtat();
         }
@@ -188,10 +265,16 @@ bool Hero::isAttacking()
     return itsAttacking;
 }
 
-void Hero::distance_attack(Dist *arme)
+bool Hero::isShooting()
 {
-
+    return (itsProjo != nullptr)?true : false;
 }
+
+QRect * Hero::getItsProjo()
+{
+    return itsProjo;
+}
+
 void Hero::useConsommable()
 {
 

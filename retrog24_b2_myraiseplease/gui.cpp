@@ -90,12 +90,15 @@ void GUI::keyReleaseEvent(QKeyEvent *event)
 
 void GUI::mouseReleaseEvent(QMouseEvent *event)
 {
-    QPainter paint(this);
-    paint.setBrush(Qt::SolidPattern);
-
     if (event->button() == Qt::LeftButton)
     {
         itsGame->getItsHero()->melee_attack(itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsEnnemis());
+    }
+
+    if (event->button() == Qt::RightButton)
+    {
+        cout << "CLIQUE";
+        itsGame->getItsHero()->distance_attack();
     }
 }
 
@@ -220,6 +223,9 @@ void GUI::drawHero(QPainter *aPainter)
         aPainter->setBrush(QBrush(Qt::black));
         aPainter->drawRect(0,0,1900,1200);
     }
+
+    if (itsGame->getItsHero()->isAttacking())
+        aPainter->drawRect(*itsGame->getItsHero()->getItsProjo());
 }
 
 void GUI::drawSalle(QPainter *aPainter)

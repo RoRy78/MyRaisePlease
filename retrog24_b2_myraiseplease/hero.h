@@ -55,18 +55,25 @@ private:
     dir itsDirection=DOWN;
     bool itsAttacking = false;
 
-    CaC itsCaCWeaponEquipped;
+    CaC * itsCaCWeaponEquipped;
     Dist * itsDistWeaponEquipped;
 
     vector<Armes *> itsArmes;
     vector<Items *> itsItems;
 
+    QRect * itsProjo = nullptr;
+    dir itsProjoDirection;
+
 
 public:
     Hero();
+    ~Hero();
+
     void updatePosition(std::list<Obstacle *>* someObstacles);
-    void melee_attack(std::list<Ennemi*> *);
-    void distance_attack(Dist * arme);
+    void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
+
+    void melee_attack(std::list<Ennemi*> * someEnnemies);
+    void distance_attack();
 
     void moveUp(bool enable);
     void moveDown(bool enable);
@@ -101,6 +108,8 @@ public:
     void buy();
 
     bool isAttacking();
+    bool isShooting();
+    QRect * getItsProjo();
 
 };
 
