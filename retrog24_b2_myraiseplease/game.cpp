@@ -25,13 +25,13 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     Obstacle *rect2 = new Obstacle(FIXED, 0, 9*16*6, 20*16*6, 2*16*6);
     Obstacle *rect3 = new Obstacle(FIXED, 0, 2*16*6, 6*16*6, 7*16*6);
     Obstacle *rect4 = new Obstacle(FIXED, 18*16*6, 2*16*6, 2*16*6, 7*16*6);
-
+    Obstacle *bookshelf=new Obstacle(FIXED,6*16*6,16*6*6, 90, 90);
     someObstacles->push_back(rect1);
     someObstacles->push_back(rect2);
     someObstacles->push_back(rect3);
     someObstacles->push_back(rect4);
+    someObstacles->push_back(bookshelf);
 }
-
 GAME::~GAME() {}
 
 void GAME::gameLoop()

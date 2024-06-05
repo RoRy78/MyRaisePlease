@@ -186,6 +186,8 @@ void GUI::drawSalle(QPainter *aPainter)
     QPixmap pixmap;
     if(!pixmap.load(":/images/salle1_étage1.png")) exit(EXIT_FAILURE);
             aPainter->drawPixmap(4  *16*6,0,16*16*6,1056  ,pixmap);
+    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
 }
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
@@ -212,6 +214,8 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
         }
     }
 }
+
+
 
 
 
