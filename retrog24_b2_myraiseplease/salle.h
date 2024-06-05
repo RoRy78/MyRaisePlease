@@ -11,15 +11,16 @@ class Salle
     int itsNumber;
     bool itsEnemiesClear;
     //Cell itsCells[7][12];
-    std::vector<vector<Cell>> itsCells;
+    std::vector<vector<Cell *>> itsCells;
     std::list<Ennemi*> * itsEnnemis;
     std::map<std::string, int> itsDoors;
 
 public:
-    Salle(int number, bool enemiesClear, std::vector<vector<Cell>> cells, std::map<std::string,int> doors);
+    Salle(int number, bool enemiesClear, std::vector<vector<Cell *>> cells, std::map<std::string,int> doors);
     void Open();
     bool getItsState();
     int getItsNumber();
+    std::map<std::string, int> getItsDoors();
     std::list<Ennemi*> * getItsEnnemis();
 };
 

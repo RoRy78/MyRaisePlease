@@ -33,8 +33,8 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     Obstacle *hd1 = new Obstacle(FIXED, 12.5*widthTile, 0, 7.5*widthTile, 2*heightTile); //haut-doite 1
     Obstacle *hd2 = new Obstacle(FIXED, 18*widthTile, 2*heightTile, 2*widthTile, 3*heightTile); //haut-droite 2
 
-    Obstacle *bd1 = new Obstacle(FIXED, 12.5*widthTile, 9*heightTile, 7.5*widthTile, 2*heightTile/11); //bas-doite 1
-    Obstacle *bd2 = new Obstacle(FIXED, 18*widthTile, 6*heightTile, 2*widthTile, 3*heightTile/11); //bas-droite 2
+    Obstacle *bd1 = new Obstacle(FIXED, 12.5*widthTile, 9*heightTile, 7.5*widthTile, 2*heightTile); //bas-doite 1
+    Obstacle *bd2 = new Obstacle(FIXED, 18*widthTile, 6*heightTile, 2*widthTile, 3*heightTile); //bas-droite 2
 
     someObstacles->push_back(hg1);
     someObstacles->push_back(hg2);
@@ -44,6 +44,31 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     someObstacles->push_back(hd2);
     someObstacles->push_back(bd1);
     someObstacles->push_back(bd2);
+    std::map<std::string, int> portes = itsEtages->at(0)->getItsSalles()->front()->getItsDoors();
+    bool state = itsEtages->at(0)->getItsSalles()->front()->getItsState();
+    if (portes["North"]==0 or state)
+    {
+        Obstacle *northDoor = new Obstacle(FIXED, 11.5*widthTile, 0, 1*widthTile, 2*heightTile);
+        someObstacles->push_back(northDoor);
+    }
+    if (portes["East"]==0 or state)
+    {
+        Obstacle *southDoor = new Obstacle(FIXED, 18*widthTile, 5*heightTile, 2*widthTile, 1*heightTile);
+        someObstacles->push_back(southDoor);
+    }
+
+    if (portes["South"]==0 or state)
+    {
+        Obstacle *southDoor = new Obstacle(FIXED, 11.5*widthTile, 9*heightTile, 1*widthTile, 2*heightTile);
+        someObstacles->push_back(southDoor);
+    }
+    if (portes["West"]==0 or state)
+    {
+        Obstacle *westDoor = new Obstacle(FIXED, 0, 5*heightTile, 6*widthTile, 1*heightTile);
+        someObstacles->push_back(westDoor);
+    }
+
+
 }
 
 GAME::~GAME() {}

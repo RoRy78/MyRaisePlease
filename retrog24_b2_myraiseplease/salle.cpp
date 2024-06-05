@@ -1,6 +1,6 @@
 #include "salle.h"
 
-Salle::Salle(int number, bool enemiesClear, std::vector<vector<Cell>> cells, std::map<std::string, int> doors)
+Salle::Salle(int number, bool enemiesClear, std::vector<vector<Cell *>> cells, std::map<std::string, int> doors)
 {
     itsNumber=number;
     itsEnemiesClear=enemiesClear;
@@ -26,6 +26,11 @@ bool Salle::getItsState()
 int Salle::getItsNumber()
 {
     return itsNumber;
+}
+
+std::map<string, int> Salle::getItsDoors()
+{
+    return itsDoors;
 }
 
 
