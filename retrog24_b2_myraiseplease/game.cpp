@@ -67,8 +67,8 @@ GAME::GAME(QObject *anObject):QObject{anObject}
         Obstacle *westDoor = new Obstacle(FIXED, 0, 5*heightTile, 6*widthTile, 1*heightTile);
         someObstacles->push_back(westDoor);
     }
-
-
+    Obstacle *bookshelf=new Obstacle(FIXED,6*16*8,6*16*2, 90, 90);
+    someObstacles->push_back(bookshelf);
 }
 
 GAME::~GAME() {}
@@ -76,6 +76,7 @@ GAME::~GAME() {}
 void GAME::gameLoop()
 {
     itsHero->updatePosition(someObstacles);
+    itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
 
     for(etage* anEtage : *itsEtages)
     {

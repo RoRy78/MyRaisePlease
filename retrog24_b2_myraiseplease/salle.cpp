@@ -9,7 +9,15 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<Cell *>> cells, s
     itsEnnemis = new std::list<Ennemi*>;
     QRect ennemi(1460,290,90,90);
     //CaC_Ennemi * anEnnemi = new CaC_Ennemi(2,ennemi,2.5,2);
-    CaC_Ennemi * anEnnemi = new CaC_Ennemi(1,2,ennemi,2.5,2);
+    CaC_Ennemi * anEnnemi = new CaC_Ennemi(1,1,ennemi,2.5,2);
+
+
+    anEnnemi->add_point(1460, 290); // Point de départ
+    anEnnemi->add_point(1660, 290); // Droite
+    anEnnemi->add_point(1660, 490); // Bas
+    anEnnemi->add_point(1460, 490); // Gauche
+    anEnnemi->add_point(1460, 290);
+
     itsEnnemis->push_back(anEnnemi);
 }
 
@@ -38,4 +46,13 @@ std::map<string, int> Salle::getItsDoors()
 std::list<Ennemi *> *Salle::getItsEnnemis()
 {
     return itsEnnemis;
+}
+
+void Salle::updateEnnemies()
+{
+    for (Ennemi* ennemy : *itsEnnemis)
+    {
+        if(ennemy->getItsHealth() <= 0)
+            itsEnnemis->remove(ennemy);
+    }
 }

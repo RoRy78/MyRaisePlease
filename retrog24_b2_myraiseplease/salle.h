@@ -21,6 +21,7 @@ public:
     bool getItsState();
     int getItsNumber();
     std::map<std::string, int> getItsDoors();
+    void updateEnnemies();
     std::list<Ennemi*> * getItsEnnemis();
 };
 
