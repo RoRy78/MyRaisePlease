@@ -111,17 +111,24 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
         // Continue adjusting position until no collision is detected
         if(!intersection.isEmpty())
         {
-            ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
             delete itsProjo;
+            itsProjo = nullptr;
+            cout << "HIT";
+            ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
+            if(ennemi->getItsHealth() <= 0)
+                ennemi->setItsEtat();
         }
     }
 
-    switch(itsProjoDirection)
+    if (isShooting())
     {
-    case 0: itsProjo->translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
-    case 1: itsProjo->translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
-    case 2: itsProjo->translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
-    case 3: itsProjo->translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+        switch(itsProjoDirection)
+        {
+        case 0: itsProjo->translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+        case 1: itsProjo->translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+        case 2: itsProjo->translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
+        case 3: itsProjo->translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+        }
     }
 }
 

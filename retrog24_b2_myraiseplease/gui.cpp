@@ -224,8 +224,11 @@ void GUI::drawHero(QPainter *aPainter)
         aPainter->drawRect(0,0,1900,1200);
     }
 
-    if (itsGame->getItsHero()->isAttacking())
+    if (itsGame->getItsHero()->isShooting())
+    {
+        aPainter->setBrush(Qt::SolidPattern);
         aPainter->drawRect(*itsGame->getItsHero()->getItsProjo());
+    }
 }
 
 void GUI::drawSalle(QPainter *aPainter)

@@ -55,7 +55,10 @@ void GAME::gameLoop()
     itsHero->updatePosition(someObstacles);
 
     if (itsHero->isShooting())
+    {
+        cout << "update";
         itsHero->updateProjoPosition(someObstacles, itsEtages->at(0)->getItsSalles()->front()->getItsEnnemis());
+    }
 
     //itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
 
