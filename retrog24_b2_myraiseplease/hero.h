@@ -16,8 +16,8 @@
 class Ennemi;
 
 enum dir{
-    RIGHT,
     LEFT,
+    RIGHT,
     UP,
     DOWN
 };
@@ -52,6 +52,7 @@ private:
 
     animation itsAnimation;
     dir itsDirection=DOWN;
+    bool itsAttacking = false;
 
     CaC itsCaCWeaponEquipped;
     Dist * itsDistWeaponEquipped;
@@ -92,6 +93,8 @@ public:
     void collect(Items * item);
     void interact();
     void buy();
+
+    bool isAttacking();
 
 };
 

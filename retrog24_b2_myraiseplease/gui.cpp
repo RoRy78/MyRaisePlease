@@ -163,9 +163,49 @@ void GUI::drawHero(QPainter *aPainter)
             imagePainter.end();
             pixmap = QPixmap::fromImage(image);
         }
+
     }
    // drawing the image
     aPainter->drawPixmap(heroRect, pixmap);
+
+    if(itsGame->getItsHero()->getItsDirection()==UP)
+    {
+        if(itsGame->getItsHero()->isAttacking())
+        {
+            QRect attackRect(heroRect.x(), heroRect.y()-96, 96, 96);
+            aPainter->setBrush(Qt::SolidPattern);
+            aPainter->drawRect(attackRect);
+        }
+    }
+    else if (itsGame->getItsHero()->getItsDirection()==RIGHT)
+    {
+        if(itsGame->getItsHero()->isAttacking())
+        {
+            QRect attackRect(heroRect.x()+96, heroRect.y(), 96, 96);
+            aPainter->setBrush(Qt::SolidPattern);
+            aPainter->drawRect(attackRect);
+        }
+    }
+    else if (itsGame->getItsHero()->getItsDirection()==LEFT)
+    {        
+        if(itsGame->getItsHero()->isAttacking())
+        {
+            QRect attackRect(heroRect.x()-96, heroRect.y(), 96, 96);
+            aPainter->setBrush(Qt::SolidPattern);
+            aPainter->drawRect(attackRect);
+        }
+    }
+    else
+    {
+        if(itsGame->getItsHero()->isAttacking())
+        {
+            heroRect.adjust(heroRect.x(), heroRect.y()+96, 96, 96);
+            aPainter->setBrush(Qt::SolidPattern);
+            aPainter->drawRect(heroRect);
+        }
+
+        
+    }
 
     if(itsGame->getItsHero()->getItsHealth() <= 0)
     {
