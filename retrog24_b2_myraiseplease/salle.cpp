@@ -1,21 +1,11 @@
 #include "salle.h"
 
-Salle::Salle(int number, bool enemiesClear)
+Salle::Salle(int number, bool enemiesClear, std::vector<vector<Cell>> cells, std::map<std::string, int> doors)
 {
     itsNumber=number;
     itsEnemiesClear=enemiesClear;
-    switch (itsNumber)
-    {
-    case(1) : for (int i=0;i<7;i++)
-        {
-            for (int j=0;j<12;j++)
-            {
-                Cell myCell;
-                itsCells[i][j]=myCell;
-            }
-        }
-    }
-
+    itsDoors=doors;
+    itsCells = cells;
     itsEnnemis = new std::list<Ennemi*>;
     QRect ennemi(1460,290,90,90);
     //CaC_Ennemi * anEnnemi = new CaC_Ennemi(2,ennemi,2.5,2);

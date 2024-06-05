@@ -9,11 +9,13 @@ GUI::GUI(GAME *aGame, QWidget *parent)
 
     // Create and start the timer for updating the GUI
     itsTimer = new QTimer(this);
-    animationTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(update()));
+    itsTimer->start(10); // Update every 10 milliseconds.
+
+    // Create and start the timer for updating the animation of the hero
+    animationTimer = new QTimer(this);
     connect(animationTimer, SIGNAL(timeout()), this, SLOT(animate()));
-    itsTimer->start(10); // Update every 40 milliseconds. 25 times per second
-    animationTimer->start(200);
+    animationTimer->start(200); // Update every 200 milliseconds.
 }
 
 void GUI::paintEvent(QPaintEvent *event)
@@ -193,7 +195,7 @@ void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
     if(!pixmap.load(":/images/salle1_étage1.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(4  *16*6,0,16*16*6,1056  ,pixmap);
+            aPainter->drawPixmap(4*16*6, 0, 16*16*6, 1056  ,pixmap);
 }
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
