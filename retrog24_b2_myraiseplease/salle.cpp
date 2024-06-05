@@ -27,6 +27,7 @@ Salle::Salle(int number, bool enemiesClear)
     anEnnemi->add_point(1660, 490); // Bas
     anEnnemi->add_point(1460, 490); // Gauche
     anEnnemi->add_point(1460, 290);
+
     itsEnnemis->push_back(anEnnemi);
 }
 

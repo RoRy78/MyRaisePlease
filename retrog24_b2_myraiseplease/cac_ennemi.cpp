@@ -4,18 +4,18 @@
 
 CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
 {
-
 }
+
 
 void CaC_Ennemi::attack(Hero* aHero)
 {
     QRect detectionZone;
     switch(direction)
     {
-    case 0: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width(), itsAvatar.height()); break;
-    case 20: detectionZone = QRect(itsAvatar.x() - 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-    case 40: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height()); break;
-    case 60: detectionZone = QRect(itsAvatar.x() + 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+    case 0: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 96, itsAvatar.width(), itsAvatar.height()); break;
+    case 20: detectionZone = QRect(itsAvatar.x() - 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+    case 40: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 96, itsAvatar.width(), itsAvatar.height()); break;
+    case 60: detectionZone = QRect(itsAvatar.x() + 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
     default: return;
     }
 
@@ -25,6 +25,7 @@ void CaC_Ennemi::attack(Hero* aHero)
         attackTimer.start();  // Démarrer le timer d'attaque
     }
 }
+
 
 void CaC_Ennemi::add_point(int x, int y)
 {
@@ -45,7 +46,6 @@ void CaC_Ennemi::updatePosition(Hero* aHero)
         if (currentIndex >= chemin.size()) {
             currentIndex = 0; // Reset to the start of the path
         }
-
         // Calculate the direction vector to the next point
         QPoint nextPoint = chemin[currentIndex];
         QPoint directionVector = nextPoint - itsAvatar.topLeft();
@@ -67,13 +67,13 @@ void CaC_Ennemi::updatePosition(Hero* aHero)
         }
     }
 
-
     direction = (direction + 1) % 80;
 
     if(heroDetection(aHero)) {
         attack(aHero);
     }
 }
+
 
 bool CaC_Ennemi::heroDetection(Hero* aHero)
 {
