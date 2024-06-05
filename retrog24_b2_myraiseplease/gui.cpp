@@ -119,6 +119,12 @@ void GUI::drawHero(QPainter *aPainter)
             if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
             aPainter->drawPixmap(heroRect, pixmap);
         }
+        if(itsGame->getItsHero()->isAttacking())
+        {
+            QRect attackRect(heroRect.x(), heroRect.y()+96, 96, 96);
+            aPainter->setBrush(Qt::SolidPattern);
+            aPainter->drawRect(attackRect);
+        }
     }
     else if (itsGame->getItsHero()->getItsDirection()==UP)
     {
@@ -136,6 +142,12 @@ void GUI::drawHero(QPainter *aPainter)
         {
             if(!pixmap.load(":/images/heroBack.png")) exit(EXIT_FAILURE);
             aPainter->drawPixmap(heroRect, pixmap);
+        }
+        if(itsGame->getItsHero()->isAttacking())
+        {
+            QRect attackRect(heroRect.x(), heroRect.y()-96, 96, 96);
+            aPainter->setBrush(Qt::SolidPattern);
+            aPainter->drawRect(attackRect);
         }
     }
     else if (itsGame->getItsHero()->getItsDirection()==RIGHT)
@@ -155,6 +167,12 @@ void GUI::drawHero(QPainter *aPainter)
             if(!pixmap.load(":/images/heroRight.png")) exit(EXIT_FAILURE);
             aPainter->drawPixmap(heroRect, pixmap);
         }
+        if(itsGame->getItsHero()->isAttacking())
+        {
+            QRect attackRect(heroRect.x()+96, heroRect.y(), 96, 96);
+            aPainter->setBrush(Qt::SolidPattern);
+            aPainter->drawRect(attackRect);
+        }
     }
     else if (itsGame->getItsHero()->getItsDirection()==LEFT)
     {
@@ -173,11 +191,23 @@ void GUI::drawHero(QPainter *aPainter)
             if(!pixmap.load(":/images/heroLeft.png")) exit(EXIT_FAILURE);
             aPainter->drawPixmap(heroRect, pixmap);
         }
+        if(itsGame->getItsHero()->isAttacking())
+        {
+            QRect attackRect(heroRect.x()-96, heroRect.y(), 96, 96);
+            aPainter->setBrush(Qt::SolidPattern);
+            aPainter->drawRect(attackRect);
+        }
     }
     else
     {
         if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(heroRect, pixmap);
+        if(itsGame->getItsHero()->isAttacking())
+        {
+            heroRect.adjust(heroRect.x(), heroRect.y()+96, 96, 96);
+            aPainter->setBrush(Qt::SolidPattern);
+            aPainter->drawRect(heroRect);
+        }
     }
 }
 
