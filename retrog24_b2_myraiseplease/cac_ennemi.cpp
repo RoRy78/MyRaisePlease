@@ -142,9 +142,33 @@ bool CaC_Ennemi::IsAttacking()
 
 int CaC_Ennemi::getItsDirection()
 {
-    return direction;
+   return direction;
 }
 
+QElapsedTimer CaC_Ennemi::getItsHurtTimer()
+{
+   return itsHurtTimer;
+}
+
+void CaC_Ennemi::startItsHurtTimer()
+{
+   itsHurtTimer.start();
+}
+
+qint64 CaC_Ennemi::itsTimeHurtElapsed()
+{
+   return itsHurtTimer.elapsed();
+}
+
+void CaC_Ennemi::setItsHurt(ennemiHurtState hurtState)
+{
+   hurt = hurtState;
+}
+
+ennemiHurtState CaC_Ennemi::isHurt()
+{
+   return hurt;
+}
 
 void CaC_Ennemi::dropItems()
 {

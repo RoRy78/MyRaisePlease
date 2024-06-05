@@ -12,7 +12,6 @@
 #include <QWidget>
 
 
-
 class CaC_Ennemi : public Ennemi
 {
 
@@ -20,10 +19,15 @@ class CaC_Ennemi : public Ennemi
 private:
     int direction;
     bool isAttacking;
-    QElapsedTimer attackCooldownTimer;
+
     std::vector<QPoint> chemin;
     int currentIndex;
+
+    QElapsedTimer attackCooldownTimer;
     QElapsedTimer detectionTimer;
+
+    QElapsedTimer itsHurtTimer;
+    ennemiHurtState hurt=E_SAFE;
 
 public:
     CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth)  ;
@@ -37,7 +41,12 @@ public:
     bool IsAttacking();
     int getItsDirection();
 
+    ennemiHurtState isHurt();
+    QElapsedTimer getItsHurtTimer();
+    void startItsHurtTimer();
+    qint64 itsTimeHurtElapsed();
 
+    void setItsHurt(ennemiHurtState hurtState);
 
 
 };

@@ -40,6 +40,31 @@ void Ennemi::add_point(int x, int y)
 
 }
 
+QElapsedTimer Ennemi::getItsHurtTimer()
+{
+    return itsHurtTimer;
+}
+
+void Ennemi::startItsHurtTimer()
+{
+    itsHurtTimer.start();
+}
+
+qint64 Ennemi::itsTimeHurtElapsed()
+{
+   return itsHurtTimer.elapsed();
+}
+
+ennemiHurtState Ennemi::isHurt()
+{
+   return hurt;
+}
+
+void Ennemi::setItsHurt(ennemiHurtState hurtState)
+{
+   hurt = hurtState;
+}
+
 Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID), itsEtat(ALIVE)
 {
 
