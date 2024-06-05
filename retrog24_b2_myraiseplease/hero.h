@@ -85,11 +85,13 @@ public:
     int getItsYSpeed();
     dir getItsDirection();
     animation getItsAnimation();
+    int getItsMaxHealth();
     hurtState isHurt();
 
     QElapsedTimer getItsTimer();
     void startItsTimer();
     qint64 itsTimeElapsed();
+
 
     void setItsAttacking(bool isAttacking);
 

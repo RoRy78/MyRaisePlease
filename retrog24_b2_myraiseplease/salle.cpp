@@ -1,7 +1,12 @@
 #include "salle.h"
 
-Salle::Salle(int number, bool enemiesClear, std::vector<vector<Cell>> cells, std::map<std::string, int> doors)
+Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string, int> doors)
 {
+    int itsWidth = 1920;
+    int itsHeight = 1056;
+    int widthTile=itsWidth/20;
+    int heightTile=itsHeight/11;
+
     itsNumber=number;
     itsEnemiesClear=enemiesClear;
     itsDoors=doors;
@@ -9,21 +14,63 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<Cell>> cells, std
 
     itsEnnemis = new std::list<Ennemi*>;
 
+
+
+    itsObstacles = new std::list<Obstacle *>;
+
     QRect ennemi(1460,290,90,90);
 
+
     CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,2,ennemi,2.5,10);
+
+    QRect ennemi2(700,400,90,90);
+    //CaC_Ennemi * anEnnemi = new CaC_Ennemi(2,ennemi,2.5,2);
+    CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,3.5,3);
+
 
     anEnnemi1->add_point(1060, 290); // Point de départ
     anEnnemi1->add_point(1660, 290); // Droite
     anEnnemi1->add_point(1660, 490); // Bas
     anEnnemi1->add_point(1460, 490); // Gauche
 
+
+    anEnnemi2->add_point(700,400);
+    anEnnemi2->add_point(900,400);
+    anEnnemi2->add_point(900,600);
+    anEnnemi2->add_point(700,600);
+    anEnnemi2->add_point(700,400);
+
+
     itsEnnemis->push_back(anEnnemi1);
-}
+    itsEnnemis->push_back(anEnnemi2);
 
-void Salle::Open()
-{
 
+
+    for(int i=0; i<7; ++i)
+    {
+
+        for(int j=0; j<12; ++j)
+        {
+            CellType myCell;
+            myCell=itsCells.at(i).at(j);
+
+            if (myCell == BOOKSHELF)
+            {
+                Obstacle * bookshelf= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(bookshelf);
+            }
+            if (myCell == PLANT)
+            {
+                Obstacle * plant= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(plant);
+            }
+            if (myCell == TABLE)
+            {
+                Obstacle * table= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(table);
+            }
+        }
+    }
 }
 
 bool Salle::getItsState()
@@ -36,7 +83,20 @@ int Salle::getItsNumber()
     return itsNumber;
 }
 
+std::list<Obstacle *> *Salle::getItsObstacles()
+{
+    return itsObstacles;
+}
 
+std::vector<vector<CellType> > Salle::getItsCells()
+{
+    return itsCells;
+}
+
+std::map<string, int> Salle::getItsDoors()
+{
+    return itsDoors;
+}
 
 std::list<Ennemi *> *Salle::getItsEnnemis()
 {
@@ -45,9 +105,24 @@ std::list<Ennemi *> *Salle::getItsEnnemis()
 
 void Salle::updateEnnemies()
 {
+    int nbOfDead = 0;
     for (Ennemi* ennemy : *itsEnnemis)
     {
-        if(ennemy->getItsHealth() <= 0)
-            itsEnnemis->remove(ennemy);
+        if(ennemy->getItsEtat())
+        {
+            if(ennemy->getItsHealth() <= 0)
+            {
+                ennemy->setItsEtat();
+                nbOfDead++;
+
+            }
+        }
+
+            //itsEnnemis->remove(ennemy);
     }
+    if (nbOfDead == itsEnnemis->size())
+    {
+        itsEnemiesClear=true;
+    }
+
 }

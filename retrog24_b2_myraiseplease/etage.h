@@ -8,10 +8,10 @@ class etage
 {
     std::string itsName;
     int itsNumber;
-    std::list<Salle*>* itsSalles;
+    std::vector<Salle*>* itsSalles;
 public:
     etage(std::string name, int number);
-    std::list<Salle*>* getItsSalles();
+    std::vector<Salle*>* getItsSalles();
 };
 
 #endif // ETAGE_H

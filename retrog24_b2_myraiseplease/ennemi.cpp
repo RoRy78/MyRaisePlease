@@ -50,6 +50,11 @@ etat Ennemi::getItsEtat()
     return itsEtat;
 }
 
+int Ennemi::getItsID()
+{
+    return itsID;
+}
+
 void Ennemi::setItsEtat()
 {
 

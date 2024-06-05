@@ -200,6 +200,11 @@ animation Hero::getItsAnimation()
     return itsAnimation;
 }
 
+int Hero::getItsMaxHealth()
+{
+    return itsMaxHealth;
+}
+
 hurtState Hero::isHurt()
 {
     return hurt;

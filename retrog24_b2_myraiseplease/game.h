@@ -17,7 +17,7 @@ private:
     int itsHeight;
     std::vector<etage*> * itsEtages;
     Hero * itsHero;
-
+    std::list<Obstacle *>* itsObstacles;
     QTimer* itsTimer;
 
 
