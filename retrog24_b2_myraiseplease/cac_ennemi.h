@@ -7,21 +7,28 @@
 #include <vector>
 #include <cmath>
 #include <QPoint>
+#include <QTimer>
+#include <QObject>
+#include <QWidget>
 
 
 
 class CaC_Ennemi : public Ennemi
 {
+
+
 private:
     int direction;
     bool isAttacking;
-    QElapsedTimer attackTimer;
+    QElapsedTimer attackCooldownTimer;
     std::vector<QPoint> chemin;
     int currentIndex;
+    QElapsedTimer detectionTimer;
 
 public:
     CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth)  ;
     void add_point(int x, int y);
+    void setItsEtat();
     void attack(Hero* aHero);
     void updatePosition(Hero *aHero);
     bool heroDetection(Hero* aHero);
@@ -29,6 +36,8 @@ public:
     void setIsAttacking(bool attacking);
     bool IsAttacking();
     int getItsDirection();
+
+
 
 
 };

@@ -115,6 +115,11 @@ animation Hero::getItsAnimation()
     return itsAnimation;
 }
 
+int Hero::getItsMaxHealth()
+{
+    return itsMaxHealth;
+}
+
 hurtState Hero::isHurt()
 {
     return hurt;
@@ -135,9 +140,24 @@ qint64 Hero::itsTimeElapsed()
     return itsTimer.elapsed();
 }
 
+QElapsedTimer Hero::getItsAttackTimer()
+{
+    return itsAttackTimer;
+}
+
+qint64 Hero::itsAttackTimeElapsed()
+{
+    return itsAttackTimer.elapsed();
+}
+
 void Hero::setItsDirection(dir dir)
 {
     itsDirection = dir;
+}
+
+void Hero::setItsAttacking(bool isAttacking)
+{
+    itsAttacking = isAttacking;
 }
 
 void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
@@ -153,13 +173,17 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         // Create a fictive avatar to simulate the range
         QRect fictiveAvatar = vect.at(itsDirection);
 
+        qDebug() << ennemy->getItsHealth();
         itsAttacking = true;
+        itsAttackTimer.start();
         // Find the intersection between the fictive avatar and the obstacle
         QRect intersection = fictiveAvatar.intersected(ennemy->getItsAvatar());
         // Continue adjusting position until no collision is detected
         if(!intersection.isEmpty())
         {
             ennemy->getHurt(itsCaCWeaponEquipped.getItsDamage());
+            if(ennemy->getItsHealth() <= 0)
+                ennemy->setItsEtat();
         }
     }
 }

@@ -1,4 +1,5 @@
 #include "gui.h"
+#include <string>
 
 GUI::GUI(GAME *aGame, QWidget *parent)
     :QWidget(parent), itsGame(aGame)
@@ -95,7 +96,6 @@ void GUI::mouseReleaseEvent(QMouseEvent *event)
 
     if (event->button() == Qt::LeftButton)
     {
-        paint.drawRect(QRect(itsGame->getItsHero()->getItsAvatar().x()+96, itsGame->getItsHero()->getItsAvatar().y(), 96, 96));
         itsGame->getItsHero()->melee_attack(itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsEnnemis());
     }
 }
@@ -111,7 +111,6 @@ void GUI::drawHero(QPainter *aPainter)
         {":/images/heroLeft.png", ":/images/heroLeft.png", ":/images/heroLeftVariant.png"},
         {":/images/heroRight.png", ":/images/heroRight.png", ":/images/heroRightVariant.png"}
     };
-
 
     int directionIndex = 0;
     switch (itsGame->getItsHero()->getItsDirection()) {
@@ -165,6 +164,13 @@ void GUI::drawHero(QPainter *aPainter)
         }
 
     }
+
+    if (itsGame->getItsHero()->itsAttackTimeElapsed() > 200)
+    {
+        itsGame->getItsHero()->setItsAttacking(false);
+        itsGame->getItsHero()->getItsAttackTimer().invalidate();
+    }
+
    // drawing the image
     aPainter->drawPixmap(heroRect, pixmap);
 
@@ -199,13 +205,23 @@ void GUI::drawHero(QPainter *aPainter)
     {
         if(itsGame->getItsHero()->isAttacking())
         {
-            heroRect.adjust(heroRect.x(), heroRect.y()+96, 96, 96);
+            QRect attackRect(heroRect.x(), heroRect.y()+96, 96, 96);
             aPainter->setBrush(Qt::SolidPattern);
-            aPainter->drawRect(heroRect);
+            aPainter->drawRect(attackRect);
         }
-
-        
     }
+
+    std::string MaxHealth = to_string(itsGame->getItsHero()->getItsMaxHealth());
+    std::string Health = to_string(itsGame->getItsHero()->getItsHealth());
+    aPainter->setPen(QPen(Qt::red, 2));
+    QRect rect(50, 0, 300, 150);
+    aPainter->drawText(rect, Qt::AlignCenter, tr("Vie du joueur"));
+    QRect rect1(50, 0, 500, 250);
+    aPainter->drawText(rect1, Qt::AlignCenter, tr(MaxHealth.c_str()));
+    QRect rect2(50, 0, 200, 250);
+    aPainter->drawText(rect2, Qt::AlignCenter, tr(Health.c_str()));
+
+
 
     if(itsGame->getItsHero()->getItsHealth() <= 0)
     {
@@ -213,8 +229,6 @@ void GUI::drawHero(QPainter *aPainter)
         aPainter->setBrush(QBrush(Qt::black));
         aPainter->drawRect(0,0,1900,1200);
     }
-
-
 }
 
 void GUI::drawSalle(QPainter *aPainter)
@@ -253,25 +267,42 @@ void GUI::drawSalle(QPainter *aPainter)
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 {
 
+
     for (Ennemi* ennemi : *ennemis)
     {
-        QPixmap pixmap;
-        if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
-        QRect ennemiRect = ennemi->getItsAvatar();
-        aPainter->drawPixmap(ennemiRect, pixmap);
-
-        if (ennemi->IsAttacking())
+        if(ennemi->getItsEtat() == ALIVE)
         {
-            aPainter->setPen(QPen(Qt::green));
-            switch (ennemi->getItsDirection())
+            QRect ennemiRect = ennemi->getItsAvatar();
+            if(ennemi->getItsID() == 1)
             {
-            case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
-            case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
-            case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
-            case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
-            default: break;
+                QPixmap pixmap;
+                if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap(ennemiRect, pixmap);
+            }
+            else
+            {
+                aPainter->setPen(QPen(Qt::red));
+                aPainter->setBrush(QBrush(Qt::black));
+                aPainter->drawRect(ennemiRect);
+            }
+
+
+            if (ennemi->IsAttacking())
+            {
+                aPainter->setPen(QPen(Qt::red));
+                aPainter->setBrush(QBrush(Qt::red));
+                switch (ennemi->getItsDirection())
+                {
+                case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
+                case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
+                case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
+                case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
+                default: break;
+                }
+                ennemi->setIsAttacking(false);
             }
         }
+
     }
 
 }
