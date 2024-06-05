@@ -38,28 +38,28 @@ void GUI::paintEvent(QPaintEvent *event)
 
 void GUI::keyPressEvent(QKeyEvent * event)
 {
-    if (event->key() == Qt::Key_Right)
+    if (event->key() == Qt::Key_D)
     {
         itsGame->getItsHero()->moveRight(true);
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
         itsGame->getItsHero()->setItsDirection(RIGHT);
     }
-    if (event->key() == Qt::Key_Left)
+    if (event->key() == Qt::Key_Q)
     {
         itsGame->getItsHero()->moveLeft(true);
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
         itsGame->getItsHero()->setItsDirection(LEFT);
     }
-    if (event->key() == Qt::Key_Up)
+    if (event->key() == Qt::Key_Z)
     {
         itsGame->getItsHero()->moveUp(true);
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
         itsGame->getItsHero()->setItsDirection(UP);
     }
-    if (event->key() == Qt::Key_Down)
+    if (event->key() == Qt::Key_S)
     {
         itsGame->getItsHero()->moveDown(true);
         itsGame->getItsHero()->moveLeft(false);
@@ -70,19 +70,19 @@ void GUI::keyPressEvent(QKeyEvent * event)
 
 void GUI::keyReleaseEvent(QKeyEvent *event)
 {
-    if (event->key() == Qt::Key_Right)
+    if (event->key() == Qt::Key_D)
     {
         itsGame->getItsHero()->moveRight(false);
     }
-    if (event->key() == Qt::Key_Left)
+    if (event->key() == Qt::Key_Q)
     {
         itsGame->getItsHero()->moveLeft(false);
     }
-    if (event->key() == Qt::Key_Up)
+    if (event->key() == Qt::Key_Z)
     {
         itsGame->getItsHero()->moveUp(false);
     }
-    if (event->key() == Qt::Key_Down)
+    if (event->key() == Qt::Key_S)
     {
         itsGame->getItsHero()->moveDown(false);
     }
@@ -90,8 +90,12 @@ void GUI::keyReleaseEvent(QKeyEvent *event)
 
 void GUI::mouseReleaseEvent(QMouseEvent *event)
 {
+    QPainter paint(this);
+    paint.setBrush(Qt::SolidPattern);
+
     if (event->button() == Qt::LeftButton)
     {
+        paint.drawRect(QRect(itsGame->getItsHero()->getItsAvatar().x()+96, itsGame->getItsHero()->getItsAvatar().y(), 96, 96));
         itsGame->getItsHero()->melee_attack(itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsEnnemis());
     }
 }
@@ -177,6 +181,14 @@ void GUI::drawHero(QPainter *aPainter)
         if(!pixmap.load(":/images/heroFront.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(heroRect, pixmap);
     }
+
+    if(itsGame->getItsHero()->getItsHealth() <= 0)
+    {
+        aPainter->setPen(QPen(Qt::black));
+        aPainter->setBrush(QBrush(Qt::black));
+        aPainter->drawRect(0,0,1900,1200);
+    }
+
 }
 
 void GUI::drawSalle(QPainter *aPainter)
@@ -201,14 +213,15 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             aPainter->setPen(QPen(Qt::green));
             switch (ennemi->getItsDirection())
             {
-            case 0: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 50, 50); break;
-            case 20: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 50, 50); break;
-            case 40: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 50, 50); break;
-            case 60: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 50, 50); break;
+            case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
+            case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
+            case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
+            case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
             default: break;
             }
         }
     }
+
 }
 
 

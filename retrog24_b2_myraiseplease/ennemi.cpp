@@ -35,12 +35,13 @@ int Ennemi::getItsDirection()
 
 }
 
+void Ennemi::add_point(int x, int y)
+{
+
+}
+
 Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID)
 {
 
 }
 
-void Ennemi::getHurt(int aDamage)
-{
-    itsHealth -= aDamage;
-}

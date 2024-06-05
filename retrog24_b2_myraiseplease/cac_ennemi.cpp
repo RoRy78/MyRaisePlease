@@ -2,20 +2,20 @@
 
 
 
-CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false)
+CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
 {
-
 }
+
 
 void CaC_Ennemi::attack(Hero* aHero)
 {
     QRect detectionZone;
     switch(direction)
     {
-    case 0: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width(), itsAvatar.height()); break;
-    case 20: detectionZone = QRect(itsAvatar.x() - 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-    case 40: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height()); break;
-    case 60: detectionZone = QRect(itsAvatar.x() + 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+    case 0: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 96, itsAvatar.width(), itsAvatar.height()); break;
+    case 20: detectionZone = QRect(itsAvatar.x() - 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+    case 40: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 96, itsAvatar.width(), itsAvatar.height()); break;
+    case 60: detectionZone = QRect(itsAvatar.x() + 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
     default: return;
     }
 
@@ -26,14 +26,45 @@ void CaC_Ennemi::attack(Hero* aHero)
     }
 }
 
+
+void CaC_Ennemi::add_point(int x, int y)
+{
+    chemin.push_back(QPoint(x,y));
+}
+
 void CaC_Ennemi::updatePosition(Hero* aHero)
 {
-    switch(direction)
-    {
-    case 0 ... 19: itsAvatar.translate(0, 9); break;
-    case 20 ... 39: itsAvatar.translate(-9, 0); break;
-    case 40 ... 59: itsAvatar.translate(0, -9); break;
-    case 60 ... 79: itsAvatar.translate(9, 0); break;
+    if (!isAttacking) {
+        /*switch(direction)
+        {
+        case 0 ... 19: itsAvatar.translate(0, 10); break;
+        case 20 ... 39: itsAvatar.translate(-10, 0); break;
+        case 40 ... 59: itsAvatar.translate(0, -10); break;
+        case 60 ... 79: itsAvatar.translate(10, 0); break;
+        }*/
+
+        if (currentIndex >= chemin.size()) {
+            currentIndex = 0; // Reset to the start of the path
+        }
+        // Calculate the direction vector to the next point
+        QPoint nextPoint = chemin[currentIndex];
+        QPoint directionVector = nextPoint - itsAvatar.topLeft();
+
+        // Normalize the direction vector
+        double length = std::sqrt(directionVector.x() * directionVector.x() + directionVector.y() * directionVector.y());
+        QPointF normalizedDirection(directionVector.x() / length, directionVector.y() / length);
+
+        // Calculate the new position
+        int newX = itsAvatar.left() + static_cast<int>(normalizedDirection.x() * itsSpeed);
+        int newY = itsAvatar.top() + static_cast<int>(normalizedDirection.y() * itsSpeed);
+
+        // Move the QRect to the new position
+        itsAvatar.moveTo(newX, newY);
+
+        // Check if we reached (or are very close to) the next point in the path
+        if (std::abs(newX - nextPoint.x()) < itsSpeed && std::abs(newY - nextPoint.y()) < itsSpeed) {
+            currentIndex++;
+        }
     }
 
     direction = (direction + 1) % 80;
@@ -43,15 +74,16 @@ void CaC_Ennemi::updatePosition(Hero* aHero)
     }
 }
 
+
 bool CaC_Ennemi::heroDetection(Hero* aHero)
 {
     QRect detectionZone;
     switch(direction)
     {
-    case 0: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width(), itsAvatar.height()); break;
-    case 20: detectionZone = QRect(itsAvatar.x() - 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-    case 40: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height()); break;
-    case 60: detectionZone = QRect(itsAvatar.x() + 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+    case 0 ... 19: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width(), itsAvatar.height()); break;
+    case 20 ... 39: detectionZone = QRect(itsAvatar.x() - 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+    case 40 ... 59: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height()); break;
+    case 60 ... 79: detectionZone = QRect(itsAvatar.x() + 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
     default: return false;
     }
 
@@ -85,3 +117,4 @@ void CaC_Ennemi::dropItems()
 {
     // Implémentation de la fonction de drop d'objets
 }
+

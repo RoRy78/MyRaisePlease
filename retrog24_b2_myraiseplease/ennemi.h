@@ -20,8 +20,7 @@ public:
     virtual void setIsAttacking(bool attacking);
     virtual bool IsAttacking();
     virtual int getItsDirection();
-    
-    void getHurt(int aDamage);
+    virtual void add_point(int x, int y);
     
 };
 
