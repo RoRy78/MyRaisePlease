@@ -1,25 +1,38 @@
 #ifndef SALLE_H
 #define SALLE_H
-#include "cell.h"
+//#include "cell.h"
 #include "ennemi.h"
 #include <list>
 #include <map>
+#include "obstacle.h"
 #include "cac_ennemi.h"
+
+enum CellType {
+    NONE,
+    BOOKSHELF,
+    TABLE,
+    PLANT
+};
 
 class Salle
 {
     int itsNumber;
-    bool itsEnemiesClear;
-    //Cell itsCells[7][12];
-    std::vector<vector<Cell *>> itsCells;
+    bool itsEnemiesClear=false;
+    std::list<Obstacle *>* itsObstacles;
+
+    std::vector<vector<CellType>> itsCells;
+
+    //std::map<CellType,State,string> Cell;
+
     std::list<Ennemi*> * itsEnnemis;
     std::map<std::string, int> itsDoors;
 
 public:
-    Salle(int number, bool enemiesClear, std::vector<vector<Cell *>> cells, std::map<std::string,int> doors);
-    void Open();
+    Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string,int> doors);
     bool getItsState();
     int getItsNumber();
+    std::list<Obstacle *>* getItsObstacles();
+    std::vector<vector<CellType>> getItsCells();
     std::map<std::string, int> getItsDoors();
     void updateEnnemies();
     std::list<Ennemi*> * getItsEnnemis();

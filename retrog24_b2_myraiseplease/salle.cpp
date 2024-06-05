@@ -1,12 +1,18 @@
 #include "salle.h"
 
-Salle::Salle(int number, bool enemiesClear, std::vector<vector<Cell *>> cells, std::map<std::string, int> doors)
+Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string, int> doors)
 {
+    int itsWidth = 1920;
+    int itsHeight = 1056;
+    int widthTile=itsWidth/20;
+    int heightTile=itsHeight/11;
+
     itsNumber=number;
     itsEnemiesClear=enemiesClear;
     itsDoors=doors;
     itsCells = cells;
     itsEnnemis = new std::list<Ennemi*>;
+    itsObstacles = new std::list<Obstacle *>;
     QRect ennemi(1460,290,90,90);
     //CaC_Ennemi * anEnnemi = new CaC_Ennemi(2,ennemi,2.5,2);
     CaC_Ennemi * anEnnemi = new CaC_Ennemi(1,1,ennemi,2.5,2);
@@ -19,11 +25,32 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<Cell *>> cells, s
     anEnnemi->add_point(1460, 290);
 
     itsEnnemis->push_back(anEnnemi);
-}
 
-void Salle::Open()
-{
+    for(int i=0; i<7; ++i)
+    {
 
+        for(int j=0; j<12; ++j)
+        {
+            CellType myCell;
+            myCell=itsCells.at(i).at(j);
+
+            if (myCell == BOOKSHELF)
+            {
+                Obstacle * bookshelf= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(bookshelf);
+            }
+            if (myCell == PLANT)
+            {
+                Obstacle * plant= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(plant);
+            }
+            if (myCell == TABLE)
+            {
+                Obstacle * table= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(table);
+            }
+        }
+    }
 }
 
 bool Salle::getItsState()
@@ -36,12 +63,20 @@ int Salle::getItsNumber()
     return itsNumber;
 }
 
+std::list<Obstacle *> *Salle::getItsObstacles()
+{
+    return itsObstacles;
+}
+
+std::vector<vector<CellType> > Salle::getItsCells()
+{
+    return itsCells;
+}
+
 std::map<string, int> Salle::getItsDoors()
 {
     return itsDoors;
 }
-
-
 
 std::list<Ennemi *> *Salle::getItsEnnemis()
 {
@@ -55,4 +90,6 @@ void Salle::updateEnnemies()
         if(ennemy->getItsHealth() <= 0)
             itsEnnemis->remove(ennemy);
     }
+    if (itsEnnemis->empty())
+        itsEnemiesClear=true;
 }
