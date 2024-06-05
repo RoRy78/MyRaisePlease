@@ -53,7 +53,7 @@ GAME::~GAME() {}
 void GAME::gameLoop()
 {
     itsHero->updatePosition(someObstacles);
-    itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
+    //itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
 
     for(etage* anEtage : *itsEtages)
     {

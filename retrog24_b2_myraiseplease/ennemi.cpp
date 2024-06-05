@@ -40,7 +40,17 @@ void Ennemi::add_point(int x, int y)
 
 }
 
-Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID)
+Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID), itsEtat(ALIVE)
+{
+
+}
+
+etat Ennemi::getItsEtat()
+{
+    return itsEtat;
+}
+
+void Ennemi::setItsEtat()
 {
 
 }

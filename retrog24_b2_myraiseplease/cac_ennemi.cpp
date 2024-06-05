@@ -31,10 +31,17 @@ void CaC_Ennemi::add_point(int x, int y)
     chemin.push_back(QPoint(x,y));
 }
 
+void CaC_Ennemi::setItsEtat()
+{
+    itsEtat = DEAD;
+}
+
 void CaC_Ennemi::updatePosition(Hero* aHero)
 {
-    if (!isAttacking) {
-        /*switch(direction)
+    if(itsEtat == ALIVE)
+    {
+        if (!isAttacking) {
+            /*switch(direction)
         {
         case 0 ... 19: itsAvatar.translate(0, 10); break;
         case 20 ... 39: itsAvatar.translate(-10, 0); break;
@@ -42,35 +49,37 @@ void CaC_Ennemi::updatePosition(Hero* aHero)
         case 60 ... 79: itsAvatar.translate(10, 0); break;
         }*/
 
-        if (currentIndex >= chemin.size()) {
-            currentIndex = 0; // Reset to the start of the path
+            if (currentIndex >= chemin.size()) {
+                currentIndex = 0; // Reset to the start of the path
+            }
+            // Calculate the direction vector to the next point
+            QPoint nextPoint = chemin[currentIndex];
+            QPoint directionVector = nextPoint - itsAvatar.topLeft();
+
+            // Normalize the direction vector
+            double length = std::sqrt(directionVector.x() * directionVector.x() + directionVector.y() * directionVector.y());
+            QPointF normalizedDirection(directionVector.x() / length, directionVector.y() / length);
+
+            // Calculate the new position
+            int newX = itsAvatar.left() + static_cast<int>(normalizedDirection.x() * itsSpeed);
+            int newY = itsAvatar.top() + static_cast<int>(normalizedDirection.y() * itsSpeed);
+
+            // Move the QRect to the new position
+            itsAvatar.moveTo(newX, newY);
+
+            // Check if we reached (or are very close to) the next point in the path
+            if (std::abs(newX - nextPoint.x()) < itsSpeed && std::abs(newY - nextPoint.y()) < itsSpeed) {
+                currentIndex++;
+            }
         }
-        // Calculate the direction vector to the next point
-        QPoint nextPoint = chemin[currentIndex];
-        QPoint directionVector = nextPoint - itsAvatar.topLeft();
 
-        // Normalize the direction vector
-        double length = std::sqrt(directionVector.x() * directionVector.x() + directionVector.y() * directionVector.y());
-        QPointF normalizedDirection(directionVector.x() / length, directionVector.y() / length);
+        direction = (direction + 1) % 80;
 
-        // Calculate the new position
-        int newX = itsAvatar.left() + static_cast<int>(normalizedDirection.x() * itsSpeed);
-        int newY = itsAvatar.top() + static_cast<int>(normalizedDirection.y() * itsSpeed);
-
-        // Move the QRect to the new position
-        itsAvatar.moveTo(newX, newY);
-
-        // Check if we reached (or are very close to) the next point in the path
-        if (std::abs(newX - nextPoint.x()) < itsSpeed && std::abs(newY - nextPoint.y()) < itsSpeed) {
-            currentIndex++;
+        if(heroDetection(aHero)) {
+            attack(aHero);
         }
     }
 
-    direction = (direction + 1) % 80;
-
-    if(heroDetection(aHero)) {
-        attack(aHero);
-    }
 }
 
 

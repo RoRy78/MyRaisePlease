@@ -4,15 +4,24 @@
 #include "hero.h"
 
 class Hero;
+
+enum etat{
+
+    DEAD,
+    ALIVE
+};
+
 class Ennemi : public Avatar
 {
 protected:
     int itsID;
     int itsDamage;
     int itsHealth;
+    etat itsEtat;
 public:
     Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
-    
+    etat getItsEtat();
+    virtual void setItsEtat();
     virtual void attack(Hero* aHero);
     virtual void updatePosition(Hero *aHero);
     virtual bool heroDetection(Hero* aHero);

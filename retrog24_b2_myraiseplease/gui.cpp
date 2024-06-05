@@ -233,33 +233,31 @@ void GUI::drawSalle(QPainter *aPainter)
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 {
-    if(ennemis->empty())
-    {
-        aPainter->setPen(QPen(Qt::black));
-        aPainter->setBrush(QBrush(Qt::black));
-        aPainter->drawRect(0,0,1900,1200);
-        return;
-    }
+
 
     for (Ennemi* ennemi : *ennemis)
     {
-        QPixmap pixmap;
-        if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
-        QRect ennemiRect = ennemi->getItsAvatar();
-        aPainter->drawPixmap(ennemiRect, pixmap);
-
-        if (ennemi->IsAttacking())
+        if(ennemi->getItsEtat() == ALIVE)
         {
-            aPainter->setPen(QPen(Qt::green));
-            switch (ennemi->getItsDirection())
+            QPixmap pixmap;
+            if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
+            QRect ennemiRect = ennemi->getItsAvatar();
+            aPainter->drawPixmap(ennemiRect, pixmap);
+
+            if (ennemi->IsAttacking())
             {
-            case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
-            case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
-            case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
-            case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
-            default: break;
+                aPainter->setPen(QPen(Qt::green));
+                switch (ennemi->getItsDirection())
+                {
+                case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
+                case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
+                case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
+                case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
+                default: break;
+                }
             }
         }
+
     }
 
 }

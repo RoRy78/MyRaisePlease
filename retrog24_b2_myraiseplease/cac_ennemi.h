@@ -22,6 +22,7 @@ private:
 public:
     CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth)  ;
     void add_point(int x, int y);
+    void setItsEtat();
     void attack(Hero* aHero);
     void updatePosition(Hero *aHero);
     bool heroDetection(Hero* aHero);
