@@ -8,7 +8,7 @@ etage::etage(std::string name, int number)
     itsNumber = number;
     itsSalles = new std::list<Salle*>;
     std::vector<vector<Cell>> aCells;
-    std::map<std::string, int> aDoors;
+    std::map<std::string, int> aDoors{{"North", 4}, {"East", 0}, {"South", 0}, {"West", 2}};
 
     itsSalles->push_back(new Salle(1, false,aCells,aDoors));
 }
