@@ -34,7 +34,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     anEnnemi1->add_point(1460, 490); // Gauche
 
 
-    anEnnemi2->add_point(700,400);
+    anEnnemi2->add_point(1000,400);
     anEnnemi2->add_point(900,400);
     anEnnemi2->add_point(900,600);
     anEnnemi2->add_point(700,600);
