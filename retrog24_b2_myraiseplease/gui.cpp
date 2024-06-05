@@ -95,7 +95,6 @@ void GUI::mouseReleaseEvent(QMouseEvent *event)
 
     if (event->button() == Qt::LeftButton)
     {
-        paint.drawRect(QRect(itsGame->getItsHero()->getItsAvatar().x()+96, itsGame->getItsHero()->getItsAvatar().y(), 96, 96));
         itsGame->getItsHero()->melee_attack(itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsEnnemis());
     }
 }
@@ -111,7 +110,6 @@ void GUI::drawHero(QPainter *aPainter)
         {":/images/heroLeft.png", ":/images/heroLeft.png", ":/images/heroLeftVariant.png"},
         {":/images/heroRight.png", ":/images/heroRight.png", ":/images/heroRightVariant.png"}
     };
-
 
     int directionIndex = 0;
     switch (itsGame->getItsHero()->getItsDirection()) {
@@ -165,6 +163,13 @@ void GUI::drawHero(QPainter *aPainter)
         }
 
     }
+
+    if (itsGame->getItsHero()->itsAttackTimeElapsed() > 200)
+    {
+        itsGame->getItsHero()->setItsAttacking(false);
+        itsGame->getItsHero()->getItsAttackTimer().invalidate();
+    }
+
    // drawing the image
     aPainter->drawPixmap(heroRect, pixmap);
 
@@ -199,12 +204,10 @@ void GUI::drawHero(QPainter *aPainter)
     {
         if(itsGame->getItsHero()->isAttacking())
         {
-            heroRect.adjust(heroRect.x(), heroRect.y()+96, 96, 96);
+            QRect attackRect(heroRect.x(), heroRect.y()+96, 96, 96);
             aPainter->setBrush(Qt::SolidPattern);
-            aPainter->drawRect(heroRect);
+            aPainter->drawRect(attackRect);
         }
-
-        
     }
 
     aPainter->setPen(QPen(Qt::green, 2));
@@ -217,8 +220,6 @@ void GUI::drawHero(QPainter *aPainter)
         aPainter->setBrush(QBrush(Qt::black));
         aPainter->drawRect(0,0,1900,1200);
     }
-
-
 }
 
 void GUI::drawSalle(QPainter *aPainter)
