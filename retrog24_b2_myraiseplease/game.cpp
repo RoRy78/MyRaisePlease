@@ -40,10 +40,10 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     Obstacle *bd1 = new Obstacle(FIXED, 12.5*widthTile, 9*heightTile, 7.5*widthTile, 2*heightTile); //bas-droite 1
     Obstacle *bd2 = new Obstacle(FIXED, 18*widthTile, 6*heightTile, 2*widthTile, 3*heightTile); //bas-droite 2
 
-//    Obstacle *h = new Obstacle(FIXED,,,,);
-//    Obstacle *d = new Obstacle(FIXED,,,,);
-//    Obstacle *b = new Obstacle(FIXED,,,,);
-//    Obstacle *g = new Obstacle(FIXED,,,,);
+    Obstacle *northBack = new Obstacle(FIXED, 11.5*widthTile, 0, 1*widthTile, 1*heightTile);
+    Obstacle *eastBack = new Obstacle(FIXED, 19*widthTile, 5*heightTile, 1*widthTile, 1*heightTile);
+    Obstacle *southBack = new Obstacle(FIXED, 11.5*widthTile, 10*heightTile, 1*widthTile, 1*heightTile);
+    Obstacle *westBack = new Obstacle(FIXED, 4*widthTile, 5*heightTile, 1*widthTile, 1*heightTile);
 
     itsObstacles->push_back(hg1);
     itsObstacles->push_back(hg2);
@@ -53,6 +53,11 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     itsObstacles->push_back(hd2);
     itsObstacles->push_back(bd1);
     itsObstacles->push_back(bd2);
+
+    itsObstacles->push_back(northBack);
+    itsObstacles->push_back(southBack);
+    itsObstacles->push_back(eastBack);
+    itsObstacles->push_back(westBack);
 
     Obstacle *northDoor = new Obstacle(FIXED, 11.5*widthTile, 0, 1*widthTile, 2*heightTile);
     itsObstacles->push_back(northDoor);
@@ -98,7 +103,7 @@ void GAME::gameLoop()
     if (itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsState())
     {
         auto it = itsObstacles->begin();
-        std::advance(it, 8);
+        std::advance(it, 12);
         itsObstacles->erase(it, itsObstacles->end());
 
             if (portes["North"]==-1)

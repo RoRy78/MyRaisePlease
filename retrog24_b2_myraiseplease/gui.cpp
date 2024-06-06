@@ -439,12 +439,12 @@ void GUI::drawDoor(QPainter *aPainter)
         if (state)
         {
             if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
+            aPainter->drawPixmap(11.5*TILE,9*TILE, TILE, TILE,pixmap);
         }
         else
         {
             if(!pixmap.load(":/images/Portes/DoorOpenDown.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
+            aPainter->drawPixmap(11.5*TILE,9*TILE, TILE, TILE,pixmap);
         }
     }
     if (portes["West"]!=-1)
