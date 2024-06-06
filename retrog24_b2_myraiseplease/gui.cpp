@@ -1,5 +1,6 @@
 #include "gui.h"
 #include <string>
+#include <QDebug>
 
 GUI::GUI(GAME *aGame, QWidget *parent)
     :QWidget(parent), itsGame(aGame)
@@ -98,7 +99,6 @@ void GUI::mouseReleaseEvent(QMouseEvent *event)
 
     if (event->button() == Qt::RightButton)
     {
-        cout << "CLIQUE";
         itsGame->getItsHero()->distance_attack();
     }
 }
@@ -303,12 +303,13 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
     {
         if(ennemi->getItsEtat() == ALIVE)
         {
+            QPixmap pixmap;
             QRect ennemiRect = ennemi->getItsAvatar();
+
             if(ennemi->getItsID() == 1)
             {
-                QPixmap pixmap;
                 if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
-                aPainter->drawPixmap(ennemiRect, pixmap);
+
             }
             else
             {
@@ -317,6 +318,34 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                 aPainter->drawRect(ennemiRect);
             }
 
+            if(!(ennemi->isHurt()==E_SAFE))
+            {
+                // hero just attacked
+                if(ennemi->isHurt()==E_HURTING)
+                {
+                    ennemi->startItsHurtTimer();
+                    ennemi->setItsHurt(E_HURT);
+                }
+                // hero waiting 1 second to stop the animation
+                else if (ennemi->isHurt()==E_HURT)
+                {
+                    if (ennemi->itsTimeHurtElapsed() > 500)
+                    {
+                        ennemi->setItsHurt(E_SAFE);
+                    }
+
+                    // filtering the image
+                    QImage image = pixmap.toImage();
+                    QPainter imagePainter(&image);
+                    QColor redFilter(255, 0, 0, 75);
+                    imagePainter.setCompositionMode(QPainter::CompositionMode_SourceAtop);
+                    imagePainter.fillRect(image.rect(), redFilter);
+                    imagePainter.end();
+                    pixmap = QPixmap::fromImage(image);
+                }
+            }
+
+            aPainter->drawPixmap(ennemiRect, pixmap);
 
             if (ennemi->IsAttacking())
             {

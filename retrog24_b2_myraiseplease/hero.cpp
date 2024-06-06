@@ -71,9 +71,8 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
 
 void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies)
 {
-    // Check for collisions with obstacles
-    for (Obstacle* obstacle : *someObstacles)
-    {
+// Check for collisions with obstacles
+      for (Obstacle *obstacle : *someObstacles) {
         // Create a fictive avatar to predict collisions
         QRect fictiveAvatar = *itsProjo;
 
@@ -92,6 +91,7 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
         {
             delete itsProjo;
             itsProjo = nullptr;
+            isShooting();
             break;
         }
 
@@ -101,31 +101,34 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
     {
         for (Ennemi* ennemi : *someEnnemies)
         {
-            // Create a fictive avatar to predict collisions
-            QRect fictiveAvatar = *itsProjo;
-
-            switch(itsProjoDirection)
+            if(ennemi->getItsEtat() == ALIVE)
             {
-            case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
-            case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
-            case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
-            case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
-            }
+                QRect fictiveAvatar = *itsProjo;
 
-            // Find the intersection between the fictive avatar and the obstacle
-            QRect intersection = fictiveAvatar.intersected(ennemi->getItsAvatar());
+                switch(itsProjoDirection)
+                {
+                case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+                case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+                case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
+                case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+                }
 
-            // Continue adjusting position until no collision is detected
-            if(!intersection.isEmpty())
-            {
-                delete itsProjo;
-                itsProjo = nullptr;
-                cout << "HIT";
-                ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
-                if(ennemi->getItsHealth() <= 0)
-                    ennemi->setItsEtat();
-                break;
-            }
+                // Find the intersection between the fictive avatar and the obstacle
+                QRect intersection = fictiveAvatar.intersected(ennemi->getItsAvatar());
+
+                // Continue adjusting position until no collision is detected
+                if(!intersection.isEmpty())
+                {
+                    delete itsProjo;
+                    itsProjo = nullptr;
+                    cout << "HIT";
+                    ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
+                    ennemi->setItsHurt(E_HURTING);
+                    if(ennemi->getItsHealth() <= 0)
+                        ennemi->setItsEtat();
+                    break;
+                }
+            }// Create a fictive avatar to predict collisions
         }
     }
 
@@ -143,9 +146,11 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
 
 void Hero::distance_attack()
 {
-    cout << "distance_attack";
-    itsProjoDirection = itsDirection;
-    itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
+    if (!isShooting())
+    {
+        itsProjoDirection = itsDirection;
+        itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
+    }
 }
 
 /**
@@ -275,8 +280,13 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         if(!intersection.isEmpty())
         {
             ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
+            ennemy->setItsHurt(E_HURTING);
+            qDebug() << ennemy->getItsHealth();
             if(ennemy->getItsHealth() <= 0)
+            {
+                qDebug() << "pass";
                 ennemy->setItsEtat();
+            }
         }
     }
 }
