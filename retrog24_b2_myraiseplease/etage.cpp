@@ -24,14 +24,14 @@ etage::etage(std::string name, int number)
             someCells->at(0).at(0) = BOOKSHELF;
             someCells->at(1).at(0) = BOOKSHELF;
             someDoors = { {"North", 3}, {"East", -1}, {"South", -1}, {"West", 1} };
-            itsSalles->push_back(new Salle(0, true, *someCells, someDoors));
+            itsSalles->push_back(new Salle(0, false, *someCells, someDoors));
             break;
 
         case 1:
             someCells->at(5).at(5) = BOOKSHELF;
             someCells->at(1).at(0) = BOOKSHELF;
             someDoors = { {"North", 2}, {"East", 0}, {"South", -1}, {"West", -1} };
-            itsSalles->push_back(new Salle(1, true, *someCells, someDoors));
+            itsSalles->push_back(new Salle(1, false, *someCells, someDoors));
             break;
 
             // Ajoutez d'autres cas pour les salles 3 à 6 ici si nécessaire

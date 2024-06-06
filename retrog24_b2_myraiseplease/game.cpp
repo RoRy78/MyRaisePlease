@@ -148,32 +148,25 @@ void GAME::gameLoop()
         }
     }
 
-
     itsHero->updatePosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsItems());
 
     itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->updateEnnemies();
-
 
     if (itsHero->isShooting())
     {
                 itsHero->updateProjoPosition(itsObstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsEnnemis());
     }
-
     if (itsHero->itsAttackTimeElapsed() > 500 && itsHero->getItsAttackTimer().isValid())
     {
         itsHero->invalidateItsAttackTimer();
     }
 
-    for(etage* anEtage : *itsEtages)
-    {
-        for(Salle* aSalle: *anEtage->getItsSalles())
-        {
-            for(Ennemi * anEnnemi: *aSalle->getItsEnnemis() )
+    Salle * aSalle = getItsEtages()->at(getItsCurrentEtage())->getItsSalles()->at(getItsCurrentSalle());
+
+            for(Ennemi * anEnnemi: *aSalle->getItsEnnemis())
             {
                 anEnnemi->updatePosition(itsHero, itsObstacles);
             }
-        }
-    }
 }
 
 int GAME::getItsWidth() const
