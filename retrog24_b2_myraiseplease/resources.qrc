@@ -17,5 +17,6 @@
         <file>bookshelf2.png</file>
         <file>BureauOrdiDown.png</file>
         <file>BureauOrdiLeft.png</file>
+        <file>SallePreset.png</file>
     </qresource>
 </RCC>
