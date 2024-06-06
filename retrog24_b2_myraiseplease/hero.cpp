@@ -130,6 +130,16 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
                 }
             }// Create a fictive avatar to predict collisions
 
+            // Continue adjusting position until no collision is detected
+            if(!intersection.isEmpty())
+            {
+                delete itsProjo;
+                itsProjo = nullptr;
+                ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
+                if(ennemi->getItsHealth() <= 0)
+                    ennemi->setItsEtat();
+                break;
+            }
         }
     }
 
@@ -147,9 +157,11 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
 
 void Hero::distance_attack()
 {
-    cout << "distance_attack";
-    itsProjoDirection = itsDirection;
-    itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
+    if (!isShooting())
+    {
+        itsProjoDirection = itsDirection;
+        itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
+    }
 }
 
 /**

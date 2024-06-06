@@ -99,7 +99,6 @@ void GUI::mouseReleaseEvent(QMouseEvent *event)
 
     if (event->button() == Qt::RightButton)
     {
-        cout << "CLIQUE";
         itsGame->getItsHero()->distance_attack();
     }
 }
