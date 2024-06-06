@@ -7,7 +7,7 @@ etage::etage(std::string name, int number)
     itsNumber = number;
     itsSalles = new std::vector<Salle*>;
 
-    for (int room = 0; room < 7; ++room)
+    for (int room = 0; room < 6; ++room)
     {
         std::vector<std::vector<CellType>>* someCells = new std::vector<std::vector<CellType>>;
         for (int i = 0; i < 12; ++i)
@@ -20,21 +20,63 @@ etage::etage(std::string name, int number)
         std::map<std::string, int> someDoors;
         switch (room)
         {
+
+            // IMPORTANT : all the index equals the real room name minus one (ex: room 1 has index 0)
         case 0:
-            someCells->at(0).at(0) = BOOKSHELF;
+            someCells->at(9).at(1) = PLANT;
             someCells->at(1).at(0) = BOOKSHELF;
-            someDoors = { {"North", 3}, {"East", 12}, {"South", 12}, {"West", 1} };
-            itsSalles->push_back(new Salle(0, true, *someCells, someDoors));
+            someCells->at(8).at(3) = TABLE;
+
+            someDoors = {{"North", -1}, {"East", -1}, {"South", -1}, {"West", 1}};
+            itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
             break;
 
         case 1:
-            someCells->at(2).at(2) = BOOKSHELF;
-            someCells->at(1).at(0) = BOOKSHELF;
-            someDoors = { {"North", 2}, {"East", 0}, {"South", -1}, {"West", -1} };
-            itsSalles->push_back(new Salle(1, false, *someCells, someDoors));
+            someCells->at(5).at(2) = PLANT;
+            someCells->at(5).at(3) = TABLE;
+
+            someDoors = {{"North", 2}, {"East", 0}, {"South", -1}, {"West", -1}};
+            itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
             break;
 
-            // Ajoutez d'autres cas pour les salles 3 à 6 ici si nécessaire
+        case 2:
+            someCells->at(3).at(3) = TABLE;
+            someCells->at(5).at(4) = BOOKSHELF;
+
+            someDoors = {{"North", 4}, {"East", 3}, {"South", 1}, {"West", -1}};
+            itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+            break;
+
+        case 3:
+            someCells->at(2).at(4) = PLANT;
+            someCells->at(3).at(4) = BOOKSHELF;
+            someCells->at(5).at(4) = TABLE;
+            someCells->at(7).at(4) = TABLE;
+            someCells->at(8).at(4) = PLANT;
+            someCells->at(3).at(5) = CHAIR;
+            someCells->at(5).at(5) = CHAIR;
+            someCells->at(7).at(5) = CHAIR;
+
+
+            someDoors = {{"North", 5}, {"East", -1}, {"South", -1}, {"West", 2}};
+            itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+            break;
+
+        case 4:
+            someCells->at(3).at(0) = CHAIR;
+            someCells->at(3).at(0) = CHAIR;
+            someCells->at(5).at(0) = TABLE;
+            someCells->at(7).at(4) = TABLE;
+            someCells->at(8).at(4) = PLANT;
+            someCells->at(3).at(5) = CHAIR;
+            someCells->at(5).at(5) = CHAIR;
+            someCells->at(7).at(5) = CHAIR;
+
+
+            someDoors = {{"North", 5}, {"East", -1}, {"South", -1}, {"West", 2}};
+            itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+            break;
+
 
         default:
             break;
