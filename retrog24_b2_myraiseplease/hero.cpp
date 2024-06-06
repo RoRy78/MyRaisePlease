@@ -3,7 +3,7 @@
 #include <QDebug>
 
 Hero::Hero()
-    : Avatar(QRect(600, 400, 85, 85), 12, 6),
+    : Avatar(QRect(600, 400, 80, 80), 12, 6),
     itsMaxHealth(6),
     itsXSpeed(false),
     itsYSpeed(false),
@@ -129,17 +129,6 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
                     break;
                 }
             }// Create a fictive avatar to predict collisions
-
-            // Continue adjusting position until no collision is detected
-            if(!intersection.isEmpty())
-            {
-                delete itsProjo;
-                itsProjo = nullptr;
-                ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
-                if(ennemi->getItsHealth() <= 0)
-                    ennemi->setItsEtat();
-                break;
-            }
         }
     }
 

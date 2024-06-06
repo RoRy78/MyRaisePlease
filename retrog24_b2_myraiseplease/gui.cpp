@@ -271,6 +271,28 @@ void GUI::drawSalle(QPainter *aPainter)
             }
 //    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
 //    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
+            std::map<std::string, int> portes = itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsDoors();
+    bool state = itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsState();
+    if (portes["North"]!=0)
+    {
+        if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(11.5*96,1*96, 96, 96,pixmap);
+    }
+    if (portes["East"]!=0)
+    {
+        if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(18*96,5*96, 96, 96,pixmap);
+    }
+    if (portes["South"]!=0)
+    {
+        if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(11.5*96,10*96, 96, 96,pixmap);
+    }
+    if (portes["West"]!=0)
+    {
+        if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(5*96,5*96, 96, 96,pixmap);
+    }
 }
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)

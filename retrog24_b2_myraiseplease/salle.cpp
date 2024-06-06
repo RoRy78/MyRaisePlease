@@ -26,7 +26,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,3.5,3);
 
 
-    anEnnemi1->add_point(1460, 290); // Point de départ
+    anEnnemi1->add_point(1470, 290); // Point de départ
     anEnnemi1->add_point(1660, 290); // Droite
     anEnnemi1->add_point(1660, 490); // Bas
     anEnnemi1->add_point(1460, 490); // Gauche
