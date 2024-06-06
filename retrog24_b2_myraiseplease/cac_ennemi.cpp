@@ -1,7 +1,5 @@
 #include "cac_ennemi.h"
-
-
-
+#include <QDebug>
 CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
 {
    detectionTimer.invalidate();
@@ -133,6 +131,7 @@ void CaC_Ennemi::setIsAttacking(bool attacking)
     isAttacking = attacking;
 }
 
+
 bool CaC_Ennemi::IsAttacking()
 {
     // Vérifier si le temps d'attaque est écoulé (disons 1 seconde)
@@ -142,9 +141,33 @@ bool CaC_Ennemi::IsAttacking()
 
 int CaC_Ennemi::getItsDirection()
 {
-    return direction;
+   return direction;
 }
 
+QElapsedTimer CaC_Ennemi::getItsHurtTimer()
+{
+   return itsHurtTimer;
+}
+
+void CaC_Ennemi::startItsHurtTimer()
+{
+   itsHurtTimer.start();
+}
+
+qint64 CaC_Ennemi::itsTimeHurtElapsed()
+{
+   return itsHurtTimer.elapsed();
+}
+
+void CaC_Ennemi::setItsHurt(ennemiHurtState hurtState)
+{
+   hurt = hurtState;
+}
+
+ennemiHurtState CaC_Ennemi::isHurt()
+{
+   return hurt;
+}
 
 void CaC_Ennemi::dropItems()
 {
