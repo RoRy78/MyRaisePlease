@@ -23,12 +23,9 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     if(itsNumber == 0)
     {
         QRect ennemi(1460,290,90,90);
-
-
         CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,2,ennemi,2.5,2);
 
         QRect ennemi2(700,400,90,90);
-        //CaC_Ennemi * anEnnemi = new CaC_Ennemi(2,ennemi,2.5,2);
         CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,3.5,3);
 
         anEnnemi1->add_point(1470, 290); // Point de départ
@@ -43,27 +40,17 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         anEnnemi2->add_point(700,600);
 
 
-
         itsEnnemis->push_back(anEnnemi1);
         itsEnnemis->push_back(anEnnemi2);
     }
-    else{
+    else if(itsNumber == 5){
         QRect boss(700,650,180,180);
         Boss* Patrick = new Boss(3,2,boss,3,10);
 
-        Patrick->add_point(700,650);
+        Patrick->add_point(800,650);
         Patrick->add_point(1560, 650);
         itsEnnemis->push_back(Patrick);
     }
-
-
-
-
-
-
-
-
-
 
     for(int i=0; i<12; ++i)
     {
