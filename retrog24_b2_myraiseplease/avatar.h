@@ -3,6 +3,13 @@
 
 #include <QRect>
 
+enum dir{
+    LEFT,
+    RIGHT,
+    UP,
+    DOWN
+};
+
 class Avatar
 {
 protected:

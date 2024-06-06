@@ -2,6 +2,8 @@
 #define ENNEMI_H
 #include "avatar.h"
 #include "hero.h"
+#include "obstacle.h"
+#include <list>
 
 class Hero;
 
@@ -31,8 +33,8 @@ protected:
 public:
     Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
 
-    virtual void updatePosition(Hero *aHero);
-    virtual void attack(Hero* aHero);   
+    virtual void updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles);
+    virtual void attack(Hero* aHero, std::list<Obstacle*> * someObstacles);
     virtual bool heroDetection(Hero* aHero);
     virtual void dropItems();
     virtual void add_point(int x, int y);

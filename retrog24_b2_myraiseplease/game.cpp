@@ -162,7 +162,7 @@ void GAME::gameLoop()
         {
             for(Ennemi * anEnnemi: *aSalle->getItsEnnemis() )
             {
-                anEnnemi->updatePosition(itsHero);
+                anEnnemi->updatePosition(itsHero, itsObstacles);
             }
         }
     }

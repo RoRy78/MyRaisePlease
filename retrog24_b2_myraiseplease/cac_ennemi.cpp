@@ -6,7 +6,7 @@ CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHeal
     attackCooldownTimer.invalidate();
 }
 
-void CaC_Ennemi::attack(Hero* aHero)
+void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
 {
 
         QRect detectionZone;
@@ -24,8 +24,11 @@ void CaC_Ennemi::attack(Hero* aHero)
             isAttacking = true;
             attackCooldownTimer.start();
             detectionTimer.invalidate();
+            qDebug()<<aHero->getItsHealth();
             // Reset the timer after the attack
         }
+
+
 
 
 }
@@ -41,7 +44,7 @@ void CaC_Ennemi::setItsEtat()
     itsEtat = DEAD;
 }
 
-void CaC_Ennemi::updatePosition(Hero* aHero)
+void CaC_Ennemi::updatePosition(Hero* aHero, std::list<Obstacle*> * someObstacles)
 {
     if(itsEtat == ALIVE)
     {
@@ -81,7 +84,7 @@ void CaC_Ennemi::updatePosition(Hero* aHero)
         direction = (direction + 1) % 80;
 
         if (heroDetection(aHero)) {
-            attack(aHero);
+            attack(aHero, someObstacles);
         }
     } else {
         if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) {
@@ -114,7 +117,7 @@ bool CaC_Ennemi::heroDetection(Hero* aHero)
     } else {
         isAttacking = false;
         return false;*/
-        if (!detectionTimer.isValid() || detectionTimer.elapsed() >= 1000) {
+        if (!detectionTimer.isValid() || detectionTimer.elapsed() >= 5000) {
             detectionTimer.start();  // Start the timer
             return true;
         }

@@ -307,7 +307,7 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             QPixmap pixmap;
             QRect ennemiRect = ennemi->getItsAvatar();
 
-            if(ennemi->getItsID() == 1)
+            if(ennemi->getItsID() == 1 || ennemi->getItsID() == 3 )
             {
                 if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
 
@@ -352,13 +352,20 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             {
                 aPainter->setPen(QPen(Qt::red));
                 aPainter->setBrush(QBrush(Qt::red));
-                switch (ennemi->getItsDirection())
+                if(ennemi->getItsID() != 3)
                 {
-                case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
-                case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
-                case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
-                case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
-                default: break;
+                    switch (ennemi->getItsDirection())
+                    {
+                    case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
+                    case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
+                    case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
+                    case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
+                    default: break;
+                    }
+                }
+                else
+                {
+                    aPainter->drawRect(ennemiRect.x() + 96, ennemiRect.y() - 192, 96, 192);
                 }
                 ennemi->setIsAttacking(false);
             }

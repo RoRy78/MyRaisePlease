@@ -1,11 +1,11 @@
 #include "ennemi.h"
 
-void Ennemi::attack(Hero* aHero)
+void Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
 {
 
 }
 
-void Ennemi::updatePosition(Hero *aHero)
+void Ennemi::updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles)
 {
 
 }

@@ -6,6 +6,7 @@
 #include <map>
 #include "obstacle.h"
 #include "cac_ennemi.h"
+#include "boss.h"
 
 enum CellType {
     NONE,
