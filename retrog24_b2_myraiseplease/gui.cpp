@@ -259,6 +259,11 @@ void GUI::drawSalle(QPainter *aPainter)
         aPainter->drawRect(item->getItsQRect());
     }
 
+    aPainter->setBrush(QBrush(QColorConstants::Svg::orange));
+    aPainter->drawRect(4*TILE,0,16*TILE,11*TILE);
+    aPainter->setBrush(QBrush(Qt::yellow));
+    aPainter->drawRect(6*TILE,2*TILE,12*TILE,7*TILE);
+
     if(!pixmap.load(":/images/SallePreset.png")) exit(EXIT_FAILURE);
     aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
     //itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsNumber();
