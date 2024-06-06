@@ -275,8 +275,12 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         if(!intersection.isEmpty())
         {
             ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
+            qDebug() << ennemy->getItsHealth();
             if(ennemy->getItsHealth() <= 0)
+            {
+                qDebug() << "pass";
                 ennemy->setItsEtat();
+            }
         }
     }
 }
