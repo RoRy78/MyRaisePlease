@@ -7,6 +7,9 @@
 
 GAME::GAME(QObject *anObject):QObject{anObject}
 {
+    itsCurrentEtage=0;
+    itsCurrentSalle=0;
+
     itsWidth = 1920;
     itsHeight = 1056;
     int widthTile=itsWidth/20;
@@ -91,42 +94,74 @@ GAME::~GAME() {}
 void GAME::gameLoop()
 {
     //itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
-    if (itsEtages->at(0)->getItsSalles()->front()->getItsState())
+    std::map<std::string, int> portes = itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsDoors();
+    if (itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsState())
     {
         auto it = itsObstacles->begin();
         std::advance(it, 8);
         itsObstacles->erase(it, itsObstacles->end());
-            std::map<std::string, int> portes = itsEtages->at(0)->getItsSalles()->front()->getItsDoors();
-            if (portes["North"]==0)
+
+            if (portes["North"]==-1)
                 {
                     Obstacle *northDoor = new Obstacle(FIXED, 11.5*96, 0, 1*96, 2*96);
                     itsObstacles->push_back(northDoor);
                 }
-            if (portes["East"]==0)
+            if (portes["East"]==-1)
                 {
                     Obstacle *eastDoor = new Obstacle(FIXED, 18*96, 5*96, 2*96, 1*96);
                     itsObstacles->push_back(eastDoor);
                 }
-            if (portes["South"]==0)
+            if (portes["South"]==-1)
                 {
                     Obstacle *southDoor = new Obstacle(FIXED, 11.5*96, 9*96, 1*96, 2*96);
                     itsObstacles->push_back(southDoor);
                 }
-            if (portes["West"]==0)
+            if (portes["West"]==-1)
                 {
                     Obstacle *westDoor = new Obstacle(FIXED, 0, 5*96, 6*96, 1*96);
                     itsObstacles->push_back(westDoor);
                 }
     }
     std::list<Obstacle *> Obstacles(itsObstacles->begin(), itsObstacles->end());
-    Obstacles.insert(Obstacles.end(), itsEtages->at(0)->getItsSalles()->front()->getItsObstacles()->begin(), itsEtages->at(0)->getItsSalles()->front()->getItsObstacles()->end());
+    Obstacles.insert(Obstacles.end(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsObstacles()->begin(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsObstacles()->end());
 
-    itsHero->updatePosition(&Obstacles, itsEtages->at(0)->getItsSalles()->front()->getItsItems());
-    itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
+    int changing = itsHero->isChangingSalle();
+    if (changing != 0)
+    {
+        qDebug() <<changing;
+        switch(changing)
+        {
+            case 1:
+                itsCurrentSalle=portes["North"];
+                break;
+            case 2:
+                itsCurrentSalle=portes["East"];
+                break;
+            case 3:
+                itsCurrentSalle=portes["South"];
+                break;
+            case 4:
+                itsCurrentSalle=portes["West"];
+                break;
+            default:
+                qDebug() << "Erreur";
+        }
+    }
+
+
+    itsHero->updatePosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsItems());
+
+    itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->updateEnnemies();
+
 
     if (itsHero->isShooting())
     {
-        itsHero->updateProjoPosition(itsObstacles, itsEtages->at(0)->getItsSalles()->front()->getItsEnnemis());
+                itsHero->updateProjoPosition(itsObstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsEnnemis());
+    }
+
+    if (itsHero->itsAttackTimeElapsed() > 500 && itsHero->getItsAttackTimer().isValid())
+    {
+        itsHero->invalidateItsAttackTimer();
     }
 
     for(etage* anEtage : *itsEtages)
@@ -135,7 +170,7 @@ void GAME::gameLoop()
         {
             for(Ennemi * anEnnemi: *aSalle->getItsEnnemis() )
             {
-                anEnnemi->updatePosition(itsHero);
+                anEnnemi->updatePosition(itsHero, itsObstacles);
             }
         }
     }
@@ -149,6 +184,16 @@ int GAME::getItsWidth() const
 int GAME::getItsHeight() const
 {
     return itsHeight;
+}
+
+int GAME::getItsCurrentEtage()
+{
+    return itsCurrentEtage;
+}
+
+int GAME::getItsCurrentSalle()
+{
+    return itsCurrentSalle;
 }
 
 Hero* GAME::getItsHero() const

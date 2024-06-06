@@ -172,10 +172,9 @@ void GUI::drawHero(QPainter *aPainter)
 
     }
 
-    if (itsGame->getItsHero()->itsAttackTimeElapsed() > 200)
+    if (itsGame->getItsHero()->itsAttackTimeElapsed() > 200 && itsGame->getItsHero()->isAttacking())
     {
         itsGame->getItsHero()->setItsAttacking(false);
-        itsGame->getItsHero()->getItsAttackTimer().invalidate();
     }
 
    // drawing the image
@@ -228,6 +227,10 @@ void GUI::drawHero(QPainter *aPainter)
     QRect rect2(50, 0, 200, 250);
     aPainter->drawText(rect2, Qt::AlignCenter, tr(Health.c_str()));
 
+    std::string ItsCurrentEtage = to_string(itsGame->getItsCurrentEtage());
+
+    QRect rect3(50, 0, 600, 250);
+    aPainter->drawText(rect3, Qt::AlignCenter, tr(ItsCurrentEtage.c_str()));
 
 
     if(itsGame->getItsHero()->getItsHealth() <= 0)
@@ -247,22 +250,23 @@ void GUI::drawHero(QPainter *aPainter)
 void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
-    if(!pixmap.load(":/images/salle1_étage1.png")) exit(EXIT_FAILURE);
-        aPainter->drawPixmap(4  *16*6,0,16*16*6,1056  ,pixmap);
 
-    for (Items* item : *itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsItems())
+
+    for (Items* item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
     {
         aPainter->drawRect(item->getItsQRect());
     }
 
-    itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsNumber();
-    for(int i=0; i<7; ++i)
-            {
+    if(!pixmap.load(":/images/SallePreset.png")) exit(EXIT_FAILURE);
+    aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
+    //itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsNumber();
 
+    for(int i=0; i<7; ++i)
+    {
         for(int j=0; j<12; ++j)
         {
             CellType myCell;
-            myCell=itsGame->getItsEtages()->at(0)->getItsSalles()->at(0)->getItsCells().at(i).at(j);
+            myCell=itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsCells().at(i).at(j);
 
             if (myCell == BOOKSHELF)
             {
@@ -278,27 +282,27 @@ void GUI::drawSalle(QPainter *aPainter)
 
             }
         }
-            }
+    }
 //    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
 //    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
-            std::map<std::string, int> portes = itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsDoors();
-    bool state = itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsState();
-    if (portes["North"]!=0)
+    std::map<std::string, int> portes = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsDoors();
+    //bool state = itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsState();
+    if (portes["North"]!=-1)
     {
         if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(11.5*96,1*96, 96, 96,pixmap);
     }
-    if (portes["East"]!=0)
+    if (portes["East"]!=-1)
     {
         if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(18*96,5*96, 96, 96,pixmap);
     }
-    if (portes["South"]!=0)
+    if (portes["South"]!=-1)
     {
         if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(11.5*96,10*96, 96, 96,pixmap);
     }
-    if (portes["West"]!=0)
+    if (portes["West"]!=-1)
     {
         if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(5*96,5*96, 96, 96,pixmap);
@@ -307,8 +311,6 @@ void GUI::drawSalle(QPainter *aPainter)
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 {
-
-
     for (Ennemi* ennemi : *ennemis)
     {
         if(ennemi->getItsEtat() == ALIVE)
@@ -316,7 +318,7 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             QPixmap pixmap;
             QRect ennemiRect = ennemi->getItsAvatar();
 
-            if(ennemi->getItsID() == 1)
+            if(ennemi->getItsID() == 1 || ennemi->getItsID() == 3 )
             {
                 if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
 
@@ -361,13 +363,20 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             {
                 aPainter->setPen(QPen(Qt::red));
                 aPainter->setBrush(QBrush(Qt::red));
-                switch (ennemi->getItsDirection())
+                if(ennemi->getItsID() != 3)
                 {
-                case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
-                case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
-                case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
-                case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
-                default: break;
+                    switch (ennemi->getItsDirection())
+                    {
+                    case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
+                    case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
+                    case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
+                    case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
+                    default: break;
+                    }
+                }
+                else
+                {
+                    aPainter->drawRect(ennemiRect.x() + 96, ennemiRect.y() - 192, 96, 192);
                 }
                 ennemi->setIsAttacking(false);
             }

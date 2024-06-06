@@ -34,8 +34,8 @@ public:
 
     // définition des fonctions virtuelles
 
-    void updatePosition(Hero *aHero);
-    void attack(Hero* aHero);
+    void updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles);
+    void attack(Hero* aHero, std::list<Obstacle*> * someObstacles);
     bool heroDetection(Hero* aHero);
     void dropItems();
     void add_point(int x, int y);

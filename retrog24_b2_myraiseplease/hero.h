@@ -16,12 +16,7 @@
 
 class Ennemi;
 
-enum dir{
-    LEFT,
-    RIGHT,
-    UP,
-    DOWN
-};
+
 enum animation{
     IDLE,
     POS1,
@@ -99,6 +94,7 @@ public:
 
     QElapsedTimer getItsAttackTimer();
     qint64 itsAttackTimeElapsed();
+    void invalidateItsAttackTimer();
 
 
     void setItsDirection(dir);
@@ -113,6 +109,7 @@ public:
 
     bool isAttacking();
     bool isShooting();
+    int isChangingSalle();
     QRect * getItsProjo();
 
 };
