@@ -51,7 +51,6 @@ public:
 
         // setters
     void setIsAttacking(bool attacking);
-    void getHurt(int damage);
     void setItsHurt(ennemiHurtState hurtState);
     void setItsEtat();
 

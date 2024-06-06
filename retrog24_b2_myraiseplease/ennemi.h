@@ -50,7 +50,6 @@ public:
 
     // setters
     virtual void setIsAttacking(bool attacking);
-    virtual void getHurt(int damage);
     virtual void setItsHurt(ennemiHurtState hurtState);
     virtual void setItsEtat();
 };

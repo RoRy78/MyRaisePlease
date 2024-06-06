@@ -13,7 +13,7 @@ public:
     Avatar(QRect aAvatar, float aSpeed, int aHealth);
     QRect getItsAvatar();
     int getItsHealth();
-    virtual void getHurt(int aDamage);
+    void getHurt(int aDamage);
 };
 
 #endif // AVATAR_H

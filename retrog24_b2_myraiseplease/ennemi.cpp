@@ -35,10 +35,6 @@ int Ennemi::getItsDirection()
 
 }
 
-void Ennemi::getHurt(int aDamage)
-{
-
-}
 
 void Ennemi::add_point(int x, int y)
 {

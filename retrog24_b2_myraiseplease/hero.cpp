@@ -71,8 +71,6 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
 
 void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies)
 {
-    if(isShooting())
-    {
 // Check for collisions with obstacles
       for (Obstacle *obstacle : *someObstacles) {
         // Create a fictive avatar to predict collisions
@@ -96,7 +94,6 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
             isShooting();
             break;
         }
-    }
 
     }
 
@@ -126,6 +123,7 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
                     itsProjo = nullptr;
                     cout << "HIT";
                     ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
+                    ennemi->setItsHurt(E_HURTING);
                     if(ennemi->getItsHealth() <= 0)
                         ennemi->setItsEtat();
                     break;
@@ -281,6 +279,7 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         if(!intersection.isEmpty())
         {
             ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
+            ennemy->setItsHurt(E_HURTING);
             qDebug() << ennemy->getItsHealth();
             if(ennemy->getItsHealth() <= 0)
             {

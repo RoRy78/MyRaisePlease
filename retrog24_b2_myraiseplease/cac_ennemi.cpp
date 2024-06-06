@@ -131,11 +131,6 @@ void CaC_Ennemi::setIsAttacking(bool attacking)
     isAttacking = attacking;
 }
 
-void CaC_Ennemi::getHurt(int aDamage)
-{
-    itsHealth -= aDamage;
-    hurt = E_HURTING;
-}
 
 bool CaC_Ennemi::IsAttacking()
 {
