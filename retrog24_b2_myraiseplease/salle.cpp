@@ -46,12 +46,10 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 
     for(int i=0; i<7; ++i)
     {
-
         for(int j=0; j<12; ++j)
         {
             CellType myCell;
             myCell=itsCells.at(i).at(j);
-
             if (myCell == BOOKSHELF)
             {
                 Obstacle * bookshelf= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
@@ -113,7 +111,6 @@ void Salle::updateEnnemies()
             {
                 ennemy->setItsEtat();
                 nbOfDead++;
-
             }
         //}
             //itsEnnemis->remove(ennemy);

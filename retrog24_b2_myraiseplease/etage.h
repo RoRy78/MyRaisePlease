@@ -9,6 +9,7 @@ class etage
     std::string itsName;
     int itsNumber;
     std::vector<Salle*>* itsSalles;
+
 public:
     etage(std::string name, int number);
     std::vector<Salle*>* getItsSalles();

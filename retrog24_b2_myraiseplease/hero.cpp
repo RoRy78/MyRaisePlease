@@ -64,7 +64,6 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
             intersection = fictiveAvatar.intersected(obstacle->getRect());
         }
     }
-
     // Move the avatar by the adjusted speeds
     itsAvatar.translate(itsXSpeed, itsYSpeed);
 }
@@ -299,6 +298,36 @@ bool Hero::isAttacking()
 bool Hero::isShooting()
 {
     return (itsProjo != nullptr)?true : false;
+}
+
+int Hero::isChangingSalle()
+{
+    if(itsAvatar.x()<6*96)
+    {
+        itsAvatar.moveTo(17*96,5*96);
+        return 4;
+    }
+    else if (itsAvatar.x() > 18*96)
+    {
+        itsAvatar.moveTo(7*96,5*96);
+        return 2;
+    }
+    else if (itsAvatar.y() < 2*96)
+    {
+        itsAvatar.moveTo(11.5*96,8*96);
+        qDebug()<<"north";
+        return 1;
+
+    }
+    else if (itsAvatar.y() > 9*96)
+    {
+        itsAvatar.moveTo(11.5*96,3*96);
+        return 3;
+    }
+    else
+    {
+        return 0;
+    }
 }
 
 QRect * Hero::getItsProjo()
