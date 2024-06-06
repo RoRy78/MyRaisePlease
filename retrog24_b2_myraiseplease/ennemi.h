@@ -11,6 +11,12 @@ enum etat{
     ALIVE
 };
 
+enum ennemiHurtState {
+    E_SAFE,
+    E_HURTING,
+    E_HURT
+};
+
 class Ennemi : public Avatar
 {
 protected:
@@ -18,20 +24,34 @@ protected:
     int itsDamage;
     int itsHealth;
     etat itsEtat;
+
+    QElapsedTimer itsHurtTimer;
+    ennemiHurtState hurt=E_SAFE;
+
 public:
     Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
-    etat getItsEtat();
-    int getItsID();
-    virtual void setItsEtat();
-    virtual void attack(Hero* aHero);
+
     virtual void updatePosition(Hero *aHero);
+    virtual void attack(Hero* aHero);   
     virtual bool heroDetection(Hero* aHero);
     virtual void dropItems();
-    virtual void setIsAttacking(bool attacking);
-    virtual bool IsAttacking();
-    virtual int getItsDirection();
     virtual void add_point(int x, int y);
-    
+    virtual void startItsHurtTimer();
+    virtual qint64 itsTimeHurtElapsed();
+
+    // getters
+    etat getItsEtat();
+    int getItsID();
+    virtual int getItsDirection();
+    virtual bool IsAttacking();
+    virtual QElapsedTimer getItsHurtTimer();
+    virtual ennemiHurtState isHurt();
+
+
+    // setters
+    virtual void setIsAttacking(bool attacking);
+    virtual void setItsHurt(ennemiHurtState hurtState);
+    virtual void setItsEtat();
 };
 
 #endif // ENNEMI_H

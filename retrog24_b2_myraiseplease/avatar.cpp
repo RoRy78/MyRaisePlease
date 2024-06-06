@@ -16,3 +16,4 @@ void Avatar::getHurt(int aDamage)
 {
     itsHealth -= aDamage;
 }
+
