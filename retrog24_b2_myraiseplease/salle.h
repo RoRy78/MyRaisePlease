@@ -6,7 +6,11 @@
 #include <map>
 #include "obstacle.h"
 #include "cac_ennemi.h"
+
+#include "items.h"
+
 #include "boss.h"
+
 
 enum CellType {
     NONE,
@@ -20,6 +24,7 @@ class Salle
     int itsNumber;
     bool itsEnemiesClear=false;
     std::list<Obstacle *>* itsObstacles;
+    std::vector<Items *>* itsItems;
 
     std::vector<vector<CellType>> itsCells;
 
@@ -34,6 +39,7 @@ public:
     int getItsNumber();
     std::list<Obstacle *>* getItsObstacles();
     std::vector<vector<CellType>> getItsCells();
+    std::vector<Items *> * getItsItems();
     std::map<std::string, int> getItsDoors();
     void updateEnnemies();
     std::list<Ennemi*> * getItsEnnemis();

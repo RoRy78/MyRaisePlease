@@ -148,8 +148,11 @@ void GAME::gameLoop()
         }
     }
 
-    itsHero->updatePosition(&Obstacles);
+
+    itsHero->updatePosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsItems());
+
     itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->updateEnnemies();
+
 
     if (itsHero->isShooting())
     {

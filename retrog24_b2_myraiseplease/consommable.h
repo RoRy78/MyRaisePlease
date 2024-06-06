@@ -10,6 +10,7 @@ private:
     int itsEffect;
 public:
     Consommable(int anEffect, std::string aName, QRect aSprite);
+    int getItsEffect();
 };
 
 #endif // CONSOMMABLE_H

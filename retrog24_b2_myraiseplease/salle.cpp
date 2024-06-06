@@ -1,5 +1,7 @@
 #include "salle.h"
 
+#include <QDebug>
+
 Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string, int> doors)
 {
     int itsWidth = 1920;
@@ -15,6 +17,8 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     itsEnnemis = new std::list<Ennemi*>;
 
     itsObstacles = new std::list<Obstacle *>;
+
+    itsItems = new std::vector<Items *>;
 
     QRect ennemi(1460,290,90,90);
 
@@ -75,6 +79,9 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
             }
         }
     }
+
+    Consommable * anItem = new Consommable(2, "GrossePuffDansLeCul", QRect(1000, 600, 10*6, 10*6));
+    itsItems->push_back(anItem);
 }
 
 bool Salle::getItsState()
@@ -95,6 +102,11 @@ std::list<Obstacle *> *Salle::getItsObstacles()
 std::vector<vector<CellType> > Salle::getItsCells()
 {
     return itsCells;
+}
+
+std::vector<Items *> * Salle::getItsItems()
+{
+    return itsItems;
 }
 
 std::map<string, int> Salle::getItsDoors()

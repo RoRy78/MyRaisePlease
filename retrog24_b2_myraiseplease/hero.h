@@ -11,6 +11,7 @@
 #include "dist.h"
 #include "obstacle.h"
 #include "ennemi.h"
+#include "consommable.h"
 
 
 class Ennemi;
@@ -52,6 +53,7 @@ private:
 
     CaC * itsCaCWeaponEquipped;
     Dist * itsDistWeaponEquipped;
+    Consommable * itsConsoEquipped;
 
     vector<Armes *> itsArmes;
     vector<Items *> itsItems;
@@ -64,7 +66,7 @@ public:
     Hero();
     ~Hero();
 
-    void updatePosition(std::list<Obstacle *>* someObstacles);
+    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *>* someItems);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
     void melee_attack(std::list<Ennemi*> * someEnnemies);

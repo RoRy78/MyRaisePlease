@@ -68,6 +68,10 @@ void GUI::keyPressEvent(QKeyEvent * event)
         itsGame->getItsHero()->moveRight(false);
         itsGame->getItsHero()->setItsDirection(DOWN);
     }
+    if (event->key() == Qt::Key_E)
+    {
+        itsGame->getItsHero()->useConsommable();
+    }
 }
 
 void GUI::keyReleaseEvent(QKeyEvent *event)
@@ -246,9 +250,17 @@ void GUI::drawHero(QPainter *aPainter)
 void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
+
+
+    for (Items* item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
+    {
+        aPainter->drawRect(item->getItsQRect());
+    }
+
     if(!pixmap.load(":/images/SallePreset.png")) exit(EXIT_FAILURE);
     aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
     //itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsNumber();
+
     for(int i=0; i<7; ++i)
     {
         for(int j=0; j<12; ++j)
