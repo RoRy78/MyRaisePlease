@@ -86,3 +86,8 @@ void Ennemi::setItsEtat()
     itsEtat = DEAD;
 }
 
+QRect *Ennemi::getItsProjo()
+{
+
+}
+

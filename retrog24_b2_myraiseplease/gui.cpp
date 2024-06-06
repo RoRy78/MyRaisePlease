@@ -263,9 +263,9 @@ void GUI::drawSalle(QPainter *aPainter)
     aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
     //itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsNumber();
 
-    for(int i=0; i<7; ++i)
+    for(int i=0; i<12; ++i)
     {
-        for(int j=0; j<12; ++j)
+        for(int j=0; j<7; ++j)
         {
             CellType myCell;
             myCell=itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsCells().at(i).at(j);
@@ -277,11 +277,23 @@ void GUI::drawSalle(QPainter *aPainter)
             }
             if (myCell == PLANT)
             {
-
+                if(!pixmap.load(":/images/plant.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
             if (myCell == TABLE)
             {
-
+                if(!pixmap.load(":/images/table.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
+            }
+            if (myCell == CHAIR)
+            {
+                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
+            }
+            if (myCell == FURNITURE)
+            {
+                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
         }
     }
@@ -323,7 +335,7 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             QPixmap pixmap;
             QRect ennemiRect = ennemi->getItsAvatar();
 
-            if(ennemi->getItsID() == 1 || ennemi->getItsID() == 3)
+            if(ennemi->getItsID() == 1 || ennemi->getItsID() == 3 || ennemi->getItsID() == 2)
             {
                 if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
             }
@@ -384,6 +396,7 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                 }
                 ennemi->setIsAttacking(false);
             }
+
         }
 
     }
@@ -437,12 +450,12 @@ void GUI::drawDoor(QPainter *aPainter)
         if (state)
         {
             if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
+            aPainter->drawPixmap(11.5*TILE,9*TILE, TILE, TILE,pixmap);
         }
         else
         {
             if(!pixmap.load(":/images/Portes/DoorOpenDown.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
+            aPainter->drawPixmap(11.5*TILE,9*TILE, TILE, TILE,pixmap);
         }
     }
     if (portes["West"]!=-1)

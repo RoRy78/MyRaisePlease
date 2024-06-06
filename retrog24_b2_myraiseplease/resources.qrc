@@ -26,5 +26,7 @@
         <file>Portes/DoorOpenLeft.png</file>
         <file>Portes/DoorOpenRight.png</file>
         <file>Portes/DoorOpenUp.png</file>
+        <file>table.png</file>
+        <file>plant.png</file>
     </qresource>
 </RCC>

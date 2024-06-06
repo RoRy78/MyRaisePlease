@@ -6,7 +6,9 @@ enum CellType {
     NONE,
     BOOKSHELF,
     TABLE,
-    PLANT
+    PLANT,
+    CHAIR,
+    FURNITURE
 };
 
 class Cell {

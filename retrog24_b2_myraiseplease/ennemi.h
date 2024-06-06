@@ -29,6 +29,8 @@ protected:
 
     QElapsedTimer itsHurtTimer;
     ennemiHurtState hurt=E_SAFE;
+    QRect * itsProjo = nullptr;
+    dir itsProjoDirection;
 
 public:
     Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
@@ -54,6 +56,7 @@ public:
     virtual void setIsAttacking(bool attacking);
     virtual void setItsHurt(ennemiHurtState hurtState);
     virtual void setItsEtat();
+    virtual QRect * getItsProjo();
 };
 
 #endif // ENNEMI_H

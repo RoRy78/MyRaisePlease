@@ -28,22 +28,22 @@ GAME::GAME(QObject *anObject):QObject{anObject}
 
     itsObstacles = new std::list<Obstacle *>;
 
-    Obstacle *hg1 = new Obstacle(FIXED, 0, 0, 11.5*widthTile, 2*heightTile); //haut-gauche 1
-    Obstacle *hg2 = new Obstacle(FIXED, 0, 2*heightTile, 6*widthTile, 3*heightTile); //haut-gauche 2
+    Obstacle *hg1 = new Obstacle(FIXED, 0, 0, 11*widthTile, 2*heightTile); //haut-gauche 1
+    Obstacle *hg2 = new Obstacle(FIXED, 0, 2*heightTile, 6*widthTile, 2.5*heightTile); //haut-gauche 2
 
-    Obstacle *bg1 = new Obstacle(FIXED, 0, 9*heightTile, 11.5*widthTile, 2*heightTile); //bas-gauche 1
-    Obstacle *bg2 = new Obstacle(FIXED, 0, 6*heightTile, 6*widthTile, 3*heightTile); //bas-gauche 2
+    Obstacle *bg1 = new Obstacle(FIXED, 0, 9*heightTile, 11*widthTile, 2*heightTile); //bas-gauche 1
+    Obstacle *bg2 = new Obstacle(FIXED, 0, 6.5*heightTile, 6*widthTile, 2.5*heightTile); //bas-gauche 2
 
-    Obstacle *hd1 = new Obstacle(FIXED, 12.5*widthTile, 0, 7.5*widthTile, 2*heightTile); //haut-doite 1
-    Obstacle *hd2 = new Obstacle(FIXED, 18*widthTile, 2*heightTile, 2*widthTile, 3*heightTile); //haut-droite 2
+    Obstacle *hd1 = new Obstacle(FIXED, 13*widthTile, 0, 7*widthTile, 2*heightTile); //haut-droite 1
+    Obstacle *hd2 = new Obstacle(FIXED, 18*widthTile, 2*heightTile, 2*widthTile, 2.5*heightTile); //haut-droite 2
 
-    Obstacle *bd1 = new Obstacle(FIXED, 12.5*widthTile, 9*heightTile, 7.5*widthTile, 2*heightTile); //bas-droite 1
-    Obstacle *bd2 = new Obstacle(FIXED, 18*widthTile, 6*heightTile, 2*widthTile, 3*heightTile); //bas-droite 2
+    Obstacle *bd1 = new Obstacle(FIXED, 13*widthTile, 9*heightTile, 7*widthTile, 2*heightTile); //bas-droite 1
+    Obstacle *bd2 = new Obstacle(FIXED, 18*widthTile, 6.5*heightTile, 2*widthTile, 2.5*heightTile); //bas-droite 2
 
-//    Obstacle *h = new Obstacle(FIXED,,,,);
-//    Obstacle *d = new Obstacle(FIXED,,,,);
-//    Obstacle *b = new Obstacle(FIXED,,,,);
-//    Obstacle *g = new Obstacle(FIXED,,,,);
+    Obstacle *northBack = new Obstacle(FIXED, 11*widthTile, 0, 2*widthTile, 1*heightTile);
+    Obstacle *eastBack = new Obstacle(FIXED, 19*widthTile, 4.5*heightTile, 1*widthTile, 2*heightTile);
+    Obstacle *southBack = new Obstacle(FIXED, 11*widthTile, 10*heightTile, 2*widthTile, 1*heightTile);
+    Obstacle *westBack = new Obstacle(FIXED, 4*widthTile, 4.5*heightTile, 1*widthTile, 2*heightTile);
 
     itsObstacles->push_back(hg1);
     itsObstacles->push_back(hg2);
@@ -54,6 +54,11 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     itsObstacles->push_back(bd1);
     itsObstacles->push_back(bd2);
 
+    itsObstacles->push_back(northBack);
+    itsObstacles->push_back(southBack);
+    itsObstacles->push_back(eastBack);
+    itsObstacles->push_back(westBack);
+
     Obstacle *northDoor = new Obstacle(FIXED, 11.5*widthTile, 0, 1*widthTile, 2*heightTile);
     itsObstacles->push_back(northDoor);
     Obstacle *southDoor = new Obstacle(FIXED, 18*widthTile, 5*heightTile, 2*widthTile, 1*heightTile);
@@ -62,31 +67,6 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     itsObstacles->push_back(eastDoor);
     Obstacle *westDoor = new Obstacle(FIXED, 0, 5*heightTile, 6*widthTile, 1*heightTile);
     itsObstacles->push_back(westDoor);
-//    std::map<std::string, int> portes = itsEtages->at(0)->getItsSalles()->front()->getItsDoors();
-//    bool state = itsEtages->at(0)->getItsSalles()->front()->getItsState();
-//    if (portes["North"]==0)
-//    {
-//        Obstacle *northDoor = new Obstacle(FIXED, 11.5*widthTile, 0, 1*widthTile, 2*heightTile);
-//        itsObstacles->push_back(northDoor);
-//    }
-//    if (portes["East"]==0)
-//    {
-//        Obstacle *eastDoor = new Obstacle(FIXED, 18*widthTile, 5*heightTile, 2*widthTile, 1*heightTile);
-//        itsObstacles->push_back(eastDoor);
-//    }
-//    if (portes["South"]==0)
-//    {
-//        Obstacle *southDoor = new Obstacle(FIXED, 11.5*widthTile, 9*heightTile, 1*widthTile, 2*heightTile);
-//        itsObstacles->push_back(southDoor);
-//    }
-//    if (portes["West"]==0)
-//    {
-//        Obstacle *westDoor = new Obstacle(FIXED, 0, 5*heightTile, 6*widthTile, 1*heightTile);
-//        itsObstacles->push_back(westDoor);
-//    }
-//    std::vector<vector<CellType>> cellules = itsEtages->at(0)->getItsSalles()->front()->getItsCells();
-    //Obstacle *bookshelf=new Obstacle(FIXED,6*16*8,6*16*2, 90, 90);
-    //itsObstacles->push_back(bookshelf);
 }
 
 GAME::~GAME() {}
@@ -98,29 +78,8 @@ void GAME::gameLoop()
     if (itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsState())
     {
         auto it = itsObstacles->begin();
-        std::advance(it, 8);
+        std::advance(it, 12);
         itsObstacles->erase(it, itsObstacles->end());
-
-            if (portes["North"]==-1)
-                {
-                    Obstacle *northDoor = new Obstacle(FIXED, 11.5*96, 0, 1*96, 2*96);
-                    itsObstacles->push_back(northDoor);
-                }
-            if (portes["East"]==-1)
-                {
-                    Obstacle *eastDoor = new Obstacle(FIXED, 18*96, 5*96, 2*96, 1*96);
-                    itsObstacles->push_back(eastDoor);
-                }
-            if (portes["South"]==-1)
-                {
-                    Obstacle *southDoor = new Obstacle(FIXED, 11.5*96, 9*96, 1*96, 2*96);
-                    itsObstacles->push_back(southDoor);
-                }
-            if (portes["West"]==-1)
-                {
-                    Obstacle *westDoor = new Obstacle(FIXED, 0, 5*96, 6*96, 1*96);
-                    itsObstacles->push_back(westDoor);
-                }
     }
     std::list<Obstacle *> Obstacles(itsObstacles->begin(), itsObstacles->end());
     Obstacles.insert(Obstacles.end(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsObstacles()->begin(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsObstacles()->end());
@@ -154,7 +113,7 @@ void GAME::gameLoop()
 
     if (itsHero->isShooting())
     {
-                itsHero->updateProjoPosition(itsObstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsEnnemis());
+        itsHero->updateProjoPosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsEnnemis());
     }
     if (itsHero->itsAttackTimeElapsed() > 500 && itsHero->getItsAttackTimer().isValid())
     {
