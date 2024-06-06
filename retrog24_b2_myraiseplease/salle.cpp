@@ -14,8 +14,6 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 
     itsEnnemis = new std::list<Ennemi*>;
 
-
-
     itsObstacles = new std::list<Obstacle *>;
 
     QRect ennemi(1460,290,90,90);
@@ -108,21 +106,20 @@ void Salle::updateEnnemies()
     int nbOfDead = 0;
     for (Ennemi* ennemy : *itsEnnemis)
     {
-        if(ennemy->getItsEtat())
-        {
+        //if(ennemy->getItsEtat())
+        //{
+            //cout<<"vie de l'ennemy "<<ennemy->getItsID()<<" : "<<ennemy->getItsHealth()<<endl;
             if(ennemy->getItsHealth() <= 0)
             {
                 ennemy->setItsEtat();
                 nbOfDead++;
 
             }
-        }
-
+        //}
             //itsEnnemis->remove(ennemy);
     }
     if (nbOfDead == itsEnnemis->size())
     {
         itsEnemiesClear=true;
     }
-
 }

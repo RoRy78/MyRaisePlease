@@ -3,7 +3,7 @@
 #include <QDebug>
 
 Hero::Hero()
-    : Avatar(QRect(600, 400, 96, 96), 12, 6),
+    : Avatar(QRect(600, 400, 85, 85), 12, 6),
     itsMaxHealth(6),
     itsXSpeed(false),
     itsYSpeed(false),
@@ -281,8 +281,12 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         if(!intersection.isEmpty())
         {
             ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
+            qDebug() << ennemy->getItsHealth();
             if(ennemy->getItsHealth() <= 0)
+            {
+                qDebug() << "pass";
                 ennemy->setItsEtat();
+            }
         }
     }
 }
