@@ -263,9 +263,9 @@ void GUI::drawSalle(QPainter *aPainter)
     aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
     //itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsNumber();
 
-    for(int i=0; i<7; ++i)
+    for(int i=0; i<12; ++i)
     {
-        for(int j=0; j<12; ++j)
+        for(int j=0; j<7; ++j)
         {
             CellType myCell;
             myCell=itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsCells().at(i).at(j);
@@ -277,11 +277,13 @@ void GUI::drawSalle(QPainter *aPainter)
             }
             if (myCell == PLANT)
             {
-
+                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
             if (myCell == TABLE)
             {
-
+                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
         }
     }
