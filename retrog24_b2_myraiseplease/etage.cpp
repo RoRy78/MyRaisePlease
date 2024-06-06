@@ -15,8 +15,8 @@ etage::etage(std::string name, int number)
         someCells.push_back(vector<CellType>());
         for(int j=0; j<12; ++j)
         {
-            CellType aCell = NONE;
-            someCells.at(i).push_back(aCell);
+            //CellType aCell = NONE;
+            someCells.at(i).push_back(NONE);
         }
     }
     someCells.at(0).at(0)=BOOKSHELF;

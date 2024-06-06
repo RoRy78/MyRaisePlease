@@ -91,35 +91,36 @@ GAME::~GAME() {}
 void GAME::gameLoop()
 {
     //itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
-    std::list<Obstacle *> Obstacles(itsObstacles->begin(), itsObstacles->end());
-    Obstacles.insert(Obstacles.end(), itsEtages->at(0)->getItsSalles()->front()->getItsObstacles()->begin(), itsEtages->at(0)->getItsSalles()->front()->getItsObstacles()->end());
     if (itsEtages->at(0)->getItsSalles()->front()->getItsState())
     {
-        auto it = Obstacles.begin();
+        auto it = itsObstacles->begin();
         std::advance(it, 8);
-        Obstacles.erase(it, Obstacles.end());
-//        std::map<std::string, int> portes = itsEtages->at(0)->getItsSalles()->front()->getItsDoors();
-//        if (portes["North"]==0)
-//            {
-//                Obstacle *northDoor = new Obstacle(FIXED, 11.5*96, 0, 1*96, 2*96);
-//                itsObstacles->push_back(northDoor);
-//            }
-//        if (portes["East"]==0)
-//            {
-//                Obstacle *eastDoor = new Obstacle(FIXED, 18*96, 5*96, 2*96, 1*96);
-//                itsObstacles->push_back(eastDoor);
-//            }
-//        if (portes["South"]==0)
-//            {
-//                Obstacle *southDoor = new Obstacle(FIXED, 11.5*96, 9*96, 1*96, 2*96);
-//                itsObstacles->push_back(southDoor);
-//            }
-//        if (portes["West"]==0)
-//            {
-//                Obstacle *westDoor = new Obstacle(FIXED, 0, 5*96, 6*96, 1*96);
-//                itsObstacles->push_back(westDoor);
-//            }
+        itsObstacles->erase(it, itsObstacles->end());
+            std::map<std::string, int> portes = itsEtages->at(0)->getItsSalles()->front()->getItsDoors();
+            if (portes["North"]==0)
+                {
+                    Obstacle *northDoor = new Obstacle(FIXED, 11.5*96, 0, 1*96, 2*96);
+                    itsObstacles->push_back(northDoor);
+                }
+            if (portes["East"]==0)
+                {
+                    Obstacle *eastDoor = new Obstacle(FIXED, 18*96, 5*96, 2*96, 1*96);
+                    itsObstacles->push_back(eastDoor);
+                }
+            if (portes["South"]==0)
+                {
+                    Obstacle *southDoor = new Obstacle(FIXED, 11.5*96, 9*96, 1*96, 2*96);
+                    itsObstacles->push_back(southDoor);
+                }
+            if (portes["West"]==0)
+                {
+                    Obstacle *westDoor = new Obstacle(FIXED, 0, 5*96, 6*96, 1*96);
+                    itsObstacles->push_back(westDoor);
+                }
     }
+    std::list<Obstacle *> Obstacles(itsObstacles->begin(), itsObstacles->end());
+    Obstacles.insert(Obstacles.end(), itsEtages->at(0)->getItsSalles()->front()->getItsObstacles()->begin(), itsEtages->at(0)->getItsSalles()->front()->getItsObstacles()->end());
+
     itsHero->updatePosition(&Obstacles);
     itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
 
