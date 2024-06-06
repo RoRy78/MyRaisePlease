@@ -67,31 +67,6 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     itsObstacles->push_back(eastDoor);
     Obstacle *westDoor = new Obstacle(FIXED, 0, 5*heightTile, 6*widthTile, 1*heightTile);
     itsObstacles->push_back(westDoor);
-//    std::map<std::string, int> portes = itsEtages->at(0)->getItsSalles()->front()->getItsDoors();
-//    bool state = itsEtages->at(0)->getItsSalles()->front()->getItsState();
-//    if (portes["North"]==0)
-//    {
-//        Obstacle *northDoor = new Obstacle(FIXED, 11.5*widthTile, 0, 1*widthTile, 2*heightTile);
-//        itsObstacles->push_back(northDoor);
-//    }
-//    if (portes["East"]==0)
-//    {
-//        Obstacle *eastDoor = new Obstacle(FIXED, 18*widthTile, 5*heightTile, 2*widthTile, 1*heightTile);
-//        itsObstacles->push_back(eastDoor);
-//    }
-//    if (portes["South"]==0)
-//    {
-//        Obstacle *southDoor = new Obstacle(FIXED, 11.5*widthTile, 9*heightTile, 1*widthTile, 2*heightTile);
-//        itsObstacles->push_back(southDoor);
-//    }
-//    if (portes["West"]==0)
-//    {
-//        Obstacle *westDoor = new Obstacle(FIXED, 0, 5*heightTile, 6*widthTile, 1*heightTile);
-//        itsObstacles->push_back(westDoor);
-//    }
-//    std::vector<vector<CellType>> cellules = itsEtages->at(0)->getItsSalles()->front()->getItsCells();
-    //Obstacle *bookshelf=new Obstacle(FIXED,6*16*8,6*16*2, 90, 90);
-    //itsObstacles->push_back(bookshelf);
 }
 
 GAME::~GAME() {}
@@ -105,27 +80,6 @@ void GAME::gameLoop()
         auto it = itsObstacles->begin();
         std::advance(it, 12);
         itsObstacles->erase(it, itsObstacles->end());
-
-//        if (portes["North"]==-1)
-//        {
-//            Obstacle *northDoor = new Obstacle(FIXED, 11.5*96, 0, 1*96, 2*96);
-//            itsObstacles->push_back(northDoor);
-//        }
-//        if (portes["East"]==-1)
-//        {
-//            Obstacle *eastDoor = new Obstacle(FIXED, 18*96, 5*96, 2*96, 1*96);
-//            itsObstacles->push_back(eastDoor);
-//        }
-//        if (portes["South"]==-1)
-//        {
-//            Obstacle *southDoor = new Obstacle(FIXED, 11.5*96, 9*96, 1*96, 2*96);
-//            itsObstacles->push_back(southDoor);
-//        }
-//        if (portes["West"]==-1)
-//        {
-//            Obstacle *westDoor = new Obstacle(FIXED, 0, 5*96, 6*96, 1*96);
-//            itsObstacles->push_back(westDoor);
-//        }
     }
     std::list<Obstacle *> Obstacles(itsObstacles->begin(), itsObstacles->end());
     Obstacles.insert(Obstacles.end(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsObstacles()->begin(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsObstacles()->end());
@@ -159,7 +113,7 @@ void GAME::gameLoop()
 
     if (itsHero->isShooting())
     {
-                itsHero->updateProjoPosition(itsObstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsEnnemis());
+        itsHero->updateProjoPosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsEnnemis());
     }
     if (itsHero->itsAttackTimeElapsed() > 500 && itsHero->getItsAttackTimer().isValid())
     {
