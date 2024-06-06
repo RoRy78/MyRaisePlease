@@ -277,12 +277,12 @@ void GUI::drawSalle(QPainter *aPainter)
             }
             if (myCell == PLANT)
             {
-                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                if(!pixmap.load(":/images/plant.png")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
             if (myCell == TABLE)
             {
-                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                if(!pixmap.load(":/images/table.png")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
             if (myCell == CHAIR)

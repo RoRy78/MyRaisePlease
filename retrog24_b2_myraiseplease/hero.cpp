@@ -142,7 +142,6 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
                 {
                     delete itsProjo;
                     itsProjo = nullptr;
-                    cout << "HIT";
                     ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
                     ennemi->setItsHurt(E_HURTING);
                     if(ennemi->getItsHealth() <= 0)
@@ -337,19 +336,18 @@ int Hero::isChangingSalle()
     }
     else if (itsAvatar.x() > 18*96)
     {
-        itsAvatar.moveTo(7*96,5*96);
+        itsAvatar.moveTo(6*96,5*96);
         return 2;
     }
     else if (itsAvatar.y() < 2*96)
     {
         itsAvatar.moveTo(11.5*96,8*96);
-        qDebug()<<"north";
         return 1;
 
     }
     else if (itsAvatar.y() > 9*96)
     {
-        itsAvatar.moveTo(11.5*96,3*96);
+        itsAvatar.moveTo(11.5*96,2*96);
         return 3;
     }
     else
