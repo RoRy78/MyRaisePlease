@@ -71,9 +71,10 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles)
 
 void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies)
 {
-    // Check for collisions with obstacles
-    for (Obstacle* obstacle : *someObstacles)
+    if(isShooting())
     {
+// Check for collisions with obstacles
+      for (Obstacle *obstacle : *someObstacles) {
         // Create a fictive avatar to predict collisions
         QRect fictiveAvatar = *itsProjo;
 
@@ -92,8 +93,10 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
         {
             delete itsProjo;
             itsProjo = nullptr;
+            isShooting();
             break;
         }
+    }
 
     }
 
@@ -101,31 +104,34 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
     {
         for (Ennemi* ennemi : *someEnnemies)
         {
-            // Create a fictive avatar to predict collisions
-            QRect fictiveAvatar = *itsProjo;
-
-            switch(itsProjoDirection)
+            if(ennemi->getItsEtat() == ALIVE)
             {
-            case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
-            case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
-            case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
-            case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
-            }
+                QRect fictiveAvatar = *itsProjo;
 
-            // Find the intersection between the fictive avatar and the obstacle
-            QRect intersection = fictiveAvatar.intersected(ennemi->getItsAvatar());
+                switch(itsProjoDirection)
+                {
+                case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+                case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+                case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
+                case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+                }
 
-            // Continue adjusting position until no collision is detected
-            if(!intersection.isEmpty())
-            {
-                delete itsProjo;
-                itsProjo = nullptr;
-                cout << "HIT";
-                ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
-                if(ennemi->getItsHealth() <= 0)
-                    ennemi->setItsEtat();
-                break;
-            }
+                // Find the intersection between the fictive avatar and the obstacle
+                QRect intersection = fictiveAvatar.intersected(ennemi->getItsAvatar());
+
+                // Continue adjusting position until no collision is detected
+                if(!intersection.isEmpty())
+                {
+                    delete itsProjo;
+                    itsProjo = nullptr;
+                    cout << "HIT";
+                    ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
+                    if(ennemi->getItsHealth() <= 0)
+                        ennemi->setItsEtat();
+                    break;
+                }
+            }// Create a fictive avatar to predict collisions
+
         }
     }
 
