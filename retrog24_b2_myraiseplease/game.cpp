@@ -161,16 +161,12 @@ void GAME::gameLoop()
         itsHero->invalidateItsAttackTimer();
     }
 
-    for(etage* anEtage : *itsEtages)
-    {
-        for(Salle* aSalle: *anEtage->getItsSalles())
-        {
-            for(Ennemi * anEnnemi: *aSalle->getItsEnnemis() )
+    Salle * aSalle = getItsEtages()->at(getItsCurrentEtage())->getItsSalles()->at(getItsCurrentSalle());
+
+            for(Ennemi * anEnnemi: *aSalle->getItsEnnemis())
             {
                 anEnnemi->updatePosition(itsHero, itsObstacles);
             }
-        }
-    }
 }
 
 int GAME::getItsWidth() const

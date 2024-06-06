@@ -52,7 +52,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 
     itsEnnemis->push_back(anEnnemi1);
     itsEnnemis->push_back(anEnnemi2);
-    itsEnnemis->push_back(Patrick);
+    //itsEnnemis->push_back(Patrick);
 
 
 
@@ -124,6 +124,7 @@ void Salle::updateEnnemies()
     int nbOfDead = 0;
     for (Ennemi* ennemy : *itsEnnemis)
     {
+        qDebug() << itsEnnemis->size();
         //if(ennemy->getItsEtat())
         //{
             //cout<<"vie de l'ennemy "<<ennemy->getItsID()<<" : "<<ennemy->getItsHealth()<<endl;

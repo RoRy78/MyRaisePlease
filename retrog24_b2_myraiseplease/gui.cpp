@@ -2,6 +2,9 @@
 #include <string>
 #include <QDebug>
 
+const int TILE = 96;
+
+
 GUI::GUI(GAME *aGame, QWidget *parent)
     :QWidget(parent), itsGame(aGame)
 {
@@ -29,13 +32,9 @@ void GUI::paintEvent(QPaintEvent *event)
     drawSalle(&painter);
     drawHero(&painter);
 
-    for(etage* anEtage : * itsGame->getItsEtages())
-    {
-        for(Salle* aSalle: *anEtage->getItsSalles())
-        {
-            drawEnnemi(&painter, aSalle->getItsEnnemis());
-        }
-    }
+    Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
+
+    drawEnnemi(&painter, aSalle->getItsEnnemis());
 }
 
 void GUI::keyPressEvent(QKeyEvent * event)
@@ -98,7 +97,7 @@ void GUI::mouseReleaseEvent(QMouseEvent *event)
 {
     if (event->button() == Qt::LeftButton)
     {
-        itsGame->getItsHero()->melee_attack(itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsEnnemis());
+        itsGame->getItsHero()->melee_attack(itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsEnnemis());
     }
 
     if (event->button() == Qt::RightButton)
@@ -184,7 +183,7 @@ void GUI::drawHero(QPainter *aPainter)
     {
         if(itsGame->getItsHero()->isAttacking())
         {
-            QRect attackRect(heroRect.x(), heroRect.y()-96, 96, 96);
+            QRect attackRect(heroRect.x(), heroRect.y()-TILE, TILE, TILE);
             aPainter->setBrush(Qt::SolidPattern);
             aPainter->drawRect(attackRect);
         }
@@ -193,7 +192,7 @@ void GUI::drawHero(QPainter *aPainter)
     {
         if(itsGame->getItsHero()->isAttacking())
         {
-            QRect attackRect(heroRect.x()+96, heroRect.y(), 96, 96);
+            QRect attackRect(heroRect.x()+TILE, heroRect.y(), TILE, TILE);
             aPainter->setBrush(Qt::SolidPattern);
             aPainter->drawRect(attackRect);
         }
@@ -202,7 +201,7 @@ void GUI::drawHero(QPainter *aPainter)
     {        
         if(itsGame->getItsHero()->isAttacking())
         {
-            QRect attackRect(heroRect.x()-96, heroRect.y(), 96, 96);
+            QRect attackRect(heroRect.x()-TILE, heroRect.y(), TILE, TILE);
             aPainter->setBrush(Qt::SolidPattern);
             aPainter->drawRect(attackRect);
         }
@@ -211,7 +210,7 @@ void GUI::drawHero(QPainter *aPainter)
     {
         if(itsGame->getItsHero()->isAttacking())
         {
-            QRect attackRect(heroRect.x(), heroRect.y()+96, 96, 96);
+            QRect attackRect(heroRect.x(), heroRect.y()+TILE, TILE, TILE);
             aPainter->setBrush(Qt::SolidPattern);
             aPainter->drawRect(attackRect);
         }
@@ -228,9 +227,12 @@ void GUI::drawHero(QPainter *aPainter)
     aPainter->drawText(rect2, Qt::AlignCenter, tr(Health.c_str()));
 
     std::string ItsCurrentEtage = to_string(itsGame->getItsCurrentEtage());
-
     QRect rect3(50, 0, 600, 250);
     aPainter->drawText(rect3, Qt::AlignCenter, tr(ItsCurrentEtage.c_str()));
+
+    std::string isOpen = to_string(itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsState());
+    QRect rect4(50, 0, 200, 350);
+    aPainter->drawText(rect4, Qt::AlignCenter, tr(isOpen.c_str()));
 
 
     if(itsGame->getItsHero()->getItsHealth() <= 0)
@@ -271,7 +273,7 @@ void GUI::drawSalle(QPainter *aPainter)
             if (myCell == BOOKSHELF)
             {
                 if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
-                aPainter->drawPixmap((6+i)*96,(2+j)*96, 96, 96,pixmap);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
             if (myCell == PLANT)
             {
@@ -293,22 +295,22 @@ void GUI::drawSalle(QPainter *aPainter)
 //    {
 //        if (state)
 //        if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*96,1*96, 96, 96,pixmap);
+//        aPainter->drawPixmap(11.5*TILE,1*TILE, TILE, TILE,pixmap);
 //    }
 //    if (portes["East"]!=-1)
 //    {
 //        if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(18*96,5*96, 96, 96,pixmap);
+//        aPainter->drawPixmap(18*TILE,5*TILE, TILE, TILE,pixmap);
 //    }
 //    if (portes["South"]!=-1)
 //    {
 //        if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*96,10*96, 96, 96,pixmap);
+//        aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
 //    }
 //    if (portes["West"]!=-1)
 //    {
 //        if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(5*96,5*96, 96, 96,pixmap);
+//        aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
 //    }
 }
 
@@ -321,10 +323,9 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             QPixmap pixmap;
             QRect ennemiRect = ennemi->getItsAvatar();
 
-            if(ennemi->getItsID() == 1 || ennemi->getItsID() == 3 )
+            if(ennemi->getItsID() == 1 || ennemi->getItsID() == 3)
             {
                 if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
-
             }
             else
             {
@@ -370,16 +371,16 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                 {
                     switch (ennemi->getItsDirection())
                     {
-                    case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, 96, 96); break;
-                    case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), 96, 96); break;
-                    case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, 96, 96); break;
-                    case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), 96, 96  ); break;
+                    case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, TILE, TILE); break;
+                    case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), TILE, TILE); break;
+                    case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, TILE, TILE); break;
+                    case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), TILE, TILE  ); break;
                     default: break;
                     }
                 }
                 else
                 {
-                    aPainter->drawRect(ennemiRect.x() + 96, ennemiRect.y() - 192, 96, 192);
+                    aPainter->drawRect(ennemiRect.x() + TILE, ennemiRect.y() - 192, TILE, 192);
                 }
                 ennemi->setIsAttacking(false);
             }
@@ -410,12 +411,12 @@ void GUI::drawDoor(QPainter *aPainter)
         if (state)
         {
             if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(11.5*96,1*96, 96, 96,pixmap);
+            aPainter->drawPixmap(11.5*TILE,1*TILE, TILE, TILE,pixmap);
         }
         else
         {
             if(!pixmap.load(":/images/Portes/DoorOpenUp.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(11.5*96,1*96, 96, 96,pixmap);
+            aPainter->drawPixmap(11.5*TILE,1*TILE, TILE, TILE,pixmap);
         }
     }
     if (portes["East"]!=-1)
@@ -423,12 +424,12 @@ void GUI::drawDoor(QPainter *aPainter)
         if (state)
         {
             if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(18*96,5*96, 96, 96,pixmap);
+            aPainter->drawPixmap(18*TILE,5*TILE, TILE, TILE,pixmap);
         }
         else
         {
             if(!pixmap.load(":/images/Portes/DoorOpenRight.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(18*96,5*96, 96, 96,pixmap);
+            aPainter->drawPixmap(18*TILE,5*TILE, TILE, TILE,pixmap);
         }
     }
     if (portes["South"]!=-1)
@@ -436,12 +437,12 @@ void GUI::drawDoor(QPainter *aPainter)
         if (state)
         {
             if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(11.5*96,10*96, 96, 96,pixmap);
+            aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
         }
         else
         {
             if(!pixmap.load(":/images/Portes/DoorOpenDown.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(11.5*96,10*96, 96, 96,pixmap);
+            aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
         }
     }
     if (portes["West"]!=-1)
@@ -449,12 +450,12 @@ void GUI::drawDoor(QPainter *aPainter)
         if (state)
         {
             if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(5*96,5*96, 96, 96,pixmap);
+            aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
         }
         else
         {
             if(!pixmap.load(":/images/Portes/DoorOpenLeft.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(5*96,5*96, 96, 96,pixmap);
+            aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
         }
     }
 }
