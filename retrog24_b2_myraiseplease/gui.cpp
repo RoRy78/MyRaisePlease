@@ -168,10 +168,9 @@ void GUI::drawHero(QPainter *aPainter)
 
     }
 
-    if (itsGame->getItsHero()->itsAttackTimeElapsed() > 200)
+    if (itsGame->getItsHero()->itsAttackTimeElapsed() > 200 && itsGame->getItsHero()->isAttacking())
     {
         itsGame->getItsHero()->setItsAttacking(false);
-        itsGame->getItsHero()->getItsAttackTimer().invalidate();
     }
 
    // drawing the image
