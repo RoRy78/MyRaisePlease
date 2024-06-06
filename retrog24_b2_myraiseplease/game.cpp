@@ -3,7 +3,7 @@
 #include "obstacle.h"
 #include "ennemi.h"
 
-
+#include <QDebug>
 
 GAME::GAME(QObject *anObject):QObject{anObject}
 {
@@ -121,7 +121,7 @@ void GAME::gameLoop()
     std::list<Obstacle *> Obstacles(itsObstacles->begin(), itsObstacles->end());
     Obstacles.insert(Obstacles.end(), itsEtages->at(0)->getItsSalles()->front()->getItsObstacles()->begin(), itsEtages->at(0)->getItsSalles()->front()->getItsObstacles()->end());
 
-    itsHero->updatePosition(&Obstacles);
+    itsHero->updatePosition(&Obstacles, itsEtages->at(0)->getItsSalles()->front()->getItsItems());
     itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
 
     if (itsHero->isShooting())

@@ -12,6 +12,7 @@ protected:
     QRect itsSprite;
 public:
     Items(std::string aName, QRect aSprite);
+    QRect getItsQRect();
 };
 
 #endif // ITEMS_H
