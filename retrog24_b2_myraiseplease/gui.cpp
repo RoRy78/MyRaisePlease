@@ -285,6 +285,16 @@ void GUI::drawSalle(QPainter *aPainter)
                 if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
+            if (myCell == CHAIR)
+            {
+                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
+            }
+            if (myCell == FURNITURE)
+            {
+                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
+            }
         }
     }
 
@@ -325,7 +335,7 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             QPixmap pixmap;
             QRect ennemiRect = ennemi->getItsAvatar();
 
-            if(ennemi->getItsID() == 1 || ennemi->getItsID() == 3)
+            if(ennemi->getItsID() == 1 || ennemi->getItsID() == 3 || ennemi->getItsID() == 2)
             {
                 if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
             }

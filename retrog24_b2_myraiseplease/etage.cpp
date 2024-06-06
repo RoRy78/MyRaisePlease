@@ -73,7 +73,22 @@ etage::etage(std::string name, int number)
             someCells->at(7).at(5) = CHAIR;
 
 
-            someDoors = {{"North", 5}, {"East", -1}, {"South", -1}, {"West", 2}};
+            someDoors = {{"North", -1}, {"East", 5}, {"South", 2}, {"West", -1}};
+            itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+            break;
+
+        case 5:
+            someCells->at(0).at(4) = CHAIR;
+            someCells->at(1).at(3) = CHAIR;
+            someCells->at(2).at(3) = TABLE;
+            someCells->at(8).at(3) = TABLE;
+            someCells->at(9).at(3) = PLANT;
+            someCells->at(10).at(2) = CHAIR;
+            someCells->at(11).at(2) = CHAIR;
+            someCells->at(2).at(0) = TABLE;
+
+
+            someDoors = {{"North", -1}, {"East", -1}, {"South", -1}, {"West", 4}};
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
             break;
 
