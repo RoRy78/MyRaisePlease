@@ -92,6 +92,7 @@ public:
 
     QElapsedTimer getItsAttackTimer();
     qint64 itsAttackTimeElapsed();
+    void invalidateItsAttackTimer();
 
 
     void setItsDirection(dir);

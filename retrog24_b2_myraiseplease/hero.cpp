@@ -13,7 +13,10 @@ Hero::Hero()
     itsDown(false),
     itsAnimation(POS1),
     itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 1)),
-    itsDistWeaponEquipped(new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2)) {}
+    itsDistWeaponEquipped(new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2))
+{
+    itsAttackTimer.invalidate();
+}
 
 Hero::~Hero()
 {
@@ -243,6 +246,11 @@ QElapsedTimer Hero::getItsAttackTimer()
     return itsAttackTimer;
 }
 
+void Hero::invalidateItsAttackTimer()
+{
+    itsAttackTimer.invalidate();
+}
+
 qint64 Hero::itsAttackTimeElapsed()
 {
     return itsAttackTimer.elapsed();
@@ -260,31 +268,32 @@ void Hero::setItsAttacking(bool isAttacking)
 
 void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
 {
-    for (Ennemi* ennemy : *someEnnemies)
+    if (!itsAttackTimer.isValid())
     {
-        vector<QRect> vect;
-        vect.push_back(QRect(itsAvatar.x()-96, itsAvatar.y(), 96, 96));
-        vect.push_back(QRect(itsAvatar.x()+96, itsAvatar.y(), 96, 96));
-        vect.push_back(QRect(itsAvatar.x(), itsAvatar.y()-96, 96, 96));
-        vect.push_back(QRect(itsAvatar.x(), itsAvatar.y()+96, 96, 96));
-
-        // Create a fictive avatar to simulate the range
-        QRect fictiveAvatar = vect.at(itsDirection);
-
-        itsAttacking = true;
-        itsAttackTimer.start();
-        // Find the intersection between the fictive avatar and the obstacle
-        QRect intersection = fictiveAvatar.intersected(ennemy->getItsAvatar());
-        // Continue adjusting position until no collision is detected
-        if(!intersection.isEmpty())
+        for (Ennemi* ennemy : *someEnnemies)
         {
-            ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
-            ennemy->setItsHurt(E_HURTING);
-            qDebug() << ennemy->getItsHealth();
-            if(ennemy->getItsHealth() <= 0)
+            vector<QRect> vect;
+            vect.push_back(QRect(itsAvatar.x()-96, itsAvatar.y(), 96, 96));
+            vect.push_back(QRect(itsAvatar.x()+96, itsAvatar.y(), 96, 96));
+            vect.push_back(QRect(itsAvatar.x(), itsAvatar.y()-96, 96, 96));
+            vect.push_back(QRect(itsAvatar.x(), itsAvatar.y()+96, 96, 96));
+
+            // Create a fictive avatar to simulate the range
+            QRect fictiveAvatar = vect.at(itsDirection);
+
+            itsAttacking = true;
+            itsAttackTimer.start();
+            // Find the intersection between the fictive avatar and the obstacle
+            QRect intersection = fictiveAvatar.intersected(ennemy->getItsAvatar());
+            // Continue adjusting position until no collision is detected
+            if(!intersection.isEmpty())
             {
-                qDebug() << "pass";
-                ennemy->setItsEtat();
+                ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
+                ennemy->setItsHurt(E_HURTING);
+                if(ennemy->getItsHealth() <= 0)
+                {
+                    ennemy->setItsEtat();
+                }
             }
         }
     }

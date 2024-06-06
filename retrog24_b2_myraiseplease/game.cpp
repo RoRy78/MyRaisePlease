@@ -3,7 +3,7 @@
 #include "obstacle.h"
 #include "ennemi.h"
 
-
+#include <QDebug>
 
 GAME::GAME(QObject *anObject):QObject{anObject}
 {
@@ -154,6 +154,11 @@ void GAME::gameLoop()
     if (itsHero->isShooting())
     {
                 itsHero->updateProjoPosition(itsObstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsEnnemis());
+    }
+
+    if (itsHero->itsAttackTimeElapsed() > 500 && itsHero->getItsAttackTimer().isValid())
+    {
+        itsHero->invalidateItsAttackTimer();
     }
 
     for(etage* anEtage : *itsEtages)
