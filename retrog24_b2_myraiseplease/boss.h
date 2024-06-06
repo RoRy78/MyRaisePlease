@@ -22,8 +22,7 @@ private:
     typeOfAttack itsAttack;
 
     dir itsDirection = UP;
-    QRect * itsProjo = nullptr;
-    dir itsProjoDirection;
+
 
 public:
     Boss(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth);

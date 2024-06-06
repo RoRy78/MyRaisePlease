@@ -384,6 +384,7 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                 }
                 ennemi->setIsAttacking(false);
             }
+
         }
 
     }
