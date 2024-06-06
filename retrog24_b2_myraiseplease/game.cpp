@@ -148,17 +148,14 @@ void GAME::gameLoop()
         }
     }
 
-
     itsHero->updatePosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsItems());
 
     itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->updateEnnemies();
-
 
     if (itsHero->isShooting())
     {
                 itsHero->updateProjoPosition(itsObstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsEnnemis());
     }
-
     if (itsHero->itsAttackTimeElapsed() > 500 && itsHero->getItsAttackTimer().isValid())
     {
         itsHero->invalidateItsAttackTimer();

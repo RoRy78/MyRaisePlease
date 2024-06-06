@@ -18,5 +18,13 @@
         <file>BureauOrdiDown.png</file>
         <file>BureauOrdiLeft.png</file>
         <file>SallePreset.png</file>
+        <file>Portes/DoorCloseDown.png</file>
+        <file>Portes/DoorCloseLeft.png</file>
+        <file>Portes/DoorCloseRight.png</file>
+        <file>Portes/DoorCloseUp.png</file>
+        <file>Portes/DoorOpenDown.png</file>
+        <file>Portes/DoorOpenLeft.png</file>
+        <file>Portes/DoorOpenRight.png</file>
+        <file>Portes/DoorOpenUp.png</file>
     </qresource>
 </RCC>

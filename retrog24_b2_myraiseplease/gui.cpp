@@ -289,22 +289,22 @@ void GUI::drawSalle(QPainter *aPainter)
     //bool state = itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsState();
     if (portes["North"]!=-1)
     {
-        if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+        if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(11.5*96,1*96, 96, 96,pixmap);
     }
     if (portes["East"]!=-1)
     {
-        if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+        if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(18*96,5*96, 96, 96,pixmap);
     }
     if (portes["South"]!=-1)
     {
-        if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+        if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(11.5*96,10*96, 96, 96,pixmap);
     }
     if (portes["West"]!=-1)
     {
-        if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+        if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(5*96,5*96, 96, 96,pixmap);
     }
 }
