@@ -283,30 +283,33 @@ void GUI::drawSalle(QPainter *aPainter)
             }
         }
     }
+
+    drawDoor(aPainter);
 //    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
 //    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
-    std::map<std::string, int> portes = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsDoors();
-    //bool state = itsGame->getItsEtages()->at(0)->getItsSalles()->front()->getItsState();
-    if (portes["North"]!=-1)
-    {
-        if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
-        aPainter->drawPixmap(11.5*96,1*96, 96, 96,pixmap);
-    }
-    if (portes["East"]!=-1)
-    {
-        if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
-        aPainter->drawPixmap(18*96,5*96, 96, 96,pixmap);
-    }
-    if (portes["South"]!=-1)
-    {
-        if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
-        aPainter->drawPixmap(11.5*96,10*96, 96, 96,pixmap);
-    }
-    if (portes["West"]!=-1)
-    {
-        if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
-        aPainter->drawPixmap(5*96,5*96, 96, 96,pixmap);
-    }
+//    std::map<std::string, int> portes = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsDoors();
+//    bool state = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsState();
+//    if (portes["North"]!=-1)
+//    {
+//        if (state)
+//        if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
+//        aPainter->drawPixmap(11.5*96,1*96, 96, 96,pixmap);
+//    }
+//    if (portes["East"]!=-1)
+//    {
+//        if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
+//        aPainter->drawPixmap(18*96,5*96, 96, 96,pixmap);
+//    }
+//    if (portes["South"]!=-1)
+//    {
+//        if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
+//        aPainter->drawPixmap(11.5*96,10*96, 96, 96,pixmap);
+//    }
+//    if (portes["West"]!=-1)
+//    {
+//        if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
+//        aPainter->drawPixmap(5*96,5*96, 96, 96,pixmap);
+//    }
 }
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
@@ -395,6 +398,65 @@ void GUI::drawMarchand(QPainter *aPainter)
 void GUI::drawMunition(QPainter *aPainter)
 {
 
+}
+
+void GUI::drawDoor(QPainter *aPainter)
+{
+    QPixmap pixmap;
+    std::map<std::string, int> portes = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsDoors();
+    bool state = !itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsState();
+    if (portes["North"]!=-1)
+    {
+        if (state)
+        {
+            if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
+            aPainter->drawPixmap(11.5*96,1*96, 96, 96,pixmap);
+        }
+        else
+        {
+            if(!pixmap.load(":/images/Portes/DoorOpenUp.png")) exit(EXIT_FAILURE);
+            aPainter->drawPixmap(11.5*96,1*96, 96, 96,pixmap);
+        }
+    }
+    if (portes["East"]!=-1)
+    {
+        if (state)
+        {
+            if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
+            aPainter->drawPixmap(18*96,5*96, 96, 96,pixmap);
+        }
+        else
+        {
+            if(!pixmap.load(":/images/Portes/DoorOpenRight.png")) exit(EXIT_FAILURE);
+            aPainter->drawPixmap(18*96,5*96, 96, 96,pixmap);
+        }
+    }
+    if (portes["South"]!=-1)
+    {
+        if (state)
+        {
+            if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
+            aPainter->drawPixmap(11.5*96,10*96, 96, 96,pixmap);
+        }
+        else
+        {
+            if(!pixmap.load(":/images/Portes/DoorOpenDown.png")) exit(EXIT_FAILURE);
+            aPainter->drawPixmap(11.5*96,10*96, 96, 96,pixmap);
+        }
+    }
+    if (portes["West"]!=-1)
+    {
+        if (state)
+        {
+            if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
+            aPainter->drawPixmap(5*96,5*96, 96, 96,pixmap);
+        }
+        else
+        {
+            if(!pixmap.load(":/images/Portes/DoorOpenLeft.png")) exit(EXIT_FAILURE);
+            aPainter->drawPixmap(5*96,5*96, 96, 96,pixmap);
+        }
+    }
 }
 
 void GUI::animate()
