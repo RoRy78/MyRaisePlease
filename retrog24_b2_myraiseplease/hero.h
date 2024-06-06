@@ -111,6 +111,7 @@ public:
 
     bool isAttacking();
     bool isShooting();
+    int isChangingSalle();
     QRect * getItsProjo();
 
 };
