@@ -10,10 +10,10 @@ etage::etage(std::string name, int number)
     for (int room = 0; room < 7; ++room)
     {
         std::vector<std::vector<CellType>>* someCells = new std::vector<std::vector<CellType>>;
-        for (int i = 0; i < 7; ++i)
+        for (int i = 0; i < 12; ++i)
         {
             someCells->push_back(std::vector<CellType>());
-            for (int j = 0; j < 12; ++j)
+            for (int j = 0; j < 7; ++j)
                 someCells->at(i).push_back(NONE);
         }
 
@@ -23,12 +23,12 @@ etage::etage(std::string name, int number)
         case 0:
             someCells->at(0).at(0) = BOOKSHELF;
             someCells->at(1).at(0) = BOOKSHELF;
-            someDoors = { {"North", 3}, {"East", -1}, {"South", -1}, {"West", 1} };
-            itsSalles->push_back(new Salle(0, false, *someCells, someDoors));
+            someDoors = { {"North", 3}, {"East", 12}, {"South", 12}, {"West", 1} };
+            itsSalles->push_back(new Salle(0, true, *someCells, someDoors));
             break;
 
         case 1:
-            someCells->at(5).at(5) = BOOKSHELF;
+            someCells->at(2).at(2) = BOOKSHELF;
             someCells->at(1).at(0) = BOOKSHELF;
             someDoors = { {"North", 2}, {"East", 0}, {"South", -1}, {"West", -1} };
             itsSalles->push_back(new Salle(1, false, *someCells, someDoors));

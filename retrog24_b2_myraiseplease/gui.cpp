@@ -263,9 +263,9 @@ void GUI::drawSalle(QPainter *aPainter)
     aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
     //itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsNumber();
 
-    for(int i=0; i<7; ++i)
+    for(int i=0; i<12; ++i)
     {
-        for(int j=0; j<12; ++j)
+        for(int j=0; j<7; ++j)
         {
             CellType myCell;
             myCell=itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsCells().at(i).at(j);
@@ -437,12 +437,12 @@ void GUI::drawDoor(QPainter *aPainter)
         if (state)
         {
             if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
+            aPainter->drawPixmap(11.5*TILE,9*TILE, TILE, TILE,pixmap);
         }
         else
         {
             if(!pixmap.load(":/images/Portes/DoorOpenDown.png")) exit(EXIT_FAILURE);
-            aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
+            aPainter->drawPixmap(11.5*TILE,9*TILE, TILE, TILE,pixmap);
         }
     }
     if (portes["West"]!=-1)
