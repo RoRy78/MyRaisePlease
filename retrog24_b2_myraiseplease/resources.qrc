@@ -28,5 +28,7 @@
         <file>Portes/DoorOpenUp.png</file>
         <file>table.png</file>
         <file>plant.png</file>
+        <file>fonts/Kanit-ExtraBold.ttf</file>
+        <file>fonts/Tiny5-Regular.ttf</file>
     </qresource>
 </RCC>
