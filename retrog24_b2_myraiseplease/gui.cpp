@@ -31,11 +31,11 @@ void GUI::paintEvent(QPaintEvent *event)
     QPainter painter(this);
 
     drawSalle(&painter);
-    drawHero(&painter);
 
     Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
     drawEnnemi(&painter, aSalle->getItsEnnemis());
+    drawHero(&painter);
 }
 
 void GUI::keyPressEvent(QKeyEvent * event)
@@ -184,7 +184,7 @@ void GUI::drawHero(QPainter *aPainter)
     {
         if(itsGame->getItsHero()->isAttacking())
         {
-            QRect attackRect(heroRect.x(), heroRect.y()-TILE, TILE, TILE);
+            QRect attackRect(heroRect.x()+(TILE/1.75)-15, heroRect.y()-(TILE/2), 20, TILE/2);
             aPainter->setBrush(Qt::SolidPattern);
             aPainter->drawRect(attackRect);
         }
@@ -193,7 +193,7 @@ void GUI::drawHero(QPainter *aPainter)
     {
         if(itsGame->getItsHero()->isAttacking())
         {
-            QRect attackRect(heroRect.x()+TILE, heroRect.y(), TILE, TILE);
+            QRect attackRect(heroRect.x()+TILE/2+15, heroRect.y()+(TILE/2)-10, TILE/2, 20);
             aPainter->setBrush(Qt::SolidPattern);
             aPainter->drawRect(attackRect);
         }
@@ -202,7 +202,7 @@ void GUI::drawHero(QPainter *aPainter)
     {        
         if(itsGame->getItsHero()->isAttacking())
         {
-            QRect attackRect(heroRect.x()-TILE, heroRect.y(), TILE, TILE);
+            QRect attackRect(heroRect.x()-(TILE/2)+20, heroRect.y()+(TILE/2)-15, TILE/2, 20);
             aPainter->setBrush(Qt::SolidPattern);
             aPainter->drawRect(attackRect);
         }
@@ -211,7 +211,7 @@ void GUI::drawHero(QPainter *aPainter)
     {
         if(itsGame->getItsHero()->isAttacking())
         {
-            QRect attackRect(heroRect.x(), heroRect.y()+TILE, TILE, TILE);
+            QRect attackRect(heroRect.x()+(TILE/2)-10, heroRect.y()+TILE, 20, TILE/2);
             aPainter->setBrush(Qt::SolidPattern);
             aPainter->drawRect(attackRect);
         }
@@ -227,24 +227,30 @@ void GUI::drawHero(QPainter *aPainter)
 
     aPainter->setFont(gameFont);
 
+    aPainter->setPen(QPen(Qt::white, 2));
 
     std::string MaxHealth = to_string(itsGame->getItsHero()->getItsMaxHealth());
-    std::string Health = to_string(itsGame->getItsHero()->getItsHealth());
-    aPainter->setPen(QPen(Qt::white, 2));
-    QRect rect(50, 0, 300, 150);
-    aPainter->drawText(rect, Qt::AlignCenter, tr("Vie du joueur"));
-    QRect rect1(50, 0, 500, 250);
+    QRect rect1(60, 0, 300, 250);
     aPainter->drawText(rect1, Qt::AlignCenter, tr(MaxHealth.c_str()));
+
+    std::string Health = to_string(itsGame->getItsHero()->getItsHealth());
     QRect rect2(50, 0, 200, 250);
     aPainter->drawText(rect2, Qt::AlignCenter, tr(Health.c_str()));
 
+    QRect rect3(55, 0, 250, 250);
+    aPainter->drawText(rect3, Qt::AlignCenter, tr(" / "));
+
+    QRect rect(50, 0, 300, 150);
+    aPainter->drawText(rect, Qt::AlignCenter, tr("Vie du joueur"));
+
+
     std::string ItsCurrentEtage = to_string(itsGame->getItsCurrentEtage()+1);
-    QRect rect3(50, 0, 450, 545);
-    aPainter->drawText(rect3, Qt::AlignCenter, tr(ItsCurrentEtage.c_str()));
+    QRect rect4(50, 0, 450, 545);
+    aPainter->drawText(rect4, Qt::AlignCenter, tr(ItsCurrentEtage.c_str()));
 
     std::string ItsCurrentSalle = to_string(itsGame->getItsCurrentSalle()+1);
-    QRect rect4(50, 0, 450, 620);
-    aPainter->drawText(rect4, Qt::AlignCenter, tr(ItsCurrentSalle.c_str()));
+    QRect rect5(50, 0, 450, 620);
+    aPainter->drawText(rect5, Qt::AlignCenter, tr(ItsCurrentSalle.c_str()));
 
 
 
@@ -307,6 +313,11 @@ void GUI::drawSalle(QPainter *aPainter)
                 if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
+            if (myCell == SOFA)
+            {
+                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
+            }
         }
     }
 
@@ -337,10 +348,13 @@ void GUI::drawSalle(QPainter *aPainter)
 //        aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
 //    }
 
-    for (std::pair<std::pair<Items *, std::string>, std::pair<int, int>> item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
+    for (std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
     {
-        aPainter->setBrush(Qt::SolidPattern);
-        aPainter->drawRect(item.first.first->getItsQRect());
+        if (item->second)
+        {
+            aPainter->setBrush(Qt::SolidPattern);
+            aPainter->drawRect(item->first.first.first->getItsQRect());
+        }
     }
 }
 

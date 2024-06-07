@@ -3,7 +3,7 @@
 #include <QDebug>
 
 Hero::Hero()
-    : Avatar(QRect(600, 400, 80, 80), 6, 6),
+    : Avatar(QRect(1110, 750, 80, 80), 6, 6),
     itsMaxHealth(6),
     itsXSpeed(false),
     itsYSpeed(false),
@@ -15,12 +15,7 @@ Hero::Hero()
     itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 1)),
     itsDistWeaponEquipped(new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2))
 {
-
-    itsConsoEquipped = new std::pair<Consommable *, int>;
-    itsConsoEquipped->first = new Consommable(2, "GrossePuffDansLCul", QRect(1000, 500, 10*6, 10*6));
-    itsConsoEquipped->second = 2;
     itsAttackTimer.invalidate();
-
 }
 
 Hero::~Hero()
@@ -30,15 +25,13 @@ Hero::~Hero()
     delete itsConsoEquipped;
 }
 
-void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>> * someItems)
+void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * someItems)
 {
     // Update horizontal speed based on movement flags
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
     itsYSpeed = itsSpeed * (itsDown - itsUp);
 
-    int i = 0;
-
-    for (std::vector<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>>::iterator item = someItems->begin(); item!=someItems->end(); ++item)
+    for (std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item : *someItems)
     {
 
         // Create a fictive avatar to predict collisions
@@ -46,16 +39,14 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std:
         fictiveAvatar.translate(itsXSpeed, itsYSpeed);
 
         // Find the intersection between the fictive avatar and the obstacle
-        QRect intersection = fictiveAvatar.intersected(item->first.first->getItsQRect());
+        QRect intersection = fictiveAvatar.intersected(item->first.first.first->getItsQRect());
         // Continue adjusting position until no collision is detected
         if (!intersection.isEmpty())
         {
-            std::pair<std::pair<Items *, std::string>, std::pair<int, int>> heroItem = *item;
+            std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * heroItem = item;
             collect(heroItem);
-            someItems->erase(item);
+            item->second = false;
         }
-
-        i++;
     }
     // Check for collisions with obstacles
     for (Obstacle* obstacle : *someObstacles)
@@ -371,16 +362,53 @@ QRect * Hero::getItsProjo()
 
 void Hero::useConsommable()
 {
-    if (itsConsoEquipped->second > 0)
+    if (itsConsoEquipped != nullptr)
     {
-        itsHealth+=itsConsoEquipped->first->getItsEffect();
-        itsConsoEquipped->second -= 1;
-    }
+        if (itsConsoEquipped->second > 0)
+        {
+            if (itsHealth == itsMaxHealth)
+            {
+                return;
+            }
+            itsHealth+=itsConsoEquipped->first->getItsEffect();
+             itsConsoEquipped->second -= 1;
+            if (itsHealth >= itsMaxHealth)
+            {
+                itsHealth = itsMaxHealth;
+            }
 
+
+        }
+    }
 }
 
-void Hero::collect(std::pair<std::pair<Items *, std::string>, std::pair<int, int>> item)
+void Hero::collect(std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item)
 {
+    if (item->second)
+    {
+        if (item->first.first.second == "P11Consommable")
+        {
+            std::pair<Consommable *, int> * aPair = new std::pair<Consommable *, int>;
+            Consommable * aConso = new Consommable(item->first.second.first, item->first.first.first);
+            aPair->first = aConso;
+            aPair->second = item->first.second.second;
+            itsConso.push_back(aPair);
+
+            if (itsConsoEquipped == nullptr)
+            {
+                itsConsoEquipped = itsConso.at(0);
+            }
+        }
+
+        // else
+        // {
+        //     std::pair<Munitions *, int> * aPair = new std::pair<Munitions *, int>;
+        //     Munitions * aConso = new Consommable(item->first.second.first, item->first.first.first);
+        //     aPair->first = aConso;
+        //     aPair->second = item->first.second.second;
+        //     itsConso.push_back(aPair);
+        // }
+    }
 
 }
 

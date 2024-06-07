@@ -19,6 +19,7 @@ private:
     std::vector<QPoint> chemin;
     int currentIndex;
     QElapsedTimer detectionTimer;
+    QElapsedTimer detectionCooldownTimer;
     typeOfAttack itsAttack;
 
     dir itsDirection = UP;
