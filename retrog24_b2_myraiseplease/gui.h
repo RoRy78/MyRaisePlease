@@ -14,11 +14,11 @@ class GUI : public QWidget
 private :
     GAME* itsGame; /**< Pointer to the game object. */
     QTimer* itsTimer; /**< Pointer to the timer for updating the GUI. */
+    QTimer* animationTimer;
     bool keySpacePressed = false; /**< Flag indicating whether the space key is pressed. */
 public:
     GUI(GAME* aGame, QWidget *parent = nullptr);
     ~GUI();
-
 
 protected :
 
@@ -43,16 +43,30 @@ protected :
      */
     void keyReleaseEvent(QKeyEvent *event) override;
 
+    /**
+     * @brief Overrides the mouse release event to handle user input.
+     *
+     * @param event The mouse event.
+     */
+    void mouseReleaseEvent(QMouseEvent *event) override;
+
 private:
     void drawHero(QPainter* aPainter);
 
     void drawSalle(QPainter* aPainter);
 
-    void drawEnnemi(QPainter* aPainter);
-
+    void drawEnnemi(QPainter* aPainter, std::list<Ennemi*> *ennemis);
     void drawMarchand(QPainter* aPainter);
 
     void drawMunition(QPainter* aPainter);
+
+    void drawDoor(QPainter* aPainter);
+    void drawStats(QPainter* aPainter);
+
+    void drawDeath(QPainter* aPainter);
+
+public slots:
+    void animate();
 
 };
 #endif // GUI_H

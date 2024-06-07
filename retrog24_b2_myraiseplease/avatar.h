@@ -3,6 +3,13 @@
 
 #include <QRect>
 
+enum dir{
+    LEFT,
+    RIGHT,
+    UP,
+    DOWN
+};
+
 class Avatar
 {
 protected:
@@ -13,6 +20,7 @@ public:
     Avatar(QRect aAvatar, float aSpeed, int aHealth);
     QRect getItsAvatar();
     int getItsHealth();
+    void getHurt(int aDamage);
 };
 
 #endif // AVATAR_H

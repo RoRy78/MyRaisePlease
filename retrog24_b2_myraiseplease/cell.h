@@ -2,11 +2,23 @@
 #define CELL_H
 #include "obstacle.h"
 
-class Cell
-{
+enum CellType {
+    NONE,
+    BOOKSHELF,
+    TABLE,
+    PLANT,
+    CHAIR,
+    FURNITURE,
+    SOFA
+};
+
+class Cell {
+private:
+    CellType itsCellType;
 public:
-    Cell();
+    Cell(CellType aType);
     void setItsObstacle(Obstacle * obstacle);
+
 };
 
 #endif // CELL_H

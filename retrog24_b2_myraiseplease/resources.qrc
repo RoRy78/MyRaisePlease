@@ -1,0 +1,43 @@
+<RCC>
+    <qresource prefix="/images">
+        <file>salle1_étage1.png</file>
+        <file>ennemi1.png</file>
+        <file>heroBack.png</file>
+        <file>heroFront.png</file>
+        <file>heroLeft.png</file>
+        <file>heroRight.png</file>
+        <file>heroLeftVariant.png</file>
+        <file>heroRightVariant.png</file>
+        <file>Salle1.png</file>
+        <file>heroFrontVariant1.png</file>
+        <file>heroFrontVariant2.png</file>
+        <file>heroBackVariant1.png</file>
+        <file>heroBackVariant2.png</file>
+        <file>bookshelf.png</file>
+        <file>bookshelf2.png</file>
+        <file>BureauOrdiDown.png</file>
+        <file>BureauOrdiLeft.png</file>
+        <file>SallePreset.png</file>
+        <file>Portes/DoorCloseDown.png</file>
+        <file>Portes/DoorCloseLeft.png</file>
+        <file>Portes/DoorCloseRight.png</file>
+        <file>Portes/DoorCloseUp.png</file>
+        <file>Portes/DoorOpenDown.png</file>
+        <file>Portes/DoorOpenLeft.png</file>
+        <file>Portes/DoorOpenRight.png</file>
+        <file>Portes/DoorOpenUp.png</file>
+        <file>table.png</file>
+        <file>plant.png</file>
+        <file>fonts/Kanit-ExtraBold.ttf</file>
+        <file>fonts/Tiny5-Regular.ttf</file>
+        <file>chair.png</file>
+        <file>coffee.png</file>
+        <file>sofa.png</file>
+        <file>furniture.png</file>
+        <file>fist.png</file>
+        <file>patrick.png</file>
+        <file>employe1.png</file>
+        <file>ennemi.cpp</file>
+        <file>employe1ereclasse.png</file>
+    </qresource>
+</RCC>

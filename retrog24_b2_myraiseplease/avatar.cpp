@@ -11,3 +11,9 @@ int Avatar::getItsHealth()
 {
     return itsHealth;
 }
+
+void Avatar::getHurt(int aDamage)
+{
+    itsHealth -= aDamage;
+}
+
