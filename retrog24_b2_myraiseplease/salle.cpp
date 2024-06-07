@@ -78,6 +78,11 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
                 Obstacle * furniture= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(furniture);
             }
+            if (myCell == SOFA)
+            {
+                Obstacle * sofa= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(sofa);
+            }
         }
     }
 
