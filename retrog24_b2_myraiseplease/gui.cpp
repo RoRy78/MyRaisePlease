@@ -266,12 +266,6 @@ void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
 
-
-    for (Items* item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
-    {
-        aPainter->drawRect(item->getItsQRect());
-    }
-
     aPainter->setBrush(QBrush(QColorConstants::Svg::orange));
     aPainter->drawRect(4*TILE,0,16*TILE,11*TILE);
     aPainter->setBrush(QBrush(Qt::yellow));
@@ -317,6 +311,37 @@ void GUI::drawSalle(QPainter *aPainter)
     }
 
     drawDoor(aPainter);
+//    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+//    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
+//    std::map<std::string, int> portes = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsDoors();
+//    bool state = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsState();
+//    if (portes["North"]!=-1)
+//    {
+//        if (state)
+//        if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
+//        aPainter->drawPixmap(11.5*TILE,1*TILE, TILE, TILE,pixmap);
+//    }
+//    if (portes["East"]!=-1)
+//    {
+//        if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
+//        aPainter->drawPixmap(18*TILE,5*TILE, TILE, TILE,pixmap);
+//    }
+//    if (portes["South"]!=-1)
+//    {
+//        if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
+//        aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
+//    }
+//    if (portes["West"]!=-1)
+//    {
+//        if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
+//        aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
+//    }
+
+    for (std::pair<std::pair<Items *, std::string>, std::pair<int, int>> item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
+    {
+        aPainter->setBrush(Qt::SolidPattern);
+        aPainter->drawRect(item.first.first->getItsQRect());
+    }
 }
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
