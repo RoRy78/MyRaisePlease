@@ -522,7 +522,7 @@ void GUI::drawDeath(QPainter *aPainter)
 {
     aPainter->setPen(QPen(Qt::white));
     aPainter->setBrush(QBrush(Qt::black));
-    aPainter->drawRect(0,0,2500,2500);
+    aPainter->drawRect(-5,-5,2500,2500);
 
     QRect rect5(50, 0, itsGame->getItsWidth()/2, itsGame->getItsHeight());
     aPainter->drawText(rect5, Qt::AlignCenter, tr("Vous êtes mort..."));
