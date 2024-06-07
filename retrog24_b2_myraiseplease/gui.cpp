@@ -327,8 +327,11 @@ void GUI::drawSalle(QPainter *aPainter)
             if (pixmap.load(":/images/item.png")) {  // Adjust the path to the correct item image
                 aPainter->drawPixmap(itemRect.x(), itemRect.y(), itemRect.width(), itemRect.height(), pixmap);
             } else {
-                aPainter->setBrush(Qt::SolidPattern);
-                aPainter->drawRect(itemRect);
+                QPixmap pixmap;
+                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap(item->first.first.first->getItsQRect().x(), item->first.first.first->getItsQRect().y(), item->first.first.first->getItsQRect().width(), item->first.first.first->getItsQRect().height(), pixmap);
+                //aPainter->setBrush(Qt::SolidPattern);
+                //aPainter->drawRect(itemRect);
             }
         }
     }
