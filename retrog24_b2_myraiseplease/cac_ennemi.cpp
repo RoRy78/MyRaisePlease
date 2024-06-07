@@ -3,8 +3,15 @@
 CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
 {
    detectionTimer.invalidate();
-   attackCooldownTimer.invalidate();
+    attackCooldownTimer.invalidate();
    add_point(itsAvatar.x()+1,itsAvatar.y());
+
+   detectionCooldownTimer.invalidate();
+   add_point(itsAvatar.x(),itsAvatar.y());
+
+ //  add_point(itsAvatar.x()+1,itsAvatar.y());
+
+
    add_point(itsAvatar.x() + 200,itsAvatar.y());
    add_point(itsAvatar.x() + 200,itsAvatar.y() + 200);
    add_point(itsAvatar.x(),itsAvatar.y() + 200);
@@ -12,14 +19,13 @@ CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHeal
 
 void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
 {
-
         QRect detectionZone;
         switch(direction)
         {
-        case 0: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 96, itsAvatar.width(), itsAvatar.height()); break;
-        case 20: detectionZone = QRect(itsAvatar.x() - 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-        case 40: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 96, itsAvatar.width(), itsAvatar.height()); break;
-        case 60: detectionZone = QRect(itsAvatar.x() + 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        case 0 ... 19: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 96, itsAvatar.width(), itsAvatar.height()); break;
+        case 20 ... 39: detectionZone = QRect(itsAvatar.x() - 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        case 40 ... 59: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 96, itsAvatar.width(), itsAvatar.height()); break;
+        case 60 ... 79: detectionZone = QRect(itsAvatar.x() + 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
         default: return;
         }
 
@@ -29,8 +35,11 @@ void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
             attackCooldownTimer.start();
             detectionTimer.invalidate();
             qDebug()<<aHero->getItsHealth();
-            // Reset the timer after the attack
+
         }
+
+
+
 
 
 
@@ -52,15 +61,20 @@ void CaC_Ennemi::updatePosition(Hero* aHero, std::list<Obstacle*> * someObstacle
 {
     if(itsEtat == ALIVE)
     {
-        if (!isAttacking) {
-            /*switch(direction)
+        if (isAttacking)
         {
-        case 0 ... 19: itsAvatar.translate(0, 10); break;
-        case 20 ... 39: itsAvatar.translate(-10, 0); break;
-        case 40 ... 59: itsAvatar.translate(0, -10); break;
-        case 60 ... 79: itsAvatar.translate(10, 0); break;
-        }*/
-
+            if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) // 1 second cooldown
+            {
+                isAttacking = false;
+                attackCooldownTimer.invalidate();
+            }
+        }
+        else if (detectionCooldownTimer.isValid() && detectionCooldownTimer.elapsed() < 1000) // 2 seconds cooldown between detections
+        {
+            // Do nothing, just wait for the cooldown to finish
+        }
+        else
+        {
             if (currentIndex >= chemin.size()) {
                 currentIndex = 0; // Reset to the start of the path
             }
@@ -83,17 +97,12 @@ void CaC_Ennemi::updatePosition(Hero* aHero, std::list<Obstacle*> * someObstacle
             if (std::abs(newX - nextPoint.x()) < itsSpeed && std::abs(newY - nextPoint.y()) < itsSpeed) {
                 currentIndex++;
             }
-        }
 
-        direction = (direction + 1) % 80;
+            direction = (direction + 1) % 80;
 
-        if (heroDetection(aHero)) {
-            attack(aHero, someObstacles);
-        }
-    } else {
-        if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) {
-            isAttacking = false;
-            attackCooldownTimer.invalidate();
+            if (heroDetection(aHero)) {
+                attack(aHero, someObstacles);
+            }
         }
     }
 
@@ -113,20 +122,16 @@ bool CaC_Ennemi::heroDetection(Hero* aHero)
     }
 
     if (detectionZone.intersects(aHero->getItsAvatar())) {
-        /*if()
-        isAttacking = true;
-        attackTimer.start();
-        attackDelayTimer.start(1000);        // Démarrer le timer d'attaque
-        return true;
-    } else {
-        isAttacking = false;
-        return false;*/
-        if (!detectionTimer.isValid() || detectionTimer.elapsed() >= 5000) {
-            detectionTimer.start();  // Start the timer
+
+        if (!detectionTimer.isValid() || detectionTimer.elapsed() <= 10000) {
+            detectionTimer.start();
+             detectionCooldownTimer.start();
+            isAttacking = true;// Start the timer
             return true;
         }
     }
     else {
+        isAttacking = false;
         detectionTimer.invalidate();  // Invalidate the timer if hero is not in detection zone
     }
     return false;
@@ -142,8 +147,8 @@ void CaC_Ennemi::setIsAttacking(bool attacking)
 bool CaC_Ennemi::IsAttacking()
 {
     // Vérifier si le temps d'attaque est écoulé (disons 1 seconde)
-   return detectionTimer.isValid() && detectionTimer.elapsed() < 5000;
-
+    //return detectionTimer.isValid() && detectionTimer.elapsed() < 5000 && detectionCooldownTimer.elapsed() < 1000;
+    return isAttacking;
 }
 
 int CaC_Ennemi::getItsDirection()

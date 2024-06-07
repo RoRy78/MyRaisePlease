@@ -23,11 +23,11 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     if(itsNumber == 0)
     {
         QRect ennemi(1460,290,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,2,ennemi,2.5,2);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,2,ennemi,1.5,2);
         itsEnnemis->push_back(anEnnemi1);
 
         QRect ennemi2(700,400,90,90);
-        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,3.5,3);
+        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,2,3);
         itsEnnemis->push_back(anEnnemi2);
 
     }
@@ -81,26 +81,26 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         }
     }
 
-    if (itsDoors["North"]==-1)
-    {
-        Obstacle *northDoor = new Obstacle(FIXED, 11.5*96, 0, 1*96, 2*96);
-        itsObstacles->push_back(northDoor);
-    }
-    if (itsDoors["East"]==-1)
-    {
-        Obstacle *eastDoor = new Obstacle(FIXED, 18*96, 5*96, 2*96, 1*96);
-        itsObstacles->push_back(eastDoor);
-    }
-    if (itsDoors["South"]==-1)
-    {
-        Obstacle *southDoor = new Obstacle(FIXED, 11.5*96, 9*96, 1*96, 2*96);
-        itsObstacles->push_back(southDoor);
-    }
-    if (itsDoors["West"]==-1)
-    {
-        Obstacle *westDoor = new Obstacle(FIXED, 0, 5*96, 6*96, 1*96);
-        itsObstacles->push_back(westDoor);
-    }
+//    if (itsDoors["North"]==-1)
+//    {
+//        Obstacle *northDoor = new Obstacle(FIXED, 11.5*96, 0, 1*96, 2*96);
+//        itsObstacles->push_back(northDoor);
+//    }
+//    if (itsDoors["East"]==-1)
+//    {
+//        Obstacle *eastDoor = new Obstacle(FIXED, 18*96, 5*96, 2*96, 1*96);
+//        itsObstacles->push_back(eastDoor);
+//    }
+//    if (itsDoors["South"]==-1)
+//    {
+//        Obstacle *southDoor = new Obstacle(FIXED, 11.5*96, 9*96, 1*96, 2*96);
+//        itsObstacles->push_back(southDoor);
+//    }
+//    if (itsDoors["West"]==-1)
+//    {
+//        Obstacle *westDoor = new Obstacle(FIXED, 0, 5*96, 6*96, 1*96);
+//        itsObstacles->push_back(westDoor);
+//    }
 
     Consommable * aConso = new Consommable(2, "GrossePuffDansLeCul", QRect(1000, 600, 10*6, 10*6));
 

@@ -1,6 +1,7 @@
 #include "gui.h"
 #include <string>
 #include <QDebug>
+#include <QFontDatabase>
 
 const int TILE = 96;
 
@@ -216,9 +217,20 @@ void GUI::drawHero(QPainter *aPainter)
         }
     }
 
+    int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
+    if (fontId == -1)
+    {
+        qDebug() << "Erreur de chargement de la police";
+    }
+    QString family = QFontDatabase::applicationFontFamilies(fontId).at(0);
+    QFont gameFont(family, 46, QFont::Bold);
+
+    aPainter->setFont(gameFont);
+
+
     std::string MaxHealth = to_string(itsGame->getItsHero()->getItsMaxHealth());
     std::string Health = to_string(itsGame->getItsHero()->getItsHealth());
-    aPainter->setPen(QPen(Qt::red, 2));
+    aPainter->setPen(QPen(Qt::white, 2));
     QRect rect(50, 0, 300, 150);
     aPainter->drawText(rect, Qt::AlignCenter, tr("Vie du joueur"));
     QRect rect1(50, 0, 500, 250);
@@ -226,13 +238,14 @@ void GUI::drawHero(QPainter *aPainter)
     QRect rect2(50, 0, 200, 250);
     aPainter->drawText(rect2, Qt::AlignCenter, tr(Health.c_str()));
 
-    std::string ItsCurrentEtage = to_string(itsGame->getItsCurrentEtage());
-    QRect rect3(50, 0, 600, 250);
+    std::string ItsCurrentEtage = to_string(itsGame->getItsCurrentEtage()+1);
+    QRect rect3(50, 0, 450, 545);
     aPainter->drawText(rect3, Qt::AlignCenter, tr(ItsCurrentEtage.c_str()));
 
-    std::string isOpen = to_string(itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsState());
-    QRect rect4(50, 0, 200, 350);
-    aPainter->drawText(rect4, Qt::AlignCenter, tr(isOpen.c_str()));
+    std::string ItsCurrentSalle = to_string(itsGame->getItsCurrentSalle()+1);
+    QRect rect4(50, 0, 450, 620);
+    aPainter->drawText(rect4, Qt::AlignCenter, tr(ItsCurrentSalle.c_str()));
+
 
 
     if(itsGame->getItsHero()->getItsHealth() <= 0)
@@ -399,8 +412,8 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                 {
                     aPainter->drawRect(ennemiRect.x() + TILE, ennemiRect.y() - 192, TILE, 192);
                 }
-                ennemi->setIsAttacking(false);
             }
+
 
         }
 
