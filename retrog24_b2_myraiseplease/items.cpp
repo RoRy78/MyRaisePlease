@@ -6,3 +6,7 @@ QRect Items::getItsQRect()
 {
     return itsSprite;
 }
+
+void Items::setPosition(int x, int y) {
+    itsSprite.moveTo(x, y);
+}

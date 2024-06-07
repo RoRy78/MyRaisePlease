@@ -348,12 +348,24 @@ void GUI::drawSalle(QPainter *aPainter)
 //        aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
 //    }
 
-    for (std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
-    {
-        if (item->second)
-        {
-            aPainter->setBrush(Qt::SolidPattern);
-            aPainter->drawRect(item->first.first.first->getItsQRect());
+    // for (std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
+    // {
+    //     if (item->second)
+    //     {
+    //         aPainter->setBrush(Qt::SolidPattern);
+    //         aPainter->drawRect(item->first.first.first->getItsQRect());
+    //     }
+    // }
+
+    for (auto item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems()) {
+        if (item->second) {
+            QRect itemRect = item->first.first.first->getItsQRect();
+            if (pixmap.load(":/images/item.png")) {  // Adjust the path to the correct item image
+                aPainter->drawPixmap(itemRect.x(), itemRect.y(), itemRect.width(), itemRect.height(), pixmap);
+            } else {
+                aPainter->setBrush(Qt::SolidPattern);
+                aPainter->drawRect(itemRect);
+            }
         }
     }
 }

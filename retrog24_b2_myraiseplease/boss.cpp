@@ -2,7 +2,7 @@
 
 #include "cmath"
 
-Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi( ID, damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0), itsAttack(none)
+Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * ItemsList) : Ennemi( ID, damage, aAvatar, aSpeed, aHealth,ItemsList), direction(0), isAttacking(false), currentIndex(0), itsAttack(none)
 {
     detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
@@ -235,10 +235,6 @@ bool Boss::heroDetection(Hero *aHero)
     return false;
 }
 
-void Boss::dropItems()
-{
-
-}
 
 void Boss::setIsAttacking(bool attacking)
 {
