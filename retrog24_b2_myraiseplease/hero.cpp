@@ -35,19 +35,21 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std:
     {
 
         // Create a fictive avatar to predict collisions
-        QRect fictiveAvatar = itsAvatar;
-        fictiveAvatar.translate(itsXSpeed, itsYSpeed);
+        QRect fictive_item = itsAvatar;
+        fictive_item.translate(itsXSpeed, itsYSpeed);
 
         // Find the intersection between the fictive avatar and the obstacle
-        QRect intersection = fictiveAvatar.intersected(item->first.first.first->getItsQRect());
+        QRect intersection_item = fictive_item.intersected(item->first.first.first->getItsQRect());
+
         // Continue adjusting position until no collision is detected
-        if (!intersection.isEmpty())
+        if (!intersection_item.isEmpty())
         {
             std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * heroItem = item;
             collect(heroItem);
             item->second = false;
         }
     }
+
     // Check for collisions with obstacles
     for (Obstacle* obstacle : *someObstacles)
     {
@@ -370,14 +372,26 @@ void Hero::useConsommable()
             {
                 return;
             }
+
             itsHealth+=itsConsoEquipped->first->getItsEffect();
-             itsConsoEquipped->second -= 1;
+            itsConsoEquipped->second -= 1;
+            qDebug() << itsConsoEquipped->second;
+
             if (itsHealth >= itsMaxHealth)
             {
                 itsHealth = itsMaxHealth;
             }
 
-
+            if (itsConsoEquipped->second == 0)
+            {
+                for (std::pair<Consommable *, int> * item : itsConso)
+                {
+                    if (item->second != 0)
+                    {
+                        itsConsoEquipped = item;
+                    }
+                }
+            }
         }
     }
 }
@@ -388,11 +402,23 @@ void Hero::collect(std::pair<std::pair<std::pair<Items *, std::string>, std::pai
     {
         if (item->first.first.second == "P11Consommable")
         {
+            for (std::pair<Consommable *, int> * heroItem : itsConso)
+            {
+                if(item->first.first.first->getItsName() == heroItem->first->getItsName())
+                {
+                    heroItem->second += item->first.second.second;
+                    qDebug() << heroItem->second;
+                    return ;
+                }
+            }
+
             std::pair<Consommable *, int> * aPair = new std::pair<Consommable *, int>;
             Consommable * aConso = new Consommable(item->first.second.first, item->first.first.first);
             aPair->first = aConso;
             aPair->second = item->first.second.second;
             itsConso.push_back(aPair);
+
+            qDebug() << aPair->second;
 
             if (itsConsoEquipped == nullptr)
             {
