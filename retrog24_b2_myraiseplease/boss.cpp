@@ -1,13 +1,16 @@
 #include "boss.h"
 
-
+#include "cmath"
 
 Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi( ID, damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0), itsAttack(none)
 {
     detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
     add_point(itsAvatar.x()+1,itsAvatar.y());
+    add_point(itsAvatar.x() + 800,itsAvatar.y());
+
     add_point(itsAvatar.x()+1 + 800,itsAvatar.y());
+
 
 }
 
@@ -150,9 +153,12 @@ void Boss::updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles)
         }
 
 
-        if (heroDetection(aHero)) {
-            attack(aHero,someObstacles);
+        if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 5000) {
+            if (heroDetection(aHero)) {
+                attack(aHero,someObstacles);
+            }
         }
+
     } else {
         if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 5000) {
             isAttacking = false;
@@ -167,7 +173,7 @@ bool Boss::heroDetection(Hero *aHero)
     detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height());
     if (detectionZone.intersects(aHero->getItsAvatar())) {
 
-        if (!detectionTimer.isValid() || detectionTimer.elapsed() >= 1000) {
+        if (!detectionTimer.isValid() || detectionTimer.elapsed() <= 10000) {
             detectionTimer.start();
             itsAttack = cac;            // Start the timer
             return true;

@@ -78,7 +78,7 @@ etage::etage(std::string name, int number)
             break;
 
         case 5:
-            someCells->at(0).at(4) = CHAIR;
+            someCells->at(0).at(2) = CHAIR;
             someCells->at(1).at(3) = CHAIR;
             someCells->at(2).at(3) = TABLE;
             someCells->at(8).at(3) = TABLE;

@@ -16,8 +16,9 @@ Hero::Hero()
     itsDistWeaponEquipped(new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2))
 {
 
-    itsConsoEquipped = new Consommable(2, "GrossePuffDansLCul", QRect(1000, 500, 10*6, 10*6));
-
+    itsConsoEquipped = new std::pair<Consommable *, int>;
+    itsConsoEquipped->first = new Consommable(2, "GrossePuffDansLCul", QRect(1000, 500, 10*6, 10*6));
+    itsConsoEquipped->second = 2;
     itsAttackTimer.invalidate();
 
 }
@@ -29,25 +30,32 @@ Hero::~Hero()
     delete itsConsoEquipped;
 }
 
-void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *>* someItems)
+void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>> * someItems)
 {
     // Update horizontal speed based on movement flags
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
     itsYSpeed = itsSpeed * (itsDown - itsUp);
 
-    for (Items* item : *someItems)
+    int i = 0;
+
+    for (std::vector<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>>::iterator item = someItems->begin(); item!=someItems->end(); ++item)
     {
+
         // Create a fictive avatar to predict collisions
         QRect fictiveAvatar = itsAvatar;
         fictiveAvatar.translate(itsXSpeed, itsYSpeed);
 
         // Find the intersection between the fictive avatar and the obstacle
-        QRect intersection = fictiveAvatar.intersected(item->getItsQRect());
+        QRect intersection = fictiveAvatar.intersected(item->first.first->getItsQRect());
         // Continue adjusting position until no collision is detected
         if (!intersection.isEmpty())
         {
-            itsItems.push_back(item);
+            std::pair<std::pair<Items *, std::string>, std::pair<int, int>> heroItem = *item;
+            collect(heroItem);
+            someItems->erase(item);
         }
+
+        i++;
     }
     // Check for collisions with obstacles
     for (Obstacle* obstacle : *someObstacles)
@@ -363,12 +371,17 @@ QRect * Hero::getItsProjo()
 
 void Hero::useConsommable()
 {
-    itsHealth+=itsConsoEquipped->getItsEffect();
+    if (itsConsoEquipped->second > 0)
+    {
+        itsHealth+=itsConsoEquipped->first->getItsEffect();
+        itsConsoEquipped->second -= 1;
+    }
+
 }
 
-void Hero::collect(Items *item)
+void Hero::collect(std::pair<std::pair<Items *, std::string>, std::pair<int, int>> item)
 {
-    itsItems.push_back(item);
+
 }
 
 void Hero::interact()

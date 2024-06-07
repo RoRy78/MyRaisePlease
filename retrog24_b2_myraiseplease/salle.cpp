@@ -18,16 +18,16 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 
     itsObstacles = new std::list<Obstacle *>;
 
-    itsItems = new std::vector<Items *>;
+    itsItems = new std::vector<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>>;
 
     if(itsNumber == 0)
     {
         QRect ennemi(1460,290,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,2,ennemi,2.5,2);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,2,ennemi,1.5,2);
         itsEnnemis->push_back(anEnnemi1);
 
         QRect ennemi2(700,400,90,90);
-        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,3.5,3);
+        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,2,3);
         itsEnnemis->push_back(anEnnemi2);
 
     }
@@ -102,7 +102,14 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 //        itsObstacles->push_back(westDoor);
 //    }
 
-    Consommable * anItem = new Consommable(2, "GrossePuffDansLeCul", QRect(1000, 600, 10*6, 10*6));
+    Consommable * aConso = new Consommable(2, "GrossePuffDansLeCul", QRect(1000, 600, 10*6, 10*6));
+
+    std::pair<std::pair<Items *, std::string>, std::pair<int, int>> anItem;
+    anItem.first.first = aConso;
+    qDebug() << typeid(aConso).name();
+    anItem.first.second = typeid(aConso).name();
+    anItem.second.first = aConso->getItsEffect();
+    anItem.second.second = 2;
     itsItems->push_back(anItem);
 }
 
@@ -126,7 +133,7 @@ std::vector<vector<CellType> > Salle::getItsCells()
     return itsCells;
 }
 
-std::vector<Items *> * Salle::getItsItems()
+std::vector<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>> * Salle::getItsItems()
 {
     return itsItems;
 }
