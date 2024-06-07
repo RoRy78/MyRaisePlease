@@ -366,12 +366,18 @@ void Hero::useConsommable()
     {
         if (itsConsoEquipped->second > 0)
         {
+            if (itsHealth == itsMaxHealth)
+            {
+                return;
+            }
             itsHealth+=itsConsoEquipped->first->getItsEffect();
-            itsConsoEquipped->second -= 1;
-            if (itsHealth > itsMaxHealth)
+             itsConsoEquipped->second -= 1;
+            if (itsHealth >= itsMaxHealth)
             {
                 itsHealth = itsMaxHealth;
             }
+
+
         }
     }
 }
