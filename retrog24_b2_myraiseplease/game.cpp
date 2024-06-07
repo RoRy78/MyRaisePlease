@@ -154,10 +154,10 @@ void GAME::gameLoop()
 
     Salle * aSalle = getItsEtages()->at(getItsCurrentEtage())->getItsSalles()->at(getItsCurrentSalle());
 
-            for(Ennemi * anEnnemi: *aSalle->getItsEnnemis())
-            {
-                anEnnemi->updatePosition(itsHero, itsObstacles);
-            }
+    for(Ennemi * anEnnemi: *aSalle->getItsEnnemis())
+    {
+        anEnnemi->updatePosition(itsHero, itsObstacles);
+    }
 }
 
 int GAME::getItsWidth() const

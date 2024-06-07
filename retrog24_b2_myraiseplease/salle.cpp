@@ -18,7 +18,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 
     itsObstacles = new std::list<Obstacle *>;
 
-    itsItems = new std::vector<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>>;
+    itsItems = new std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *>;
 
     if(itsNumber == 0)
     {
@@ -104,12 +104,12 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 
     Consommable * aConso = new Consommable(2, "GrossePuffDansLeCul", QRect(1000, 600, 10*6, 10*6));
 
-    std::pair<std::pair<Items *, std::string>, std::pair<int, int>> anItem;
-    anItem.first.first = aConso;
-    qDebug() << typeid(aConso).name();
-    anItem.first.second = typeid(aConso).name();
-    anItem.second.first = aConso->getItsEffect();
-    anItem.second.second = 2;
+    std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * anItem = new std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool>;
+    anItem->first.first.first = aConso;
+    anItem->first.first.second = typeid(aConso).name();
+    anItem->first.second.first = aConso->getItsEffect();
+    anItem->first.second.second = 2;
+    anItem->second = true;
     itsItems->push_back(anItem);
 }
 
@@ -133,7 +133,7 @@ std::vector<vector<CellType> > Salle::getItsCells()
     return itsCells;
 }
 
-std::vector<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>> * Salle::getItsItems()
+std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * Salle::getItsItems()
 {
     return itsItems;
 }
@@ -153,7 +153,6 @@ void Salle::updateEnnemies()
     int nbOfDead = 0;
     for (Ennemi* ennemy : *itsEnnemis)
     {
-        qDebug() << itsEnnemis->size();
         //if(ennemy->getItsEtat())
         //{
             //cout<<"vie de l'ennemy "<<ennemy->getItsID()<<" : "<<ennemy->getItsHealth()<<endl;
