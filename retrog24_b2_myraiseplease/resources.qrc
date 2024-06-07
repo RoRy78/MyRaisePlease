@@ -30,5 +30,14 @@
         <file>plant.png</file>
         <file>fonts/Kanit-ExtraBold.ttf</file>
         <file>fonts/Tiny5-Regular.ttf</file>
+        <file>chair.png</file>
+        <file>coffee.png</file>
+        <file>sofa.png</file>
+        <file>furniture.png</file>
+        <file>fist.png</file>
+        <file>patrick.png</file>
+        <file>employe1.png</file>
+        <file>ennemi.cpp</file>
+        <file>employe1ereclasse.png</file>
     </qresource>
 </RCC>
