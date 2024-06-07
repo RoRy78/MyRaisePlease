@@ -345,7 +345,13 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             QPixmap pixmap;
             QRect ennemiRect = ennemi->getItsAvatar();
 
+
+            if(ennemi->getItsID() == 0)
+            {
+                    if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
+            }      
             if(ennemi->getItsID() == 1)
+
             {
                 if (!pixmap.load(":/images/employe1.png")) exit(EXIT_FAILURE);
             }
