@@ -243,6 +243,11 @@ hurtState Hero::isHurt()
     return hurt;
 }
 
+std::pair<Consommable *, int> * Hero::getItsConsoEquipped()
+{
+    return itsConsoEquipped;
+}
+
 QElapsedTimer Hero::getItsTimer()
 {
     return itsTimer;

@@ -36,6 +36,14 @@ void GUI::paintEvent(QPaintEvent *event)
 
     drawEnnemi(&painter, aSalle->getItsEnnemis());
     drawHero(&painter);
+    drawStats(&painter);
+
+
+    // death event
+    if(itsGame->getItsHero()->getItsHealth() <= 0)
+    {
+        drawDeath(&painter);
+    }
 }
 
 void GUI::keyPressEvent(QKeyEvent * event)
@@ -215,50 +223,6 @@ void GUI::drawHero(QPainter *aPainter)
             aPainter->setBrush(Qt::SolidPattern);
             aPainter->drawRect(attackRect);
         }
-    }
-
-    int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
-    if (fontId == -1)
-    {
-        qDebug() << "Erreur de chargement de la police";
-    }
-    QString family = QFontDatabase::applicationFontFamilies(fontId).at(0);
-    QFont gameFont(family, 46, QFont::Bold);
-
-    aPainter->setFont(gameFont);
-
-    aPainter->setPen(QPen(Qt::white, 2));
-
-    std::string MaxHealth = to_string(itsGame->getItsHero()->getItsMaxHealth());
-    QRect rect1(60, 0, 300, 250);
-    aPainter->drawText(rect1, Qt::AlignCenter, tr(MaxHealth.c_str()));
-
-    std::string Health = to_string(itsGame->getItsHero()->getItsHealth());
-    QRect rect2(50, 0, 200, 250);
-    aPainter->drawText(rect2, Qt::AlignCenter, tr(Health.c_str()));
-
-    QRect rect3(55, 0, 250, 250);
-    aPainter->drawText(rect3, Qt::AlignCenter, tr(" / "));
-
-    QRect rect(50, 0, 300, 150);
-    aPainter->drawText(rect, Qt::AlignCenter, tr("Vie du joueur"));
-
-
-    std::string ItsCurrentEtage = to_string(itsGame->getItsCurrentEtage()+1);
-    QRect rect4(50, 0, 450, 545);
-    aPainter->drawText(rect4, Qt::AlignCenter, tr(ItsCurrentEtage.c_str()));
-
-    std::string ItsCurrentSalle = to_string(itsGame->getItsCurrentSalle()+1);
-    QRect rect5(50, 0, 450, 620);
-    aPainter->drawText(rect5, Qt::AlignCenter, tr(ItsCurrentSalle.c_str()));
-
-
-
-    if(itsGame->getItsHero()->getItsHealth() <= 0)
-    {
-        aPainter->setPen(QPen(Qt::black));
-        aPainter->setBrush(QBrush(Qt::black));
-        aPainter->drawRect(0,0,1900,1200);
     }
 
     if (itsGame->getItsHero()->isShooting())
@@ -503,6 +467,65 @@ void GUI::drawDoor(QPainter *aPainter)
             aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
         }
     }
+}
+
+void GUI::drawStats(QPainter *aPainter)
+{
+    int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
+    if (fontId == -1)
+    {
+        qDebug() << "Erreur de chargement de la police";
+    }
+    QString family = QFontDatabase::applicationFontFamilies(fontId).at(0);
+    QFont gameFont(family, 46, QFont::Bold);
+
+    aPainter->setFont(gameFont);
+
+    aPainter->setPen(QPen(Qt::white, 2));
+
+    std::string MaxHealth = to_string(itsGame->getItsHero()->getItsMaxHealth());
+    QRect rect1(60, 0, 300, 250);
+    aPainter->drawText(rect1, Qt::AlignCenter, tr(MaxHealth.c_str()));
+
+    std::string Health = to_string(itsGame->getItsHero()->getItsHealth());
+    QRect rect2(50, 0, 200, 250);
+    aPainter->drawText(rect2, Qt::AlignCenter, tr(Health.c_str()));
+
+    QRect rect3(55, 0, 250, 250);
+    aPainter->drawText(rect3, Qt::AlignCenter, tr(" / "));
+
+    QRect rect(50, 0, 300, 150);
+    aPainter->drawText(rect, Qt::AlignCenter, tr("Vie du joueur"));
+
+
+    std::string ItsCurrentEtage = to_string(itsGame->getItsCurrentEtage()+1);
+    QRect rect4(50, 0, 450, 545);
+    aPainter->drawText(rect4, Qt::AlignCenter, tr(ItsCurrentEtage.c_str()));
+
+    std::string ItsCurrentSalle = to_string(itsGame->getItsCurrentSalle()+1);
+    QRect rect5(50, 0, 450, 620);
+    aPainter->drawText(rect5, Qt::AlignCenter, tr(ItsCurrentSalle.c_str()));
+
+    QRect rect6(50, 0, 300, 1350);
+    if (itsGame->getItsHero()->getItsConsoEquipped() != nullptr)
+    {
+        std::string ItsNumberHeal = to_string(itsGame->getItsHero()->getItsConsoEquipped()->second);
+        aPainter->drawText(rect6, Qt::AlignCenter, tr(ItsNumberHeal.c_str()));
+    }
+    else
+    {
+        aPainter->drawText(rect6, Qt::AlignCenter, tr("0"));
+    }
+}
+
+void GUI::drawDeath(QPainter *aPainter)
+{
+    aPainter->setPen(QPen(Qt::white));
+    aPainter->setBrush(QBrush(Qt::black));
+    aPainter->drawRect(0,0,2500,2500);
+
+    QRect rect5(50, 0, itsGame->getItsWidth()/2, itsGame->getItsHeight());
+    aPainter->drawText(rect5, Qt::AlignCenter, tr("Vous êtes mort..."));
 }
 
 void GUI::animate()
