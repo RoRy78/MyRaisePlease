@@ -151,7 +151,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     anItem->first.first.first = aConso;
     anItem->first.first.second = typeid(aConso).name();
     anItem->first.second.first = aConso->getItsEffect();
-    anItem->first.second.second = 2;
+    anItem->first.second.second = 1;
     anItem->second = true;
     itsItems->push_back(anItem);
 }

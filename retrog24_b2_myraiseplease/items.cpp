@@ -6,3 +6,8 @@ QRect Items::getItsQRect()
 {
     return itsSprite;
 }
+
+std::string Items::getItsName()
+{
+    return itsName;
+}

@@ -34,8 +34,6 @@ void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
             isAttacking = true;
             attackCooldownTimer.start();
             detectionTimer.invalidate();
-            qDebug()<<aHero->getItsHealth();
-
         }
 
 
