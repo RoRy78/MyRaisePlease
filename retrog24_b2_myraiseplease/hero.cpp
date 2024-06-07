@@ -46,7 +46,6 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std:
             std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * heroItem = item;
             collect(heroItem);
             item->second = false;
-            item->first.first.first->getItsQRect().setCoords(0, 0, 0 ,0);
         }
     }
     // Check for collisions with obstacles

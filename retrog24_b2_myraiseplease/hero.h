@@ -16,6 +16,12 @@
 
 class Ennemi;
 
+enum dir{
+    LEFT,
+    RIGHT,
+    UP,
+    DOWN
+};
 
 enum animation{
     IDLE,
