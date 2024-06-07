@@ -7,10 +7,9 @@ Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, std::ve
     detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
     detectionCooldownTimer.invalidate();
-    add_point(itsAvatar.x()+1,itsAvatar.y());
+    add_point(itsAvatar.x()+5,itsAvatar.y());
     add_point(itsAvatar.x() + 500,itsAvatar.y());
 
-    add_point(itsAvatar.x()+1 + 500,itsAvatar.y());
 
 
 }

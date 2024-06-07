@@ -84,9 +84,6 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 
 
 
-
-
-
     }
     else if(itsNumber == 4){
 

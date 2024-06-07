@@ -369,7 +369,7 @@ QRect * Hero::getItsProjo()
 
 void Hero::useConsommable()
 {
-    if (itsConsoEquipped != nullptr)
+    if (itsConsoEquipped != nullptr and itsHealth > 0)
     {
         if (itsConsoEquipped->second > 0)
         {

@@ -236,9 +236,11 @@ void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
 
-    aPainter->setBrush(QBrush(QColorConstants::Svg::orange));
+    QColor myColor(255, 194, 14);
+    aPainter->setBrush(QBrush(myColor));
     aPainter->drawRect(4*TILE,0,16*TILE,11*TILE);
-    aPainter->setBrush(QBrush(Qt::yellow));
+    myColor = QColor(245, 228, 156);
+    aPainter->setBrush(QBrush(myColor));
     aPainter->drawRect(6*TILE,2*TILE,12*TILE,7*TILE);
 
     if(!pixmap.load(":/images/SallePreset.png")) exit(EXIT_FAILURE);
@@ -269,17 +271,17 @@ void GUI::drawSalle(QPainter *aPainter)
             }
             if (myCell == CHAIR)
             {
-                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                if(!pixmap.load(":/images/chair.png")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
             if (myCell == FURNITURE)
             {
-                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                if(!pixmap.load(":/images/furniture.png")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
             if (myCell == SOFA)
             {
-                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+                if(!pixmap.load(":/images/sofa.png")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
         }
@@ -324,7 +326,7 @@ void GUI::drawSalle(QPainter *aPainter)
     for (auto item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems()) {
         if (item->second) {
             QRect itemRect = item->first.first.first->getItsQRect();
-            if (pixmap.load(":/images/item.png")) {  // Adjust the path to the correct item image
+            if (pixmap.load(":/images/coffee.png")) {  // Adjust the path to the correct item image
                 aPainter->drawPixmap(itemRect.x(), itemRect.y(), itemRect.width(), itemRect.height(), pixmap);
             } else {
                 aPainter->setBrush(Qt::SolidPattern);
@@ -343,15 +345,29 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             QPixmap pixmap;
             QRect ennemiRect = ennemi->getItsAvatar();
 
-            if(ennemi->getItsID() == 1 || ennemi->getItsID() == 3 || ennemi->getItsID() == 2 || ennemi->getItsID() == 0)
+
+            if(ennemi->getItsID() == 0)
             {
-                if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
+                    if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
+            }      
+            if(ennemi->getItsID() == 1)
+
+            {
+                if (!pixmap.load(":/images/employe1.png")) exit(EXIT_FAILURE);
+            }
+            if(ennemi->getItsID() == 2)
+            {
+                if (!pixmap.load(":/images/employe1ereclasse.png")) exit(EXIT_FAILURE);
+            }
+            if(ennemi->getItsID() == 3)
+            {
+                if (!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
             }
             else
             {
-                aPainter->setPen(QPen(Qt::red));
-                aPainter->setBrush(QBrush(Qt::black));
-                aPainter->drawRect(ennemiRect);
+//                aPainter->setPen(QPen(Qt::red));
+//                aPainter->setBrush(QBrush(Qt::black));
+//                aPainter->drawRect(ennemiRect);
             }
 
             if(!(ennemi->isHurt()==E_SAFE))
@@ -383,26 +399,26 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 
             aPainter->drawPixmap(ennemiRect, pixmap);
 
-            if (ennemi->IsAttacking())
-            {
-                aPainter->setPen(QPen(Qt::red));
-                aPainter->setBrush(QBrush(Qt::red));
-                if(ennemi->getItsID() != 3)
-                {
-                    switch (ennemi->getItsDirection())
-                    {
-                    case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, TILE, TILE); break;
-                    case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), TILE, TILE); break;
-                    case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, TILE, TILE); break;
-                    case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), TILE, TILE  ); break;
-                    default: break;
-                    }
-                }
-                else
-                {
-                    aPainter->drawRect(ennemiRect.x() + TILE, ennemiRect.y() - 192, TILE, 192);
-                }
-            }
+//            if (ennemi->IsAttacking())
+//            {
+//                aPainter->setPen(QPen(Qt::red));
+//                aPainter->setBrush(QBrush(Qt::red));
+//                if(ennemi->getItsID() != 3)
+//                {
+//                    switch (ennemi->getItsDirection())
+//                    {
+//                    case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, TILE, TILE); break;
+//                    case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), TILE, TILE); break;
+//                    case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, TILE, TILE); break;
+//                    case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), TILE, TILE  ); break;
+//                    default: break;
+//                    }
+//                }
+//                else
+//                {
+//                    aPainter->drawRect(ennemiRect.x() + TILE, ennemiRect.y() - 192, TILE, 192);
+//                }
+//            }
 
 
         }
@@ -528,6 +544,12 @@ void GUI::drawStats(QPainter *aPainter)
     {
         aPainter->drawText(rect6, Qt::AlignCenter, tr("0"));
     }
+
+//    QPixmap pixmap;
+//    QRect fist = QRect(200,1000,16,16);
+
+//    if (!pixmap.load(":/images/fist.png")) exit(EXIT_FAILURE);
+//    aPainter->drawPixmap(fist, pixmap);
 }
 
 void GUI::drawDeath(QPainter *aPainter)
