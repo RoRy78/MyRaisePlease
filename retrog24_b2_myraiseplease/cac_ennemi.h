@@ -25,6 +25,7 @@ private:
 
     QElapsedTimer attackCooldownTimer;
     QElapsedTimer detectionTimer;
+    QElapsedTimer detectionCooldownTimer;
 
     QElapsedTimer itsHurtTimer;
     ennemiHurtState hurt=E_SAFE;

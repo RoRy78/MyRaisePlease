@@ -75,11 +75,43 @@ void GAME::gameLoop()
 {
     //itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
     std::map<std::string, int> portes = itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsDoors();
+    std::map<std::string, int> roomsDoors = itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsDoors();
     if (itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsState())
     {
         auto it = itsObstacles->begin();
         std::advance(it, 12);
         itsObstacles->erase(it, itsObstacles->end());
+        if (roomsDoors["North"]==-1)
+        {
+            Obstacle *northDoor = new Obstacle(FIXED, 11.5*96, 0, 1*96, 2*96);
+            itsObstacles->push_back(northDoor);
+        }
+        if (roomsDoors["East"]==-1)
+        {
+            Obstacle *eastDoor = new Obstacle(FIXED, 18*96, 5*96, 2*96, 1*96);
+            itsObstacles->push_back(eastDoor);
+        }
+        if (roomsDoors["South"]==-1)
+        {
+            Obstacle *southDoor = new Obstacle(FIXED, 11.5*96, 9*96, 1*96, 2*96);
+            itsObstacles->push_back(southDoor);
+        }
+        if (roomsDoors["West"]==-1)
+        {
+            Obstacle *westDoor = new Obstacle(FIXED, 0, 5*96, 6*96, 1*96);
+            itsObstacles->push_back(westDoor);
+        }
+    }
+    else
+    {
+        Obstacle *northDoor = new Obstacle(FIXED, 11.5*96, 0, 1*96, 2*96);
+        itsObstacles->push_back(northDoor);
+        Obstacle *southDoor = new Obstacle(FIXED, 18*96, 5*96, 2*96, 1*96);
+        itsObstacles->push_back(southDoor);
+        Obstacle *eastDoor = new Obstacle(FIXED, 11.5*96, 9*96, 1*96, 2*96);
+        itsObstacles->push_back(eastDoor);
+        Obstacle *westDoor = new Obstacle(FIXED, 0, 5*96, 6*96, 1*96);
+        itsObstacles->push_back(westDoor);
     }
     std::list<Obstacle *> Obstacles(itsObstacles->begin(), itsObstacles->end());
     Obstacles.insert(Obstacles.end(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsObstacles()->begin(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsObstacles()->end());
