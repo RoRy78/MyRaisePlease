@@ -253,12 +253,6 @@ void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
 
-
-    for (Items* item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
-    {
-        aPainter->drawRect(item->getItsQRect());
-    }
-
     aPainter->setBrush(QBrush(QColorConstants::Svg::orange));
     aPainter->drawRect(4*TILE,0,16*TILE,11*TILE);
     aPainter->setBrush(QBrush(Qt::yellow));
@@ -329,6 +323,12 @@ void GUI::drawSalle(QPainter *aPainter)
 //        if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
 //        aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
 //    }
+
+    for (std::pair<std::pair<Items *, std::string>, std::pair<int, int>> item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
+    {
+        aPainter->setBrush(Qt::SolidPattern);
+        aPainter->drawRect(item.first.first->getItsQRect());
+    }
 }
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)

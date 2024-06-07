@@ -3,8 +3,8 @@
 CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
 {
    detectionTimer.invalidate();
-    attackCooldownTimer.invalidate();
-   add_point(itsAvatar.x(),itsAvatar.y());
+   attackCooldownTimer.invalidate();
+   add_point(itsAvatar.x()+1,itsAvatar.y());
    add_point(itsAvatar.x() + 200,itsAvatar.y());
    add_point(itsAvatar.x() + 200,itsAvatar.y() + 200);
    add_point(itsAvatar.x(),itsAvatar.y() + 200);

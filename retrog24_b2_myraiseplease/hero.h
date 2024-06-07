@@ -53,10 +53,11 @@ private:
 
     CaC * itsCaCWeaponEquipped;
     Dist * itsDistWeaponEquipped;
-    Consommable * itsConsoEquipped;
+    std::pair<Consommable *, int> * itsConsoEquipped;
 
     vector<Armes *> itsArmes;
-    vector<Items *> itsItems;
+    vector<std::pair<Consommable *, int> *> itsConso;
+    vector<Munitions *> itsAmmo;
 
     QRect * itsProjo = nullptr;
     dir itsProjoDirection;
@@ -66,7 +67,7 @@ public:
     Hero();
     ~Hero();
 
-    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *>* someItems);
+    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>> * someItems);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
     void melee_attack(std::list<Ennemi*> * someEnnemies);
@@ -103,7 +104,7 @@ public:
 
 
     void useConsommable();
-    void collect(Items * item);
+    void collect(std::pair<std::pair<Items *, std::string>, std::pair<int, int>> item);
     void interact();
     void buy();
 
