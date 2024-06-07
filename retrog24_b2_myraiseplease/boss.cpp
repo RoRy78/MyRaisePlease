@@ -6,10 +6,11 @@ Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennem
 {
     detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
+    detectionCooldownTimer.invalidate();
     add_point(itsAvatar.x()+1,itsAvatar.y());
-    add_point(itsAvatar.x() + 800,itsAvatar.y());
+    add_point(itsAvatar.x() + 500,itsAvatar.y());
 
-    add_point(itsAvatar.x()+1 + 800,itsAvatar.y());
+    add_point(itsAvatar.x()+1 + 500,itsAvatar.y());
 
 
 }
@@ -29,93 +30,84 @@ void Boss::attack(Hero *aHero, std::list<Obstacle*> * someObstacles)
     if(itsAttack == cac)
     {
         QRect detectionZone;
-        // QRect detectionZone2;
-        /*switch(direction)
-    {
-    case 0: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 96, itsAvatar.width(), itsAvatar.height()); break;
-    case 20: detectionZone = QRect(itsAvatar.x() - 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-    case 40: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 96, itsAvatar.width(), itsAvatar.height()); break;
-    case 60: detectionZone = QRect(itsAvatar.x() + 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-    default: return;
-    }*/
 
-        detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 192, itsAvatar.width(), itsAvatar.height()*2);
+        detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 192, itsAvatar.width(), itsAvatar.height()*2);
 
         if (detectionZone.intersects(aHero->getItsAvatar())) {
 
-            if (!attackCooldownTimer.isValid() || attackCooldownTimer.elapsed() >= 3000) {
+
                 aHero->setItsHealth(itsDamage);
                 isAttacking = true;
                 attackCooldownTimer.start(); // Reset the cooldown timer after the attack
                 detectionTimer.invalidate();
                 qDebug() << aHero->getItsHealth();
-            }
+
         }
     }
-    else{
-        // Check for collisions with obstacles
-        for (Obstacle *obstacle : *someObstacles) {
-            // Create a fictive avatar to predict collisions
-            QRect fictiveAvatar = *itsProjo;
+    // else{
+    //     // Check for collisions with obstacles
+    //     for (Obstacle *obstacle : *someObstacles) {
+    //         // Create a fictive avatar to predict collisions
+    //         QRect fictiveAvatar = *itsProjo;
 
-            switch(itsProjoDirection)
-            {
-            case 0: fictiveAvatar.translate(-2, 0); break;
-            case 1: fictiveAvatar.translate(2, 0); break;
-            case 2: fictiveAvatar.translate(0, -2); break;
-            case 3: fictiveAvatar.translate(0, 2); break;
-            }
+    //         switch(itsProjoDirection)
+    //         {
+    //         case 0: fictiveAvatar.translate(-2, 0); break;
+    //         case 1: fictiveAvatar.translate(2, 0); break;
+    //         case 2: fictiveAvatar.translate(0, -2); break;
+    //         case 3: fictiveAvatar.translate(0, 2); break;
+    //         }
 
-            // Find the intersection between the fictive avatar and the obstacle
-            QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
-            // Continue adjusting position until no collision is detected
-            if(!intersection.isEmpty())
-            {
-                delete itsProjo;
-                itsProjo = nullptr;
-                isShooting();
-                break;
-            }
+    //         // Find the intersection between the fictive avatar and the obstacle
+    //         QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
+    //         // Continue adjusting position until no collision is detected
+    //         if(!intersection.isEmpty())
+    //         {
+    //             delete itsProjo;
+    //             itsProjo = nullptr;
+    //             isShooting();
+    //             break;
+    //         }
 
-        }
+    //     }
 
-        if (isShooting())
-        {
+    //     if (isShooting())
+    //     {
 
-            QRect fictiveAvatar = *itsProjo;
+    //         QRect fictiveAvatar = *itsProjo;
 
-            switch(itsProjoDirection)
-            {
-            case 0: fictiveAvatar.translate(-2, 0); break;
-            case 1: fictiveAvatar.translate(2, 0); break;
-            case 2: fictiveAvatar.translate(0, -2); break;
-            case 3: fictiveAvatar.translate(0, 2); break;
-            }
+    //         switch(itsProjoDirection)
+    //         {
+    //         case 0: fictiveAvatar.translate(-2, 0); break;
+    //         case 1: fictiveAvatar.translate(2, 0); break;
+    //         case 2: fictiveAvatar.translate(0, -2); break;
+    //         case 3: fictiveAvatar.translate(0, 2); break;
+    //         }
 
-            // Find the intersection between the fictive avatar and the obstacle
-            QRect intersection = fictiveAvatar.intersected(aHero->getItsAvatar());
+    //         // Find the intersection between the fictive avatar and the obstacle
+    //         QRect intersection = fictiveAvatar.intersected(aHero->getItsAvatar());
 
-            // Continue adjusting position until no collision is detected
-            if(!intersection.isEmpty())
-            {
-                delete itsProjo;
-                itsProjo = nullptr;
-                aHero->setItsHealth(1);
-                cout << "HIT";
-            }
-        }
+    //         // Continue adjusting position until no collision is detected
+    //         if(!intersection.isEmpty())
+    //         {
+    //             delete itsProjo;
+    //             itsProjo = nullptr;
+    //             aHero->setItsHealth(1);
+    //             cout << "HIT";
+    //         }
+    //     }
 
-        if (isShooting())
-        {
-            switch(itsProjoDirection)
-            {
-            case 0: itsProjo->translate(-2, 0); break;
-            case 1: itsProjo->translate(2, 0); break;
-            case 2: itsProjo->translate(0, -2); break;
-            case 3: itsProjo->translate(0, 2); break;
-            }
-        }
-    }
+    //     if (isShooting())
+    //     {
+    //         switch(itsProjoDirection)
+    //         {
+    //         case 0: itsProjo->translate(-2, 0); break;
+    //         case 1: itsProjo->translate(2, 0); break;
+    //         case 2: itsProjo->translate(0, -2); break;
+    //         case 3: itsProjo->translate(0, 2); break;
+    //         }
+    //     }
+    // }
 
 
 
@@ -126,8 +118,20 @@ void Boss::updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles)
 {
     if(itsEtat == ALIVE)
     {
-        if (!isAttacking) {
-
+        if (isAttacking)
+        {
+            if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) // 1 second cooldown
+            {
+                isAttacking = false;
+                attackCooldownTimer.invalidate();
+            }
+        }
+        else if (detectionCooldownTimer.isValid() && detectionCooldownTimer.elapsed() < 1000) // 2 seconds cooldown between detections
+        {
+            // Do nothing, just wait for the cooldown to finish
+        }
+        else
+        {
             if (currentIndex >= chemin.size()) {
                 currentIndex = 0; // Reset to the start of the path
             }
@@ -150,37 +154,71 @@ void Boss::updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles)
             if (std::abs(newX - nextPoint.x()) < itsSpeed && std::abs(newY - nextPoint.y()) < itsSpeed) {
                 currentIndex++;
             }
-        }
 
+            direction = (direction + 1) % 80;
 
-        if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 5000) {
             if (heroDetection(aHero)) {
-                attack(aHero,someObstacles);
+                attack(aHero, someObstacles);
             }
         }
+        // if (!isAttacking) {
 
-    } else {
-        if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 5000) {
-            isAttacking = false;
-            attackCooldownTimer.invalidate();
-        }
+        //     if (currentIndex >= chemin.size()) {
+        //         currentIndex = 0; // Reset to the start of the path
+        //     }
+        //     // Calculate the direction vector to the next point
+        //     QPoint nextPoint = chemin[currentIndex];
+        //     QPoint directionVector = nextPoint - itsAvatar.topLeft();
+
+        //     // Normalize the direction vector
+        //     double length = std::sqrt(directionVector.x() * directionVector.x() + directionVector.y() * directionVector.y());
+        //     QPointF normalizedDirection(directionVector.x() / length, directionVector.y() / length);
+
+        //     // Calculate the new position
+        //     int newX = itsAvatar.left() + static_cast<int>(normalizedDirection.x() * itsSpeed);
+        //     int newY = itsAvatar.top() + static_cast<int>(normalizedDirection.y() * itsSpeed);
+
+        //     // Move the QRect to the new position
+        //     itsAvatar.moveTo(newX, newY);
+
+        //     // Check if we reached (or are very close to) the next point in the path
+        //     if (std::abs(newX - nextPoint.x()) < itsSpeed && std::abs(newY - nextPoint.y()) < itsSpeed) {
+        //         currentIndex++;
+        //     }
+
+        //     if (heroDetection(aHero)) {
+        //         attack(aHero,someObstacles);
+        //     }
+        // }
+        // else {
+        //     if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 5000) {
+        //         isAttacking = false;
+        //         attackCooldownTimer.invalidate();
+        //     }
+        // }
+
+
+
     }
 }
 
 bool Boss::heroDetection(Hero *aHero)
 {
     QRect detectionZone;
-    detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height());
+    detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width(), itsAvatar.height());
     if (detectionZone.intersects(aHero->getItsAvatar())) {
 
         if (!detectionTimer.isValid() || detectionTimer.elapsed() <= 10000) {
             detectionTimer.start();
+            detectionCooldownTimer.start();
+            isAttacking = true;
             itsAttack = cac;            // Start the timer
             return true;
         }
     }
     else {
-        detectionTimer.invalidate();  // Invalidate the timer if hero is not in detection zone
+        detectionTimer.invalidate();
+        isAttacking = false;        // Invalidate the timer if hero is not in detection zone
     }
 
     if(itsAvatar.x() <= aHero->getItsAvatar().x() && aHero->getItsAvatar().x() <= itsAvatar.x() + 192)

@@ -4,17 +4,17 @@ CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHeal
 {
    detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
-   add_point(itsAvatar.x()+1,itsAvatar.y());
+   //add_point(itsAvatar.x()+1,itsAvatar.y());
 
    detectionCooldownTimer.invalidate();
    add_point(itsAvatar.x(),itsAvatar.y());
 
- //  add_point(itsAvatar.x()+1,itsAvatar.y());
+
 
 
    add_point(itsAvatar.x() + 200,itsAvatar.y());
-   add_point(itsAvatar.x() + 200,itsAvatar.y() + 200);
-   add_point(itsAvatar.x(),itsAvatar.y() + 200);
+   add_point(itsAvatar.x() + 200,itsAvatar.y() + 190);
+   add_point(itsAvatar.x(),itsAvatar.y() + 190);
 }
 
 void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)

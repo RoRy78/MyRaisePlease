@@ -3,7 +3,7 @@
 #include <QDebug>
 
 Hero::Hero()
-    : Avatar(QRect(600, 400, 80, 80), 6, 6),
+    : Avatar(QRect(1110, 750, 80, 80), 6, 6),
     itsMaxHealth(6),
     itsXSpeed(false),
     itsYSpeed(false),
