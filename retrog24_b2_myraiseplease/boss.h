@@ -26,13 +26,12 @@ private:
 
 
 public:
-    Boss(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth);
+    Boss(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * ItemsList);
     void add_point(int x, int y);
     void setItsEtat();
     void attack(Hero* aHero, std::list<Obstacle*> * someObstacles);
     void updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles);
     bool heroDetection(Hero* aHero);
-    void dropItems();
     void setIsAttacking(bool attacking);
     bool IsAttacking();
     int getItsDirection();
