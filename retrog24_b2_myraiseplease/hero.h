@@ -16,7 +16,6 @@
 
 class Ennemi;
 
-
 enum animation{
     IDLE,
     POS1,
@@ -51,9 +50,9 @@ private:
     dir itsDirection=DOWN;
     bool itsAttacking = false;
 
-    CaC * itsCaCWeaponEquipped;
-    Dist * itsDistWeaponEquipped;
-    std::pair<Consommable *, int> * itsConsoEquipped;
+    CaC * itsCaCWeaponEquipped = nullptr;
+    Dist * itsDistWeaponEquipped = nullptr;
+    std::pair<Consommable *, int> * itsConsoEquipped = nullptr;
 
     vector<Armes *> itsArmes;
     vector<std::pair<Consommable *, int> *> itsConso;
@@ -67,7 +66,7 @@ public:
     Hero();
     ~Hero();
 
-    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>> * someItems);
+    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * someItems);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
     void melee_attack(std::list<Ennemi*> * someEnnemies);
@@ -104,7 +103,7 @@ public:
 
 
     void useConsommable();
-    void collect(std::pair<std::pair<Items *, std::string>, std::pair<int, int>> item);
+    void collect(std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item);
     void interact();
     void buy();
 

@@ -348,10 +348,13 @@ void GUI::drawSalle(QPainter *aPainter)
 //        aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
 //    }
 
-    for (std::pair<std::pair<Items *, std::string>, std::pair<int, int>> item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
+    for (std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
     {
-        aPainter->setBrush(Qt::SolidPattern);
-        aPainter->drawRect(item.first.first->getItsQRect());
+        if (item->second)
+        {
+            aPainter->setBrush(Qt::SolidPattern);
+            aPainter->drawRect(item->first.first.first->getItsQRect());
+        }
     }
 }
 
