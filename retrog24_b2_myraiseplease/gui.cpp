@@ -304,31 +304,6 @@ void GUI::drawSalle(QPainter *aPainter)
     }
 
     drawDoor(aPainter);
-//    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
-//    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
-//    std::map<std::string, int> portes = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsDoors();
-//    bool state = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsState();
-//    if (portes["North"]!=-1)
-//    {
-//        if (state)
-//        if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*TILE,1*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["East"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(18*TILE,5*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["South"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["West"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
-//    }
 }
 
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
