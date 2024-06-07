@@ -61,6 +61,9 @@ private:
     void drawMunition(QPainter* aPainter);
 
     void drawDoor(QPainter* aPainter);
+    void drawStats(QPainter* aPainter);
+
+    void drawDeath(QPainter* aPainter);
 
 public slots:
     void animate();

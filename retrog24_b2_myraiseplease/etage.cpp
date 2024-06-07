@@ -32,7 +32,7 @@ etage::etage(std::string name, int number)
             break;
 
         case 1:
-            someCells->at(5).at(2) = PLANT;
+            someCells->at(6).at(3) = PLANT;
             someCells->at(5).at(3) = TABLE;
 
             someDoors = {{"North", 2}, {"East", 0}, {"South", -1}, {"West", -1}};

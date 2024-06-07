@@ -84,6 +84,7 @@ public:
     animation getItsAnimation();
     int getItsMaxHealth();
     hurtState isHurt();
+    std::pair<Consommable *, int> * getItsConsoEquipped();
 
     QElapsedTimer getItsTimer();
     void startItsTimer();

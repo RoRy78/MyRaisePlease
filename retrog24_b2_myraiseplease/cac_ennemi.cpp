@@ -1,13 +1,13 @@
 #include "cac_ennemi.h"
 #include <QDebug>
-CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
+CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * itsItemsList) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth, itsItemsList), direction(0), isAttacking(false), currentIndex(0)
 {
    detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
    //add_point(itsAvatar.x()+1,itsAvatar.y());
 
    detectionCooldownTimer.invalidate();
-   add_point(itsAvatar.x(),itsAvatar.y());
+   add_point(itsAvatar.x()+1,itsAvatar.y());
 
 
 
@@ -34,8 +34,6 @@ void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
             isAttacking = true;
             attackCooldownTimer.start();
             detectionTimer.invalidate();
-            qDebug()<<aHero->getItsHealth();
-
         }
 
 
@@ -181,8 +179,4 @@ ennemiHurtState CaC_Ennemi::isHurt()
    return hurt;
 }
 
-void CaC_Ennemi::dropItems()
-{
-    // Implémentation de la fonction de drop d'objets
-}
 
