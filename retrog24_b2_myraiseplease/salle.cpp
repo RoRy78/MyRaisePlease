@@ -23,11 +23,11 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     if(itsNumber == 0)
     {
         QRect ennemi(1460,290,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,2,ennemi,2.5,2);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,2,ennemi,1.5,2);
         itsEnnemis->push_back(anEnnemi1);
 
         QRect ennemi2(700,400,90,90);
-        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,3.5,3);
+        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,2,3);
         itsEnnemis->push_back(anEnnemi2);
 
     }
