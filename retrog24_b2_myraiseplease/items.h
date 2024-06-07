@@ -13,6 +13,7 @@ protected:
 public:
     Items(std::string aName, QRect aSprite);
     QRect getItsQRect();
+    std::string getItsName();
     void setPosition(int x, int y);
 };
 

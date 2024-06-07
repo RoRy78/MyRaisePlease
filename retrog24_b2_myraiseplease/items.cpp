@@ -7,6 +7,10 @@ QRect Items::getItsQRect()
     return itsSprite;
 }
 
+std::string Items::getItsName()
+{
+    return itsName;
+}
 void Items::setPosition(int x, int y) {
     itsSprite.moveTo(x, y);
 }

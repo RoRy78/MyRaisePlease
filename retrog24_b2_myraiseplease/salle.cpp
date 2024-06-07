@@ -31,8 +31,8 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     anItem->second = true;
     /*string agraphe="Agraphe";
     QRect agrapheSprite(0,0,55,55);
-    Items * myItem = new Items(agraphe,agrapheSprite);
-    itsEnnemyItemList->push_back(myItem);*/
+    Items * myItem = new Items(agraphe,agrapheSprite);*/
+    itsEnnemyItemList->push_back(anItem);
 
     if(itsNumber == 0)
     {
@@ -166,7 +166,6 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 //        Obstacle *westDoor = new Obstacle(FIXED, 0, 5*96, 6*96, 1*96);
 //        itsObstacles->push_back(westDoor);
 //    }
-
 
 }
 
