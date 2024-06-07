@@ -59,49 +59,53 @@ void CaC_Ennemi::updatePosition(Hero* aHero, std::list<Obstacle*> * someObstacle
 {
     if(itsEtat == ALIVE)
     {
-        if (isAttacking)
+        if(itsID != 0)
         {
-            if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) // 1 second cooldown
+            if (isAttacking)
             {
-                isAttacking = false;
-                attackCooldownTimer.invalidate();
+                if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) // 1 second cooldown
+                {
+                    isAttacking = false;
+                    attackCooldownTimer.invalidate();
+                }
+            }
+            else if (detectionCooldownTimer.isValid() && detectionCooldownTimer.elapsed() < 1000) // 2 seconds cooldown between detections
+            {
+                // Do nothing, just wait for the cooldown to finish
+            }
+            else
+            {
+                if (currentIndex >= chemin.size()) {
+                    currentIndex = 0; // Reset to the start of the path
+                }
+                // Calculate the direction vector to the next point
+                QPoint nextPoint = chemin[currentIndex];
+                QPoint directionVector = nextPoint - itsAvatar.topLeft();
+
+                // Normalize the direction vector
+                double length = std::sqrt(directionVector.x() * directionVector.x() + directionVector.y() * directionVector.y());
+                QPointF normalizedDirection(directionVector.x() / length, directionVector.y() / length);
+
+                // Calculate the new position
+                int newX = itsAvatar.left() + static_cast<int>(normalizedDirection.x() * itsSpeed);
+                int newY = itsAvatar.top() + static_cast<int>(normalizedDirection.y() * itsSpeed);
+
+                // Move the QRect to the new position
+                itsAvatar.moveTo(newX, newY);
+
+                // Check if we reached (or are very close to) the next point in the path
+                if (std::abs(newX - nextPoint.x()) < itsSpeed && std::abs(newY - nextPoint.y()) < itsSpeed) {
+                    currentIndex++;
+                }
+
+                direction = (direction + 1) % 80;
+
+                if (heroDetection(aHero)) {
+                    attack(aHero, someObstacles);
+                }
             }
         }
-        else if (detectionCooldownTimer.isValid() && detectionCooldownTimer.elapsed() < 1000) // 2 seconds cooldown between detections
-        {
-            // Do nothing, just wait for the cooldown to finish
-        }
-        else
-        {
-            if (currentIndex >= chemin.size()) {
-                currentIndex = 0; // Reset to the start of the path
-            }
-            // Calculate the direction vector to the next point
-            QPoint nextPoint = chemin[currentIndex];
-            QPoint directionVector = nextPoint - itsAvatar.topLeft();
 
-            // Normalize the direction vector
-            double length = std::sqrt(directionVector.x() * directionVector.x() + directionVector.y() * directionVector.y());
-            QPointF normalizedDirection(directionVector.x() / length, directionVector.y() / length);
-
-            // Calculate the new position
-            int newX = itsAvatar.left() + static_cast<int>(normalizedDirection.x() * itsSpeed);
-            int newY = itsAvatar.top() + static_cast<int>(normalizedDirection.y() * itsSpeed);
-
-            // Move the QRect to the new position
-            itsAvatar.moveTo(newX, newY);
-
-            // Check if we reached (or are very close to) the next point in the path
-            if (std::abs(newX - nextPoint.x()) < itsSpeed && std::abs(newY - nextPoint.y()) < itsSpeed) {
-                currentIndex++;
-            }
-
-            direction = (direction + 1) % 80;
-
-            if (heroDetection(aHero)) {
-                attack(aHero, someObstacles);
-            }
-        }
     }
 
 }

@@ -46,6 +46,10 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         anItem->first.second.second = 2;
         anItem->second = true;
         itsItems->push_back(anItem);
+
+        QRect ennemi(1445,480,90,90);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(0,0,ennemi,1.5,10000, itsEnnemyItemList);
+        itsEnnemis->push_back(anEnnemi1);
     }
     else if(itsNumber == 1){
 
@@ -77,9 +81,6 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         QRect ennemi2(1150,295,90,90);
         CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,2,3, itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi2);
-
-
-
 
 
 
@@ -246,19 +247,23 @@ void Salle::updateEnnemies()
     // }
 
     int nbOfDead = 0;
-    for (auto it = itsEnnemis->begin(); it != itsEnnemis->end();) {
-        Ennemi* ennemy = *it;
-        if (ennemy->getItsHealth() <= 0) {
-            ennemy->setItsEtat();
-            auto droppedItem = ennemy->dropItems();
-            if (droppedItem != nullptr) {
-                itsItems->push_back(droppedItem);
+    for (Ennemi * ennemy : * itsEnnemis/*auto it = itsEnnemis->begin(); it != itsEnnemis->end();*/) {
+        if(ennemy->getItsID() != 0)
+        {
+            if (ennemy->getItsHealth() <= 0) {
+                ennemy->setItsEtat();
+                auto droppedItem = ennemy->dropItems();
+                if (droppedItem != nullptr) {
+                    itsItems->push_back(droppedItem);
+                }  // Remove dead enemy from the list
+                nbOfDead++;
             }
-            it = itsEnnemis->erase(it);  // Remove dead enemy from the list
-            nbOfDead++;
-        } else {
-            ++it;
         }
+        else
+        {
+            nbOfDead++;
+        }
+
     }
     if (nbOfDead == itsEnnemis->size()) {
         itsEnemiesClear = true;
