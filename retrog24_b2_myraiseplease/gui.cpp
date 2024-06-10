@@ -33,6 +33,12 @@ void GUI::paintEvent(QPaintEvent *event)
 
     QPainter painter(this);
 
+
+    if (accueilActive) {
+        drawAccueil(&painter);
+        return;
+    }
+
     drawSalle(&painter);
 
     Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
@@ -52,67 +58,81 @@ void GUI::paintEvent(QPaintEvent *event)
 
 void GUI::keyPressEvent(QKeyEvent * event)
 {
-    Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
-    if ((aSalle->getItsCinematique() != nullptr and !(aSalle->getItsCinematique()->getItsBool())) or aSalle->getItsCinematique() == nullptr)
-    {
+    if (accueilActive && event->key() == Qt::Key_Return) {
+        accueilActive = false;
+        update();
+        return;
+    }
+    else {
+        Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
-        if (event->key() == Qt::Key_D || event->key() == Qt::Key_Right)
+        if (event->key() == Qt::Key_P )
         {
-            itsGame->getItsHero()->moveRight(true);
-            itsGame->getItsHero()->moveUp(false);
-            itsGame->getItsHero()->moveDown(false);
-            itsGame->getItsHero()->setItsDirection(RIGHT);
+
+
+            if(itsGame->getItsMenu() == Playing)
+            {
+                itsGame->pauseGame();
+                pauseMenu->show();
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->moveLeft(false);
+            }
+            else if(itsGame->getItsMenu() == Paused)
+            {
+                pauseMenu->close();
+                itsGame->resumeGame();
+
+            }
         }
-        if (event->key() == Qt::Key_Q || event->key() == Qt::Key_Left)
+        if ((aSalle->getItsCinematique() != nullptr and !(aSalle->getItsCinematique()->getItsBool())) or aSalle->getItsCinematique() == nullptr)
         {
-            itsGame->getItsHero()->moveLeft(true);
-            itsGame->getItsHero()->moveUp(false);
-            itsGame->getItsHero()->moveDown(false);
-            itsGame->getItsHero()->setItsDirection(LEFT);
+
+            if (event->key() == Qt::Key_D || event->key() == Qt::Key_Right)
+            {
+                itsGame->getItsHero()->moveRight(true);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->setItsDirection(RIGHT);
+            }
+            if (event->key() == Qt::Key_Q || event->key() == Qt::Key_Left)
+            {
+                itsGame->getItsHero()->moveLeft(true);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->setItsDirection(LEFT);
+            }
+            if (event->key() == Qt::Key_Z || event->key() == Qt::Key_Up)
+            {
+                itsGame->getItsHero()->moveUp(true);
+                itsGame->getItsHero()->moveLeft(false);
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->setItsDirection(UP);
+            }
+            if (event->key() == Qt::Key_S || event->key() == Qt::Key_Down)
+            {
+                itsGame->getItsHero()->moveDown(true);
+                itsGame->getItsHero()->moveLeft(false);
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->setItsDirection(DOWN);
+            }
+            if (event->key() == Qt::Key_E)
+            {
+                itsGame->getItsHero()->useConsommable();
+            }
         }
-        if (event->key() == Qt::Key_Z || event->key() == Qt::Key_Up)
+        if (event->key() == Qt::Key_Space)
         {
-            itsGame->getItsHero()->moveUp(true);
-            itsGame->getItsHero()->moveLeft(false);
-            itsGame->getItsHero()->moveRight(false);
-            itsGame->getItsHero()->setItsDirection(UP);
-        }
-        if (event->key() == Qt::Key_S || event->key() == Qt::Key_Down)
-        {
-            itsGame->getItsHero()->moveDown(true);
-            itsGame->getItsHero()->moveLeft(false);
-            itsGame->getItsHero()->moveRight(false);
-            itsGame->getItsHero()->setItsDirection(DOWN);
-        }
-        if (event->key() == Qt::Key_E)
-        {
-            itsGame->getItsHero()->useConsommable();
+            if (aSalle->getItsCinematique() != nullptr)
+            {
+                aSalle->getItsCinematique()->nextReplica();
+            }
         }
     }
-    if (event->key() == Qt::Key_Space)
-    {
-        if (aSalle->getItsCinematique() != nullptr)
-        {
-            aSalle->getItsCinematique()->nextReplica();
-        }
-    }
-    if (event->key() == Qt::Key_P )
-    {
 
 
-        if(itsGame->getItsMenu() == Playing)
-        {
-            itsGame->pauseGame();
-            pauseMenu->show();
-        }
-        else if(itsGame->getItsMenu() == Paused)
-        {
-            pauseMenu->close();
-            itsGame->resumeGame();
-
-        }
-    }
 }
 
 void GUI::keyReleaseEvent(QKeyEvent *event)
@@ -628,8 +648,37 @@ void GUI::drawCinematique(QPainter *aPainter)
     }
 }
 
+void GUI::drawAccueil(QPainter *aPainter)
+{
+
+        QPixmap pixmap;
+        if (!pixmap.load(":/images/Logo.png")) {
+            exit(EXIT_FAILURE);
+        }
+
+        QRect back(0, 0, width(), height());
+        aPainter->setPen(QPen(Qt::black));
+        aPainter->setBrush(QBrush(Qt::black));
+
+        aPainter->drawRect(back);
+        aPainter->drawPixmap(450, 0, height(), height(), pixmap);
+
+        QFont titleFont("Arial", 48, QFont::Bold);
+        aPainter->setFont(titleFont);
+        aPainter->setPen(Qt::white);
+
+        QRect instructionRect(0, 850, width(), 100);
+        aPainter->drawText(instructionRect, Qt::AlignCenter, "Appuyez sur Entrée pour commencer");
+
+
+}
+
 void GUI::animate()
 {
+    if(!pauseMenu->isActiveWindow())
+    {
+        itsGame->resumeGame();
+    }
     if (itsGame->getItsHero()->getItsXSpeed()+itsGame->getItsHero()->getItsYSpeed()!=0)
     {
         if (itsGame->getItsHero()->getItsAnimation()==POS2)

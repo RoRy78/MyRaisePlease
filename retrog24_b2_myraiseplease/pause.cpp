@@ -19,15 +19,20 @@ Pause::Pause(QWidget *parent): QWidget(parent)
     // Configuration du widget pour afficher le menu de pause
     setLayout(layout);
 
-    connect(resumeButton, &QPushButton::clicked, this, &QWidget::close);
+    connect(resumeButton, &QPushButton::clicked, this, &Pause::resumeClicked);
     connect(saveButton, &QPushButton::clicked, this, &Pause::saveClicked);
     connect(optionsButton, &QPushButton::clicked, this, &Pause::optionsClicked);
     connect(quitToMenuButton, &QPushButton::clicked, this, &Pause::quitToMenuClicked);
 }
 
+bool Pause::getQuit()
+{
+
+}
+
 void Pause::resumeClicked()
 {
-    //emit resumeClicked();
+    close();
 }
 void Pause::saveClicked()
 {
@@ -40,6 +45,18 @@ void Pause::optionsClicked()
 void Pause::quitToMenuClicked()
 {
 
+}
+
+void Pause::keyPressEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_P)
+    {
+        close(); // Ferme la fenêtre de pause
+    }
+    else
+    {
+        QWidget::keyPressEvent(event); // Appel de la méthode de base pour gérer d'autres touches
+    }
 }
 
 //void resumeGameSignal()
