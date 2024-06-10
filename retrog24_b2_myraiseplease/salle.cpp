@@ -210,6 +210,11 @@ void Salle::setItsCinematique(cinematique* cinematique)
     itsCinematique=cinematique;
 }
 
+cinematique* Salle::getItsCinematique()
+{
+    return itsCinematique;
+}
+
 void Salle::updateEnnemies()
 {
     // int nbOfDead = 0;

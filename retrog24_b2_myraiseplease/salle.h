@@ -24,6 +24,7 @@ enum CellType {
 
 class Salle
 {
+private:
     int itsNumber;
     bool itsEnemiesClear=false;
     std::list<Obstacle *>* itsObstacles;
@@ -47,6 +48,7 @@ public:
     void updateEnnemies();
     std::list<Ennemi*> * getItsEnnemis();
     void setItsCinematique(cinematique* cinematique);
+    cinematique* getItsCinematique();
 };
 
 #endif // SALLE_H
