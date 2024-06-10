@@ -41,4 +41,7 @@
         <file>employe1ereclasse.png</file>
         <file>speech.png</file>
     </qresource>
+    <qresource prefix="/playlist">
+        <file>Succession_Theme(8-bit).wav</file>
+    </qresource>
 </RCC>
