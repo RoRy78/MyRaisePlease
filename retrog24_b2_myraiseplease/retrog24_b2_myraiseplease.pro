@@ -16,6 +16,7 @@ SOURCES += \
     cac.cpp \
     cac_ennemi.cpp \
     cell.cpp \
+    cinematique.cpp \
     consommable.cpp \
     dist.cpp \
     dist_ennemi.cpp \
@@ -42,6 +43,7 @@ HEADERS += \
     cac.h \
     cac_ennemi.h \
     cell.h \
+    cinematique.h \
     consommable.h \
     dist.h \
     dist_ennemi.h \
