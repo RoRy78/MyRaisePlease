@@ -2,7 +2,7 @@
 
 #include <QDebug>
 
-Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string, int> doors)
+Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string,int> doors)
 {
     int itsWidth = 1920;
     int itsHeight = 1056;
@@ -13,7 +13,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     itsEnemiesClear=enemiesClear;
     itsDoors=doors;
     itsCells = cells;
-
+    itsCinematique=nullptr;
     itsEnnemis = new std::list<Ennemi*>;
 
     itsObstacles = new std::list<Obstacle *>;
@@ -203,6 +203,11 @@ std::map<string, int> Salle::getItsDoors()
 std::list<Ennemi *> *Salle::getItsEnnemis()
 {
     return itsEnnemis;
+}
+
+void Salle::setItsCinematique(cinematique* cinematique)
+{
+    itsCinematique=cinematique;
 }
 
 void Salle::updateEnnemies()

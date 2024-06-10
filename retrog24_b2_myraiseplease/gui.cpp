@@ -5,7 +5,6 @@
 
 const int TILE = 96;
 
-
 GUI::GUI(GAME *aGame, QWidget *parent)
     :QWidget(parent), itsGame(aGame)
 {
@@ -37,7 +36,7 @@ void GUI::paintEvent(QPaintEvent *event)
     drawEnnemi(&painter, aSalle->getItsEnnemis());
     drawHero(&painter);
     drawStats(&painter);
-
+    drawCinematique(&painter);
 
     // death event
     if(itsGame->getItsHero()->getItsHealth() <= 0)
@@ -242,11 +241,8 @@ void GUI::drawSalle(QPainter *aPainter)
     myColor = QColor(245, 228, 156);
     aPainter->setBrush(QBrush(myColor));
     aPainter->drawRect(6*TILE,2*TILE,12*TILE,7*TILE);
-
     if(!pixmap.load(":/images/SallePreset.png")) exit(EXIT_FAILURE);
     aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
-    //itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsNumber();
-
     for(int i=0; i<12; ++i)
     {
         for(int j=0; j<7; ++j)
@@ -286,43 +282,7 @@ void GUI::drawSalle(QPainter *aPainter)
             }
         }
     }
-
     drawDoor(aPainter);
-//    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
-//    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
-//    std::map<std::string, int> portes = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsDoors();
-//    bool state = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsState();
-//    if (portes["North"]!=-1)
-//    {
-//        if (state)
-//        if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*TILE,1*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["East"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(18*TILE,5*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["South"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["West"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
-//    }
-
-    // for (std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
-    // {
-    //     if (item->second)
-    //     {
-    //         aPainter->setBrush(Qt::SolidPattern);
-    //         aPainter->drawRect(item->first.first.first->getItsQRect());
-    //     }
-    // }
-
     for (auto item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems()) {
         if (item->second) {
             QRect itemRect = item->first.first.first->getItsQRect();
@@ -560,6 +520,25 @@ void GUI::drawDeath(QPainter *aPainter)
 
     QRect rect5(50, 0, itsGame->getItsWidth()/2, itsGame->getItsHeight());
     aPainter->drawText(rect5, Qt::AlignCenter, tr("Vous êtes mort..."));
+}
+
+void GUI::drawCinematique(QPainter *aPainter)
+{
+    QPixmap pixmap;
+    if(!pixmap.load(":/images/speech.png")) exit(EXIT_FAILURE);
+    aPainter->drawPixmap(7*96,6*96,10*96,2*96,pixmap);
+
+    if(!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
+    aPainter->drawPixmap(7.3*96,6.5*96,1*96,1*96,pixmap);
+
+    QRect rect(8*96,6*96,9*96,2*96);
+    int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
+    QString family = QFontDatabase::applicationFontFamilies(fontId).at(0);
+    QFont gameFont(family, 20, QFont::Bold);
+    aPainter->setFont(gameFont);
+    aPainter->setPen(QPen(Qt::white, 2));
+
+    aPainter->drawText(rect, Qt::AlignCenter, "AH AH AH, tu pense vraiment qu'un petit jeune comme tvrait avoir une augmentation?");
 }
 
 void GUI::animate()

@@ -64,6 +64,7 @@ private:
     void drawStats(QPainter* aPainter);
 
     void drawDeath(QPainter* aPainter);
+    void drawCinematique(QPainter *aPainter);
 
 public slots:
     void animate();

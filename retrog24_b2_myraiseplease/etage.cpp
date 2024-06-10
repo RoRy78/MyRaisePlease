@@ -18,6 +18,7 @@ etage::etage(std::string name, int number)
         }
 
         std::map<std::string, int> someDoors;
+        cinematique * aCinematique = new cinematique();
         switch (room)
         {
 
@@ -29,6 +30,8 @@ etage::etage(std::string name, int number)
 
             someDoors = {{"North", -1}, {"East", -1}, {"South", -1}, {"West", 1}};
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+            aCinematique->addReplica("zizi noir");
+            itsSalles->at(room)->setItsCinematique(aCinematique);
             break;
 
         case 1:
