@@ -87,8 +87,70 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std:
             intersection = fictiveAvatar.intersected(obstacle->getRect());
         }
     }
+    isObstacleMoveable(someObstacles);
+
     // Move the avatar by the adjusted speeds
     itsAvatar.translate(itsXSpeed, itsYSpeed);
+}
+
+void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles)
+{
+    for (Obstacle* obstacle : *someObstacles)
+    {
+        // Create a fictive avatar to predict collisions
+        QRect fictiveAvatar = itsAvatar;
+        fictiveAvatar.translate(itsXSpeed, itsYSpeed);
+
+        // Find the intersection between the fictive avatar and the obstacle
+        QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
+
+        while (!intersection.isEmpty())
+        {
+            if (obstacle->getItsState() ==FIXED)
+            {
+                // If vertical speed dominates or both are equal, adjust vertical speed
+                if (abs(itsYSpeed / intersection.height()) >= abs(itsXSpeed / intersection.width()))
+                {
+                    // Adjust vertical speed based on collision direction
+                    if (itsYSpeed > 0)
+                        itsYSpeed -= intersection.height();
+                    else if (itsYSpeed < 0)
+                        itsYSpeed += intersection.height();
+                }
+                else
+                {
+                    // Adjust horizontal speed based on collision direction
+                    if (itsXSpeed > 0)
+                        itsXSpeed -= intersection.width();
+                    else if (itsXSpeed < 0)
+                        itsXSpeed += intersection.width();
+                }
+            }
+            else if (obstacle->getItsState() == MOVEABLE)
+            {
+                // Move the obstacle in the direction of the hero's movement
+                if (abs(itsYSpeed / intersection.height()) >= abs(itsXSpeed / intersection.width()))
+                {
+                    if (itsYSpeed > 0)
+                        obstacle->getRect().translate(0, intersection.height());
+                    else if (itsYSpeed < 0)
+                        obstacle->getRect().translate(0, -intersection.height());
+                }
+                else
+                {
+                    if (itsXSpeed > 0)
+                        obstacle->getRect().translate(intersection.width(), 0);
+                    else if (itsXSpeed < 0)
+                        obstacle->getRect().translate(-intersection.width(), 0);
+                }
+            }
+
+            // Recalculate intersection to check for new collisions after adjustment
+            fictiveAvatar = itsAvatar;
+            fictiveAvatar.translate(itsXSpeed, itsYSpeed);
+            intersection = fictiveAvatar.intersected(obstacle->getRect());
+        }
+    }
 }
 
 void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies)

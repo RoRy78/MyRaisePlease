@@ -67,6 +67,7 @@ public:
     ~Hero();
 
     void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * someItems);
+    void isObstacleMoveable(std::list<Obstacle *>* someObstacles);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
     void melee_attack(std::list<Ennemi*> * someEnnemies);
