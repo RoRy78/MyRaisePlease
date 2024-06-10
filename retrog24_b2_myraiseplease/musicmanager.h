@@ -2,20 +2,17 @@
 #define MUSICMANAGER_H
 
 #include <QMediaPlayer>
-#include <QMediaPlaylist>
-
+#include <QAudioOutput>
 class MusicManager
 {
 public:
     MusicManager();
     void playBackgroundMusic();
-    void pauseMusic();
-    void stopMusic();
     void setVolume(int volume);
 
 private:
     QMediaPlayer *musicPlayer;
-    QMediaPlaylist *playlist;
+    QAudioOutput* audioOutput;
 };
 
 #endif // MUSICMANAGER_H

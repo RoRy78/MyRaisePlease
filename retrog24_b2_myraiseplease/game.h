@@ -5,7 +5,7 @@
 #include <QTimer>
 #include "etage.h"
 #include "hero.h"
-
+#include "musicmanager.h"
 class GAME : public QObject
 {
 
@@ -20,6 +20,8 @@ private:
     QTimer* itsTimer;
     int itsCurrentEtage;
     int itsCurrentSalle;
+    MusicManager *musicPlayer;
+
 
 public:
     GAME(QObject* anObject = nullptr);
