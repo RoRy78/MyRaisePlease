@@ -9,6 +9,7 @@ class Pause : public QWidget
     //Q_OBJECT
 public:
     Pause(QWidget *parent = nullptr);
+    bool getQuit();
 
 
 signals:
@@ -27,6 +28,7 @@ private:
     QPushButton *saveButton;
     QPushButton *optionsButton;
     QPushButton *quitToMenuButton;
+    bool quit = true;
 };
 
 #endif // PAUSE_H

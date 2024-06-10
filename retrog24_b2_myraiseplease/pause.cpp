@@ -25,6 +25,11 @@ Pause::Pause(QWidget *parent): QWidget(parent)
     connect(quitToMenuButton, &QPushButton::clicked, this, &Pause::quitToMenuClicked);
 }
 
+bool Pause::getQuit()
+{
+
+}
+
 void Pause::resumeClicked()
 {
     close();
