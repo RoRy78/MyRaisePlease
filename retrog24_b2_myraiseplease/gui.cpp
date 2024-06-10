@@ -1,4 +1,4 @@
-#include "gui.h"
+ #include "gui.h"
 #include <string>
 #include <QDebug>
 #include <QFontDatabase>
@@ -473,6 +473,11 @@ void GUI::drawDoor(QPainter *aPainter)
 
 void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 {
+    QPixmap coeurDroitePX;
+    QPixmap coeurGauchePX;
+    QPixmap coeurDroiteFiltre;
+    QPixmap coeurGaucheFiltre;
+
     int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
     if (fontId == -1)
     {
@@ -485,20 +490,56 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 
     aPainter->setPen(QPen(Qt::white, 2));
 
-    std::string MaxHealth = to_string(itsGame->getItsHero()->getItsMaxHealth());
-    QRect rect1(60, 0, 300, 250);
-    aPainter->drawText(rect1, Qt::AlignCenter, tr(MaxHealth.c_str()));
+    if (!coeurDroitePX.load(":/images/coeur-droite.png")) exit(EXIT_FAILURE);
+    if (!coeurGauchePX.load(":/images/coeur-gauche.png")) exit(EXIT_FAILURE);
 
-    std::string Health = to_string(itsGame->getItsHero()->getItsHealth());
-    QRect rect2(50, 0, 200, 250);
-    aPainter->drawText(rect2, Qt::AlignCenter, tr(Health.c_str()));
+    QImage coeurDroite = coeurDroitePX.toImage();
+    QImage coeurGauche = coeurGauchePX.toImage();
 
-    QRect rect3(55, 0, 250, 250);
-    aPainter->drawText(rect3, Qt::AlignCenter, tr(" / "));
+    QPainter coeurGauchePainter(&coeurDroite);
+    QPainter coeurDroitePainter(&coeurGauche);
 
-    QRect rect(50, 0, 300, 150);
-    aPainter->drawText(rect, Qt::AlignCenter, tr("Vie du joueur"));
+    QColor grayFilter(Qt::gray);
 
+    coeurGauchePainter.setCompositionMode(QPainter::CompositionMode_SourceAtop);
+    coeurDroitePainter.setCompositionMode(QPainter::CompositionMode_SourceAtop);
+
+    coeurGauchePainter.fillRect(coeurGauche.rect(), grayFilter);
+    coeurDroitePainter.fillRect(coeurDroite.rect(), grayFilter);
+
+    coeurGauchePainter.end();
+    coeurDroitePainter.end();
+
+    coeurDroiteFiltre = QPixmap::fromImage(coeurDroite);
+    coeurGaucheFiltre = QPixmap::fromImage(coeurGauche);
+
+    int MaxHealth = itsGame->getItsHero()->getItsMaxHealth();
+    for (int i=0; i<MaxHealth; ++i)
+    {
+        if (!(i%2))
+        {
+            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurGaucheFiltre);
+        }
+
+        else
+        {
+            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurDroiteFiltre);
+        }
+    }
+
+    int Health = itsGame->getItsHero()->getItsHealth();
+    for (int i=0; i<Health; ++i)
+    {
+        if (!(i%2))
+        {
+            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurGauchePX);
+        }
+
+        else
+        {
+            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurDroitePX);
+        }
+    }
 
     std::string ItsCurrentEtage = to_string(itsGame->getItsCurrentEtage()+1);
     QRect rect4(50, 0, 450, 545);
