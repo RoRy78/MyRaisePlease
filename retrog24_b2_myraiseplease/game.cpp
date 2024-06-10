@@ -153,10 +153,12 @@ void GAME::gameLoop()
     }
 
     Salle * aSalle = getItsEtages()->at(getItsCurrentEtage())->getItsSalles()->at(getItsCurrentSalle());
-
-    for(Ennemi * anEnnemi: *aSalle->getItsEnnemis())
+    if ((aSalle->getItsCinematique() != nullptr and !(aSalle->getItsCinematique()->getItsBool())) or aSalle->getItsCinematique() == nullptr)
     {
-        anEnnemi->updatePosition(itsHero, itsObstacles);
+        for(Ennemi * anEnnemi: *aSalle->getItsEnnemis())
+        {
+            anEnnemi->updatePosition(itsHero, itsObstacles);
+        }
     }
 }
 

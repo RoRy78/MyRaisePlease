@@ -30,14 +30,15 @@ etage::etage(std::string name, int number)
 
             someDoors = {{"North", -1}, {"East", -1}, {"South", -1}, {"West", 1}};
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
-            aCinematique->addReplica("zizi noir");
+            aCinematique->addReplica("HAHA ! Tu penses vraiment que tu mérites une augmentation ?");
+            aCinematique->addReplica("Je vais t'empêcher d'atteindre le patron...");
+            aCinematique->addReplica("Rejoins-moi dans mon bureau, on verra qui est le plus fort !");
             itsSalles->at(room)->setItsCinematique(aCinematique);
             break;
 
         case 1:
             someCells->at(6).at(3) = PLANT;
             someCells->at(5).at(3) = TABLE;
-
             someDoors = {{"North", 2}, {"East", 0}, {"South", -1}, {"West", -1}};
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
             break;
@@ -107,6 +108,9 @@ etage::etage(std::string name, int number)
 
             someDoors = {{"North", -1}, {"East", -1}, {"South", 3}, {"West", 4}};
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+            aCinematique->addReplica("Te voilà enfin, je vais te casser la goule");
+            aCinematique->addReplica("BATS TOI!");
+            itsSalles->at(room)->setItsCinematique(aCinematique);
             break;
 
 

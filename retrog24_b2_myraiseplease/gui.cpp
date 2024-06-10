@@ -47,37 +47,50 @@ void GUI::paintEvent(QPaintEvent *event)
 
 void GUI::keyPressEvent(QKeyEvent * event)
 {
-    if (event->key() == Qt::Key_D)
+    Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
+
+    if ((aSalle->getItsCinematique() != nullptr and !(aSalle->getItsCinematique()->getItsBool())) or aSalle->getItsCinematique() == nullptr)
     {
-        itsGame->getItsHero()->moveRight(true);
-        itsGame->getItsHero()->moveUp(false);
-        itsGame->getItsHero()->moveDown(false);
-        itsGame->getItsHero()->setItsDirection(RIGHT);
+
+        if (event->key() == Qt::Key_D)
+        {
+            itsGame->getItsHero()->moveRight(true);
+            itsGame->getItsHero()->moveUp(false);
+            itsGame->getItsHero()->moveDown(false);
+            itsGame->getItsHero()->setItsDirection(RIGHT);
+        }
+        if (event->key() == Qt::Key_Q)
+        {
+            itsGame->getItsHero()->moveLeft(true);
+            itsGame->getItsHero()->moveUp(false);
+            itsGame->getItsHero()->moveDown(false);
+            itsGame->getItsHero()->setItsDirection(LEFT);
+        }
+        if (event->key() == Qt::Key_Z)
+        {
+            itsGame->getItsHero()->moveUp(true);
+            itsGame->getItsHero()->moveLeft(false);
+            itsGame->getItsHero()->moveRight(false);
+            itsGame->getItsHero()->setItsDirection(UP);
+        }
+        if (event->key() == Qt::Key_S)
+        {
+            itsGame->getItsHero()->moveDown(true);
+            itsGame->getItsHero()->moveLeft(false);
+            itsGame->getItsHero()->moveRight(false);
+            itsGame->getItsHero()->setItsDirection(DOWN);
+        }
+        if (event->key() == Qt::Key_E)
+        {
+            itsGame->getItsHero()->useConsommable();
+        }
     }
-    if (event->key() == Qt::Key_Q)
+    if (event->key() == Qt::Key_Space)
     {
-        itsGame->getItsHero()->moveLeft(true);
-        itsGame->getItsHero()->moveUp(false);
-        itsGame->getItsHero()->moveDown(false);
-        itsGame->getItsHero()->setItsDirection(LEFT);
-    }
-    if (event->key() == Qt::Key_Z)
-    {
-        itsGame->getItsHero()->moveUp(true);
-        itsGame->getItsHero()->moveLeft(false);
-        itsGame->getItsHero()->moveRight(false);
-        itsGame->getItsHero()->setItsDirection(UP);
-    }
-    if (event->key() == Qt::Key_S)
-    {
-        itsGame->getItsHero()->moveDown(true);
-        itsGame->getItsHero()->moveLeft(false);
-        itsGame->getItsHero()->moveRight(false);
-        itsGame->getItsHero()->setItsDirection(DOWN);
-    }
-    if (event->key() == Qt::Key_E)
-    {
-        itsGame->getItsHero()->useConsommable();
+        if (aSalle->getItsCinematique() != nullptr)
+        {
+            aSalle->getItsCinematique()->nextReplica();
+        }
     }
 }
 
@@ -537,7 +550,7 @@ void GUI::drawCinematique(QPainter *aPainter)
         QRect rect(8*96,6*96,9*96,2*96);
         int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
         QString family = QFontDatabase::applicationFontFamilies(fontId).at(0);
-        QFont gameFont(family, 20, QFont::Bold);
+        QFont gameFont(family, 24);
         aPainter->setFont(gameFont);
         aPainter->setPen(QPen(Qt::white, 2));
 

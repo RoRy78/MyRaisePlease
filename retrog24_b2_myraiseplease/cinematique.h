@@ -7,7 +7,7 @@ class cinematique
 {
 private:
     bool itsBool;
-    std::vector<std::string> itsReplica;
+    std::vector<std::string> itsReplicas;
     std::string itsCharacter;
 
     int itsCurrentReplica;
