@@ -21,6 +21,10 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     animationTimer = new QTimer(this);
     connect(animationTimer, SIGNAL(timeout()), this, SLOT(animate()));
     animationTimer->start(200); // Update every 200 milliseconds.
+
+    inventoryMenu = new Inventaire();
+    pauseMenu = new Pause();
+    homePage = new Menu();
 }
 
 void GUI::paintEvent(QPaintEvent *event)
@@ -53,28 +57,28 @@ void GUI::keyPressEvent(QKeyEvent * event)
     if ((aSalle->getItsCinematique() != nullptr and !(aSalle->getItsCinematique()->getItsBool())) or aSalle->getItsCinematique() == nullptr)
     {
 
-        if (event->key() == Qt::Key_D)
+        if (event->key() == Qt::Key_D || event->key() == Qt::Key_Right)
         {
             itsGame->getItsHero()->moveRight(true);
             itsGame->getItsHero()->moveUp(false);
             itsGame->getItsHero()->moveDown(false);
             itsGame->getItsHero()->setItsDirection(RIGHT);
         }
-        if (event->key() == Qt::Key_Q)
+        if (event->key() == Qt::Key_Q || event->key() == Qt::Key_Left)
         {
             itsGame->getItsHero()->moveLeft(true);
             itsGame->getItsHero()->moveUp(false);
             itsGame->getItsHero()->moveDown(false);
             itsGame->getItsHero()->setItsDirection(LEFT);
         }
-        if (event->key() == Qt::Key_Z)
+        if (event->key() == Qt::Key_Z || event->key() == Qt::Key_Up)
         {
             itsGame->getItsHero()->moveUp(true);
             itsGame->getItsHero()->moveLeft(false);
             itsGame->getItsHero()->moveRight(false);
             itsGame->getItsHero()->setItsDirection(UP);
         }
-        if (event->key() == Qt::Key_S)
+        if (event->key() == Qt::Key_S || event->key() == Qt::Key_Down)
         {
             itsGame->getItsHero()->moveDown(true);
             itsGame->getItsHero()->moveLeft(false);
@@ -93,23 +97,39 @@ void GUI::keyPressEvent(QKeyEvent * event)
             aSalle->getItsCinematique()->nextReplica();
         }
     }
+    if (event->key() == Qt::Key_P )
+    {
+
+
+        if(itsGame->getItsMenu() == Playing)
+        {
+            itsGame->pauseGame();
+            pauseMenu->show();
+        }
+        else if(itsGame->getItsMenu() == Paused)
+        {
+            pauseMenu->close();
+            itsGame->resumeGame();
+
+        }
+    }
 }
 
 void GUI::keyReleaseEvent(QKeyEvent *event)
 {
-    if (event->key() == Qt::Key_D)
+    if (event->key() == Qt::Key_D || event->key() == Qt::Key_Right)
     {
         itsGame->getItsHero()->moveRight(false);
     }
-    if (event->key() == Qt::Key_Q)
+    if (event->key() == Qt::Key_Q || event->key() == Qt::Key_Left)
     {
         itsGame->getItsHero()->moveLeft(false);
     }
-    if (event->key() == Qt::Key_Z)
+    if (event->key() == Qt::Key_Z || event->key() == Qt::Key_Up)
     {
         itsGame->getItsHero()->moveUp(false);
     }
-    if (event->key() == Qt::Key_S)
+    if (event->key() == Qt::Key_S || event->key() == Qt::Key_Down)
     {
         itsGame->getItsHero()->moveDown(false);
     }
