@@ -36,7 +36,7 @@ void GUI::paintEvent(QPaintEvent *event)
 
     drawEnnemi(&painter, aSalle->getItsEnnemis());
     drawHero(&painter);
-    drawStats(&painter);
+    drawStats(&painter, aSalle->getItsEnnemis());
 
 
     // death event
@@ -497,7 +497,7 @@ void GUI::drawDoor(QPainter *aPainter)
     }
 }
 
-void GUI::drawStats(QPainter *aPainter)
+void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 {
     int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
     if (fontId == -1)
@@ -545,12 +545,18 @@ void GUI::drawStats(QPainter *aPainter)
         aPainter->drawText(rect6, Qt::AlignCenter, tr("0"));
     }
 
-//    QPixmap pixmap;
-//    QRect fist = QRect(200,1000,16,16);
 
-//    if (!pixmap.load(":/images/fist.png")) exit(EXIT_FAILURE);
-//    aPainter->drawPixmap(fist, pixmap);
+    for (Ennemi* ennemi : *ennemis)
+    {
+        aPainter->setPen(QPen(Qt::black, 2));
+        QFont gameFont(family, 25);
+        std::string itsHealth = to_string(ennemi->getItsDetectionTimer());
+        QRect rect(ennemi->getItsAvatar().x()-20, ennemi->getItsAvatar().y()-20, 100, 100);
+        aPainter->drawText(rect, Qt::AlignCenter, tr(itsHealth.c_str()));
+    }
 }
+
+
 
 void GUI::drawDeath(QPainter *aPainter)
 {

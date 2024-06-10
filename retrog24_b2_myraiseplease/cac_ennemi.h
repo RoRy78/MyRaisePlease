@@ -24,6 +24,7 @@ private:
     int currentIndex;
 
     QElapsedTimer attackCooldownTimer;
+
     QElapsedTimer detectionTimer;
     QElapsedTimer detectionCooldownTimer;
 
@@ -31,7 +32,7 @@ private:
     ennemiHurtState hurt=E_SAFE;
 
 public:
-    CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * itsItemsList)  ;
+    CaC_Ennemi(int ID,int damage, float aSpeed, int aHealth, QRect aAvatar, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * itsItemsList)  ;
 
     // définition des fonctions virtuelles
 
@@ -47,6 +48,7 @@ public:
     bool IsAttacking();
     QElapsedTimer getItsHurtTimer();
     ennemiHurtState isHurt();
+    int getItsDetectionTimer();
 
 
         // setters

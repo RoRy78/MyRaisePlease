@@ -61,7 +61,7 @@ private:
     void drawMunition(QPainter* aPainter);
 
     void drawDoor(QPainter* aPainter);
-    void drawStats(QPainter* aPainter);
+    void drawStats(QPainter* aPainter, std::list<Ennemi*> *ennemis);
 
     void drawDeath(QPainter* aPainter);
 

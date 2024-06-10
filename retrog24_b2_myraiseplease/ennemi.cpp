@@ -83,6 +83,11 @@ ennemiHurtState Ennemi::isHurt()
    return hurt;
 }
 
+int Ennemi::getItsDetectionTimer()
+{
+
+}
+
 void Ennemi::setItsHurt(ennemiHurtState hurtState)
 {
    hurt = hurtState;
