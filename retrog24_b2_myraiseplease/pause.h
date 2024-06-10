@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include <QPushButton>
+#include <QKeyEvent>
 class Pause : public QWidget
 {
     //Q_OBJECT
@@ -17,6 +18,9 @@ private slots:
     void saveClicked();
     void optionsClicked();
     void quitToMenuClicked();
+
+protected:
+    void keyPressEvent(QKeyEvent *event) override;
 
 private:
     QPushButton *resumeButton;

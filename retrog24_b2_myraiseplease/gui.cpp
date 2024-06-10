@@ -54,6 +54,26 @@ void GUI::keyPressEvent(QKeyEvent * event)
 {
     Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
+    if (event->key() == Qt::Key_P )
+    {
+
+
+        if(itsGame->getItsMenu() == Playing)
+        {
+            itsGame->pauseGame();
+            pauseMenu->show();
+            itsGame->getItsHero()->moveRight(false);
+            itsGame->getItsHero()->moveUp(false);
+            itsGame->getItsHero()->moveDown(false);
+            itsGame->getItsHero()->moveLeft(false);
+        }
+        else if(itsGame->getItsMenu() == Paused)
+        {
+            pauseMenu->close();
+            itsGame->resumeGame();
+
+        }
+    }
     if ((aSalle->getItsCinematique() != nullptr and !(aSalle->getItsCinematique()->getItsBool())) or aSalle->getItsCinematique() == nullptr)
     {
 
@@ -97,22 +117,7 @@ void GUI::keyPressEvent(QKeyEvent * event)
             aSalle->getItsCinematique()->nextReplica();
         }
     }
-    if (event->key() == Qt::Key_P )
-    {
 
-
-        if(itsGame->getItsMenu() == Playing)
-        {
-            itsGame->pauseGame();
-            pauseMenu->show();
-        }
-        else if(itsGame->getItsMenu() == Paused)
-        {
-            pauseMenu->close();
-            itsGame->resumeGame();
-
-        }
-    }
 }
 
 void GUI::keyReleaseEvent(QKeyEvent *event)
@@ -630,6 +635,10 @@ void GUI::drawCinematique(QPainter *aPainter)
 
 void GUI::animate()
 {
+    if(!pauseMenu->isActiveWindow())
+    {
+        itsGame->resumeGame();
+    }
     if (itsGame->getItsHero()->getItsXSpeed()+itsGame->getItsHero()->getItsYSpeed()!=0)
     {
         if (itsGame->getItsHero()->getItsAnimation()==POS2)
