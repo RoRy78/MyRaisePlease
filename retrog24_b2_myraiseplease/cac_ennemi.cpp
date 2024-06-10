@@ -1,6 +1,6 @@
 #include "cac_ennemi.h"
 #include <QDebug>
-CaC_Ennemi::CaC_Ennemi(int ID,int damage, float aSpeed, int aHealth, QRect aAvatar, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * itsItemsList) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth, itsItemsList), direction(0), isAttacking(false), currentIndex(0)
+CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
 {
    detectionTimer.invalidate();
     attackCooldownTimer.invalidate();

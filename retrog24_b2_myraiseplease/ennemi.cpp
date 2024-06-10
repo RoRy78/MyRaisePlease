@@ -1,3 +1,4 @@
+#include <QDebug>
 #include "ennemi.h"
 
 void Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
@@ -15,19 +16,20 @@ bool Ennemi::heroDetection(Hero* aHero)
 
 }
 
-std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * Ennemi::dropItems()
+Items * Ennemi::dropItems()
 {
     if (!itsItemsList->empty()) {
+
         uint32_t upper_bound = itsItemsList->size();
         uint32_t aRandom_number = arc4random_uniform(upper_bound);
         int randomNumber = static_cast<int>(aRandom_number);
-        auto item = itsItemsList->at(randomNumber);
+        Items * item = itsItemsList->at(randomNumber);
 
         // Set the position of the item to the enemy's position
-        item->first.first.first->setPosition(getItsAvatar().x(), getItsAvatar().y());
-
+        item->setPosition(getItsAvatar().x(), getItsAvatar().y());
         return item;
     }
+
     return nullptr;
 
     // Consommable * aConso = new Consommable(2, "GrossePuffDansLeCul", getItsAvatar()); // Position de l'ennemi
@@ -93,9 +95,11 @@ void Ennemi::setItsHurt(ennemiHurtState hurtState)
    hurt = hurtState;
 }
 
-Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *>* itsItemsList) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID), itsEtat(ALIVE), itsItemsList(itsItemsList)
+Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID), itsEtat(ALIVE)
 {
-
+   itsItemsList = new std::vector<Items *>;
+   Items * anItem = new Items("GrossePuffDansLCul", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
+   itsItemsList->push_back(anItem);
 }
 
 etat Ennemi::getItsEtat()

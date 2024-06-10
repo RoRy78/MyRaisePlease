@@ -27,8 +27,8 @@ class Salle
 private:
     int itsNumber;
     bool itsEnemiesClear=false;
-    std::list<Obstacle *>* itsObstacles;
-    std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * itsItems;
+    std::list<Obstacle *> * itsObstacles;
+    std::vector<Items *> * itsItems;
 
     std::vector<vector<CellType>> itsCells;
 
@@ -41,9 +41,9 @@ public:
     Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string,int> doors);
     bool getItsState();
     int getItsNumber();
-    std::list<Obstacle *>* getItsObstacles();
+    std::list<Obstacle *> * getItsObstacles();
     std::vector<vector<CellType>> getItsCells();
-    std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * getItsItems();
+    std::vector<Items *> * getItsItems();
     std::map<std::string, int> getItsDoors();
     void updateEnnemies();
     std::list<Ennemi*> * getItsEnnemis();

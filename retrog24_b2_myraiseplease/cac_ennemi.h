@@ -32,10 +32,9 @@ private:
     ennemiHurtState hurt=E_SAFE;
 
 public:
-    CaC_Ennemi(int ID,int damage, float aSpeed, int aHealth, QRect aAvatar, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * itsItemsList)  ;
+    CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth)  ;
 
     // définition des fonctions virtuelles
-
     void updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles);
     void attack(Hero* aHero, std::list<Obstacle*> * someObstacles);
     bool heroDetection(Hero* aHero);

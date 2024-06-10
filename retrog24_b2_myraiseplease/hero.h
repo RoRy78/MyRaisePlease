@@ -52,10 +52,10 @@ private:
 
     CaC * itsCaCWeaponEquipped = nullptr;
     Dist * itsDistWeaponEquipped = nullptr;
-    std::pair<Consommable *, int> * itsConsoEquipped = nullptr;
+    Consommable * itsConsoEquipped = nullptr;
 
     vector<Armes *> itsArmes;
-    vector<std::pair<Consommable *, int> *> itsConso;
+    vector<Consommable *> itsConso;
     vector<Munitions *> itsAmmo;
 
     QRect * itsProjo = nullptr;
@@ -66,7 +66,7 @@ public:
     Hero();
     ~Hero();
 
-    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * someItems);
+    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *> * someItems);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
     void melee_attack(std::list<Ennemi*> * someEnnemies);
@@ -84,7 +84,7 @@ public:
     animation getItsAnimation();
     int getItsMaxHealth();
     hurtState isHurt();
-    std::pair<Consommable *, int> * getItsConsoEquipped();
+    Consommable * getItsConsoEquipped();
 
     QElapsedTimer getItsTimer();
     void startItsTimer();
@@ -104,7 +104,7 @@ public:
 
 
     void useConsommable();
-    void collect(std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item);
+    void collect(Items * item);
     void interact();
     void buy();
 
