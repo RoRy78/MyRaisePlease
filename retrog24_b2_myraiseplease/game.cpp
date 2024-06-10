@@ -244,3 +244,8 @@ void GAME::startGame()
     currentState = Playing;
 }
 
+GameState GAME::getItsMenu()
+{
+    return currentState;
+}
+

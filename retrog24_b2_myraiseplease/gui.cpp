@@ -80,6 +80,18 @@ void GUI::keyPressEvent(QKeyEvent * event)
     {
         itsGame->getItsHero()->useConsommable();
     }
+    if (event->key() == Qt::Key_P )
+    {
+        if(itsGame->getItsMenu() == Playing)
+        {
+            itsGame->pauseGame();
+        }
+        else if(itsGame->getItsMenu() == Paused)
+        {
+            itsGame->resumeGame();
+        }
+    }
+
 }
 
 void GUI::keyReleaseEvent(QKeyEvent *event)

@@ -53,6 +53,8 @@ public:
     void resumeGame();
     void goToHomePage();
     void startGame();
+
+    GameState getItsMenu();
 private slots:
 
     void gameLoop();
