@@ -2,7 +2,7 @@
 
 #include <QDebug>
 
-Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string, int> doors)
+Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string,int> doors)
 {
     int itsWidth = 1920;
     int itsHeight = 1056;
@@ -13,7 +13,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     itsEnemiesClear=enemiesClear;
     itsDoors=doors;
     itsCells = cells;
-
+    itsCinematique=nullptr;
     itsEnnemis = new std::list<Ennemi*>;
 
     itsObstacles = new std::list<Obstacle *>;
@@ -54,8 +54,6 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         itsEnnemis->push_back(anEnnemi2);
     }
     else if(itsNumber == 3){
-
-
 
         QRect ennemi(770,295,90,90);
         CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,1.5,2);
@@ -187,6 +185,16 @@ std::map<string, int> Salle::getItsDoors()
 std::list<Ennemi *> *Salle::getItsEnnemis()
 {
     return itsEnnemis;
+}
+
+void Salle::setItsCinematique(cinematique* cinematique)
+{
+    itsCinematique=cinematique;
+}
+
+cinematique* Salle::getItsCinematique()
+{
+    return itsCinematique;
 }
 
 void Salle::updateEnnemies()

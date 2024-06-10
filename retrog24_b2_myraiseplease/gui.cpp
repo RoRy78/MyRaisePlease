@@ -1,10 +1,9 @@
-#include "gui.h"
+ #include "gui.h"
 #include <string>
 #include <QDebug>
 #include <QFontDatabase>
 
 const int TILE = 96;
-
 
 GUI::GUI(GAME *aGame, QWidget *parent)
     :QWidget(parent), itsGame(aGame)
@@ -22,6 +21,10 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     animationTimer = new QTimer(this);
     connect(animationTimer, SIGNAL(timeout()), this, SLOT(animate()));
     animationTimer->start(200); // Update every 200 milliseconds.
+
+    inventoryMenu = new Inventaire();
+    pauseMenu = new Pause();
+    homePage = new Menu();
 }
 
 void GUI::paintEvent(QPaintEvent *event)
@@ -30,14 +33,21 @@ void GUI::paintEvent(QPaintEvent *event)
 
     QPainter painter(this);
 
+
+    if (accueilActive) {
+        drawAccueil(&painter);
+        return;
+    }
+
     drawSalle(&painter);
 
     Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
     drawEnnemi(&painter, aSalle->getItsEnnemis());
     drawHero(&painter);
-    drawStats(&painter);
-
+    
+    drawStats(&painter, aSalle->getItsEnnemis());
+    drawCinematique(&painter);
 
     // death event
     if(itsGame->getItsHero()->getItsHealth() <= 0)
@@ -48,55 +58,98 @@ void GUI::paintEvent(QPaintEvent *event)
 
 void GUI::keyPressEvent(QKeyEvent * event)
 {
-    if (event->key() == Qt::Key_D)
-    {
-        itsGame->getItsHero()->moveRight(true);
-        itsGame->getItsHero()->moveUp(false);
-        itsGame->getItsHero()->moveDown(false);
-        itsGame->getItsHero()->setItsDirection(RIGHT);
+
+    if (accueilActive && event->key() == Qt::Key_Return) {
+        accueilActive = false;
+        update();
+        return;
     }
-    if (event->key() == Qt::Key_Q)
-    {
-        itsGame->getItsHero()->moveLeft(true);
-        itsGame->getItsHero()->moveUp(false);
-        itsGame->getItsHero()->moveDown(false);
-        itsGame->getItsHero()->setItsDirection(LEFT);
+    else {
+        Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
+
+        if (event->key() == Qt::Key_P )
+        {
+
+
+            if(itsGame->getItsMenu() == Playing)
+            {
+                itsGame->pauseGame();
+                pauseMenu->show();
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->moveLeft(false);
+            }
+            else if(itsGame->getItsMenu() == Paused)
+            {
+                pauseMenu->close();
+                itsGame->resumeGame();
+
+            }
+        }
+        if ((aSalle->getItsCinematique() != nullptr and !(aSalle->getItsCinematique()->getItsBool())) or aSalle->getItsCinematique() == nullptr)
+        {
+
+            if (event->key() == Qt::Key_D || event->key() == Qt::Key_Right)
+            {
+                itsGame->getItsHero()->moveRight(true);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->setItsDirection(RIGHT);
+            }
+            if (event->key() == Qt::Key_Q || event->key() == Qt::Key_Left)
+            {
+                itsGame->getItsHero()->moveLeft(true);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->setItsDirection(LEFT);
+            }
+            if (event->key() == Qt::Key_Z || event->key() == Qt::Key_Up)
+            {
+                itsGame->getItsHero()->moveUp(true);
+                itsGame->getItsHero()->moveLeft(false);
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->setItsDirection(UP);
+            }
+            if (event->key() == Qt::Key_S || event->key() == Qt::Key_Down)
+            {
+                itsGame->getItsHero()->moveDown(true);
+                itsGame->getItsHero()->moveLeft(false);
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->setItsDirection(DOWN);
+            }
+            if (event->key() == Qt::Key_E)
+            {
+                itsGame->getItsHero()->useConsommable();
+            }
+        }
+        if (event->key() == Qt::Key_Space)
+        {
+            if (aSalle->getItsCinematique() != nullptr)
+            {
+                aSalle->getItsCinematique()->nextReplica();
+            }
+        }
     }
-    if (event->key() == Qt::Key_Z)
-    {
-        itsGame->getItsHero()->moveUp(true);
-        itsGame->getItsHero()->moveLeft(false);
-        itsGame->getItsHero()->moveRight(false);
-        itsGame->getItsHero()->setItsDirection(UP);
-    }
-    if (event->key() == Qt::Key_S)
-    {
-        itsGame->getItsHero()->moveDown(true);
-        itsGame->getItsHero()->moveLeft(false);
-        itsGame->getItsHero()->moveRight(false);
-        itsGame->getItsHero()->setItsDirection(DOWN);
-    }
-    if (event->key() == Qt::Key_E)
-    {
-        itsGame->getItsHero()->useConsommable();
-    }
+
+
 }
 
 void GUI::keyReleaseEvent(QKeyEvent *event)
 {
-    if (event->key() == Qt::Key_D)
+    if (event->key() == Qt::Key_D || event->key() == Qt::Key_Right)
     {
         itsGame->getItsHero()->moveRight(false);
     }
-    if (event->key() == Qt::Key_Q)
+    if (event->key() == Qt::Key_Q || event->key() == Qt::Key_Left)
     {
         itsGame->getItsHero()->moveLeft(false);
     }
-    if (event->key() == Qt::Key_Z)
+    if (event->key() == Qt::Key_Z || event->key() == Qt::Key_Up)
     {
         itsGame->getItsHero()->moveUp(false);
     }
-    if (event->key() == Qt::Key_S)
+    if (event->key() == Qt::Key_S || event->key() == Qt::Key_Down)
     {
         itsGame->getItsHero()->moveDown(false);
     }
@@ -242,11 +295,8 @@ void GUI::drawSalle(QPainter *aPainter)
     myColor = QColor(245, 228, 156);
     aPainter->setBrush(QBrush(myColor));
     aPainter->drawRect(6*TILE,2*TILE,12*TILE,7*TILE);
-
     if(!pixmap.load(":/images/SallePreset.png")) exit(EXIT_FAILURE);
     aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
-    //itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsNumber();
-
     for(int i=0; i<12; ++i)
     {
         for(int j=0; j<7; ++j)
@@ -286,43 +336,7 @@ void GUI::drawSalle(QPainter *aPainter)
             }
         }
     }
-
     drawDoor(aPainter);
-//    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
-//    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
-//    std::map<std::string, int> portes = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsDoors();
-//    bool state = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsState();
-//    if (portes["North"]!=-1)
-//    {
-//        if (state)
-//        if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*TILE,1*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["East"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(18*TILE,5*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["South"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["West"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
-//    }
-
-    // for (std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
-    // {
-    //     if (item->second)
-    //     {
-    //         aPainter->setBrush(Qt::SolidPattern);
-    //         aPainter->drawRect(item->first.first.first->getItsQRect());
-    //     }
-    // }
-
     for (auto item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems()) {
         if (item->isOnTheFloor()) {
             QRect itemRect = item->getItsQRect();
@@ -497,8 +511,13 @@ void GUI::drawDoor(QPainter *aPainter)
     }
 }
 
-void GUI::drawStats(QPainter *aPainter)
+void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 {
+    QPixmap coeurDroitePX;
+    QPixmap coeurGauchePX;
+    QPixmap coeurDroiteFiltre;
+    QPixmap coeurGaucheFiltre;
+
     int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
     if (fontId == -1)
     {
@@ -511,20 +530,56 @@ void GUI::drawStats(QPainter *aPainter)
 
     aPainter->setPen(QPen(Qt::white, 2));
 
-    std::string MaxHealth = to_string(itsGame->getItsHero()->getItsMaxHealth());
-    QRect rect1(60, 0, 300, 250);
-    aPainter->drawText(rect1, Qt::AlignCenter, tr(MaxHealth.c_str()));
+    if (!coeurDroitePX.load(":/images/coeur-droite.png")) exit(EXIT_FAILURE);
+    if (!coeurGauchePX.load(":/images/coeur-gauche.png")) exit(EXIT_FAILURE);
 
-    std::string Health = to_string(itsGame->getItsHero()->getItsHealth());
-    QRect rect2(50, 0, 200, 250);
-    aPainter->drawText(rect2, Qt::AlignCenter, tr(Health.c_str()));
+    QImage coeurDroite = coeurDroitePX.toImage();
+    QImage coeurGauche = coeurGauchePX.toImage();
 
-    QRect rect3(55, 0, 250, 250);
-    aPainter->drawText(rect3, Qt::AlignCenter, tr(" / "));
+    QPainter coeurGauchePainter(&coeurDroite);
+    QPainter coeurDroitePainter(&coeurGauche);
 
-    QRect rect(50, 0, 300, 150);
-    aPainter->drawText(rect, Qt::AlignCenter, tr("Vie du joueur"));
+    QColor grayFilter(Qt::gray);
 
+    coeurGauchePainter.setCompositionMode(QPainter::CompositionMode_SourceAtop);
+    coeurDroitePainter.setCompositionMode(QPainter::CompositionMode_SourceAtop);
+
+    coeurGauchePainter.fillRect(coeurGauche.rect(), grayFilter);
+    coeurDroitePainter.fillRect(coeurDroite.rect(), grayFilter);
+
+    coeurGauchePainter.end();
+    coeurDroitePainter.end();
+
+    coeurDroiteFiltre = QPixmap::fromImage(coeurDroite);
+    coeurGaucheFiltre = QPixmap::fromImage(coeurGauche);
+
+    int MaxHealth = itsGame->getItsHero()->getItsMaxHealth();
+    for (int i=0; i<MaxHealth; ++i)
+    {
+        if (!(i%2))
+        {
+            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurGaucheFiltre);
+        }
+
+        else
+        {
+            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurDroiteFiltre);
+        }
+    }
+
+    int Health = itsGame->getItsHero()->getItsHealth();
+    for (int i=0; i<Health; ++i)
+    {
+        if (!(i%2))
+        {
+            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurGauchePX);
+        }
+
+        else
+        {
+            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurDroitePX);
+        }
+    }
 
     std::string ItsCurrentEtage = to_string(itsGame->getItsCurrentEtage()+1);
     QRect rect4(50, 0, 450, 545);
@@ -545,12 +600,18 @@ void GUI::drawStats(QPainter *aPainter)
         aPainter->drawText(rect6, Qt::AlignCenter, tr("0"));
     }
 
-//    QPixmap pixmap;
-//    QRect fist = QRect(200,1000,16,16);
 
-//    if (!pixmap.load(":/images/fist.png")) exit(EXIT_FAILURE);
-//    aPainter->drawPixmap(fist, pixmap);
+//    for (Ennemi* ennemi : *ennemis)
+//    {
+//        aPainter->setPen(QPen(Qt::black, 2));
+//        QFont gameFont(family, 25);
+//        std::string itsHealth = to_string(ennemi->getItsDetectionTimer());
+//        QRect rect(ennemi->getItsAvatar().x()-20, ennemi->getItsAvatar().y()-20, 100, 100);
+//        aPainter->drawText(rect, Qt::AlignCenter, tr(itsHealth.c_str()));
+//    }
 }
+
+
 
 void GUI::drawDeath(QPainter *aPainter)
 {
@@ -562,8 +623,62 @@ void GUI::drawDeath(QPainter *aPainter)
     aPainter->drawText(rect5, Qt::AlignCenter, tr("Vous êtes mort..."));
 }
 
+void GUI::drawCinematique(QPainter *aPainter)
+{
+    Salle* currentSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
+    if (currentSalle->getItsCinematique() != nullptr and currentSalle->getItsCinematique()->getItsBool())
+    {
+        QPixmap pixmap;
+        if(!pixmap.load(":/images/speech.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(7*96,6*96,10*96,2*96,pixmap);
+
+        if(!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
+        aPainter->drawPixmap(7.3*96,6.5*96,1*96,1*96,pixmap);
+
+        QRect rect(8*96,6*96,9*96,2*96);
+        int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
+        QString family = QFontDatabase::applicationFontFamilies(fontId).at(0);
+        QFont gameFont(family, 24);
+        aPainter->setFont(gameFont);
+        aPainter->setPen(QPen(Qt::white, 2));
+
+
+        aPainter->drawText(rect, Qt::AlignCenter, currentSalle->getItsCinematique()->getItsReplica().c_str());
+
+    }
+}
+
+void GUI::drawAccueil(QPainter *aPainter)
+{
+
+        QPixmap pixmap;
+        if (!pixmap.load(":/images/Logo.png")) {
+            exit(EXIT_FAILURE);
+        }
+
+        QRect back(0, 0, width(), height());
+        aPainter->setPen(QPen(Qt::black));
+        aPainter->setBrush(QBrush(Qt::black));
+
+        aPainter->drawRect(back);
+        aPainter->drawPixmap(450, 0, height(), height(), pixmap);
+
+        QFont titleFont("Arial", 48, QFont::Bold);
+        aPainter->setFont(titleFont);
+        aPainter->setPen(Qt::white);
+
+        QRect instructionRect(0, 850, width(), 100);
+        aPainter->drawText(instructionRect, Qt::AlignCenter, "Appuyez sur Entrée pour commencer");
+
+
+}
+
 void GUI::animate()
 {
+    if(!pauseMenu->isActiveWindow())
+    {
+        itsGame->resumeGame();
+    }
     if (itsGame->getItsHero()->getItsXSpeed()+itsGame->getItsHero()->getItsYSpeed()!=0)
     {
         if (itsGame->getItsHero()->getItsAnimation()==POS2)

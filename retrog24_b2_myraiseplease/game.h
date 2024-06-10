@@ -1,11 +1,13 @@
 #ifndef GAME_H
 #define GAME_H
-
 #include <QObject>
 #include <vector>
 #include <QTimer>
 #include "etage.h"
 #include "hero.h"
+//#include "musicmanager.h"
+
+enum GameState { Home, Playing, Paused, Inventory };
 
 class GAME : public QObject
 {
@@ -21,6 +23,9 @@ private:
     QTimer* itsTimer;
     int itsCurrentEtage;
     int itsCurrentSalle;
+    GameState currentState;
+    //MusicManager *musicPlayer;
+
 
 public:
     GAME(QObject* anObject = nullptr);
@@ -32,6 +37,13 @@ public:
     Hero* getItsHero() const;
     std::vector<etage*> * getItsEtages() const;
     QTimer* getItsTimer() const;
+    void showInventory();
+    void pauseGame();
+    void resumeGame();
+    void goToHomePage();
+    void startGame();
+    void togglePause();
+    GameState getItsMenu();
 
 private slots:
 

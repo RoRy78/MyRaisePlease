@@ -24,6 +24,7 @@ private:
     int currentIndex;
 
     QElapsedTimer attackCooldownTimer;
+
     QElapsedTimer detectionTimer;
     QElapsedTimer detectionCooldownTimer;
 
@@ -46,6 +47,7 @@ public:
     bool IsAttacking();
     QElapsedTimer getItsHurtTimer();
     ennemiHurtState isHurt();
+    int getItsDetectionTimer();
 
 
         // setters
