@@ -83,6 +83,8 @@ void GAME::gameLoop()
 {
     if(currentState == Playing)
     {
+
+        pauseMenu->hide();
         std::map<std::string, int> portes = itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsDoors();
         std::map<std::string, int> roomsDoors = itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsDoors();
         if (itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsState())
@@ -171,7 +173,7 @@ void GAME::gameLoop()
     else if (currentState == Inventory) {
         // Inventory menu logic
     } else if (currentState == Paused) {
-        // Pause menu logic
+        pauseMenu->show();
     } else if (currentState == Home) {
         // Home page logic
     }
