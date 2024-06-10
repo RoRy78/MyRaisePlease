@@ -5,11 +5,14 @@
 #include <QPushButton>
 class Pause : public QWidget
 {
+    //Q_OBJECT
 public:
     Pause(QWidget *parent = nullptr);
 
 
 signals:
+    void resumeGameSignal();
+private slots:
     void resumeClicked();
     void saveClicked();
     void optionsClicked();

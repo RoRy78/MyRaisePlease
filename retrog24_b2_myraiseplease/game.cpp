@@ -2,7 +2,7 @@
 #include "hero.h"
 #include "obstacle.h"
 #include "ennemi.h"
-
+#include <QWidget>
 #include <QDebug>
 
 GAME::GAME(QObject *anObject):QObject{anObject}
@@ -69,11 +69,10 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     itsObstacles->push_back(westDoor);
 
 
-    inventoryMenu = new Inventaire();
-    pauseMenu = new Pause();
-    homePage = new Menu();
+
 
     // Set initial state
+    //connect(pauseMenu, &Pause::resumeGameSignal, this, &GAME::resumeGame);
     currentState = Playing;
 }
 
@@ -83,8 +82,6 @@ void GAME::gameLoop()
 {
     if(currentState == Playing)
     {
-
-        pauseMenu->hide();
         std::map<std::string, int> portes = itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsDoors();
         std::map<std::string, int> roomsDoors = itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsDoors();
         if (itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsState())
@@ -170,16 +167,11 @@ void GAME::gameLoop()
             anEnnemi->updatePosition(itsHero, itsObstacles);
         }
     }
-    else if (currentState == Inventory) {
-        // Inventory menu logic
-    } else if (currentState == Paused) {
-        pauseMenu->show();
-    } else if (currentState == Home) {
-        // Home page logic
-    }
+
     //itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
 
 }
+
 
 int GAME::getItsWidth() const
 {
@@ -250,4 +242,5 @@ GameState GAME::getItsMenu()
 {
     return currentState;
 }
+
 

@@ -22,6 +22,10 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     animationTimer = new QTimer(this);
     connect(animationTimer, SIGNAL(timeout()), this, SLOT(animate()));
     animationTimer->start(200); // Update every 200 milliseconds.
+
+    inventoryMenu = new Inventaire();
+    pauseMenu = new Pause();
+    homePage = new Menu();
 }
 
 void GUI::paintEvent(QPaintEvent *event)
@@ -82,13 +86,18 @@ void GUI::keyPressEvent(QKeyEvent * event)
     }
     if (event->key() == Qt::Key_P )
     {
+
+
         if(itsGame->getItsMenu() == Playing)
         {
             itsGame->pauseGame();
+            pauseMenu->show();
         }
         else if(itsGame->getItsMenu() == Paused)
         {
+            pauseMenu->close();
             itsGame->resumeGame();
+
         }
     }
 
@@ -300,40 +309,6 @@ void GUI::drawSalle(QPainter *aPainter)
     }
 
     drawDoor(aPainter);
-//    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
-//    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
-//    std::map<std::string, int> portes = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsDoors();
-//    bool state = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsState();
-//    if (portes["North"]!=-1)
-//    {
-//        if (state)
-//        if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*TILE,1*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["East"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(18*TILE,5*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["South"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["West"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
-//    }
-
-    // for (std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
-    // {
-    //     if (item->second)
-    //     {
-    //         aPainter->setBrush(Qt::SolidPattern);
-    //         aPainter->drawRect(item->first.first.first->getItsQRect());
-    //     }
-    // }
 
     for (auto item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems()) {
         if (item->second) {
@@ -586,6 +561,7 @@ void GUI::animate()
     else
         itsGame->getItsHero()->setItsAnimation(IDLE);
 }
+
 
 
 

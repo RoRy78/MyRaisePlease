@@ -13,7 +13,7 @@
 
 enum GameState { Home, Playing, Paused, Inventory };
 
-class GAME : public QObject
+class GAME: public QObject
 {
 
 
@@ -31,9 +31,8 @@ private:
     QWidget * widget;
     GameState currentState;
 
-    Inventaire* inventoryMenu;
-    Pause* pauseMenu;
-    Menu* homePage;
+    bool paused = false;
+
 
 public:
     GAME(QObject* anObject = nullptr);
@@ -53,11 +52,12 @@ public:
     void resumeGame();
     void goToHomePage();
     void startGame();
-
+    void togglePause();
     GameState getItsMenu();
 private slots:
 
     void gameLoop();
+
 };
 
 #endif // GAME_H
