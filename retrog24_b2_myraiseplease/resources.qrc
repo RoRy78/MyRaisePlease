@@ -39,5 +39,7 @@
         <file>employe1.png</file>
         <file>ennemi.cpp</file>
         <file>employe1ereclasse.png</file>
+        <file>coeur-droite.png</file>
+        <file>coeur-gauche.png</file>
     </qresource>
 </RCC>
