@@ -12,7 +12,7 @@ Hero::Hero()
     itsUp(false),
     itsDown(false),
     itsAnimation(POS1),
-    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 1)),
+    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 2)),
     itsDistWeaponEquipped(new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2))
 {
     itsAttackTimer.invalidate();
@@ -44,8 +44,7 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
         // Continue adjusting position until no collision is detected
         if (!intersection_item.isEmpty())
         {
-            Items * heroItem = item;
-            collect(heroItem);
+            collect(item);
             item->setItsOnTheFloor(false);
         }
     }
@@ -415,7 +414,7 @@ void Hero::collect(Items * item)
                 }
             }
 
-            Consommable * aConso = new Consommable(item->getItsCapacity(), item);
+            Consommable * aConso = new Consommable(item->getItsCapacity(), *item);
             itsConso.push_back(aConso);
 
             if (itsConsoEquipped == nullptr)

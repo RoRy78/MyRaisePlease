@@ -11,11 +11,12 @@ protected:
     std::string itsName;
     QRect itsSprite;
     std::string itsType;
-    int itsCapacity;
-    int itsQuantity;
-    bool itsOnTheFloor;
+    int itsCapacity = 1;
+    int itsQuantity = 1;
+    bool itsOnTheFloor = false;
 public:
-    Items(std::string aName, QRect aSprite);
+    Items(const Items &anItem);
+    Items(std::string aName, QRect aSprite, std::string aType);
     Items(std::string aName, QRect aSprite, std::string aType, int aCapacity, int aQuantity, bool isOnTheFloor);
     QRect getItsQRect();
     std::string getItsName();

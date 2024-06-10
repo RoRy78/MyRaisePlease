@@ -35,7 +35,7 @@ protected:
     std::vector<Items *> * itsItemsList;
 
 public:
-    Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<Items *> * itsItemsList);
+    Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
 
     virtual void updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles);
     virtual void attack(Hero* aHero, std::list<Obstacle*> * someObstacles);

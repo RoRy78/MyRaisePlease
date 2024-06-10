@@ -2,7 +2,7 @@
 
 #include "cmath"
 
-Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<Items *> * ItemsList) : Ennemi( ID, damage, aAvatar, aSpeed, aHealth,ItemsList), direction(0), isAttacking(false), currentIndex(0), itsAttack(none)
+Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi( ID, damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0), itsAttack(none)
 {
     detectionTimer.invalidate();
     attackCooldownTimer.invalidate();

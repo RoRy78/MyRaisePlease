@@ -9,7 +9,7 @@ class Buff : public Items
 private:
     int itsEffect;
 public:
-    Buff(int anEffect, Items * anItem);
+    Buff(int anEffect, Items anItem);
 };
 
 #endif // BUFF_H

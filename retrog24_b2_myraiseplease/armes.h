@@ -12,7 +12,7 @@ class Armes : public Items
 protected:
     int itsDamage;
 public:
-    Armes(string aName, QRect aSprite, int aDamage);
+    Armes(string aName, QRect aSprite, int aDamage, std::string aType);
     int getItsDamage();
 };
 

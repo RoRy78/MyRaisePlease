@@ -119,7 +119,6 @@ void GAME::gameLoop()
     int changing = itsHero->isChangingSalle();
     if (changing != 0)
     {
-        qDebug() <<changing;
         switch(changing)
         {
             case 1:

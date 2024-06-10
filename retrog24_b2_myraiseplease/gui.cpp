@@ -537,7 +537,7 @@ void GUI::drawStats(QPainter *aPainter)
     QRect rect6(50, 0, 300, 1350);
     if (itsGame->getItsHero()->getItsConsoEquipped() != nullptr)
     {
-        std::string ItsNumberHeal = to_string(itsGame->getItsHero()->getItsConsoEquipped()->getItsCapacity());
+        std::string ItsNumberHeal = to_string(itsGame->getItsHero()->getItsConsoEquipped()->getItsQuantity());
         aPainter->drawText(rect6, Qt::AlignCenter, tr(ItsNumberHeal.c_str()));
     }
     else

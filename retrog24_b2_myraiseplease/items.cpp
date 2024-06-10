@@ -1,6 +1,8 @@
 #include "items.h"
 
-Items::Items(std::string aName, QRect aSprite):itsName(aName), itsSprite(aSprite) {}
+Items::Items(const Items &anItem):itsName(anItem.itsName), itsSprite(anItem.itsSprite), itsType(anItem.itsType), itsCapacity(anItem.itsCapacity), itsQuantity(anItem.itsQuantity), itsOnTheFloor(anItem.itsOnTheFloor) {}
+
+Items::Items(std::string aName, QRect aSprite, std::string aType):itsName(aName), itsSprite(aSprite), itsType(aType) {}
 
 Items::Items(std::string aName, QRect aSprite, std::string aType, int aCapacity, int aQuantity, bool isOnTheFloor):itsName(aName), itsSprite(aSprite), itsType(aType), itsCapacity(aCapacity), itsQuantity(aQuantity), itsOnTheFloor(isOnTheFloor) {}
 

@@ -9,7 +9,7 @@ class Consommable : public Items
 private:
     int itsEffect;
 public:
-    Consommable(int anEffect, Items * anItem);
+    Consommable(int anEffect, Items anItem);
     int getItsEffect();
 };
 
