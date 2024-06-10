@@ -46,4 +46,10 @@
     <qresource prefix="/playlist">
         <file>Succession_Theme(8-bit).wav</file>
     </qresource>
+    <qresource prefix="/doc"/>
+    <qresource prefix="/docs">
+        <file>Cell.txt</file>
+        <file>Cinematique.txt</file>
+        <file>Portes.txt</file>
+    </qresource>
 </RCC>
