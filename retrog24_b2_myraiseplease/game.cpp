@@ -120,12 +120,11 @@ void GAME::gameLoop()
         std::list<Obstacle *> Obstacles(itsObstacles->begin(), itsObstacles->end());
         Obstacles.insert(Obstacles.end(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsObstacles()->begin(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsObstacles()->end());
 
-
-    int changing = itsHero->isChangingSalle();
-    if (changing != 0)
-    {
-        switch(changing)
+        int changing = itsHero->isChangingSalle();
+        if (changing != 0)
         {
+            switch(changing)
+            {
             case 1:
                 itsCurrentSalle=portes["North"];
                 break;
@@ -140,9 +139,9 @@ void GAME::gameLoop()
                 break;
             default:
                 qDebug() << "Erreur";
-        
-        }
 
+            }
+        }
         itsHero->updatePosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsItems());
 
         itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->updateEnnemies();
@@ -165,6 +164,14 @@ void GAME::gameLoop()
             }
         }
     }
+
+
+
+
+
+
+
+
 
 }
 
