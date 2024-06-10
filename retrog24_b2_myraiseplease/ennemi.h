@@ -52,6 +52,7 @@ public:
     virtual bool IsAttacking();
     virtual QElapsedTimer getItsHurtTimer();
     virtual ennemiHurtState isHurt();
+    virtual int getItsDetectionTimer();
 
 
     // setters

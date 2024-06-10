@@ -1,6 +1,6 @@
 #include "cac_ennemi.h"
 #include <QDebug>
-CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * itsItemsList) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth, itsItemsList), direction(0), isAttacking(false), currentIndex(0)
+CaC_Ennemi::CaC_Ennemi(int ID,int damage, float aSpeed, int aHealth, QRect aAvatar, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * itsItemsList) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth, itsItemsList), direction(0), isAttacking(false), currentIndex(0)
 {
    detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
@@ -19,31 +19,43 @@ CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHeal
 
 void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
 {
+   aHero->setItsHealth(itsDamage);
+   isAttacking = false;
+}
+
+bool CaC_Ennemi::heroDetection(Hero* aHero)
+{
         QRect detectionZone;
         switch(direction)
         {
-        case 0 ... 19: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 96, itsAvatar.width(), itsAvatar.height()); break;
-        case 20 ... 39: detectionZone = QRect(itsAvatar.x() - 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-        case 40 ... 59: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 96, itsAvatar.width(), itsAvatar.height()); break;
-        case 60 ... 79: detectionZone = QRect(itsAvatar.x() + 96, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-        default: return;
+        case 0 ... 19: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width(), itsAvatar.height()); break;
+        case 20 ... 39: detectionZone = QRect(itsAvatar.x() - 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        case 40 ... 59: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height()); break;
+        case 60 ... 79: detectionZone = QRect(itsAvatar.x() + 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        default: return false;
         }
 
-        if (detectionZone.intersects(aHero->getItsAvatar())) {
-            aHero->setItsHealth(itsDamage);
-            isAttacking = true;
-            attackCooldownTimer.start();
-            detectionTimer.invalidate();
+        qDebug() << detectionTimer.elapsed();
+
+        if (detectionZone.intersects(aHero->getItsAvatar()))
+        {
+            // 300 ms detection
+            if (detectionTimer.elapsed() >= 300)
+            {
+                detectionCooldownTimer.start();
+                detectionTimer.restart();
+                isAttacking = true;// Start the timer
+                return true;
+            }
         }
-
-
-
-
-
-
+        else
+        {
+            isAttacking = false;
+            detectionTimer.restart();  // Invalidate the timer if hero is not in detection zone
+        }
+        return false;
 
 }
-
 
 void CaC_Ennemi::add_point(int x, int y)
 {
@@ -111,35 +123,6 @@ void CaC_Ennemi::updatePosition(Hero* aHero, std::list<Obstacle*> * someObstacle
 }
 
 
-bool CaC_Ennemi::heroDetection(Hero* aHero)
-{
-    QRect detectionZone;
-    switch(direction)
-    {
-    case 0 ... 19: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width(), itsAvatar.height()); break;
-    case 20 ... 39: detectionZone = QRect(itsAvatar.x() - 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-    case 40 ... 59: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height()); break;
-    case 60 ... 79: detectionZone = QRect(itsAvatar.x() + 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-    default: return false;
-    }
-
-    if (detectionZone.intersects(aHero->getItsAvatar())) {
-
-        if (!detectionTimer.isValid() || detectionTimer.elapsed() <= 10000) {
-            detectionTimer.start();
-             detectionCooldownTimer.start();
-            isAttacking = true;// Start the timer
-            return true;
-        }
-    }
-    else {
-        isAttacking = false;
-        detectionTimer.invalidate();  // Invalidate the timer if hero is not in detection zone
-    }
-    return false;
-
-}
-
 void CaC_Ennemi::setIsAttacking(bool attacking)
 {
     isAttacking = attacking;
@@ -181,6 +164,11 @@ void CaC_Ennemi::setItsHurt(ennemiHurtState hurtState)
 ennemiHurtState CaC_Ennemi::isHurt()
 {
    return hurt;
+}
+
+int CaC_Ennemi::getItsDetectionTimer()
+{
+   return detectionTimer.elapsed();
 }
 
 

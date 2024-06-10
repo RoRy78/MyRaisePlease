@@ -16,6 +16,7 @@ SOURCES += \
     cac.cpp \
     cac_ennemi.cpp \
     cell.cpp \
+    cinematique.cpp \
     consommable.cpp \
     dist.cpp \
     dist_ennemi.cpp \
@@ -30,6 +31,7 @@ SOURCES += \
     marchand.cpp \
     menu.cpp \
     munitions.cpp \
+    musicmanager.cpp \
     obstacle.cpp \
     pause.cpp \
     salle.cpp
@@ -42,6 +44,7 @@ HEADERS += \
     cac.h \
     cac_ennemi.h \
     cell.h \
+    cinematique.h \
     consommable.h \
     dist.h \
     dist_ennemi.h \
@@ -55,6 +58,7 @@ HEADERS += \
     marchand.h \
     menu.h \
     munitions.h \
+    musicmanager.h \
     obstacle.h \
     pause.h \
     salle.h

@@ -2,7 +2,7 @@
 
 #include <QDebug>
 
-Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string, int> doors)
+Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string,int> doors)
 {
     int itsWidth = 1920;
     int itsHeight = 1056;
@@ -13,7 +13,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     itsEnemiesClear=enemiesClear;
     itsDoors=doors;
     itsCells = cells;
-
+    itsCinematique=nullptr;
     itsEnnemis = new std::list<Ennemi*>;
 
     itsObstacles = new std::list<Obstacle *>;
@@ -36,7 +36,6 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 
     if(itsNumber == 0)
     {
-
         Consommable * aConso = new Consommable(2, "GrossePuffDansLeCul", QRect(1000, 600, 10*6, 10*6));
 
         std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * anItem = new std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool>;
@@ -48,13 +47,13 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         itsItems->push_back(anItem);
 
         QRect ennemi(1445,480,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(0,0,ennemi,1.5,10000, itsEnnemyItemList);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(0, 0, 1.5, 10000, ennemi,itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi1);
     }
     else if(itsNumber == 1){
 
         QRect ennemi(960,200,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,1.5,2, itsEnnemyItemList);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1, 1, 1.5, 2, ennemi, itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi1);
 
 
@@ -62,24 +61,22 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     else if(itsNumber == 2){
 
         QRect ennemi(770,200,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,1.5,2, itsEnnemyItemList);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1, 1, 1.5, 2, ennemi,itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi1);
 
         QRect ennemi2(1250,200,90,90);
-        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(1,1,ennemi2,1.5,2, itsEnnemyItemList);
+        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(1, 1, 1.5, 2, ennemi2, itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi2);
     }
     else if(itsNumber == 3){
 
-
-
         QRect ennemi(770,295,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,1.5,2, itsEnnemyItemList);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1, 1, 1.5, 2, ennemi, itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi1);
 
 
         QRect ennemi2(1150,295,90,90);
-        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,2,3, itsEnnemyItemList);
+        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2, 1, 2, 3, ennemi2, itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi2);
 
 
@@ -88,16 +85,16 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     else if(itsNumber == 4){
 
         QRect ennemi(650,395,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(2,1,ennemi,2,3, itsEnnemyItemList);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(2, 1, 2, 3, ennemi,itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi1);
 
         QRect ennemi2(960,395,90,90);
-        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(1,1,ennemi2,1.5,2, itsEnnemyItemList);
+        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(1, 1,1.5, 2, ennemi2, itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi2);
 
 
         QRect ennemi3(1250,395,90,90);
-        CaC_Ennemi * anEnnemi3 = new CaC_Ennemi(2,1,ennemi3,2,3, itsEnnemyItemList);
+        CaC_Ennemi * anEnnemi3 = new CaC_Ennemi(2, 1, 2, 3, ennemi3,itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi3);
 
 
@@ -203,6 +200,16 @@ std::map<string, int> Salle::getItsDoors()
 std::list<Ennemi *> *Salle::getItsEnnemis()
 {
     return itsEnnemis;
+}
+
+void Salle::setItsCinematique(cinematique* cinematique)
+{
+    itsCinematique=cinematique;
+}
+
+cinematique* Salle::getItsCinematique()
+{
+    return itsCinematique;
 }
 
 void Salle::updateEnnemies()
