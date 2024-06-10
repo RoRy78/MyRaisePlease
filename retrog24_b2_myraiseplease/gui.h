@@ -64,6 +64,7 @@ private:
     void drawStats(QPainter* aPainter, std::list<Ennemi*> *ennemis);
 
     void drawDeath(QPainter* aPainter);
+    void drawCinematique(QPainter *aPainter);
 
 public slots:
     void animate();

@@ -39,5 +39,6 @@
         <file>employe1.png</file>
         <file>ennemi.cpp</file>
         <file>employe1ereclasse.png</file>
+        <file>speech.png</file>
     </qresource>
 </RCC>

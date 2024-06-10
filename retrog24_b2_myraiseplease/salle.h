@@ -10,7 +10,7 @@
 #include "items.h"
 
 #include "boss.h"
-
+#include "cinematique.h"
 
 enum CellType {
     NONE,
@@ -24,6 +24,7 @@ enum CellType {
 
 class Salle
 {
+private:
     int itsNumber;
     bool itsEnemiesClear=false;
     std::list<Obstacle *>* itsObstacles;
@@ -35,7 +36,7 @@ class Salle
 
     std::list<Ennemi*> * itsEnnemis;
     std::map<std::string, int> itsDoors;
-
+    cinematique* itsCinematique=nullptr;
 public:
     Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string,int> doors);
     bool getItsState();
@@ -46,6 +47,8 @@ public:
     std::map<std::string, int> getItsDoors();
     void updateEnnemies();
     std::list<Ennemi*> * getItsEnnemis();
+    void setItsCinematique(cinematique* cinematique);
+    cinematique* getItsCinematique();
 };
 
 #endif // SALLE_H
