@@ -38,7 +38,6 @@ void GUI::paintEvent(QPaintEvent *event)
     
     drawStats(&painter, aSalle->getItsEnnemis());
     drawCinematique(&painter);
->>>>>>> retrog24_b2_myraiseplease/gui.cpp
 
     // death event
     if(itsGame->getItsHero()->getItsHealth() <= 0)
@@ -521,14 +520,14 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
     }
 
 
-    for (Ennemi* ennemi : *ennemis)
-    {
-        aPainter->setPen(QPen(Qt::black, 2));
-        QFont gameFont(family, 25);
-        std::string itsHealth = to_string(ennemi->getItsDetectionTimer());
-        QRect rect(ennemi->getItsAvatar().x()-20, ennemi->getItsAvatar().y()-20, 100, 100);
-        aPainter->drawText(rect, Qt::AlignCenter, tr(itsHealth.c_str()));
-    }
+//    for (Ennemi* ennemi : *ennemis)
+//    {
+//        aPainter->setPen(QPen(Qt::black, 2));
+//        QFont gameFont(family, 25);
+//        std::string itsHealth = to_string(ennemi->getItsDetectionTimer());
+//        QRect rect(ennemi->getItsAvatar().x()-20, ennemi->getItsAvatar().y()-20, 100, 100);
+//        aPainter->drawText(rect, Qt::AlignCenter, tr(itsHealth.c_str()));
+//    }
 }
 
 

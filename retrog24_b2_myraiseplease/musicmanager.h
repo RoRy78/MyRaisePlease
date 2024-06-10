@@ -1,18 +1,18 @@
-#ifndef MUSICMANAGER_H
-#define MUSICMANAGER_H
+//#ifndef MUSICMANAGER_H
+//#define MUSICMANAGER_H
 
-#include <QMediaPlayer>
-#include <QAudioOutput>
-class MusicManager
-{
-public:
-    MusicManager();
-    void playBackgroundMusic();
-    void setVolume(int volume);
+//#include <QMediaPlayer>
+//#include <QAudioOutput>
+//class MusicManager
+//{
+//public:
+//    MusicManager();
+//    void playBackgroundMusic();
+//    void setVolume(int volume);
 
-private:
-    QMediaPlayer *musicPlayer;
-    QAudioOutput* audioOutput;
-};
+//private:
+//    QMediaPlayer *musicPlayer;
+//    QAudioOutput* audioOutput;
+//};
 
-#endif // MUSICMANAGER_H
+//#endif // MUSICMANAGER_H

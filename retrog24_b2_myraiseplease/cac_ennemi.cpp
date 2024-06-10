@@ -39,8 +39,8 @@ bool CaC_Ennemi::heroDetection(Hero* aHero)
 
         if (detectionZone.intersects(aHero->getItsAvatar()))
         {
-            // 500 ms detection
-            if (detectionTimer.elapsed() >= 500)
+            // 300 ms detection
+            if (detectionTimer.elapsed() >= 300)
             {
                 detectionCooldownTimer.start();
                 detectionTimer.restart();
