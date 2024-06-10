@@ -6,9 +6,16 @@
 #include <QTimer>
 #include "etage.h"
 #include "hero.h"
+#include <QWidget>
+#include "inventaire.h"
+#include "pause.h"
+#include "menu.h"
 
-class GAME : public QObject
+enum GameState { Home, Playing, Paused, Inventory };
+
+class GAME: public QObject
 {
+
 
     Q_OBJECT
 
@@ -21,6 +28,11 @@ private:
     QTimer* itsTimer;
     int itsCurrentEtage;
     int itsCurrentSalle;
+    QWidget * widget;
+    GameState currentState;
+
+    bool paused = false;
+
 
 public:
     GAME(QObject* anObject = nullptr);
@@ -33,9 +45,19 @@ public:
     std::vector<etage*> * getItsEtages() const;
     QTimer* getItsTimer() const;
 
+    QWidget *getWidget();
+
+    void showInventory();
+    void pauseGame();
+    void resumeGame();
+    void goToHomePage();
+    void startGame();
+    void togglePause();
+    GameState getItsMenu();
 private slots:
 
     void gameLoop();
+
 };
 
 #endif // GAME_H

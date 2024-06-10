@@ -22,6 +22,10 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     animationTimer = new QTimer(this);
     connect(animationTimer, SIGNAL(timeout()), this, SLOT(animate()));
     animationTimer->start(200); // Update every 200 milliseconds.
+
+    inventoryMenu = new Inventaire();
+    pauseMenu = new Pause();
+    homePage = new Menu();
 }
 
 void GUI::paintEvent(QPaintEvent *event)
@@ -48,55 +52,72 @@ void GUI::paintEvent(QPaintEvent *event)
 
 void GUI::keyPressEvent(QKeyEvent * event)
 {
-    if (event->key() == Qt::Key_D)
+    if (event->key() == Qt::Key_D || event->key() == Qt::Key_Right)
     {
         itsGame->getItsHero()->moveRight(true);
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
         itsGame->getItsHero()->setItsDirection(RIGHT);
     }
-    if (event->key() == Qt::Key_Q)
+    if (event->key() == Qt::Key_Q || event->key() == Qt::Key_Left)
     {
         itsGame->getItsHero()->moveLeft(true);
         itsGame->getItsHero()->moveUp(false);
         itsGame->getItsHero()->moveDown(false);
         itsGame->getItsHero()->setItsDirection(LEFT);
     }
-    if (event->key() == Qt::Key_Z)
+    if (event->key() == Qt::Key_Z || event->key() == Qt::Key_Up)
     {
         itsGame->getItsHero()->moveUp(true);
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
         itsGame->getItsHero()->setItsDirection(UP);
     }
-    if (event->key() == Qt::Key_S)
+    if (event->key() == Qt::Key_S || event->key() == Qt::Key_Down)
     {
         itsGame->getItsHero()->moveDown(true);
         itsGame->getItsHero()->moveLeft(false);
         itsGame->getItsHero()->moveRight(false);
         itsGame->getItsHero()->setItsDirection(DOWN);
     }
-    if (event->key() == Qt::Key_E)
+    if (event->key() == Qt::Key_E )
     {
         itsGame->getItsHero()->useConsommable();
     }
+    if (event->key() == Qt::Key_P )
+    {
+
+
+        if(itsGame->getItsMenu() == Playing)
+        {
+            itsGame->pauseGame();
+            pauseMenu->show();
+        }
+        else if(itsGame->getItsMenu() == Paused)
+        {
+            pauseMenu->close();
+            itsGame->resumeGame();
+
+        }
+    }
+
 }
 
 void GUI::keyReleaseEvent(QKeyEvent *event)
 {
-    if (event->key() == Qt::Key_D)
+    if (event->key() == Qt::Key_D || event->key() == Qt::Key_Right)
     {
         itsGame->getItsHero()->moveRight(false);
     }
-    if (event->key() == Qt::Key_Q)
+    if (event->key() == Qt::Key_Q || event->key() == Qt::Key_Left)
     {
         itsGame->getItsHero()->moveLeft(false);
     }
-    if (event->key() == Qt::Key_Z)
+    if (event->key() == Qt::Key_Z || event->key() == Qt::Key_Up)
     {
         itsGame->getItsHero()->moveUp(false);
     }
-    if (event->key() == Qt::Key_S)
+    if (event->key() == Qt::Key_S || event->key() == Qt::Key_Down)
     {
         itsGame->getItsHero()->moveDown(false);
     }
@@ -288,40 +309,6 @@ void GUI::drawSalle(QPainter *aPainter)
     }
 
     drawDoor(aPainter);
-//    if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
-//    aPainter->drawPixmap(6*16*8,6*16*2, 90, 90,pixmap);
-//    std::map<std::string, int> portes = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsDoors();
-//    bool state = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsState();
-//    if (portes["North"]!=-1)
-//    {
-//        if (state)
-//        if(!pixmap.load(":/images/Portes/DoorCloseUp.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*TILE,1*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["East"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseRight.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(18*TILE,5*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["South"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseDown.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(11.5*TILE,10*TILE, TILE, TILE,pixmap);
-//    }
-//    if (portes["West"]!=-1)
-//    {
-//        if(!pixmap.load(":/images/Portes/DoorCloseLeft.png")) exit(EXIT_FAILURE);
-//        aPainter->drawPixmap(5*TILE,5*TILE, TILE, TILE,pixmap);
-//    }
-
-    // for (std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems())
-    // {
-    //     if (item->second)
-    //     {
-    //         aPainter->setBrush(Qt::SolidPattern);
-    //         aPainter->drawRect(item->first.first.first->getItsQRect());
-    //     }
-    // }
 
     for (auto item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems()) {
         if (item->second) {
@@ -574,6 +561,7 @@ void GUI::animate()
     else
         itsGame->getItsHero()->setItsAnimation(IDLE);
 }
+
 
 
 
