@@ -18,33 +18,21 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 
     itsObstacles = new std::list<Obstacle *>;
 
-    itsItems = new std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *>;
+    itsItems = new std::vector<Items *>;
 
-    std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *>* itsEnnemyItemList = new std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *>;
-    Consommable * aConso = new Consommable(2, "GrossePuffDansLeCul", QRect(1000, 600, 10*6, 10*6));
+    std::vector<Items *> * itsEnnemyItemList = new std::vector<Items *>;
+    std::vector<Items *> * itsEnnemy2ItemList = new std::vector<Items *>;
 
-    std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * anItem = new std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool>;
-    anItem->first.first.first = aConso;
-    anItem->first.first.second = typeid(aConso).name();
-    anItem->first.second.first = aConso->getItsEffect();
-    anItem->first.second.second = 2;
-    anItem->second = true;
+    Items * anItem = new Items("GrossePuffDansLCul", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
+    Items * anItem2 = new Items("GrossePuffDansLCul", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
     /*string agraphe="Agraphe";
     QRect agrapheSprite(0,0,55,55);
     Items * myItem = new Items(agraphe,agrapheSprite);*/
     itsEnnemyItemList->push_back(anItem);
+    itsEnnemy2ItemList->push_back(anItem2);
 
     if(itsNumber == 0)
     {
-
-        Consommable * aConso = new Consommable(2, "GrossePuffDansLeCul", QRect(1000, 600, 10*6, 10*6));
-
-        std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * anItem = new std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool>;
-        anItem->first.first.first = aConso;
-        anItem->first.first.second = typeid(aConso).name();
-        anItem->first.second.first = aConso->getItsEffect();
-        anItem->first.second.second = 2;
-        anItem->second = true;
         itsItems->push_back(anItem);
 
         QRect ennemi(1445,480,90,90);
@@ -54,7 +42,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     else if(itsNumber == 1){
 
         QRect ennemi(960,200,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,1.5,2, itsEnnemyItemList);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,1.5,2, itsEnnemy2ItemList);
         itsEnnemis->push_back(anEnnemi1);
 
 
@@ -190,7 +178,7 @@ std::vector<vector<CellType> > Salle::getItsCells()
     return itsCells;
 }
 
-std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * Salle::getItsItems()
+std::vector<Items *> * Salle::getItsItems()
 {
     return itsItems;
 }

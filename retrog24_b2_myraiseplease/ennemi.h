@@ -32,15 +32,15 @@ protected:
     ennemiHurtState hurt=E_SAFE;
     QRect * itsProjo = nullptr;
     dir itsProjoDirection;
-    std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *>* itsItemsList;
+    std::vector<Items *> * itsItemsList;
 
 public:
-    Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *>* itsItemsList);
+    Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<Items *> * itsItemsList);
 
     virtual void updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles);
     virtual void attack(Hero* aHero, std::list<Obstacle*> * someObstacles);
     virtual bool heroDetection(Hero* aHero);
-    std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * dropItems();
+    Items * dropItems();
     virtual void add_point(int x, int y);
     virtual void startItsHurtTimer();
     virtual qint64 itsTimeHurtElapsed();

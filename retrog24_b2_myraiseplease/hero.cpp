@@ -25,13 +25,13 @@ Hero::~Hero()
     delete itsConsoEquipped;
 }
 
-void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * someItems)
+void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems)
 {
     // Update horizontal speed based on movement flags
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
     itsYSpeed = itsSpeed * (itsDown - itsUp);
 
-    for (std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item : *someItems)
+    for (Items * item : *someItems)
     {
 
         // Create a fictive avatar to predict collisions
@@ -39,14 +39,14 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std:
         fictive_item.translate(itsXSpeed, itsYSpeed);
 
         // Find the intersection between the fictive avatar and the obstacle
-        QRect intersection_item = fictive_item.intersected(item->first.first.first->getItsQRect());
+        QRect intersection_item = fictive_item.intersected(item->getItsQRect());
 
         // Continue adjusting position until no collision is detected
         if (!intersection_item.isEmpty())
         {
-            std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * heroItem = item;
+            Items * heroItem = item;
             collect(heroItem);
-            item->second = false;
+            item->setItsOnTheFloor(false);
         }
     }
 
@@ -245,7 +245,7 @@ hurtState Hero::isHurt()
     return hurt;
 }
 
-std::pair<Consommable *, int> * Hero::getItsConsoEquipped()
+Consommable * Hero::getItsConsoEquipped()
 {
     return itsConsoEquipped;
 }
@@ -371,27 +371,26 @@ void Hero::useConsommable()
 {
     if (itsConsoEquipped != nullptr and itsHealth > 0)
     {
-        if (itsConsoEquipped->second > 0)
+        if (itsConsoEquipped->getItsQuantity() > 0)
         {
             if (itsHealth == itsMaxHealth)
             {
                 return;
             }
 
-            itsHealth+=itsConsoEquipped->first->getItsEffect();
-            itsConsoEquipped->second -= 1;
-            qDebug() << itsConsoEquipped->second;
+            itsHealth+=itsConsoEquipped->getItsEffect();
+            itsConsoEquipped->setItsQuantity(-1);
 
             if (itsHealth >= itsMaxHealth)
             {
                 itsHealth = itsMaxHealth;
             }
 
-            if (itsConsoEquipped->second == 0)
+            if (itsConsoEquipped->getItsQuantity() == 0)
             {
-                for (std::pair<Consommable *, int> * item : itsConso)
+                for (Consommable * item : itsConso)
                 {
-                    if (item->second != 0)
+                    if (item->getItsCapacity() != 0)
                     {
                         itsConsoEquipped = item;
                     }
@@ -401,29 +400,23 @@ void Hero::useConsommable()
     }
 }
 
-void Hero::collect(std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item)
+void Hero::collect(Items * item)
 {
-    if (item->second)
+    if (item->isOnTheFloor())
     {
-        if (item->first.first.second == "P11Consommable")
+        if (item->getItsType() == "Consommable")
         {
-            for (std::pair<Consommable *, int> * heroItem : itsConso)
+            for (Consommable * heroItem : itsConso)
             {
-                if(item->first.first.first->getItsName() == heroItem->first->getItsName())
+                if(item->getItsName() == heroItem->getItsName())
                 {
-                    heroItem->second += item->first.second.second;
-                    qDebug() << heroItem->second;
+                    heroItem->setItsQuantity(item->getItsQuantity());
                     return ;
                 }
             }
 
-            std::pair<Consommable *, int> * aPair = new std::pair<Consommable *, int>;
-            Consommable * aConso = new Consommable(item->first.second.first, item->first.first.first);
-            aPair->first = aConso;
-            aPair->second = item->first.second.second;
-            itsConso.push_back(aPair);
-
-            qDebug() << aPair->second;
+            Consommable * aConso = new Consommable(item->getItsCapacity(), item);
+            itsConso.push_back(aConso);
 
             if (itsConsoEquipped == nullptr)
             {

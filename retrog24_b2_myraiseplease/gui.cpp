@@ -324,8 +324,8 @@ void GUI::drawSalle(QPainter *aPainter)
     // }
 
     for (auto item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems()) {
-        if (item->second) {
-            QRect itemRect = item->first.first.first->getItsQRect();
+        if (item->isOnTheFloor()) {
+            QRect itemRect = item->getItsQRect();
             if (pixmap.load(":/images/coffee.png")) {  // Adjust the path to the correct item image
                 aPainter->drawPixmap(itemRect.x(), itemRect.y(), itemRect.width(), itemRect.height(), pixmap);
             } else {
@@ -537,7 +537,7 @@ void GUI::drawStats(QPainter *aPainter)
     QRect rect6(50, 0, 300, 1350);
     if (itsGame->getItsHero()->getItsConsoEquipped() != nullptr)
     {
-        std::string ItsNumberHeal = to_string(itsGame->getItsHero()->getItsConsoEquipped()->second);
+        std::string ItsNumberHeal = to_string(itsGame->getItsHero()->getItsConsoEquipped()->getItsCapacity());
         aPainter->drawText(rect6, Qt::AlignCenter, tr(ItsNumberHeal.c_str()));
     }
     else
