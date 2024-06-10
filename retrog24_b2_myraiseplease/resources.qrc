@@ -40,4 +40,7 @@
         <file>ennemi.cpp</file>
         <file>employe1ereclasse.png</file>
     </qresource>
+    <qresource prefix="/playlist">
+        <file>Succession Theme (8-bit).wav</file>
+    </qresource>
 </RCC>

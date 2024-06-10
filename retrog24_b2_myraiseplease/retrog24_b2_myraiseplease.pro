@@ -1,5 +1,5 @@
-QT       += core gui
-
+QT       += core gui\
+            multimedia multimediawidgets
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 CONFIG += c++17
@@ -30,6 +30,7 @@ SOURCES += \
     marchand.cpp \
     menu.cpp \
     munitions.cpp \
+    musicmanager.cpp \
     obstacle.cpp \
     pause.cpp \
     salle.cpp
@@ -55,6 +56,7 @@ HEADERS += \
     marchand.h \
     menu.h \
     munitions.h \
+    musicmanager.h \
     obstacle.h \
     pause.h \
     salle.h
