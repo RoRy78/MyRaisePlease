@@ -33,6 +33,12 @@ void GUI::paintEvent(QPaintEvent *event)
 
     QPainter painter(this);
 
+
+    if (accueilActive) {
+        drawAccueil(&painter);
+        return;
+    }
+
     drawSalle(&painter);
 
     Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
@@ -52,71 +58,80 @@ void GUI::paintEvent(QPaintEvent *event)
 
 void GUI::keyPressEvent(QKeyEvent * event)
 {
-    Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
-    if (event->key() == Qt::Key_P )
-    {
+    if (accueilActive && event->key() == Qt::Key_Return) {
+        accueilActive = false;
+        update();
+        return;
+    }
+    else {
+        Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
-
-        if(itsGame->getItsMenu() == Playing)
+        if (event->key() == Qt::Key_P )
         {
-            itsGame->pauseGame();
-            pauseMenu->show();
-            itsGame->getItsHero()->moveRight(false);
-            itsGame->getItsHero()->moveUp(false);
-            itsGame->getItsHero()->moveDown(false);
-            itsGame->getItsHero()->moveLeft(false);
+
+
+            if(itsGame->getItsMenu() == Playing)
+            {
+                itsGame->pauseGame();
+                pauseMenu->show();
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->moveLeft(false);
+            }
+            else if(itsGame->getItsMenu() == Paused)
+            {
+                pauseMenu->close();
+                itsGame->resumeGame();
+
+            }
         }
-        else if(itsGame->getItsMenu() == Paused)
+        if ((aSalle->getItsCinematique() != nullptr and !(aSalle->getItsCinematique()->getItsBool())) or aSalle->getItsCinematique() == nullptr)
         {
-            pauseMenu->close();
-            itsGame->resumeGame();
 
+            if (event->key() == Qt::Key_D || event->key() == Qt::Key_Right)
+            {
+                itsGame->getItsHero()->moveRight(true);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->setItsDirection(RIGHT);
+            }
+            if (event->key() == Qt::Key_Q || event->key() == Qt::Key_Left)
+            {
+                itsGame->getItsHero()->moveLeft(true);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->setItsDirection(LEFT);
+            }
+            if (event->key() == Qt::Key_Z || event->key() == Qt::Key_Up)
+            {
+                itsGame->getItsHero()->moveUp(true);
+                itsGame->getItsHero()->moveLeft(false);
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->setItsDirection(UP);
+            }
+            if (event->key() == Qt::Key_S || event->key() == Qt::Key_Down)
+            {
+                itsGame->getItsHero()->moveDown(true);
+                itsGame->getItsHero()->moveLeft(false);
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->setItsDirection(DOWN);
+            }
+            if (event->key() == Qt::Key_E)
+            {
+                itsGame->getItsHero()->useConsommable();
+            }
+        }
+        if (event->key() == Qt::Key_Space)
+        {
+            if (aSalle->getItsCinematique() != nullptr)
+            {
+                aSalle->getItsCinematique()->nextReplica();
+            }
         }
     }
-    if ((aSalle->getItsCinematique() != nullptr and !(aSalle->getItsCinematique()->getItsBool())) or aSalle->getItsCinematique() == nullptr)
-    {
 
-        if (event->key() == Qt::Key_D || event->key() == Qt::Key_Right)
-        {
-            itsGame->getItsHero()->moveRight(true);
-            itsGame->getItsHero()->moveUp(false);
-            itsGame->getItsHero()->moveDown(false);
-            itsGame->getItsHero()->setItsDirection(RIGHT);
-        }
-        if (event->key() == Qt::Key_Q || event->key() == Qt::Key_Left)
-        {
-            itsGame->getItsHero()->moveLeft(true);
-            itsGame->getItsHero()->moveUp(false);
-            itsGame->getItsHero()->moveDown(false);
-            itsGame->getItsHero()->setItsDirection(LEFT);
-        }
-        if (event->key() == Qt::Key_Z || event->key() == Qt::Key_Up)
-        {
-            itsGame->getItsHero()->moveUp(true);
-            itsGame->getItsHero()->moveLeft(false);
-            itsGame->getItsHero()->moveRight(false);
-            itsGame->getItsHero()->setItsDirection(UP);
-        }
-        if (event->key() == Qt::Key_S || event->key() == Qt::Key_Down)
-        {
-            itsGame->getItsHero()->moveDown(true);
-            itsGame->getItsHero()->moveLeft(false);
-            itsGame->getItsHero()->moveRight(false);
-            itsGame->getItsHero()->setItsDirection(DOWN);
-        }
-        if (event->key() == Qt::Key_E)
-        {
-            itsGame->getItsHero()->useConsommable();
-        }
-    }
-    if (event->key() == Qt::Key_Space)
-    {
-        if (aSalle->getItsCinematique() != nullptr)
-        {
-            aSalle->getItsCinematique()->nextReplica();
-        }
-    }
 
 }
 
@@ -631,6 +646,31 @@ void GUI::drawCinematique(QPainter *aPainter)
         aPainter->drawText(rect, Qt::AlignCenter, currentSalle->getItsCinematique()->getItsReplica().c_str());
 
     }
+}
+
+void GUI::drawAccueil(QPainter *aPainter)
+{
+
+        QPixmap pixmap;
+        if (!pixmap.load(":/images/Logo.png")) {
+            exit(EXIT_FAILURE);
+        }
+
+        QRect back(0, 0, width(), height());
+        aPainter->setPen(QPen(Qt::black));
+        aPainter->setBrush(QBrush(Qt::black));
+
+        aPainter->drawRect(back);
+        aPainter->drawPixmap(450, 0, height(), height(), pixmap);
+
+        QFont titleFont("Arial", 48, QFont::Bold);
+        aPainter->setFont(titleFont);
+        aPainter->setPen(Qt::white);
+
+        QRect instructionRect(0, 850, width(), 100);
+        aPainter->drawText(instructionRect, Qt::AlignCenter, "Appuyez sur Entrée pour commencer");
+
+
 }
 
 void GUI::animate()

@@ -21,7 +21,9 @@ private :
     bool keySpacePressed = false;
     Inventaire* inventoryMenu;
     Pause* pauseMenu;
-    Menu* homePage;     /**< Flag indicating whether the space key is pressed. */
+    Menu* homePage;
+
+    bool accueilActive = true;    /**< Flag indicating whether the space key is pressed. */
 public:
     GUI(GAME* aGame, QWidget *parent = nullptr);
     ~GUI();
@@ -71,6 +73,8 @@ private:
 
     void drawDeath(QPainter* aPainter);
     void drawCinematique(QPainter *aPainter);
+
+    void drawAccueil(QPainter *aPainter);
 
 
 public slots:

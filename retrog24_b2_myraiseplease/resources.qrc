@@ -42,6 +42,7 @@
         <file>coeur-droite.png</file>
         <file>coeur-gauche.png</file>
         <file>speech.png</file>
+        <file>Logo.png</file>
     </qresource>
     <qresource prefix="/playlist">
         <file>Succession_Theme(8-bit).wav</file>
