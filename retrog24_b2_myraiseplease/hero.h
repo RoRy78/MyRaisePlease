@@ -106,6 +106,7 @@ public:
     void setItsDirection(dir);
     void setItsHealth(int damage);
     void setItsHurt(hurtState hurtState);
+    void setItsHeroBadge(int amount);
 
 
     void useConsommable();

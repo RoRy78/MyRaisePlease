@@ -19,7 +19,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     itsItems = new std::vector<Items *>;
 
     std::vector<Items *> itsEnnemyItemList;
-    Items anItem("GrossePuffDansLCul", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
+    Items anItem("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
 
     /*string agraphe="Agraphe";
     QRect agrapheSprite(0,0,55,55);
@@ -32,12 +32,6 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         QRect ennemi(1445,480,90,90);
         CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(0,0,ennemi,1.5,10000);
         itsEnnemis->push_back(anEnnemi1);
-
-        QRect qmarchand(8*96,5*96,90,90);
-        Marchand * aMarchand = new Marchand(qmarchand, 0, 99999);
-        itsMarchand = aMarchand;
-
-
 
         QRect ennemi2(1000,400,90,90);
         Dist_Ennemi * anEnnemi2 = new Dist_Ennemi(0,1,ennemi2,1.5,50);
@@ -91,6 +85,9 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         CaC_Ennemi * anEnnemi3 = new CaC_Ennemi(2,1,ennemi3,2,3);
         itsEnnemis->push_back(anEnnemi3);
 
+        QRect qmarchand(7*96,2*96,90,90);
+        Marchand * aMarchand = new Marchand(qmarchand, 0, 99999);
+        itsMarchand = aMarchand;
 
     }
     else if(itsNumber == 5){

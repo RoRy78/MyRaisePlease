@@ -21,7 +21,7 @@ GUI::GUI(GAME *aGame, QWidget *parent)
 
     inventoryMenu = new Inventaire();
     pauseMenu = new Pause();
-    shopMenu = new Shop();
+    shopMenu = new Shop(itsGame);
     homePage = new Menu();
 }
 

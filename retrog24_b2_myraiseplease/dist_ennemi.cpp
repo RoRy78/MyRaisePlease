@@ -106,7 +106,7 @@ bool Dist_Ennemi::heroDetection(Hero *aHero)
     if (detectionZone.intersects(aHero->getItsAvatar()) && itsAvatar.y() < aHero->getItsAvatar().y())
     {
         direction = 0;
-        qDebug() << "Hero detected";
+        //qDebug() << "Hero detected";
         if (detectionTimer.elapsed() >= 300)
         {
             detectionCooldownTimer.start();
