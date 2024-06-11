@@ -7,11 +7,9 @@
 #include "ennemi.h"
 #include "dist.h"
 #include "consommable.h"
-#include "buff.h"
 #include "munitions.h"
 #include "items.h"
-
-std::map<std::string, std::string> DistAmmo {{"Agrafeuse", "Agraffe"}, {"Agraffe", "Agrafeuses"}, {"PistoletAColle", "BatonDeColle"}, {"BatonDeColle", "PistoletAColle"}};
+#include "buff.h"
 
 enum animation{
     IDLE,
@@ -40,6 +38,7 @@ private:
     bool itsLeft;
     bool itsUp;
     bool itsDown;
+    std::map<std::string, std::string> DistAmmo;
 
     hurtState hurt=SAFE;
     QElapsedTimer itsTimer;

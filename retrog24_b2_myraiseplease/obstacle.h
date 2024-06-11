@@ -17,4 +17,5 @@ public:
     QRect getRect();
     State getItsState();
 };
+
 #endif // OBSTACLE_H

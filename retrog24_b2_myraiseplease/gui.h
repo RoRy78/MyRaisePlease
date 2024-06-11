@@ -79,4 +79,5 @@ public slots:
     void animate();
 
 };
+
 #endif // GUI_H

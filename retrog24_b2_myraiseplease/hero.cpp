@@ -14,6 +14,10 @@ Hero::Hero()
     itsDistWeaponEquipped(new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2))
 {
     itsAttackTimer.invalidate();
+    DistAmmo.insert(std::pair<std::string, std::string>("Agrafeuse", "Agraffe"));
+    DistAmmo.insert(std::pair<std::string, std::string>("Agraffe", "Agrafeuse"));
+    DistAmmo.insert(std::pair<std::string, std::string>("PistoletAColle", "BatonDeColle"));
+    DistAmmo.insert(std::pair<std::string, std::string>("BatonDeColle", "PistoletAColle"));
 }
 
 Hero::~Hero()
@@ -163,7 +167,7 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
 
 void Hero::distance_attack()
 {
-    if (!isShooting() && itsDistWeaponEquipped->getItsAmmo()->getItsQuantity()>0)
+    if (!isShooting() && itsDistWeaponEquipped != nullptr && itsDistWeaponEquipped->getItsAmmo() != nullptr && itsDistWeaponEquipped->getItsAmmo()->getItsQuantity()>0)
     {
         itsDistWeaponEquipped->getItsAmmo()->setItsQuantity(-1);
         itsProjoDirection = itsDirection;
