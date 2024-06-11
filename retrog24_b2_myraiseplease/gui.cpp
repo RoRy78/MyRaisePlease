@@ -30,24 +30,20 @@ void GUI::paintEvent(QPaintEvent *event)
     Q_UNUSED(event);
 
     QPainter painter(this);
-
-
+    Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
     if (accueilActive) {
         drawAccueil(&painter);
         return;
-    }
-
+    }    
     drawSalle(&painter);
-
-    Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
-
-
     drawMarchand(&painter, aSalle->getItsMarchand());
-    drawHero(&painter);
+    drawHero(&painter);   
+    drawObstacle(&painter, itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsObstacles());
+
+    drawEnnemi(&painter, aSalle->getItsEnnemis());
     
     drawStats(&painter, aSalle->getItsEnnemis());
     drawCinematique(&painter);
-    drawEnnemi(&painter, aSalle->getItsEnnemis());
     // death event
     if(itsGame->getItsHero()->getItsHealth() <= 0)
     {
@@ -364,6 +360,16 @@ void GUI::drawSalle(QPainter *aPainter)
     }
 }
 
+void GUI::drawObstacle(QPainter *aPainter, std::list<Obstacle *> * obstacles )
+{
+    for (Obstacle* obstacle : *obstacles)
+    {
+        aPainter->setPen(QPen(Qt::red));
+        aPainter->setBrush(QBrush(Qt::black));
+        aPainter->drawRect(obstacle->getRect());
+    }
+}
+
 void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 {
     for (Ennemi* ennemi : *ennemis)
@@ -594,6 +600,18 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
     else
     {
         aPainter->drawText(rect6, Qt::AlignCenter, tr("0"));
+    }
+
+
+    QRect rect7(50, 0, 550, 1970);
+    if (itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo() != nullptr)
+    {
+        std::string ItsNumberAmmo = to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo()->getItsQuantity());
+        aPainter->drawText(rect7, Qt::AlignCenter, tr(ItsNumberAmmo.c_str()));
+    }
+    else
+    {
+        aPainter->drawText(rect7, Qt::AlignCenter, tr("0"));
     }
 
 

@@ -66,6 +66,8 @@ private:
 
     void drawSalle(QPainter* aPainter);
 
+    void drawObstacle(QPainter *aPainter, std::list<Obstacle *> * obstacles );
+
     void drawEnnemi(QPainter* aPainter, std::list<Ennemi*> *ennemis);
     void drawMarchand(QPainter* aPainter, Marchand * aMarchand);
 

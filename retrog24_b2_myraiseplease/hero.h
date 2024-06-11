@@ -11,6 +11,7 @@
 #include "munitions.h"
 #include "items.h"
 #include "buff.h"
+#include "obstacle.h"
 
 class Ennemi;
 
@@ -70,7 +71,9 @@ public:
     Hero();
     ~Hero();
 
+
     void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *> * someItems,  Marchand * aMarchand);
+    void isObstacleMoveable(std::list<Obstacle *>* someObstacles, Obstacle* obstacle);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
     void melee_attack(std::list<Ennemi*> * someEnnemies);
@@ -121,6 +124,8 @@ public:
 
     bool isCloseToMerchant();
     void setItsCloseToMerchant(bool enable);
+
+    Dist* getItsDistWeapon();
 
 };
 

@@ -1,7 +1,10 @@
 #include "hero.h"
+#include <QDebug>
+
+
 
 Hero::Hero()
-    : Avatar(QRect(1110, 750, 80, 80), 6, 6),
+    : Avatar(QRect(1110, 750, 80, 80), 5, 6),
     itsMaxHealth(6),
     itsXSpeed(false),
     itsYSpeed(false),
@@ -104,16 +107,50 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
                 else if (itsXSpeed < 0)
                     itsXSpeed += intersection.width();
             }
-
             // Recalculate intersection to check for new collisions after adjustment
             fictiveAvatar = itsAvatar;
             fictiveAvatar.translate(itsXSpeed, itsYSpeed);
 
             intersection = fictiveAvatar.intersected(obstacle->getRect());
+            isObstacleMoveable(someObstacles,obstacle);
         }
     }
+
+
     // Move the avatar by the adjusted speeds
     itsAvatar.translate(itsXSpeed, itsYSpeed);
+}
+
+void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles, Obstacle* obstacle)
+{
+    if (obstacle->getItsState()==MOVEABLE)
+    {
+        int aX = 0;
+        int aY = 0;
+
+        if (itsRight)
+        {
+            aX = 96;
+        }
+        else if (itsLeft)
+        {
+            aX = -96;
+        }
+
+        else if (itsDown)
+        {
+            aY = 96;
+        }
+        else if (itsUp)
+        {
+            aY = -96;
+        }
+
+        // Déplacer l'obstacle
+        obstacle->moveObstacle(aX, aY);
+
+        qDebug()<<"x : "<<(obstacle->getRect().x()-576)<<"y : "<<(obstacle->getRect().y()-192);
+    }
 }
 
 void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies)
@@ -416,6 +453,11 @@ void Hero::setItsCloseToMerchant(bool enable)
     closeToMerchant = enable;
 }
 
+Dist *Hero::getItsDistWeapon()
+{
+    return itsDistWeaponEquipped;
+}
+
 void Hero::useConsommable()
 {
     if (itsConsoEquipped != nullptr and itsHealth > 0)
@@ -537,3 +579,4 @@ void Hero::buy()
 {
 
 }
+

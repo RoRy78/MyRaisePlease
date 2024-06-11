@@ -68,8 +68,6 @@ void Dist_Ennemi::attack(Hero *aHero, std::list<Obstacle *> *someObstacles)
 {
     if (IsAttacking())
     {
-
-
         for (Obstacle *obstacle : *someObstacles)
         {
             if (itsProjo && itsProjo->intersects(obstacle->getRect()))
@@ -86,7 +84,6 @@ void Dist_Ennemi::attack(Hero *aHero, std::list<Obstacle *> *someObstacles)
             delete itsProjo;
             itsProjo = nullptr;
             aHero->setItsHealth(itsDamage);
-            qDebug() << "Touché";
             isAttacking = false;
         }
     }
@@ -102,11 +99,10 @@ void Dist_Ennemi::attack(Hero *aHero, std::list<Obstacle *> *someObstacles)
 bool Dist_Ennemi::heroDetection(Hero *aHero)
 {
     QRect detectionZone(itsAvatar.x(), 0, itsAvatar.width(), 1000);
-
+    QRect detectionZone2(0, itsAvatar.y(), 2000, 100);
     if (detectionZone.intersects(aHero->getItsAvatar()) && itsAvatar.y() < aHero->getItsAvatar().y())
     {
         direction = 0;
-        //qDebug() << "Hero detected";
         if (detectionTimer.elapsed() >= 300)
         {
             detectionCooldownTimer.start();
@@ -117,10 +113,53 @@ bool Dist_Ennemi::heroDetection(Hero *aHero)
             return true;
         }
     }
+    else if(detectionZone.intersects(aHero->getItsAvatar()) && itsAvatar.y() > aHero->getItsAvatar().y())
+    {
+        direction = 1;
+        if (detectionTimer.elapsed() >= 300)
+        {
+            detectionCooldownTimer.start();
+            detectionTimer.restart();
+            itsProjoDirection = direction;
+            itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
+            isAttacking = true;
+            return true;
+        }
+    }
+    else if (detectionZone2.intersects(aHero->getItsAvatar()) && itsAvatar.x() > aHero->getItsAvatar().x())
+    {
+
+        direction = 2;
+        if (detectionTimer.elapsed() >= 300)
+        {
+            qDebug() << "detecte";
+            detectionCooldownTimer.start();
+            detectionTimer.restart();
+            itsProjoDirection = direction;
+            itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
+            isAttacking = true;
+            return true;
+        }
+    }
+    else if(detectionZone2.intersects(aHero->getItsAvatar()) && itsAvatar.x() < aHero->getItsAvatar().x())
+
+   {
+            direction = 3;
+            if (detectionTimer.elapsed() >= 300)
+            {
+                detectionCooldownTimer.start();
+                detectionTimer.restart();
+                itsProjoDirection = direction;
+                itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
+                isAttacking = true;
+                return true;
+            }
+    }
     else
     {
         detectionTimer.restart(); // Invalidate the timer if hero is not in detection zone
     }
+
     return false;
 }
 
@@ -164,6 +203,11 @@ int Dist_Ennemi::getItsDetectionTimer()
     return detectionTimer.elapsed();
 }
 
+QRect *Dist_Ennemi::getItsProjo()
+{
+    return itsProjo;
+}
+
 void Dist_Ennemi::setIsAttacking(bool attacking)
 {
     isAttacking = attacking;
@@ -181,8 +225,8 @@ void Dist_Ennemi::setItsEtat()
 
 void Dist_Ennemi::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
 {
+    int projoSpeed = 7;
     for (Obstacle *obstacle : *someObstacles) {
-        qDebug() << "obstacle";
         if (obstacle->getItsState() != THROUGH)
         {
             // Create a fictive avatar to predict collisions
@@ -190,8 +234,10 @@ void Dist_Ennemi::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
 
             switch(itsProjoDirection)
             {
-            case 0: fictiveAvatar.translate(0, 2); break;
-            case 1: fictiveAvatar.translate(0, -2); break;
+                case 0: fictiveAvatar.translate(0, projoSpeed); break;
+                case 1: fictiveAvatar.translate(0, -projoSpeed); break;
+                case 2: fictiveAvatar.translate(-projoSpeed, 0); break;
+                case 3: fictiveAvatar.translate(projoSpeed, 0); break;
             }
 
             // Find the intersection between the fictive avatar and the obstacle
@@ -204,7 +250,7 @@ void Dist_Ennemi::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
                 itsProjo = nullptr;
                 isShooting();
                 isAttacking = false;
-                qDebug() << " Plus attaque";
+                qDebug() << " Plus attaqued";
                 break;
             }
         }
@@ -219,8 +265,10 @@ void Dist_Ennemi::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
 
                 switch(itsProjoDirection)
                 {
-                case 0: fictiveAvatar.translate(0, 2); break;
-                case 1: fictiveAvatar.translate(0, -2); break;
+                    case 0: fictiveAvatar.translate(0, projoSpeed); break;
+                    case 1: fictiveAvatar.translate(0, -projoSpeed); break;
+                    case 2: fictiveAvatar.translate(-projoSpeed, 0); break;
+                    case 3: fictiveAvatar.translate(projoSpeed, 0); break;
                 }
 
                 // Find the intersection between the fictive avatar and the obstacle
@@ -244,8 +292,10 @@ void Dist_Ennemi::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
     {
         switch(itsProjoDirection)
         {
-        case 0: itsProjo->translate(0,2); qDebug() << "vers le bas";break;
-        case 1: itsProjo->translate(0,-2); break;
+            case 0: itsProjo->translate(0, projoSpeed); break;
+            case 1: itsProjo->translate(0, -projoSpeed); break;
+            case 2: itsProjo->translate(-projoSpeed, 0); break;
+            case 3: itsProjo->translate(projoSpeed, 0); break;
         }
     }
 }
