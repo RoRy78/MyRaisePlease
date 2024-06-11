@@ -122,6 +122,8 @@ public:
     bool isCloseToMerchant();
     void setItsCloseToMerchant(bool enable);
 
+    Dist* getItsDistWeapon();
+
 };
 
 #endif // HERO_H

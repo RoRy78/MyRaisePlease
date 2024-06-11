@@ -416,6 +416,11 @@ void Hero::setItsCloseToMerchant(bool enable)
     closeToMerchant = enable;
 }
 
+Dist *Hero::getItsDistWeapon()
+{
+    return itsDistWeaponEquipped;
+}
+
 void Hero::useConsommable()
 {
     if (itsConsoEquipped != nullptr and itsHealth > 0)
@@ -537,3 +542,4 @@ void Hero::buy()
 {
 
 }
+
