@@ -41,13 +41,13 @@ void GUI::paintEvent(QPaintEvent *event)
 
     Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
-    drawEnnemi(&painter, aSalle->getItsEnnemis());
+
     drawMarchand(&painter, aSalle->getItsMarchand());
     drawHero(&painter);
     
     drawStats(&painter, aSalle->getItsEnnemis());
     drawCinematique(&painter);
-
+    drawEnnemi(&painter, aSalle->getItsEnnemis());
     // death event
     if(itsGame->getItsHero()->getItsHealth() <= 0)
     {
@@ -388,16 +388,16 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                 break;
             }
 
-            if(!(ennemi->isHurt()==E_SAFE))
+            if(!(ennemi->isHurt() == E_SAFE))
             {
                 // ennemi just attacked
-                if(ennemi->isHurt()==E_HURTING)
+                if(ennemi->isHurt() == E_HURTING)
                 {
                     ennemi->startItsHurtTimer();
                     ennemi->setItsHurt(E_HURT);
                 }
                 // ennemi waiting 1 second to stop the animation
-                else if (ennemi->isHurt()==E_HURT)
+                else if (ennemi->isHurt() == E_HURT)
                 {
                     if (ennemi->itsTimeHurtElapsed() > 500)
                     {
@@ -418,14 +418,15 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             aPainter->drawPixmap(ennemiRect, pixmap);
 
             // Check if the enemy is attacking and draw the projectile
-            if (ennemi->IsAttacking())
+            if (ennemi->isShooting())
             {
-                aPainter->setBrush(Qt::blue);
+                aPainter->setBrush(Qt::SolidPattern);
                 aPainter->drawRect(*ennemi->getItsProjo());
             }
         }
     }
 }
+
 
 
 void GUI::drawMarchand(QPainter *aPainter, Marchand * aMarchand)

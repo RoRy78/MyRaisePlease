@@ -67,6 +67,16 @@ void CaC_Ennemi::setItsEtat()
     itsEtat = DEAD;
 }
 
+void CaC_Ennemi::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
+{
+
+}
+
+bool CaC_Ennemi::isShooting()
+{
+    return false;
+}
+
 void CaC_Ennemi::updatePosition(Hero* aHero, std::list<Obstacle*> * someObstacles)
 {
     if(itsEtat == ALIVE)

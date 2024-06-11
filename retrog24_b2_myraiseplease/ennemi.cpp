@@ -128,3 +128,13 @@ QRect *Ennemi::getItsProjo()
 
 }
 
+void Ennemi::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
+{
+
+}
+
+bool Ennemi::isShooting()
+{
+
+}
+

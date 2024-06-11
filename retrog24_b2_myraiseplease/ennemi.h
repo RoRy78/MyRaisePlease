@@ -61,6 +61,8 @@ public:
     virtual void setItsHurt(ennemiHurtState hurtState);
     virtual void setItsEtat();
     virtual QRect * getItsProjo();
+    virtual void updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles);
+    virtual bool isShooting();
 };
 
 #endif // ENNEMI_H
