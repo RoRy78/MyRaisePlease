@@ -8,7 +8,6 @@
 #include "include.h"
 #include "cinematique.h"
 #include "obstacle.h"
-#include "items.h"
 #include "cac_ennemi.h"
 
 

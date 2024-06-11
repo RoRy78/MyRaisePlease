@@ -114,7 +114,6 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
 
 void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies)
 {
-    // Check for collisions with obstacles
     for (Obstacle *obstacle : *someObstacles) {
         if (obstacle->getItsState() != THROUGH)
         {
