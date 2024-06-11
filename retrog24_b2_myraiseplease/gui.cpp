@@ -375,40 +375,33 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             QPixmap pixmap;
             QRect ennemiRect = ennemi->getItsAvatar();
 
-
-            if(ennemi->getItsID() == 0)
+            switch(ennemi->getItsID())
             {
-                    if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
-            }      
-            if(ennemi->getItsID() == 1)
-
-            {
+            case 0:
+                if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
+                break;
+            case 1:
                 if (!pixmap.load(":/images/employe1.png")) exit(EXIT_FAILURE);
-            }
-            if(ennemi->getItsID() == 2)
-            {
+                break;
+            case 2:
                 if (!pixmap.load(":/images/employe1ereclasse.png")) exit(EXIT_FAILURE);
-            }
-            if(ennemi->getItsID() == 3)
-            {
+                break;
+            case 3:
                 if (!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
-            }
-            else
-            {
-//                aPainter->setPen(QPen(Qt::red));
-//                aPainter->setBrush(QBrush(Qt::black));
-//                aPainter->drawRect(ennemiRect);
+                break;
+            default:
+                break;
             }
 
             if(!(ennemi->isHurt()==E_SAFE))
             {
-                // hero just attacked
+                // ennemi just attacked
                 if(ennemi->isHurt()==E_HURTING)
                 {
                     ennemi->startItsHurtTimer();
                     ennemi->setItsHurt(E_HURT);
                 }
-                // hero waiting 1 second to stop the animation
+                // ennemi waiting 1 second to stop the animation
                 else if (ennemi->isHurt()==E_HURT)
                 {
                     if (ennemi->itsTimeHurtElapsed() > 500)
@@ -429,32 +422,24 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 
             aPainter->drawPixmap(ennemiRect, pixmap);
 
-//            if (ennemi->IsAttacking())
-//            {
-//                aPainter->setPen(QPen(Qt::red));
-//                aPainter->setBrush(QBrush(Qt::red));
-//                if(ennemi->getItsID() != 3)
-//                {
-//                    switch (ennemi->getItsDirection())
-//                    {
-//                    case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, TILE, TILE); break;
-//                    case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), TILE, TILE); break;
-//                    case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, TILE, TILE); break;
-//                    case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), TILE, TILE  ); break;
-//                    default: break;
-//                    }
-//                }
-//                else
-//                {
-//                    aPainter->drawRect(ennemiRect.x() + TILE, ennemiRect.y() - 192, TILE, 192);
-//                }
-//            }
+            // Check if the enemy is attacking and draw the projectile
+            if (ennemi->IsAttacking())
+            {
+                QRect projoRect = *ennemi->getItsProjo();
+                aPainter->setBrush(Qt::blue);
+                aPainter->drawRect(projoRect);
 
-
+                // Check collision with hero
+                QRect heroRect = itsGame->getItsHero()->getItsAvatar();
+                if (projoRect.intersects(heroRect))
+                {
+                    itsGame->getItsHero()->getHurt(2);
+                    //itsGame->getItsHero()->setItsHurt(HURTING);
+                    ennemi->setIsAttacking(false);  // Optionally, stop the enemy from attacking further
+                }
+            }
         }
-
     }
-
 }
 
 
