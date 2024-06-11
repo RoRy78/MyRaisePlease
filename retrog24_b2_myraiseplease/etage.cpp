@@ -1,6 +1,7 @@
 #include "etage.h"
-
-
+#include "QtGui/qevent.h"
+#include <QFile>
+#include <QDebug>
 
 etage::etage(std::string name, int number)
 {
@@ -8,87 +9,157 @@ etage::etage(std::string name, int number)
     itsNumber = number;
     itsSalles = new std::vector<Salle*>;
 
-    std::string filenameDoor = ":/docs/Portes.txt";
-    std::ifstream fileDoor(filenameDoor);
-    if (!fileDoor.is_open())
+    QString filenameDoor(":/docs/Portes.txt");
+    QFile fileDoor(filenameDoor);
+    if (!fileDoor.open(QIODevice::ReadOnly | QIODevice::Text))
     {
-        std::cerr<<"Erreur d'ouverture de portes ";
-    }
-    std::string filenameCell = ":/docs/Cell.txt";
-    std::ifstream fileCell(filenameCell);
-    if (!fileCell.is_open())
-    {
-        std::cerr<<"Erreur d'ouverture de Cell ";
+        std::cerr << "Erreur d'ouverture de portes\n";
+        return;
     }
 
-    std::string filenameCine = "/Cinematique.txt";
-    std::ifstream fileCine(filenameCine);
-    if (!fileCine.is_open())
+    QString filenameCell(":/docs/Cell.txt");
+    QFile fileCell(filenameCell);
+    if (!fileCell.open(QIODevice::ReadOnly | QIODevice::Text))
     {
-        std::cerr<<"Erreur d'ouverture de Cinematique ";
+        std::cerr << "Erreur d'ouverture de Cell\n";
+        return;
     }
 
-    if (itsNumber==1)
+    QString filenameCine(":/docs/Cinematique.txt");
+    QFile fileCine(filenameCine);
+    if (!fileCine.open(QIODevice::ReadOnly | QIODevice::Text))
     {
-        std::string North,East,South,West;
-        std::string entry;
-        std::map<std::string, int> someDoors;
+        std::cerr << "Erreur d'ouverture de Cinematique\n";
+        return;
+    }
+
+    if (itsNumber == 0)
+    {
+        QTextStream inDoor(&fileDoor);
+        QTextStream inCell(&fileCell);
+        QTextStream inCine(&fileCine);
+
+        QString North, East, South, West;
+        std::map<string, int> someDoors;
         std::vector<std::vector<CellType>>* someCells = new std::vector<std::vector<CellType>>;
-        char var;
-        cinematique * aCinematique = new cinematique();
-        string trash;
-        fileCine>>trash;
+        QChar var;
+        cinematique* aCinematique = new cinematique();
+        QString trash;
+        inCine >> trash;
         for (int room = 0; room < 6; ++room)
         {
-            fileCell>>trash;
+            //Doors
+            inCell >> trash;
             someCells->clear();
-            if (fileDoor >> North >> East >> South >> West)
+            if (!inDoor.atEnd())
             {
-                someDoors = {{"North", stoi(North)}, {"East", stoi(East)}, {"South", stoi(South)}, {"West", stoi(West)}};
+                inDoor >> North >> East >> South >> West;
+                someDoors = { {"North", North.toInt()}, {"East", East.toInt()}, {"South", South.toInt()}, {"West", West.toInt()} };
             }
-            for (int i = 0; i < 12; ++i)
+            qDebug() << "Doors ";
+            //Obstacles
+            for (int i = 0; i < 7; ++i)
             {
                 someCells->push_back(std::vector<CellType>());
-                for (int j = 0; j < 7; ++j)
+                for (int j = 0; j < 12; ++j)
                 {
-                    if(fileCell>>var)
+                    inCell >> var;
+                    if (!inCell.atEnd())
                     {
-                        if (var=='O')
+                        inCell >> var;
+                        if (var == 'O')
                             someCells->at(i).push_back(NONE);
-                        if (var=='B')
+                        else if (var == 'B')
                             someCells->at(i).push_back(BOOKSHELF);
-                        if (var=='P')
+                        else if (var == 'P')
                             someCells->at(i).push_back(PLANT);
-                        if (var=='T')
+                        else if (var == 'T')
                             someCells->at(i).push_back(TABLE);
-                        if (var=='C')
+                        else if (var == 'C')
                             someCells->at(i).push_back(CHAIR);
-                        if (var=='F')
+                        else if (var == 'F')
                             someCells->at(i).push_back(FURNITURE);
-                        if (var=='S')
+                        else if (var == 'S')
                             someCells->at(i).push_back(SOFA);
                     }
                 }
             }
-            string var;
-            if (fileCine >>var)
+
+            for (const auto& row : *someCells)
             {
-                if (var != "0")
+                for (const auto& cell : row)
                 {
-                    aCinematique->setCharacter(var);
-                    while (var != "Char")
+                    switch (cell)
                     {
-                        aCinematique->addReplica(var);
+                    case NONE:
+                        std::cout << 'O' << ' ';
+                        break;
+                    case BOOKSHELF:
+                        std::cout << 'B' << ' ';
+                        break;
+                    case PLANT:
+                        std::cout << 'P' << ' ';
+                        break;
+                    case TABLE:
+                        std::cout << 'T' << ' ';
+                        break;
+                    case CHAIR:
+                        std::cout << 'C' << ' ';
+                        break;
+                    case FURNITURE:
+                        std::cout << 'F' << ' ';
+                        break;
+                    case SOFA:
+                        std::cout << 'S' << ' ';
+                        break;
+                    }
+                }
+                std::cout << std::endl;
+            }
+            std::cout << "Contenu de someDoors :" << std::endl;
+            for (const auto& pair : someDoors) {
+                std::cout << pair.first << " : " << pair.second << std::endl;
+            }
+
+            qDebug() << "Obstacles ";
+            //Cinematique
+            QString varStr;
+            if (!inCine.atEnd())
+            {
+                inCine >> varStr;
+                if (varStr != "0")
+                {
+                    aCinematique->setCharacter(varStr.toStdString());
+                    while (!inCine.atEnd() && varStr != "Char")
+                    {
+                        inCine >> varStr;
+                        if (varStr != "Char")
+                        {
+                            aCinematique->addReplica(varStr.toStdString());
+                        }
                     }
                 }
             }
+            qDebug() << "Cinematique ";
+
+            if (someCells->size() != 7 || someCells->at(0).size() != 12) {
+                std::cerr << "Erreur: someCells n'a pas les bonnes dimensions\n";
+                return;
+            }
+            if (someDoors.size() != 4) {
+                std::cerr << "Erreur: someDoors n'est pas correctement initialisé\n";
+                    return;
+            }
+            //Create room
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
-            if (aCinematique!=nullptr)
+            qDebug() << "push_back ";
+            if (aCinematique != nullptr)
                 itsSalles->at(room)->setItsCinematique(aCinematique);
+
+            qDebug() << "Room ";
         }
     }
 }
-
 
 
 

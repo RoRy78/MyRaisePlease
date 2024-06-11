@@ -105,9 +105,9 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         itsEnnemis->push_back(Patrick);
     }
 
-    for(int i=0; i<12; ++i)
+    for(int i=0; i<7; ++i)
     {
-        for(int j=0; j<7; ++j)
+        for(int j=0; j<12; ++j)
         {
             CellType myCell;
             myCell=itsCells.at(i).at(j);

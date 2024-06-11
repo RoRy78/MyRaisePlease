@@ -19,7 +19,7 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     //musicPlayer->playBackgroundMusic();
     itsEtages = new std::vector<etage*>;
 
-    etage* anEtage = new etage("Bureaux", 1);
+    etage* anEtage = new etage("Bureaux", 0);
     itsEtages->push_back(anEtage);
 
     itsTimer = new QTimer(this);

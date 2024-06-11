@@ -257,9 +257,9 @@ void GUI::drawSalle(QPainter *aPainter)
     aPainter->drawRect(6*TILE,2*TILE,12*TILE,7*TILE);
     if(!pixmap.load(":/images/SallePreset.png")) exit(EXIT_FAILURE);
     aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
-    for(int i=0; i<12; ++i)
+    for(int i=0; i<7; ++i)
     {
-        for(int j=0; j<7; ++j)
+        for(int j=0; j<12; ++j)
         {
             CellType myCell;
             myCell=itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsCells().at(i).at(j);
