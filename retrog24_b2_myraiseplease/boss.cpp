@@ -250,10 +250,16 @@ int Boss::getItsDirection()
 
 bool Boss::isShooting()
 {
-    return (itsProjo != nullptr)?true : false;
+    //return (itsProjo != nullptr)?true : false;
+    return false;
 }
 
 typeOfAttack Boss::getItsAttack()
 {
     return itsAttack;
+}
+
+void Boss::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
+{
+
 }

@@ -40,7 +40,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 
 
         QRect ennemi2(1000,400,90,90);
-        Dist_Ennemi * anEnnemi2 = new Dist_Ennemi(0,1,ennemi2,1.5,2);
+        Dist_Ennemi * anEnnemi2 = new Dist_Ennemi(0,1,ennemi2,1.5,50);
         itsEnnemis->push_back(anEnnemi2);
 
     }

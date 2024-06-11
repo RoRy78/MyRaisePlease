@@ -37,6 +37,7 @@ public:
     int getItsDirection();
     bool isShooting();
     typeOfAttack getItsAttack();
+    void updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles);
 };
 
 #endif // BOSS_H

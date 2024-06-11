@@ -16,16 +16,12 @@ void Dist_Ennemi::updatePosition(Hero *aHero, std::list<Obstacle *> *someObstacl
 {
     if (itsEtat == ALIVE)
     {
-        if (isAttacking)
+        if (isShooting())
         {
             if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) // 1 second cooldown
             {
                 isAttacking = false;
                 attackCooldownTimer.invalidate();
-            }
-            else if (IsAttacking())
-            {
-                moveProjectile();
             }
         }
         else if (detectionCooldownTimer.isValid() && detectionCooldownTimer.elapsed() < 1000) // 1 second cooldown between detections
@@ -62,7 +58,7 @@ void Dist_Ennemi::updatePosition(Hero *aHero, std::list<Obstacle *> *someObstacl
 
             if (heroDetection(aHero))
             {
-                attack(aHero, someObstacles);
+               //attack(aHero, someObstacles);
             }
         }
     }
@@ -72,7 +68,7 @@ void Dist_Ennemi::attack(Hero *aHero, std::list<Obstacle *> *someObstacles)
 {
     if (IsAttacking())
     {
-        moveProjectile();
+
 
         for (Obstacle *obstacle : *someObstacles)
         {
@@ -115,6 +111,9 @@ bool Dist_Ennemi::heroDetection(Hero *aHero)
         {
             detectionCooldownTimer.start();
             detectionTimer.restart();
+            itsProjoDirection = direction;
+            itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
+            isAttacking = true;
             return true;
         }
     }
@@ -180,19 +179,81 @@ void Dist_Ennemi::setItsEtat()
     itsEtat = DEAD;
 }
 
-void Dist_Ennemi::moveProjectile()
+void Dist_Ennemi::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
 {
-    if (itsProjo)
-    {
-        switch (itsProjoDirection)
+    for (Obstacle *obstacle : *someObstacles) {
+        qDebug() << "obstacle";
+        if (obstacle->getItsState() != THROUGH)
         {
-        case 0:
-            itsProjo->translate(0, 2);
-            qDebug() << "déplacement vers le bas";
-            break;
-        case 1:
-            itsProjo->translate(0, -2);
-            break;
+            // Create a fictive avatar to predict collisions
+            QRect fictiveAvatar = *itsProjo;
+
+            switch(itsProjoDirection)
+            {
+            case 0: fictiveAvatar.translate(0, 2); break;
+            case 1: fictiveAvatar.translate(0, -2); break;
+            }
+
+            // Find the intersection between the fictive avatar and the obstacle
+            QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
+            // Continue adjusting position until no collision is detected
+            if(!intersection.isEmpty())
+            {
+
+                delete itsProjo;
+                itsProjo = nullptr;
+                isShooting();
+                isAttacking = false;
+                qDebug() << " Plus attaque";
+                break;
+            }
+        }
+
+    }
+
+    if (isShooting())
+    {
+        if(aHero->getItsHealth() > 0)
+            {
+                QRect fictiveAvatar = *itsProjo;
+
+                switch(itsProjoDirection)
+                {
+                case 0: fictiveAvatar.translate(0, 2); break;
+                case 1: fictiveAvatar.translate(0, -2); break;
+                }
+
+                // Find the intersection between the fictive avatar and the obstacle
+                QRect intersection = fictiveAvatar.intersected(aHero->getItsAvatar());
+
+                // Continue adjusting position until no collision is detected
+                if(!intersection.isEmpty())
+                {
+                    qDebug() << "Touché";
+                    delete itsProjo;
+                    itsProjo = nullptr;
+                    aHero->getHurt(itsDamage);
+                    isAttacking = false;
+
+                }
+            }
+
+    }
+
+    if (isShooting())
+    {
+        switch(itsProjoDirection)
+        {
+        case 0: itsProjo->translate(0,2); qDebug() << "vers le bas";break;
+        case 1: itsProjo->translate(0,-2); break;
         }
     }
 }
+
+bool Dist_Ennemi::isShooting()
+{
+    //return itsProjo != nullptr;
+    return isAttacking;
+}
+
+
