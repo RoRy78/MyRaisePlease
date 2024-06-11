@@ -35,7 +35,7 @@ bool CaC_Ennemi::heroDetection(Hero* aHero)
         default: return false;
         }
 
-        qDebug() << detectionTimer.elapsed();
+        //qDebug() << detectionTimer.elapsed();
 
         if (detectionZone.intersects(aHero->getItsAvatar()))
         {

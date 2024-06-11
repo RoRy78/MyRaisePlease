@@ -34,6 +34,17 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         QRect ennemi(1445,480,90,90);
         CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(0,0,ennemi,1.5,10000);
         itsEnnemis->push_back(anEnnemi1);
+
+        QRect qmarchand(8*96,5*96,90,90);
+        Marchand * aMarchand = new Marchand(qmarchand, 0, 99999);
+        itsMarchand = aMarchand;
+
+
+
+        QRect ennemi2(1000,400,90,90);
+        Dist_Ennemi * anEnnemi2 = new Dist_Ennemi(0,1,ennemi2,1.5,2);
+        itsEnnemis->push_back(anEnnemi2);
+
     }
     else if(itsNumber == 1){
 
@@ -103,27 +114,27 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
             }
             if (myCell == PLANT)
             {
-                Obstacle * plant= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                Obstacle * plant= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(plant);
             }
             if (myCell == TABLE)
             {
-                Obstacle * table= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                Obstacle * table= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(table);
             }
             if (myCell == CHAIR)
             {
-                Obstacle * chair= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                Obstacle * chair= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(chair);
             }
             if (myCell == FURNITURE)
             {
-                Obstacle * furniture= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                Obstacle * furniture= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(furniture);
             }
             if (myCell == SOFA)
             {
-                Obstacle * sofa= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                Obstacle * sofa= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(sofa);
             }
         }
@@ -185,6 +196,11 @@ std::map<string, int> Salle::getItsDoors()
 std::list<Ennemi *> *Salle::getItsEnnemis()
 {
     return itsEnnemis;
+}
+
+Marchand *Salle::getItsMarchand()
+{
+    return itsMarchand;
 }
 
 void Salle::setItsCinematique(cinematique* cinematique)

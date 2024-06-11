@@ -7,7 +7,7 @@
 #include "hero.h"
 //#include "musicmanager.h"
 
-enum GameState { Home, Playing, Paused, Inventory };
+enum GameState { Home, Playing, Paused, Inventory, Shopping };
 
 class GAME : public QObject
 {
@@ -40,6 +40,7 @@ public:
     void showInventory();
     void pauseGame();
     void resumeGame();
+    void goToShop();
     void goToHomePage();
     void startGame();
     void togglePause();
