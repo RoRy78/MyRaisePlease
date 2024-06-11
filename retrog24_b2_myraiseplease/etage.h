@@ -3,6 +3,9 @@
 
 #include "include.h"
 #include "salle.h"
+#include "hero.h"
+#include <list>
+
 
 class etage
 {

@@ -19,6 +19,7 @@ public:
     Obstacle(State aState, int aX, int aY, int aWidth, int aHeight);
     QRect getRect();
     State getItsState();
+    void moveObstacle(int aX,int aY);
 };
 
 #endif // OBSTACLE_H

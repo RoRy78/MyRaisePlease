@@ -108,7 +108,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
             myCell=itsCells.at(i).at(j);
             if (myCell == BOOKSHELF)
             {
-                Obstacle * bookshelf= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                Obstacle * bookshelf= new Obstacle(MOVEABLE,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(bookshelf);
             }
             if (myCell == PLANT)

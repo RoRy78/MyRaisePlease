@@ -142,14 +142,18 @@ etage::etage(std::string name, int number)
             switch (room)
             {
             // IMPORTANT : all the index equals the real room name minus one (ex: room 1 has index 0)
-            case 0:
-                someCells->at(4).at(2) = PLANT;
-                someCells->at(3).at(3) = SOFA;
-                someCells->at(2).at(5) = TABLE;
-
-                someDoors = {{"North", -1}, {"East", -1}, {"South", -1}, {"West", 1}};
-                itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
-                break;
+        case 0:
+            someCells->at(9).at(1) = PLANT;
+            someCells->at(5).at(0) = SOFA;
+            someCells->at(5).at(3) = BOOKSHELF;
+            someCells->at(8).at(3) = TABLE;
+            someDoors = {{"North", -1}, {"East", -1}, {"South", -1}, {"West", 1}};
+            itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+            aCinematique->addReplica("HAHA ! Tu penses vraiment que tu mérites une augmentation ?");
+            aCinematique->addReplica("Je vais t'empêcher d'atteindre le patron...");
+            aCinematique->addReplica("Rejoins-moi dans mon bureau, on verra qui est le plus fort !");
+            itsSalles->at(room)->setItsCinematique(aCinematique);
+            break;
 
             case 1:
                 someCells->at(1).at(2) = PLANT;

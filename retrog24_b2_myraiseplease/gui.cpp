@@ -31,7 +31,6 @@ void GUI::paintEvent(QPaintEvent *event)
 
     QPainter painter(this);
     Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
-
     if (accueilActive) {
         drawAccueil(&painter);
         return;
@@ -39,9 +38,12 @@ void GUI::paintEvent(QPaintEvent *event)
     drawSalle(&painter);
     drawMarchand(&painter, aSalle->getItsMarchand());
     drawHero(&painter);   
+    drawObstacle(&painter, itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsObstacles());
+
+    drawEnnemi(&painter, aSalle->getItsEnnemis());
+    
     drawStats(&painter, aSalle->getItsEnnemis());
     drawCinematique(&painter);
-    drawEnnemi(&painter, aSalle->getItsEnnemis());  
     // death event
     if(itsGame->getItsHero()->getItsHealth() <= 0)
     {
@@ -355,6 +357,16 @@ void GUI::drawSalle(QPainter *aPainter)
                 aPainter->drawRect(itemRect);
             }
         }
+    }
+}
+
+void GUI::drawObstacle(QPainter *aPainter, std::list<Obstacle *> * obstacles )
+{
+    for (Obstacle* obstacle : *obstacles)
+    {
+        aPainter->setPen(QPen(Qt::red));
+        aPainter->setBrush(QBrush(Qt::black));
+        aPainter->drawRect(obstacle->getRect());
     }
 }
 
