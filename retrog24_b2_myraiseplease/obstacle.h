@@ -6,7 +6,8 @@
 enum State{
     FIXED,
     MOVEABLE,
-    THROUGH
+    THROUGH,
+    MERCHANT
 };
 
 class Obstacle

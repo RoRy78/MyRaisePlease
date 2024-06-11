@@ -88,7 +88,7 @@ void GUI::keyPressEvent(QKeyEvent * event)
         }
         if(event->key() == Qt::Key_M)
         {
-            if(itsGame->getItsMenu() == Playing)
+            if(itsGame->getItsMenu() == Playing and itsGame->getItsHero()->isCloseToMerchant())
             {
                 itsGame->pauseGame();
                 shopMenu->show();
@@ -147,8 +147,6 @@ void GUI::keyPressEvent(QKeyEvent * event)
             }
         }
     }
-
-
 }
 
 void GUI::keyReleaseEvent(QKeyEvent *event)
