@@ -160,15 +160,6 @@ void GAME::gameLoop()
             }
         }
     }
-
-
-
-
-
-
-
-
-
 }
 
 int GAME::getItsWidth() const
@@ -219,6 +210,11 @@ void GAME::pauseGame()
 void GAME::resumeGame()
 {
     currentState = Playing;
+}
+
+void GAME::goToShop()
+{
+    currentState = Shopping;
 }
 
 void GAME::goToHomePage()
