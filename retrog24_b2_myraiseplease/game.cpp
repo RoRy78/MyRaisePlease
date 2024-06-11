@@ -161,6 +161,7 @@ void GAME::gameLoop()
             for(Ennemi * anEnnemi: *aSalle->getItsEnnemis())
             {
                 anEnnemi->updatePosition(itsHero, itsObstacles);
+
             }
         }
     }
