@@ -45,7 +45,6 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         anItem->first.second.second = 2;
         anItem->second = true;
         itsItems->push_back(anItem);
-
         QRect ennemi(1445,480,90,90);
         CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(0, 0, 1.5, 10000, ennemi,itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi1);

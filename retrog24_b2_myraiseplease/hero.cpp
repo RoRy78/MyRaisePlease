@@ -1,5 +1,4 @@
 #include "hero.h"
-
 #include <QDebug>
 
 Hero::Hero()
@@ -93,7 +92,7 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std:
     itsAvatar.translate(itsXSpeed, itsYSpeed);
 }
 
-void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles)
+void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles )
 {
     for (Obstacle* obstacle : *someObstacles)
     {
@@ -106,43 +105,9 @@ void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles)
 
         while (!intersection.isEmpty())
         {
-            if (obstacle->getItsState() ==FIXED)
+            if (obstacle->getItsState() == MOVEABLE)
             {
-                // If vertical speed dominates or both are equal, adjust vertical speed
-                if (abs(itsYSpeed / intersection.height()) >= abs(itsXSpeed / intersection.width()))
-                {
-                    // Adjust vertical speed based on collision direction
-                    if (itsYSpeed > 0)
-                        itsYSpeed -= intersection.height();
-                    else if (itsYSpeed < 0)
-                        itsYSpeed += intersection.height();
-                }
-                else
-                {
-                    // Adjust horizontal speed based on collision direction
-                    if (itsXSpeed > 0)
-                        itsXSpeed -= intersection.width();
-                    else if (itsXSpeed < 0)
-                        itsXSpeed += intersection.width();
-                }
-            }
-            else if (obstacle->getItsState() == MOVEABLE)
-            {
-                // Move the obstacle in the direction of the hero's movement
-                if (abs(itsYSpeed / intersection.height()) >= abs(itsXSpeed / intersection.width()))
-                {
-                    if (itsYSpeed > 0)
-                        obstacle->getRect().translate(0, intersection.height());
-                    else if (itsYSpeed < 0)
-                        obstacle->getRect().translate(0, -intersection.height());
-                }
-                else
-                {
-                    if (itsXSpeed > 0)
-                        obstacle->getRect().translate(intersection.width(), 0);
-                    else if (itsXSpeed < 0)
-                        obstacle->getRect().translate(-intersection.width(), 0);
-                }
+
             }
 
             // Recalculate intersection to check for new collisions after adjustment

@@ -26,14 +26,14 @@ void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
 bool CaC_Ennemi::heroDetection(Hero* aHero)
 {
         QRect detectionZone;
-        switch(direction)
-        {
-        case 0 ... 19: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width(), itsAvatar.height()); break;
-        case 20 ... 39: detectionZone = QRect(itsAvatar.x() - 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-        case 40 ... 59: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height()); break;
-        case 60 ... 79: detectionZone = QRect(itsAvatar.x() + 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-        default: return false;
-        }
+        // switch(direction)
+        // {
+        // case 0 ... 19: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width(), itsAvatar.height()); break;
+        // case 20 ... 39: detectionZone = QRect(itsAvatar.x() - 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        // case 40 ... 59: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height()); break;
+        // case 60 ... 79: detectionZone = QRect(itsAvatar.x() + 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        // default: return false;
+        // }
 
         qDebug() << detectionTimer.elapsed();
 

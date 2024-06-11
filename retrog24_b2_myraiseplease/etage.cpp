@@ -1,5 +1,5 @@
 #include "etage.h"
-#include "salle.h"
+
 
 etage::etage(std::string name, int number)
 {

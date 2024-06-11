@@ -14,6 +14,8 @@
 #include "consommable.h"
 
 
+
+
 class Ennemi;
 
 enum animation{

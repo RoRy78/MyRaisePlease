@@ -3,7 +3,10 @@
 
 #include <string>
 #include "salle.h"
+#include "hero.h"
 #include <list>
+
+
 class etage
 {
     std::string itsName;
