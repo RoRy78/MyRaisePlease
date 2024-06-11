@@ -18,7 +18,8 @@ enum CellType {
     PLANT,
     CHAIR,
     FURNITURE,
-    SOFA
+    SOFA,
+    STAIRS
 };
 
 class Salle
