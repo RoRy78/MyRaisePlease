@@ -37,8 +37,10 @@ void GUI::paintEvent(QPaintEvent *event)
     }    
     drawSalle(&painter);
     drawMarchand(&painter, aSalle->getItsMarchand());
-    drawHero(&painter);   
-    drawObstacle(&painter, itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsObstacles());
+    drawHero(&painter);
+
+    //Uncomment to see the obstacles hit box
+    //drawObstacle(&painter, itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsObstacles());
 
     drawEnnemi(&painter, aSalle->getItsEnnemis());
     
@@ -364,7 +366,11 @@ void GUI::drawObstacle(QPainter *aPainter, std::list<Obstacle *> * obstacles )
 {
     for (Obstacle* obstacle : *obstacles)
     {
-        aPainter->setPen(QPen(Qt::red));
+
+        if (obstacle->getItsState()==MOVEABLE)
+            aPainter->setPen(QPen(Qt::blue));
+        else
+            aPainter->setPen(QPen(Qt::red));
         aPainter->setBrush(QBrush(Qt::black));
         aPainter->drawRect(obstacle->getRect());
     }
