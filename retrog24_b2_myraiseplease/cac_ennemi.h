@@ -44,6 +44,8 @@ public:
     void setIsAttacking(bool attacking);
     void setItsHurt(ennemiHurtState hurtState);
     void setItsEtat();
+    void updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles);
+    bool isShooting();
 
 };
 

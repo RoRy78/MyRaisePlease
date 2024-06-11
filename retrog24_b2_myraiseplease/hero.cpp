@@ -11,13 +11,17 @@ Hero::Hero()
     itsDown(false),
     itsAnimation(POS1),
     itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 2)),
-    itsDistWeaponEquipped(new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2))
+    itsDistWeaponEquipped(new Dist("Agrafeuse", QRect(0, 0, 0, 0), 20, 2))
 {
     itsAttackTimer.invalidate();
     DistAmmo.insert(std::pair<std::string, std::string>("Agrafeuse", "Agraffe"));
     DistAmmo.insert(std::pair<std::string, std::string>("Agraffe", "Agrafeuse"));
     DistAmmo.insert(std::pair<std::string, std::string>("PistoletAColle", "BatonDeColle"));
     DistAmmo.insert(std::pair<std::string, std::string>("BatonDeColle", "PistoletAColle"));
+
+    itsDistWeapons.push_back(itsDistWeaponEquipped);
+
+    itsHeroBadge = 10;
 }
 
 Hero::~Hero()
@@ -74,14 +78,14 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
     // Check for collisions with obstacles
     for (Obstacle* obstacle : *someObstacles)
     {
-               // Create a fictive avatar to predict collisions
+        // Create a fictive avatar to predict collisions
         QRect fictiveAvatar = itsAvatar;
         fictiveAvatar.translate(itsXSpeed, itsYSpeed);
 
         // Find the intersection between the fictive avatar and the obstacle
         QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
         // Continue adjusting position until no collision is detected
-        while (!intersection.isEmpty())
+        while (!intersection.isEmpty() and obstacle->getItsState()!=DETECTION)
         {
             // If vertical speed dominates or both are equal, adjust vertical speed
             if (abs(itsYSpeed / intersection.height()) >= abs(itsXSpeed / intersection.width()))
@@ -248,6 +252,11 @@ void Hero::setItsHealth(int damage)
 void Hero::setItsHurt(hurtState hurtstate)
 {
     hurt = hurtstate;
+}
+
+void Hero::setItsHeroBadge(int amount)
+{
+    itsHeroBadge += amount;
 }
 
 dir Hero::getItsDirection()
@@ -498,12 +507,6 @@ void Hero::collect(Items * item)
             itsCaCWeapons.push_back(aCaCWeapon);
         }
 
-        else if (item->getItsType() == "CaCWeapon")
-        {
-            CaC * aCaCWeapon = new CaC(item->getItsName(), item->getItsQRect(), item->getItsCapacity(), item->getItsQuantity());
-            itsCaCWeapons.push_back(aCaCWeapon);
-        }
-
         else
         {
             Dist * aDistWeapon = new Dist(item->getItsName(), item->getItsQRect(), item->getItsCapacity(), item->getItsQuantity());
@@ -517,7 +520,7 @@ void Hero::collect(Items * item)
                 }
             }
 
-            if (itsDistWeaponEquipped == nullptr && aDistWeapon->getItsType() == "Dist")
+            if (itsDistWeaponEquipped == nullptr && aDistWeapon->getItsType() == "DistWeapon")
             {
                 itsDistWeaponEquipped = new Dist(aDistWeapon->getItsName(), aDistWeapon->getItsQRect(), aDistWeapon->getItsQuantity(), aDistWeapon->getItsCapacity());
             }

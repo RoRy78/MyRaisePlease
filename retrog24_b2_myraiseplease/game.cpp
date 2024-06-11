@@ -15,7 +15,10 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     //musicPlayer->playBackgroundMusic();
     itsEtages = new std::vector<etage*>;
 
-    etage* anEtage = new etage("Bureaux", 1);
+    etage* anEtage = new etage("Bureaux", 0);
+    itsEtages->push_back(anEtage);
+
+    anEtage = new etage("Réunions", 1);
     itsEtages->push_back(anEtage);
 
     itsTimer = new QTimer(this);
@@ -139,7 +142,14 @@ void GAME::gameLoop()
             }
         }
         itsHero->updatePosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsItems(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsMarchand());
-
+        for (Obstacle* obstacle : Obstacles)
+        {
+            if (itsHero->getItsAvatar().intersects(obstacle->getRect()) and obstacle->getItsState()==DETECTION)
+            {
+                itsCurrentEtage++;
+                itsCurrentSalle=0;
+            }
+        }
         itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->updateEnnemies();
 
         if (itsHero->isShooting())
@@ -157,6 +167,11 @@ void GAME::gameLoop()
             for(Ennemi * anEnnemi: *aSalle->getItsEnnemis())
             {
                 anEnnemi->updatePosition(itsHero, itsObstacles);
+                if(anEnnemi->isShooting())
+                {
+                    qDebug()<<"shoot";
+                    anEnnemi->updateProjo(itsHero, itsObstacles);
+                }
 
             }
         }

@@ -21,7 +21,7 @@ GUI::GUI(GAME *aGame, QWidget *parent)
 
     inventoryMenu = new Inventaire();
     pauseMenu = new Pause();
-    shopMenu = new Shop();
+    shopMenu = new Shop(itsGame);
     homePage = new Menu();
 }
 
@@ -41,13 +41,13 @@ void GUI::paintEvent(QPaintEvent *event)
 
     Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
-    drawEnnemi(&painter, aSalle->getItsEnnemis());
+
     drawMarchand(&painter, aSalle->getItsMarchand());
     drawHero(&painter);
     
     drawStats(&painter, aSalle->getItsEnnemis());
     drawCinematique(&painter);
-
+    drawEnnemi(&painter, aSalle->getItsEnnemis());
     // death event
     if(itsGame->getItsHero()->getItsHealth() <= 0)
     {
@@ -299,12 +299,10 @@ void GUI::drawHero(QPainter *aPainter)
 void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
-
-    QColor myColor(255, 194, 14);
-    aPainter->setBrush(QBrush(myColor));
+    aPainter->setBrush(QBrush(itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsWallColor()));
     aPainter->drawRect(4*TILE,0,16*TILE,11*TILE);
-    myColor = QColor(245, 228, 156);
-    aPainter->setBrush(QBrush(myColor));
+
+    aPainter->setBrush(QBrush(itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsGroundColor()));
     aPainter->drawRect(6*TILE,2*TILE,12*TILE,7*TILE);
     if(!pixmap.load(":/images/SallePreset.png")) exit(EXIT_FAILURE);
     aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
@@ -343,6 +341,11 @@ void GUI::drawSalle(QPainter *aPainter)
             if (myCell == SOFA)
             {
                 if(!pixmap.load(":/images/sofa.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
+            }
+            if (myCell == STAIRS)
+            {
+                if(!pixmap.load(":/images/stairs.jpg")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
         }
@@ -388,16 +391,16 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                 break;
             }
 
-            if(!(ennemi->isHurt()==E_SAFE))
+            if(!(ennemi->isHurt() == E_SAFE))
             {
                 // ennemi just attacked
-                if(ennemi->isHurt()==E_HURTING)
+                if(ennemi->isHurt() == E_HURTING)
                 {
                     ennemi->startItsHurtTimer();
                     ennemi->setItsHurt(E_HURT);
                 }
                 // ennemi waiting 1 second to stop the animation
-                else if (ennemi->isHurt()==E_HURT)
+                else if (ennemi->isHurt() == E_HURT)
                 {
                     if (ennemi->itsTimeHurtElapsed() > 500)
                     {
@@ -418,14 +421,15 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             aPainter->drawPixmap(ennemiRect, pixmap);
 
             // Check if the enemy is attacking and draw the projectile
-            if (ennemi->IsAttacking())
+            if (ennemi->isShooting())
             {
-                aPainter->setBrush(Qt::blue);
+                aPainter->setBrush(Qt::SolidPattern);
                 aPainter->drawRect(*ennemi->getItsProjo());
             }
         }
     }
 }
+
 
 
 void GUI::drawMarchand(QPainter *aPainter, Marchand * aMarchand)
