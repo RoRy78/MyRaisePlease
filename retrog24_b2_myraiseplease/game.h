@@ -1,11 +1,10 @@
 #ifndef GAME_H
 #define GAME_H
-#include <QObject>
-#include <vector>
-#include <QTimer>
+
+#include "include.h"
 #include "etage.h"
 #include "hero.h"
-//#include "musicmanager.h"
+#include "obstacle.h"
 
 enum GameState { Home, Playing, Paused, Inventory, Shopping };
 

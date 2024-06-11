@@ -1,10 +1,11 @@
 #ifndef MARCHAND_H
 #define MARCHAND_H
 
+
+#include "include.h"
 #include "items.h"
 #include "avatar.h"
 
-using namespace std;
 
 class Marchand : public Avatar
 {

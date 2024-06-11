@@ -54,6 +54,7 @@ HEADERS += \
     game.h \
     gui.h \
     hero.h \
+    include.h \
     inventaire.h \
     items.h \
     marchand.h \

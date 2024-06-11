@@ -1,15 +1,9 @@
 #ifndef DIST_ENNEMI_H
 #define DIST_ENNEMI_H
 
-#include "ennemi.h"
-#include "hero.h"
-#include <QElapsedTimer>
-#include <vector>
-#include <cmath>
-#include <QPoint>
-#include <QTimer>
-#include <QObject>
-#include <QWidget>
+#include "include.h"
+
+
 
 class Dist_Ennemi : public Ennemi
 {

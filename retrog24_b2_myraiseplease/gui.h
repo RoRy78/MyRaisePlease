@@ -1,14 +1,14 @@
 #ifndef GUI_H
 #define GUI_H
 
-#include <QWidget>
-#include <QPainter>
-#include <QKeyEvent>
-#include <QTimer>
+#include "include.h"
+#include "pause.h"
+#include "menu.h"
+#include "inventaire.h"
 #include "game.h"
-#include <inventaire.h>
-#include <pause.h>
-#include <menu.h>
+
+#include "ennemi.h"
+
 #include <shop.h>
 
 class GUI : public QWidget

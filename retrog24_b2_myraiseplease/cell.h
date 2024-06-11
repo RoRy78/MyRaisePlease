@@ -1,5 +1,7 @@
 #ifndef CELL_H
 #define CELL_H
+
+#include "include.h"
 #include "obstacle.h"
 
 enum CellType {
@@ -12,7 +14,8 @@ enum CellType {
     SOFA
 };
 
-class Cell {
+class Cell
+{
 private:
     CellType itsCellType;
 public:

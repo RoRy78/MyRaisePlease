@@ -1,8 +1,4 @@
 #include "game.h"
-#include "hero.h"
-#include "obstacle.h"
-#include "ennemi.h"
-#include <QDebug>
 
 GAME::GAME(QObject *anObject):QObject{anObject}
 {

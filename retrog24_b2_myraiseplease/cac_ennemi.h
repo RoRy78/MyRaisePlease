@@ -1,21 +1,11 @@
 #ifndef CAC_ENNEMI_H
 #define CAC_ENNEMI_H
 
+#include "include.h"
 #include "ennemi.h"
-#include "hero.h"
-#include <QElapsedTimer>
-#include <vector>
-#include <cmath>
-#include <QPoint>
-#include <QTimer>
-#include <QObject>
-#include <QWidget>
-
 
 class CaC_Ennemi : public Ennemi
 {
-
-
 private:
     int direction;
     bool isAttacking;
