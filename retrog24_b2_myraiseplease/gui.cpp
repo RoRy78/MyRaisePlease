@@ -24,6 +24,7 @@ GUI::GUI(GAME *aGame, QWidget *parent)
 
     inventoryMenu = new Inventaire();
     pauseMenu = new Pause();
+    shopMenu = new Shop();
     homePage = new Menu();
 }
 
@@ -44,6 +45,7 @@ void GUI::paintEvent(QPaintEvent *event)
     Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
     drawEnnemi(&painter, aSalle->getItsEnnemis());
+    drawMarchand(&painter, aSalle->getItsMarchand());
     drawHero(&painter);
     
     drawStats(&painter, aSalle->getItsEnnemis());
@@ -67,10 +69,8 @@ void GUI::keyPressEvent(QKeyEvent * event)
     else {
         Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
-        if (event->key() == Qt::Key_P )
+        if (event->key() == Qt::Key_P)
         {
-
-
             if(itsGame->getItsMenu() == Playing)
             {
                 itsGame->pauseGame();
@@ -84,7 +84,23 @@ void GUI::keyPressEvent(QKeyEvent * event)
             {
                 pauseMenu->close();
                 itsGame->resumeGame();
-
+            }
+        }
+        if(event->key() == Qt::Key_M)
+        {
+            if(itsGame->getItsMenu() == Playing)
+            {
+                itsGame->pauseGame();
+                shopMenu->show();
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->moveLeft(false);
+            }
+            else if(itsGame->getItsMenu() == Shopping)
+            {
+                shopMenu->close();
+                itsGame->resumeGame();
             }
         }
         if ((aSalle->getItsCinematique() != nullptr and !(aSalle->getItsCinematique()->getItsBool())) or aSalle->getItsCinematique() == nullptr)
@@ -427,10 +443,15 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 }
 
 
-
-void GUI::drawMarchand(QPainter *aPainter)
+void GUI::drawMarchand(QPainter *aPainter, Marchand * aMarchand)
 {
-
+    if (itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsMarchand() != nullptr)
+    {
+        QPixmap pixmap;
+        if (!pixmap.load(":/images/employe1ereclasse.png")) exit(EXIT_FAILURE);
+        QRect marchandQRect = aMarchand->getItsAvatar();
+        aPainter->drawPixmap(marchandQRect, pixmap);
+    }
 }
 
 void GUI::drawMunition(QPainter *aPainter)
