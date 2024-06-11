@@ -18,9 +18,9 @@
 #include <QApplication>
 #include <QPainter>
 
-#include "vector"
-#include "list"
-#include "map"
+#include <vector>
+#include <list>
+#include <map>
 
 class Armes;
 class Avatar;

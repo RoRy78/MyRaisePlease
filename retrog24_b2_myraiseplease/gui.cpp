@@ -299,12 +299,10 @@ void GUI::drawHero(QPainter *aPainter)
 void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
-
-    QColor myColor(255, 194, 14);
-    aPainter->setBrush(QBrush(myColor));
+    aPainter->setBrush(QBrush(itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsWallColor()));
     aPainter->drawRect(4*TILE,0,16*TILE,11*TILE);
-    myColor = QColor(245, 228, 156);
-    aPainter->setBrush(QBrush(myColor));
+
+    aPainter->setBrush(QBrush(itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsGroundColor()));
     aPainter->drawRect(6*TILE,2*TILE,12*TILE,7*TILE);
     if(!pixmap.load(":/images/SallePreset.png")) exit(EXIT_FAILURE);
     aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
@@ -343,6 +341,11 @@ void GUI::drawSalle(QPainter *aPainter)
             if (myCell == SOFA)
             {
                 if(!pixmap.load(":/images/sofa.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
+            }
+            if (myCell == STAIRS)
+            {
+                if(!pixmap.load(":/images/stairs.jpg")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
         }

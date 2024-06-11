@@ -46,6 +46,7 @@
         <file>agrafe.png</file>
         <file>agrafeuse.png</file>
         <file>Stylo bic.png</file>
+        <file>stairs.jpg</file>
     </qresource>
     <qresource prefix="/playlist">
         <file>Succession_Theme(8-bit).wav</file>

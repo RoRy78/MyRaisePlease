@@ -7,7 +7,8 @@ enum State{
     FIXED,
     MOVEABLE,
     THROUGH,
-    MERCHANT
+    MERCHANT,
+    DETECTION
 };
 
 class Obstacle

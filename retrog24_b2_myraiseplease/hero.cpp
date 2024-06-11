@@ -78,14 +78,14 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
     // Check for collisions with obstacles
     for (Obstacle* obstacle : *someObstacles)
     {
-               // Create a fictive avatar to predict collisions
+        // Create a fictive avatar to predict collisions
         QRect fictiveAvatar = itsAvatar;
         fictiveAvatar.translate(itsXSpeed, itsYSpeed);
 
         // Find the intersection between the fictive avatar and the obstacle
         QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
         // Continue adjusting position until no collision is detected
-        while (!intersection.isEmpty())
+        while (!intersection.isEmpty() and obstacle->getItsState()!=DETECTION)
         {
             // If vertical speed dominates or both are equal, adjust vertical speed
             if (abs(itsYSpeed / intersection.height()) >= abs(itsXSpeed / intersection.width()))
