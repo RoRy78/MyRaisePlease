@@ -50,16 +50,14 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(0, 0, 1.5, 10000, ennemi,itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi1);
     }
-    else if(itsNumber == 1){
-
+    else if(itsNumber == 1)
+    {
         QRect ennemi(960,200,90,90);
         CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1, 1, 1.5, 2, ennemi, itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi1);
-
-
     }
-    else if(itsNumber == 2){
-
+    else if(itsNumber == 2)
+    {
         QRect ennemi(770,200,90,90);
         CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1, 1, 1.5, 2, ennemi,itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi1);
@@ -68,8 +66,8 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(1, 1, 1.5, 2, ennemi2, itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi2);
     }
-    else if(itsNumber == 3){
-
+    else if(itsNumber == 3)
+    {
         QRect ennemi(770,295,90,90);
         CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1, 1, 1.5, 2, ennemi, itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi1);
@@ -78,12 +76,9 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         QRect ennemi2(1150,295,90,90);
         CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2, 1, 2, 3, ennemi2, itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi2);
-
-
-
     }
-    else if(itsNumber == 4){
-
+    else if(itsNumber == 4)
+    {
         QRect ennemi(650,395,90,90);
         CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(2, 1, 2, 3, ennemi,itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi1);
@@ -96,18 +91,16 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         QRect ennemi3(1250,395,90,90);
         CaC_Ennemi * anEnnemi3 = new CaC_Ennemi(2, 1, 2, 3, ennemi3,itsEnnemyItemList);
         itsEnnemis->push_back(anEnnemi3);
-
-
     }
-    else if(itsNumber == 5){
+    else if(itsNumber == 5)
+    {
         QRect boss(800,295,180,180);
         Boss* Patrick = new Boss(3,2,boss,2,10, itsEnnemyItemList);
         itsEnnemis->push_back(Patrick);
     }
-
-    for(int i=0; i<7; ++i)
+    for(int i=0; i<12; ++i)
     {
-        for(int j=0; j<12; ++j)
+        for(int j=0; j<7; ++j)
         {
             CellType myCell;
             myCell=itsCells.at(i).at(j);
@@ -143,6 +136,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
             }
         }
     }
+}
 
 //    if (itsDoors["North"]==-1)
 //    {
@@ -165,7 +159,6 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
 //        itsObstacles->push_back(westDoor);
 //    }
 
-}
 
 bool Salle::getItsState()
 {

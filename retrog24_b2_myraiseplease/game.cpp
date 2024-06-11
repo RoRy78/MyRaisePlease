@@ -73,7 +73,6 @@ GAME::~GAME() {}
 
 void GAME::gameLoop()
 {
-
     //itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
     std::map<std::string, int> portes = itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsDoors();
     std::map<std::string, int> roomsDoors = itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsDoors();

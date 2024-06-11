@@ -56,12 +56,11 @@ etage::etage(std::string name, int number)
                 inDoor >> North >> East >> South >> West;
                 someDoors = { {"North", North.toInt()}, {"East", East.toInt()}, {"South", South.toInt()}, {"West", West.toInt()} };
             }
-            qDebug() << "Doors ";
             //Obstacles
-            for (int i = 0; i < 7; ++i)
+            for (int i = 0; i < 12; ++i)
             {
                 someCells->push_back(std::vector<CellType>());
-                for (int j = 0; j < 12; ++j)
+                for (int j = 0; j < 7; ++j)
                 {
                     inCell >> var;
                     if (!inCell.atEnd())
@@ -84,44 +83,6 @@ etage::etage(std::string name, int number)
                     }
                 }
             }
-
-            for (const auto& row : *someCells)
-            {
-                for (const auto& cell : row)
-                {
-                    switch (cell)
-                    {
-                    case NONE:
-                        std::cout << 'O' << ' ';
-                        break;
-                    case BOOKSHELF:
-                        std::cout << 'B' << ' ';
-                        break;
-                    case PLANT:
-                        std::cout << 'P' << ' ';
-                        break;
-                    case TABLE:
-                        std::cout << 'T' << ' ';
-                        break;
-                    case CHAIR:
-                        std::cout << 'C' << ' ';
-                        break;
-                    case FURNITURE:
-                        std::cout << 'F' << ' ';
-                        break;
-                    case SOFA:
-                        std::cout << 'S' << ' ';
-                        break;
-                    }
-                }
-                std::cout << std::endl;
-            }
-            std::cout << "Contenu de someDoors :" << std::endl;
-            for (const auto& pair : someDoors) {
-                std::cout << pair.first << " : " << pair.second << std::endl;
-            }
-
-            qDebug() << "Obstacles ";
             //Cinematique
             QString varStr;
             if (!inCine.atEnd())
@@ -140,9 +101,7 @@ etage::etage(std::string name, int number)
                     }
                 }
             }
-            qDebug() << "Cinematique ";
-
-            if (someCells->size() != 7 || someCells->at(0).size() != 12) {
+            if (someCells->size() != 12 || someCells->at(0).size() != 7) {
                 std::cerr << "Erreur: someCells n'a pas les bonnes dimensions\n";
                 return;
             }
@@ -152,11 +111,10 @@ etage::etage(std::string name, int number)
             }
             //Create room
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
-            qDebug() << "push_back ";
             if (aCinematique != nullptr)
                 itsSalles->at(room)->setItsCinematique(aCinematique);
 
-            qDebug() << "Room ";
+            qDebug() << "Room : "<<room;
         }
     }
 }
