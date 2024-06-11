@@ -160,39 +160,6 @@ bool Dist_Ennemi::heroDetection(Hero *aHero)
         detectionTimer.restart(); // Invalidate the timer if hero is not in detection zone
     }
 
-
-//    if (detectionZone2.intersects(aHero->getItsAvatar()) && itsAvatar.x() > aHero->getItsAvatar().x())
-//    {
-
-//        direction = 2;
-//        if (detectionTimer.elapsed() >= 300)
-//        {
-//            qDebug() << "detecte";
-//            detectionCooldownTimer.start();
-//            detectionTimer.restart();
-//            itsProjoDirection = direction;
-//            itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
-//            isAttacking = true;
-//            return true;
-//        }
-//    }
-//    else if(detectionZone2.intersects(aHero->getItsAvatar()) && itsAvatar.x() > aHero->getItsAvatar().x())
-//    {
-//        direction = 3;
-//        if (detectionTimer.elapsed() >= 300)
-//        {
-//            detectionCooldownTimer.start();
-//            detectionTimer.restart();
-//            itsProjoDirection = direction;
-//            itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
-//            isAttacking = true;
-//            return true;
-//        }
-//    }
-//    else
-//    {
-//        detectionTimer.restart(); // Invalidate the timer if hero is not in detection zone
-//    }
     return false;
 }
 

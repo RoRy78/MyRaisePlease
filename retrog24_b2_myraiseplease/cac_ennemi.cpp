@@ -26,12 +26,15 @@ void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
 bool CaC_Ennemi::heroDetection(Hero* aHero)
 {
         QRect detectionZone;
+
+        int sizeOfDetection = 40;
+
         switch(direction)
         {
-        case 0 ... 19: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width(), itsAvatar.height()); break;
-        case 20 ... 39: detectionZone = QRect(itsAvatar.x() - 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-        case 40 ... 59: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height()); break;
-        case 60 ... 79: detectionZone = QRect(itsAvatar.x() + 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        case 0 ... 19: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + sizeOfDetection, itsAvatar.width(), itsAvatar.height()); break;
+        case 20 ... 39: detectionZone = QRect(itsAvatar.x() - sizeOfDetection, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        case 40 ... 59: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - sizeOfDetection, itsAvatar.width(), itsAvatar.height()); break;
+        case 60 ... 79: detectionZone = QRect(itsAvatar.x() + sizeOfDetection, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
         default: return false;
         }
 
@@ -39,8 +42,8 @@ bool CaC_Ennemi::heroDetection(Hero* aHero)
 
         if (detectionZone.intersects(aHero->getItsAvatar()))
         {
-            // 300 ms detection
-            if (detectionTimer.elapsed() >= 300)
+            // timer detection
+            if (detectionTimer.elapsed() >= 100)
             {
                 detectionCooldownTimer.start();
                 detectionTimer.restart();
