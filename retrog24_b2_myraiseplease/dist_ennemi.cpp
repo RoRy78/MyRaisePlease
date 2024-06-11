@@ -250,7 +250,7 @@ void Dist_Ennemi::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
                 itsProjo = nullptr;
                 isShooting();
                 isAttacking = false;
-                qDebug() << " Plus attaque";
+                qDebug() << " Plus attaqued";
                 break;
             }
         }
