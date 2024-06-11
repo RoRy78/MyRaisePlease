@@ -10,13 +10,16 @@ Hero::Hero()
     itsUp(false),
     itsDown(false),
     itsAnimation(POS1),
-    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 2))
+    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 2)),
+    itsDistWeaponEquipped(new Dist("Agrafeuse", QRect(0, 0, 0, 0), 20, 2))
 {
     itsAttackTimer.invalidate();
     DistAmmo.insert(std::pair<std::string, std::string>("Agrafeuse", "Agraffe"));
     DistAmmo.insert(std::pair<std::string, std::string>("Agraffe", "Agrafeuse"));
     DistAmmo.insert(std::pair<std::string, std::string>("PistoletAColle", "BatonDeColle"));
     DistAmmo.insert(std::pair<std::string, std::string>("BatonDeColle", "PistoletAColle"));
+
+    itsDistWeapons.push_back(itsDistWeaponEquipped);
 
     itsHeroBadge = 10;
 }

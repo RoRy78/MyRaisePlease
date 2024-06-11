@@ -19,7 +19,7 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     QLabel *image1 = new QLabel(this);
     image1->setPixmap(pixmap1);
 
-    QPixmap pixmap2(":/images/fist.png");
+    QPixmap pixmap2(":/images/agraphe.png");
     QLabel *image2 = new QLabel(this);
     image2->setPixmap(pixmap2);
 
@@ -88,7 +88,7 @@ void Shop::buySecondItem()
     if (itsGame->getItsHero()->getItsHeroBadge() >= 1)
     {
         itsGame->getItsHero()->setItsHeroBadge(-1);
-        Items * shopItem = new Items("Agraffe", QRect(0, 0, 0 ,0), "Munitions", 2, 1, true);
+        Items * shopItem = new Items("Agraffe", QRect(0, 0, 0 ,0), "Munitions", 2, 3, true);
         itsGame->getItsHero()->collect(shopItem);
     }
 }
