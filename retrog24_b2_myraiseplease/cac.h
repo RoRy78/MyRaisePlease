@@ -1,6 +1,7 @@
 #ifndef CAC_H
 #define CAC_H
 
+#include "include.h"
 #include "armes.h"
 
 class CaC : public Armes

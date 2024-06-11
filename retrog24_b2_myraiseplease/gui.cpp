@@ -1,7 +1,4 @@
  #include "gui.h"
-#include <string>
-#include <QDebug>
-#include <QFontDatabase>
 
 const int TILE = 96;
 

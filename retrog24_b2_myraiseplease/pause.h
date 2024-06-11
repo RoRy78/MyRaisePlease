@@ -1,9 +1,8 @@
 #ifndef PAUSE_H
 #define PAUSE_H
 
-#include <QWidget>
-#include <QPushButton>
-#include <QKeyEvent>
+#include "include.h"
+
 class Pause : public QWidget
 {
     //Q_OBJECT

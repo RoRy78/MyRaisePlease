@@ -1,5 +1,4 @@
 #include "cinematique.h"
-#include <QDebug>
 
 cinematique::cinematique()
 {

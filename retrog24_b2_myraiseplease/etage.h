@@ -1,9 +1,9 @@
 #ifndef ETAGE_H
 #define ETAGE_H
 
-#include <string>
+#include "include.h"
 #include "salle.h"
-#include <list>
+
 class etage
 {
     std::string itsName;

@@ -1,20 +1,17 @@
 #ifndef HERO_H
 #define HERO_H
 
-#include "vector"
-#include "list"
-#include "QElapsedTimer"
-
-#include "items.h"
+#include "include.h"
 #include "avatar.h"
 #include "cac.h"
-#include "dist.h"
-#include "obstacle.h"
 #include "ennemi.h"
+#include "dist.h"
 #include "consommable.h"
+#include "buff.h"
+#include "munitions.h"
+#include "items.h"
 
-
-class Ennemi;
+std::map<std::string, std::string> DistAmmo {{"Agrafeuse", "Agraffe"}, {"Agraffe", "Agrafeuses"}, {"PistoletAColle", "BatonDeColle"}, {"BatonDeColle", "PistoletAColle"}};
 
 enum animation{
     IDLE,
@@ -33,6 +30,8 @@ class Hero : public Avatar
 {
 private:
     int itsMaxHealth;
+
+    int itsHeroBadge;
 
     int itsXSpeed;
     int itsYSpeed;
@@ -54,13 +53,13 @@ private:
     Dist * itsDistWeaponEquipped = nullptr;
     Consommable * itsConsoEquipped = nullptr;
 
-    vector<Armes *> itsArmes;
-    vector<Consommable *> itsConso;
-    vector<Munitions *> itsAmmo;
+    std::vector<Dist *> itsDistWeapons;
+    std::vector<CaC *> itsCaCWeapons;
+    std::vector<Consommable *> itsConso;
+    std::vector<Munitions *> itsAmmo;
 
     QRect * itsProjo = nullptr;
     dir itsProjoDirection;
-
 
 public:
     Hero();
@@ -83,6 +82,7 @@ public:
     dir getItsDirection();
     animation getItsAnimation();
     int getItsMaxHealth();
+    int getItsHeroBadge();
     hurtState isHurt();
     Consommable * getItsConsoEquipped();
 

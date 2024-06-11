@@ -1,9 +1,7 @@
 #ifndef ITEMS_H
 #define ITEMS_H
 
-#include <QRect>
-
-#include "string"
+#include "include.h"
 
 class Items
 {
