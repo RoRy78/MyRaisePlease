@@ -92,28 +92,31 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
 
 void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies)
 {
-// Check for collisions with obstacles
-      for (Obstacle *obstacle : *someObstacles) {
-        // Create a fictive avatar to predict collisions
-        QRect fictiveAvatar = *itsProjo;
-
-        switch(itsProjoDirection)
+    // Check for collisions with obstacles
+    for (Obstacle *obstacle : *someObstacles) {
+        if (obstacle->getItsState() != THROUGH)
         {
-        case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
-        case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
-        case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
-        case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
-        }
+            // Create a fictive avatar to predict collisions
+            QRect fictiveAvatar = *itsProjo;
 
-        // Find the intersection between the fictive avatar and the obstacle
-        QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
-        // Continue adjusting position until no collision is detected
-        if(!intersection.isEmpty())
-        {
-            delete itsProjo;
-            itsProjo = nullptr;
-            isShooting();
-            break;
+            switch(itsProjoDirection)
+            {
+            case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+            case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+            case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
+            case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+            }
+
+            // Find the intersection between the fictive avatar and the obstacle
+            QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
+            // Continue adjusting position until no collision is detected
+            if(!intersection.isEmpty())
+            {
+                delete itsProjo;
+                itsProjo = nullptr;
+                isShooting();
+                break;
+            }
         }
 
     }
@@ -148,7 +151,7 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
                         ennemi->setItsEtat();
                     break;
                 }
-            }// Create a fictive avatar to predict collisions
+            }
         }
     }
 

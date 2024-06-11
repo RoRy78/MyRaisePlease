@@ -114,27 +114,27 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
             }
             if (myCell == PLANT)
             {
-                Obstacle * plant= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                Obstacle * plant= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(plant);
             }
             if (myCell == TABLE)
             {
-                Obstacle * table= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                Obstacle * table= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(table);
             }
             if (myCell == CHAIR)
             {
-                Obstacle * chair= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                Obstacle * chair= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(chair);
             }
             if (myCell == FURNITURE)
             {
-                Obstacle * furniture= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                Obstacle * furniture= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(furniture);
             }
             if (myCell == SOFA)
             {
-                Obstacle * sofa= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                Obstacle * sofa= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
                 itsObstacles->push_back(sofa);
             }
         }
