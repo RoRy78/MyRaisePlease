@@ -30,24 +30,18 @@ void GUI::paintEvent(QPaintEvent *event)
     Q_UNUSED(event);
 
     QPainter painter(this);
-
+    Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
     if (accueilActive) {
         drawAccueil(&painter);
         return;
-    }
-
+    }    
     drawSalle(&painter);
-
-    Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
-
-
     drawMarchand(&painter, aSalle->getItsMarchand());
-    drawHero(&painter);
-    
+    drawHero(&painter);   
     drawStats(&painter, aSalle->getItsEnnemis());
     drawCinematique(&painter);
-    drawEnnemi(&painter, aSalle->getItsEnnemis());
+    drawEnnemi(&painter, aSalle->getItsEnnemis());  
     // death event
     if(itsGame->getItsHero()->getItsHealth() <= 0)
     {

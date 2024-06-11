@@ -19,7 +19,7 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     QLabel *image1 = new QLabel(this);
     image1->setPixmap(pixmap1);
 
-    QPixmap pixmap2(":/images/agraphe.png");
+    QPixmap pixmap2(":/images/agrafe.png");
     QLabel *image2 = new QLabel(this);
     image2->setPixmap(pixmap2);
 

@@ -44,6 +44,7 @@ public:
     QElapsedTimer getItsHurtTimer();
     ennemiHurtState isHurt();
     int getItsDetectionTimer();
+    QRect * getItsProjo();
 
     // setters
     void setIsAttacking(bool attacking);
