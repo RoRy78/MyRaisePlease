@@ -85,7 +85,7 @@ void GUI::keyPressEvent(QKeyEvent * event)
         }
         if(event->key() == Qt::Key_M)
         {
-            if(itsGame->getItsMenu() == Playing)
+            if(itsGame->getItsMenu() == Playing and itsGame->getItsHero()->isCloseToMerchant())
             {
                 itsGame->pauseGame();
                 shopMenu->show();
@@ -144,8 +144,6 @@ void GUI::keyPressEvent(QKeyEvent * event)
             }
         }
     }
-
-
 }
 
 void GUI::keyReleaseEvent(QKeyEvent *event)
@@ -422,18 +420,8 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             // Check if the enemy is attacking and draw the projectile
             if (ennemi->IsAttacking())
             {
-                QRect projoRect = *ennemi->getItsProjo();
                 aPainter->setBrush(Qt::blue);
-                aPainter->drawRect(projoRect);
-
-                // Check collision with hero
-                QRect heroRect = itsGame->getItsHero()->getItsAvatar();
-                if (projoRect.intersects(heroRect))
-                {
-                    itsGame->getItsHero()->getHurt(2);
-                    //itsGame->getItsHero()->setItsHurt(HURTING);
-                    ennemi->setIsAttacking(false);  // Optionally, stop the enemy from attacking further
-                }
+                aPainter->drawRect(*ennemi->getItsProjo());
             }
         }
     }

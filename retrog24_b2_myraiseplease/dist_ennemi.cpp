@@ -89,7 +89,8 @@ void Dist_Ennemi::attack(Hero *aHero, std::list<Obstacle *> *someObstacles)
         {
             delete itsProjo;
             itsProjo = nullptr;
-            aHero->setItsHealth(aHero->getItsHealth() - itsDamage);
+            aHero->setItsHealth(itsDamage);
+            qDebug() << "Touché";
             isAttacking = false;
         }
     }
@@ -98,7 +99,7 @@ void Dist_Ennemi::attack(Hero *aHero, std::list<Obstacle *> *someObstacles)
         isAttacking = true;
         attackCooldownTimer.start();
         itsProjoDirection = direction;
-        itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
+        itsProjo = new QRect(itsAvatar.x() + itsAvatar.width() / 2 - 6, itsAvatar.y() + itsAvatar.height() / 2 - 6, 2 * 6, 2 * 6);
     }
 }
 
@@ -187,6 +188,7 @@ void Dist_Ennemi::moveProjectile()
         {
         case 0:
             itsProjo->translate(0, 2);
+            qDebug() << "déplacement vers le bas";
             break;
         case 1:
             itsProjo->translate(0, -2);

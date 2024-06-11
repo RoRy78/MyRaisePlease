@@ -46,4 +46,5 @@ public:
     void setItsEtat();
 
 };
+
 #endif // CAC_ENNEMI_H

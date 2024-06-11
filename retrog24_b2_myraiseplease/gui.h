@@ -6,10 +6,9 @@
 #include "menu.h"
 #include "inventaire.h"
 #include "game.h"
-
+#include <shop.h>
 #include "ennemi.h"
 
-#include <shop.h>
 
 class GUI : public QWidget
 {
@@ -85,4 +84,5 @@ public slots:
     void animate();
 
 };
+
 #endif // GUI_H

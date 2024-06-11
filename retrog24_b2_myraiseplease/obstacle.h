@@ -6,7 +6,8 @@
 enum State{
     FIXED,
     MOVEABLE,
-    THROUGH
+    THROUGH,
+    MERCHANT
 };
 
 class Obstacle
@@ -18,4 +19,5 @@ public:
     QRect getRect();
     State getItsState();
 };
+
 #endif // OBSTACLE_H

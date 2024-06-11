@@ -7,11 +7,13 @@
 #include "ennemi.h"
 #include "dist.h"
 #include "consommable.h"
-#include "buff.h"
+#include "marchand.h"
 #include "munitions.h"
 #include "items.h"
+#include "buff.h"
 
-std::map<std::string, std::string> DistAmmo {{"Agrafeuse", "Agraffe"}, {"Agraffe", "Agrafeuses"}, {"PistoletAColle", "BatonDeColle"}, {"BatonDeColle", "PistoletAColle"}};
+class Ennemi;
+
 
 enum animation{
     IDLE,
@@ -40,6 +42,7 @@ private:
     bool itsLeft;
     bool itsUp;
     bool itsDown;
+    std::map<std::string, std::string> DistAmmo;
 
     hurtState hurt=SAFE;
     QElapsedTimer itsTimer;
@@ -48,6 +51,8 @@ private:
     animation itsAnimation;
     dir itsDirection=DOWN;
     bool itsAttacking = false;
+
+    bool closeToMerchant = false;
 
     CaC * itsCaCWeaponEquipped = nullptr;
     Dist * itsDistWeaponEquipped = nullptr;
@@ -65,7 +70,7 @@ public:
     Hero();
     ~Hero();
 
-    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *> * someItems);
+    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *> * someItems,  Marchand * aMarchand);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
     void melee_attack(std::list<Ennemi*> * someEnnemies);
@@ -112,6 +117,9 @@ public:
     bool isShooting();
     int isChangingSalle();
     QRect * getItsProjo();
+
+    bool isCloseToMerchant();
+    void setItsCloseToMerchant(bool enable);
 
 };
 

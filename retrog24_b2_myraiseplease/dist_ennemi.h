@@ -1,6 +1,9 @@
 #ifndef DIST_ENNEMI_H
 #define DIST_ENNEMI_H
 
+
+#include "ennemi.h"
+#include "hero.h"
 #include "include.h"
 
 

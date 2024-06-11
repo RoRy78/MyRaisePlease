@@ -2,14 +2,14 @@
 #define SALLE_H
 
 
-#include "include.h"
 #include "marchand.h"
 #include "dist_ennemi.h"
-#include "items.h"
+#include "boss.h"
+#include "include.h"
 #include "cinematique.h"
 #include "obstacle.h"
 #include "cac_ennemi.h"
-#include "boss.h"
+
 
 enum CellType {
     NONE,

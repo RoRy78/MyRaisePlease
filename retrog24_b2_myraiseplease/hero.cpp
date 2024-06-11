@@ -14,6 +14,10 @@ Hero::Hero()
     itsDistWeaponEquipped(new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2))
 {
     itsAttackTimer.invalidate();
+    DistAmmo.insert(std::pair<std::string, std::string>("Agrafeuse", "Agraffe"));
+    DistAmmo.insert(std::pair<std::string, std::string>("Agraffe", "Agrafeuse"));
+    DistAmmo.insert(std::pair<std::string, std::string>("PistoletAColle", "BatonDeColle"));
+    DistAmmo.insert(std::pair<std::string, std::string>("BatonDeColle", "PistoletAColle"));
 }
 
 Hero::~Hero()
@@ -23,7 +27,7 @@ Hero::~Hero()
     delete itsConsoEquipped;
 }
 
-void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems)
+void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems, Marchand * aMarchand)
 {
     // Update horizontal speed based on movement flags
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
@@ -47,10 +51,30 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
         }
     }
 
+    if (aMarchand != nullptr)
+    {
+        QRect rectMarchand = aMarchand->getItsAvatar();
+
+        QRect fictive_marchand = itsAvatar;
+        fictive_marchand.translate(itsXSpeed, itsYSpeed);
+        // Find the intersection between the fictive avatar and the obstacle
+        QRect intersection_marchand = fictive_marchand.intersected(rectMarchand);
+
+        // Continue adjusting position until no collision is detected
+        if (!intersection_marchand.isEmpty())
+        {
+            setItsCloseToMerchant(true);
+        }
+        else
+        {
+            setItsCloseToMerchant(false);
+        }
+    }
+
     // Check for collisions with obstacles
     for (Obstacle* obstacle : *someObstacles)
     {
-        // Create a fictive avatar to predict collisions
+               // Create a fictive avatar to predict collisions
         QRect fictiveAvatar = itsAvatar;
         fictiveAvatar.translate(itsXSpeed, itsYSpeed);
 
@@ -167,7 +191,7 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
 
 void Hero::distance_attack()
 {
-    if (!isShooting() && itsDistWeaponEquipped->getItsAmmo()->getItsQuantity()>0)
+    if (!isShooting() && itsDistWeaponEquipped != nullptr && itsDistWeaponEquipped->getItsAmmo() != nullptr && itsDistWeaponEquipped->getItsAmmo()->getItsQuantity()>0)
     {
         itsDistWeaponEquipped->getItsAmmo()->setItsQuantity(-1);
         itsProjoDirection = itsDirection;
@@ -371,6 +395,16 @@ int Hero::isChangingSalle()
 QRect * Hero::getItsProjo()
 {
     return itsProjo;
+}
+
+bool Hero::isCloseToMerchant()
+{
+    return closeToMerchant;
+}
+
+void Hero::setItsCloseToMerchant(bool enable)
+{
+    closeToMerchant = enable;
 }
 
 void Hero::useConsommable()
