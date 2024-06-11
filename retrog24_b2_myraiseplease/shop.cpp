@@ -3,7 +3,7 @@
 #include <QLabel>
 #include <QApplication>
 
-Shop::Shop(QWidget *parent, GAME * aGame): QWidget(parent), itsGame(aGame)
+Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
 {
 
     buy1 = new QPushButton("ACHETER", this);
@@ -15,7 +15,7 @@ Shop::Shop(QWidget *parent, GAME * aGame): QWidget(parent), itsGame(aGame)
     QLabel *price2 = new QLabel("1", this);
     QLabel *price3 = new QLabel("2", this);
 
-    QPixmap pixmap1(":/images/fist.png");
+    QPixmap pixmap1(":/images/coffee.png");
     QLabel *image1 = new QLabel(this);
     image1->setPixmap(pixmap1);
 
@@ -75,12 +75,22 @@ bool Shop::getQuit()
 
 void Shop::buyFirstItem()
 {
-
+    if (itsGame->getItsHero()->getItsHeroBadge() >= 5)
+    {
+        itsGame->getItsHero()->setItsHeroBadge(-5);
+        Items * shopItem = new Items("cafe", QRect(0, 0, 0 ,0), "Consommable", 2, 1, true);
+        itsGame->getItsHero()->collect(shopItem);
+    }
 }
 
 void Shop::buySecondItem()
 {
-
+    if (itsGame->getItsHero()->getItsHeroBadge() >= 1)
+    {
+        itsGame->getItsHero()->setItsHeroBadge(-1);
+        Items * shopItem = new Items("Agraffe", QRect(0, 0, 0 ,0), "Munitions", 2, 1, true);
+        itsGame->getItsHero()->collect(shopItem);
+    }
 }
 
 void Shop::buyThirdItem()

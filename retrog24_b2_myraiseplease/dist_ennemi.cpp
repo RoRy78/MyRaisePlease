@@ -110,7 +110,7 @@ bool Dist_Ennemi::heroDetection(Hero *aHero)
     if (detectionZone.intersects(aHero->getItsAvatar()) && itsAvatar.y() < aHero->getItsAvatar().y())
     {
         direction = 0;
-        qDebug() << "Hero detected";
+        //qDebug() << "Hero detected";
         if (detectionTimer.elapsed() >= 300)
         {
             detectionCooldownTimer.start();
@@ -188,7 +188,7 @@ void Dist_Ennemi::moveProjectile()
         {
         case 0:
             itsProjo->translate(0, 2);
-            qDebug() << "déplacement vers le bas";
+//            qDebug() << "déplacement vers le bas";
             break;
         case 1:
             itsProjo->translate(0, -2);

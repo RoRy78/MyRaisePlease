@@ -12,7 +12,7 @@ class Shop : public QWidget
 {
     //Q_OBJECT
 public:
-    Shop(QWidget *parent = nullptr, GAME * aGame = nullptr);
+    Shop( GAME * aGame, QWidget *parent = nullptr);
     bool getQuit();
 
 

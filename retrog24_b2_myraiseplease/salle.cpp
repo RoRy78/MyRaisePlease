@@ -19,7 +19,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     itsItems = new std::vector<Items *>;
 
     std::vector<Items *> itsEnnemyItemList;
-    Items anItem("GrossePuffDansLCul", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
+    Items anItem("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
 
     /*string agraphe="Agraphe";
     QRect agrapheSprite(0,0,55,55);
