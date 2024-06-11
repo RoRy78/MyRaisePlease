@@ -6,7 +6,9 @@
 #include "menu.h"
 #include "inventaire.h"
 #include "game.h"
+#include <shop.h>
 #include "ennemi.h"
+
 
 class GUI : public QWidget
 {
@@ -16,9 +18,12 @@ private :
     GAME* itsGame; /**< Pointer to the game object. */
     QTimer* itsTimer; /**< Pointer to the timer for updating the GUI. */
     QTimer* animationTimer;
+
     bool keySpacePressed = false;
+
     Inventaire* inventoryMenu;
     Pause* pauseMenu;
+    class Shop* shopMenu;
     Menu* homePage;
 
     bool accueilActive = true;    /**< Flag indicating whether the space key is pressed. */
@@ -62,7 +67,7 @@ private:
     void drawSalle(QPainter* aPainter);
 
     void drawEnnemi(QPainter* aPainter, std::list<Ennemi*> *ennemis);
-    void drawMarchand(QPainter* aPainter);
+    void drawMarchand(QPainter* aPainter, Marchand * aMarchand);
 
     void drawMunition(QPainter* aPainter);
 

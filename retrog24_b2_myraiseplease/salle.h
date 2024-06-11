@@ -1,12 +1,16 @@
 #ifndef SALLE_H
 #define SALLE_H
 
+
+#include "marchand.h"
+#include "dist_ennemi.h"
+#include "boss.h"
 #include "include.h"
 #include "cinematique.h"
 #include "obstacle.h"
 #include "items.h"
 #include "cac_ennemi.h"
-#include "boss.h"
+
 
 enum CellType {
     NONE,
@@ -31,6 +35,7 @@ private:
     //std::map<CellType,State,string> Cell;
 
     std::list<Ennemi*> * itsEnnemis;
+    Marchand * itsMarchand = nullptr;
     std::map<std::string, int> itsDoors;
     cinematique* itsCinematique=nullptr;
 public:
@@ -43,6 +48,7 @@ public:
     std::map<std::string, int> getItsDoors();
     void updateEnnemies();
     std::list<Ennemi*> * getItsEnnemis();
+    Marchand * getItsMarchand();
     void setItsCinematique(cinematique* cinematique);
     cinematique* getItsCinematique();
 };

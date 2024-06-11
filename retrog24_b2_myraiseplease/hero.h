@@ -7,9 +7,13 @@
 #include "ennemi.h"
 #include "dist.h"
 #include "consommable.h"
+#include "marchand.h"
 #include "munitions.h"
 #include "items.h"
 #include "buff.h"
+
+class Ennemi;
+
 
 enum animation{
     IDLE,
@@ -48,6 +52,8 @@ private:
     dir itsDirection=DOWN;
     bool itsAttacking = false;
 
+    bool closeToMerchant = false;
+
     CaC * itsCaCWeaponEquipped = nullptr;
     Dist * itsDistWeaponEquipped = nullptr;
     Consommable * itsConsoEquipped = nullptr;
@@ -64,7 +70,7 @@ public:
     Hero();
     ~Hero();
 
-    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *> * someItems);
+    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *> * someItems,  Marchand * aMarchand);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
     void melee_attack(std::list<Ennemi*> * someEnnemies);
@@ -111,6 +117,9 @@ public:
     bool isShooting();
     int isChangingSalle();
     QRect * getItsProjo();
+
+    bool isCloseToMerchant();
+    void setItsCloseToMerchant(bool enable);
 
 };
 

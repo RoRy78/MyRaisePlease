@@ -21,6 +21,7 @@ GUI::GUI(GAME *aGame, QWidget *parent)
 
     inventoryMenu = new Inventaire();
     pauseMenu = new Pause();
+    shopMenu = new Shop();
     homePage = new Menu();
 }
 
@@ -41,6 +42,7 @@ void GUI::paintEvent(QPaintEvent *event)
     Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
     drawEnnemi(&painter, aSalle->getItsEnnemis());
+    drawMarchand(&painter, aSalle->getItsMarchand());
     drawHero(&painter);
     
     drawStats(&painter, aSalle->getItsEnnemis());
@@ -64,10 +66,8 @@ void GUI::keyPressEvent(QKeyEvent * event)
     else {
         Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
-        if (event->key() == Qt::Key_P )
+        if (event->key() == Qt::Key_P)
         {
-
-
             if(itsGame->getItsMenu() == Playing)
             {
                 itsGame->pauseGame();
@@ -81,7 +81,23 @@ void GUI::keyPressEvent(QKeyEvent * event)
             {
                 pauseMenu->close();
                 itsGame->resumeGame();
-
+            }
+        }
+        if(event->key() == Qt::Key_M)
+        {
+            if(itsGame->getItsMenu() == Playing and itsGame->getItsHero()->isCloseToMerchant())
+            {
+                itsGame->pauseGame();
+                shopMenu->show();
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->moveLeft(false);
+            }
+            else if(itsGame->getItsMenu() == Shopping)
+            {
+                shopMenu->close();
+                itsGame->resumeGame();
             }
         }
         if ((aSalle->getItsCinematique() != nullptr and !(aSalle->getItsCinematique()->getItsBool())) or aSalle->getItsCinematique() == nullptr)
@@ -128,8 +144,6 @@ void GUI::keyPressEvent(QKeyEvent * event)
             }
         }
     }
-
-
 }
 
 void GUI::keyReleaseEvent(QKeyEvent *event)
@@ -356,40 +370,33 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             QPixmap pixmap;
             QRect ennemiRect = ennemi->getItsAvatar();
 
-
-            if(ennemi->getItsID() == 0)
+            switch(ennemi->getItsID())
             {
-                    if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
-            }      
-            if(ennemi->getItsID() == 1)
-
-            {
+            case 0:
+                if (!pixmap.load(":/images/ennemi1.png")) exit(EXIT_FAILURE);
+                break;
+            case 1:
                 if (!pixmap.load(":/images/employe1.png")) exit(EXIT_FAILURE);
-            }
-            if(ennemi->getItsID() == 2)
-            {
+                break;
+            case 2:
                 if (!pixmap.load(":/images/employe1ereclasse.png")) exit(EXIT_FAILURE);
-            }
-            if(ennemi->getItsID() == 3)
-            {
+                break;
+            case 3:
                 if (!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
-            }
-            else
-            {
-//                aPainter->setPen(QPen(Qt::red));
-//                aPainter->setBrush(QBrush(Qt::black));
-//                aPainter->drawRect(ennemiRect);
+                break;
+            default:
+                break;
             }
 
             if(!(ennemi->isHurt()==E_SAFE))
             {
-                // hero just attacked
+                // ennemi just attacked
                 if(ennemi->isHurt()==E_HURTING)
                 {
                     ennemi->startItsHurtTimer();
                     ennemi->setItsHurt(E_HURT);
                 }
-                // hero waiting 1 second to stop the animation
+                // ennemi waiting 1 second to stop the animation
                 else if (ennemi->isHurt()==E_HURT)
                 {
                     if (ennemi->itsTimeHurtElapsed() > 500)
@@ -410,38 +417,26 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 
             aPainter->drawPixmap(ennemiRect, pixmap);
 
-//            if (ennemi->IsAttacking())
-//            {
-//                aPainter->setPen(QPen(Qt::red));
-//                aPainter->setBrush(QBrush(Qt::red));
-//                if(ennemi->getItsID() != 3)
-//                {
-//                    switch (ennemi->getItsDirection())
-//                    {
-//                    case 0 ... 19: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() + 90, TILE, TILE); break;
-//                    case 20 ... 39: aPainter->drawRect(ennemiRect.x() - 90, ennemiRect.y(), TILE, TILE); break;
-//                    case 40 ... 59: aPainter->drawRect(ennemiRect.x(), ennemiRect.y() - 90, TILE, TILE); break;
-//                    case 60 ... 79: aPainter->drawRect(ennemiRect.x() + 90, ennemiRect.y(), TILE, TILE  ); break;
-//                    default: break;
-//                    }
-//                }
-//                else
-//                {
-//                    aPainter->drawRect(ennemiRect.x() + TILE, ennemiRect.y() - 192, TILE, 192);
-//                }
-//            }
-
-
+            // Check if the enemy is attacking and draw the projectile
+            if (ennemi->IsAttacking())
+            {
+                aPainter->setBrush(Qt::blue);
+                aPainter->drawRect(*ennemi->getItsProjo());
+            }
         }
-
     }
-
 }
 
 
-void GUI::drawMarchand(QPainter *aPainter)
+void GUI::drawMarchand(QPainter *aPainter, Marchand * aMarchand)
 {
-
+    if (itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsMarchand() != nullptr)
+    {
+        QPixmap pixmap;
+        if (!pixmap.load(":/images/employe1ereclasse.png")) exit(EXIT_FAILURE);
+        QRect marchandQRect = aMarchand->getItsAvatar();
+        aPainter->drawPixmap(marchandQRect, pixmap);
+    }
 }
 
 void GUI::drawMunition(QPainter *aPainter)

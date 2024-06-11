@@ -6,7 +6,7 @@
 #include "hero.h"
 #include "obstacle.h"
 
-enum GameState { Home, Playing, Paused, Inventory };
+enum GameState { Home, Playing, Paused, Inventory, Shopping };
 
 class GAME : public QObject
 {
@@ -39,6 +39,7 @@ public:
     void showInventory();
     void pauseGame();
     void resumeGame();
+    void goToShop();
     void goToHomePage();
     void startGame();
     void togglePause();
