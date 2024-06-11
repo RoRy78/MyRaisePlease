@@ -33,6 +33,8 @@ void GUI::paintEvent(QPaintEvent *event)
 
     Salle * aSalle = itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle());
 
+    drawObstacle(&painter, itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsObstacles());
+
     drawEnnemi(&painter, aSalle->getItsEnnemis());
     drawHero(&painter);
     
@@ -307,6 +309,16 @@ void GUI::drawSalle(QPainter *aPainter)
                 aPainter->drawRect(itemRect);
             }
         }
+    }
+}
+
+void GUI::drawObstacle(QPainter *aPainter, std::list<Obstacle *> * obstacles )
+{
+    for (Obstacle* obstacle : *obstacles)
+    {
+        aPainter->setPen(QPen(Qt::red));
+        aPainter->setBrush(QBrush(Qt::black));
+        aPainter->drawRect(obstacle->getRect());
     }
 }
 

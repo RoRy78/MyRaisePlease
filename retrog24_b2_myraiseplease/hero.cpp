@@ -1,6 +1,8 @@
 #include "hero.h"
 #include <QDebug>
 
+
+
 Hero::Hero()
     : Avatar(QRect(1110, 750, 80, 80), 6, 6),
     itsMaxHealth(6),
@@ -78,43 +80,49 @@ void Hero::updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std:
                 else if (itsXSpeed < 0)
                     itsXSpeed += intersection.width();
             }
-
             // Recalculate intersection to check for new collisions after adjustment
             fictiveAvatar = itsAvatar;
             fictiveAvatar.translate(itsXSpeed, itsYSpeed);
 
             intersection = fictiveAvatar.intersected(obstacle->getRect());
+            isObstacleMoveable(someObstacles,obstacle);
         }
     }
-    isObstacleMoveable(someObstacles);
+
 
     // Move the avatar by the adjusted speeds
     itsAvatar.translate(itsXSpeed, itsYSpeed);
 }
 
-void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles )
+void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles, Obstacle* obstacle)
 {
-    for (Obstacle* obstacle : *someObstacles)
+    if (obstacle->getItsState()==MOVEABLE)
     {
-        // Create a fictive avatar to predict collisions
-        QRect fictiveAvatar = itsAvatar;
-        fictiveAvatar.translate(itsXSpeed, itsYSpeed);
+        int aX = 0;
+        int aY = 0;
 
-        // Find the intersection between the fictive avatar and the obstacle
-        QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
-
-        while (!intersection.isEmpty())
+        if (itsRight)
         {
-            if (obstacle->getItsState() == MOVEABLE)
-            {
-
-            }
-
-            // Recalculate intersection to check for new collisions after adjustment
-            fictiveAvatar = itsAvatar;
-            fictiveAvatar.translate(itsXSpeed, itsYSpeed);
-            intersection = fictiveAvatar.intersected(obstacle->getRect());
+            aX = 96;
         }
+        else if (itsLeft)
+        {
+            aX = -96;
+        }
+
+        else if (itsDown)
+        {
+            aY = 96;
+        }
+        else if (itsUp)
+        {
+            aY = -96;
+        }
+
+        // Déplacer l'obstacle
+        obstacle->moveObstacle(aX, aY);
+
+        qDebug()<<"x : "<<(obstacle->getRect().x()-576)<<"y : "<<(obstacle->getRect().y()-192);
     }
 }
 

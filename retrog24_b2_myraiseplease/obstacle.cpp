@@ -11,3 +11,8 @@ State Obstacle::getItsState()
 {
     return itsState;
 }
+
+void Obstacle::moveObstacle(int aX, int aY)
+{
+ itsAvatar.translate(aX, aY);
+}

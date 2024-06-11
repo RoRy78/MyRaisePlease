@@ -12,10 +12,7 @@
 #include "obstacle.h"
 #include "ennemi.h"
 #include "consommable.h"
-
-
-
-
+#include "obstacle.h"
 class Ennemi;
 
 enum animation{
@@ -63,13 +60,12 @@ private:
     QRect * itsProjo = nullptr;
     dir itsProjoDirection;
 
-
 public:
     Hero();
     ~Hero();
 
     void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * someItems);
-    void isObstacleMoveable(std::list<Obstacle *>* someObstacles);
+    void isObstacleMoveable(std::list<Obstacle *>* someObstacles, Obstacle* obstacle);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
     void melee_attack(std::list<Ennemi*> * someEnnemies);

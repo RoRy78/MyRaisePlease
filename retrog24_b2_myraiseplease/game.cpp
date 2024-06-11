@@ -73,7 +73,6 @@ GAME::~GAME() {}
 
 void GAME::gameLoop()
 {
-
     //itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
     std::map<std::string, int> portes = itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsDoors();
     std::map<std::string, int> roomsDoors = itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsDoors();
@@ -141,7 +140,20 @@ void GAME::gameLoop()
     }
 
     itsHero->updatePosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsItems());
+    // for (Obstacle* obstacle : *itsObstacles)
+    // {
+    //     // Create a fictive avatar to predict collisions
+    //     QRect fictiveAvatar = itsHero->getItsAvatar();
+    //     fictiveAvatar.translate(itsHero->getItsXSpeed(), itsHero->getItsYSpeed());
 
+    //     // Find the intersection between the fictive avatar and the obstacle
+    //     QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
+
+    //     while (!intersection.isEmpty())
+    //     {
+    //         itsHero->isObstacleMoveable(itsObstacles,obstacle);
+    //     }
+    // }
     itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->updateEnnemies();
 
     if (itsHero->isShooting())
