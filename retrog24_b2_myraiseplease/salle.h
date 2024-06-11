@@ -6,6 +6,7 @@
 #include <map>
 #include "obstacle.h"
 #include "cac_ennemi.h"
+#include "dist_ennemi.h"
 
 #include "items.h"
 
