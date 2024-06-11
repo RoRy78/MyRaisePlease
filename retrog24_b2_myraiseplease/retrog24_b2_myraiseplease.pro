@@ -34,7 +34,8 @@ SOURCES += \
     musicmanager.cpp \
     obstacle.cpp \
     pause.cpp \
-    salle.cpp
+    salle.cpp \
+    shop.cpp
 
 HEADERS += \
     armes.h \
@@ -53,6 +54,7 @@ HEADERS += \
     game.h \
     gui.h \
     hero.h \
+    include.h \
     inventaire.h \
     items.h \
     marchand.h \
@@ -61,7 +63,8 @@ HEADERS += \
     musicmanager.h \
     obstacle.h \
     pause.h \
-    salle.h
+    salle.h \
+    shop.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

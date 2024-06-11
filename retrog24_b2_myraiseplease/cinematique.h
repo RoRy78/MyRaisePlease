@@ -1,7 +1,7 @@
 #ifndef CINEMATIQUE_H
 #define CINEMATIQUE_H
-#include <string>
-#include <QFontDatabase>
+
+#include "include.h"
 
 class cinematique
 {

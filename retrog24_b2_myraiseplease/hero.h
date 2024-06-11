@@ -1,20 +1,19 @@
 #ifndef HERO_H
 #define HERO_H
 
-#include "vector"
-#include "list"
-#include "QElapsedTimer"
-
-#include "items.h"
+#include "include.h"
 #include "avatar.h"
 #include "cac.h"
-#include "dist.h"
-#include "obstacle.h"
 #include "ennemi.h"
+#include "dist.h"
 #include "consommable.h"
-
+#include "marchand.h"
+#include "munitions.h"
+#include "items.h"
+#include "buff.h"
 
 class Ennemi;
+
 
 enum animation{
     IDLE,
@@ -34,6 +33,8 @@ class Hero : public Avatar
 private:
     int itsMaxHealth;
 
+    int itsHeroBadge;
+
     int itsXSpeed;
     int itsYSpeed;
 
@@ -41,6 +42,7 @@ private:
     bool itsLeft;
     bool itsUp;
     bool itsDown;
+    std::map<std::string, std::string> DistAmmo;
 
     hurtState hurt=SAFE;
     QElapsedTimer itsTimer;
@@ -50,23 +52,25 @@ private:
     dir itsDirection=DOWN;
     bool itsAttacking = false;
 
+    bool closeToMerchant = false;
+
     CaC * itsCaCWeaponEquipped = nullptr;
     Dist * itsDistWeaponEquipped = nullptr;
     Consommable * itsConsoEquipped = nullptr;
 
-    vector<Armes *> itsArmes;
-    vector<Consommable *> itsConso;
-    vector<Munitions *> itsAmmo;
+    std::vector<Dist *> itsDistWeapons;
+    std::vector<CaC *> itsCaCWeapons;
+    std::vector<Consommable *> itsConso;
+    std::vector<Munitions *> itsAmmo;
 
     QRect * itsProjo = nullptr;
     dir itsProjoDirection;
-
 
 public:
     Hero();
     ~Hero();
 
-    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *> * someItems);
+    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *> * someItems,  Marchand * aMarchand);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
     void melee_attack(std::list<Ennemi*> * someEnnemies);
@@ -83,6 +87,7 @@ public:
     dir getItsDirection();
     animation getItsAnimation();
     int getItsMaxHealth();
+    int getItsHeroBadge();
     hurtState isHurt();
     Consommable * getItsConsoEquipped();
 
@@ -112,6 +117,9 @@ public:
     bool isShooting();
     int isChangingSalle();
     QRect * getItsProjo();
+
+    bool isCloseToMerchant();
+    void setItsCloseToMerchant(bool enable);
 
 };
 

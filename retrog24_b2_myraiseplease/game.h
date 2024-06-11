@@ -1,13 +1,12 @@
 #ifndef GAME_H
 #define GAME_H
-#include <QObject>
-#include <vector>
-#include <QTimer>
+
+#include "include.h"
 #include "etage.h"
 #include "hero.h"
-//#include "musicmanager.h"
+#include "obstacle.h"
 
-enum GameState { Home, Playing, Paused, Inventory };
+enum GameState { Home, Playing, Paused, Inventory, Shopping };
 
 class GAME : public QObject
 {
@@ -40,6 +39,7 @@ public:
     void showInventory();
     void pauseGame();
     void resumeGame();
+    void goToShop();
     void goToHomePage();
     void startGame();
     void togglePause();

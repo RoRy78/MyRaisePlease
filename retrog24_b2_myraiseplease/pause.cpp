@@ -1,6 +1,4 @@
 #include "pause.h"
-#include <QVBoxLayout>
-#include <QApplication>
 
 Pause::Pause(QWidget *parent): QWidget(parent)
 {

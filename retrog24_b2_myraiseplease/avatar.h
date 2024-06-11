@@ -1,7 +1,7 @@
 #ifndef AVATAR_H
 #define AVATAR_H
 
-#include <QRect>
+#include "include.h"
 
 enum dir{
     LEFT,

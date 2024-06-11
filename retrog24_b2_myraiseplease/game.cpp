@@ -1,8 +1,4 @@
 #include "game.h"
-#include "hero.h"
-#include "obstacle.h"
-#include "ennemi.h"
-#include <QDebug>
 
 GAME::GAME(QObject *anObject):QObject{anObject}
 {
@@ -142,7 +138,7 @@ void GAME::gameLoop()
 
             }
         }
-        itsHero->updatePosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsItems());
+        itsHero->updatePosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsItems(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsMarchand());
 
         itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->updateEnnemies();
 
@@ -161,18 +157,10 @@ void GAME::gameLoop()
             for(Ennemi * anEnnemi: *aSalle->getItsEnnemis())
             {
                 anEnnemi->updatePosition(itsHero, itsObstacles);
+
             }
         }
     }
-
-
-
-
-
-
-
-
-
 }
 
 int GAME::getItsWidth() const
@@ -223,6 +211,11 @@ void GAME::pauseGame()
 void GAME::resumeGame()
 {
     currentState = Playing;
+}
+
+void GAME::goToShop()
+{
+    currentState = Shopping;
 }
 
 void GAME::goToHomePage()

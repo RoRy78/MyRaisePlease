@@ -1,7 +1,5 @@
 #include "hero.h"
 
-#include <QDebug>
-
 Hero::Hero()
     : Avatar(QRect(1110, 750, 80, 80), 6, 6),
     itsMaxHealth(6),
@@ -16,6 +14,10 @@ Hero::Hero()
     itsDistWeaponEquipped(new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2))
 {
     itsAttackTimer.invalidate();
+    DistAmmo.insert(std::pair<std::string, std::string>("Agrafeuse", "Agraffe"));
+    DistAmmo.insert(std::pair<std::string, std::string>("Agraffe", "Agrafeuse"));
+    DistAmmo.insert(std::pair<std::string, std::string>("PistoletAColle", "BatonDeColle"));
+    DistAmmo.insert(std::pair<std::string, std::string>("BatonDeColle", "PistoletAColle"));
 }
 
 Hero::~Hero()
@@ -25,7 +27,7 @@ Hero::~Hero()
     delete itsConsoEquipped;
 }
 
-void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems)
+void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems, Marchand * aMarchand)
 {
     // Update horizontal speed based on movement flags
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
@@ -49,10 +51,30 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
         }
     }
 
+    if (aMarchand != nullptr)
+    {
+        QRect rectMarchand = aMarchand->getItsAvatar();
+
+        QRect fictive_marchand = itsAvatar;
+        fictive_marchand.translate(itsXSpeed, itsYSpeed);
+        // Find the intersection between the fictive avatar and the obstacle
+        QRect intersection_marchand = fictive_marchand.intersected(rectMarchand);
+
+        // Continue adjusting position until no collision is detected
+        if (!intersection_marchand.isEmpty())
+        {
+            setItsCloseToMerchant(true);
+        }
+        else
+        {
+            setItsCloseToMerchant(false);
+        }
+    }
+
     // Check for collisions with obstacles
     for (Obstacle* obstacle : *someObstacles)
     {
-        // Create a fictive avatar to predict collisions
+               // Create a fictive avatar to predict collisions
         QRect fictiveAvatar = itsAvatar;
         fictiveAvatar.translate(itsXSpeed, itsYSpeed);
 
@@ -92,28 +114,30 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
 
 void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies)
 {
-// Check for collisions with obstacles
-      for (Obstacle *obstacle : *someObstacles) {
-        // Create a fictive avatar to predict collisions
-        QRect fictiveAvatar = *itsProjo;
-
-        switch(itsProjoDirection)
+    for (Obstacle *obstacle : *someObstacles) {
+        if (obstacle->getItsState() != THROUGH)
         {
-        case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
-        case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
-        case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
-        case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
-        }
+            // Create a fictive avatar to predict collisions
+            QRect fictiveAvatar = *itsProjo;
 
-        // Find the intersection between the fictive avatar and the obstacle
-        QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
-        // Continue adjusting position until no collision is detected
-        if(!intersection.isEmpty())
-        {
-            delete itsProjo;
-            itsProjo = nullptr;
-            isShooting();
-            break;
+            switch(itsProjoDirection)
+            {
+            case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+            case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+            case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
+            case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+            }
+
+            // Find the intersection between the fictive avatar and the obstacle
+            QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
+            // Continue adjusting position until no collision is detected
+            if(!intersection.isEmpty())
+            {
+                delete itsProjo;
+                itsProjo = nullptr;
+                isShooting();
+                break;
+            }
         }
 
     }
@@ -142,13 +166,14 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
                 {
                     delete itsProjo;
                     itsProjo = nullptr;
+                    itsHeroBadge+=ennemi->getItsBadge();
                     ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
                     ennemi->setItsHurt(E_HURTING);
                     if(ennemi->getItsHealth() <= 0)
                         ennemi->setItsEtat();
                     break;
                 }
-            }// Create a fictive avatar to predict collisions
+            }
         }
     }
 
@@ -166,8 +191,9 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
 
 void Hero::distance_attack()
 {
-    if (!isShooting())
+    if (!isShooting() && itsDistWeaponEquipped != nullptr && itsDistWeaponEquipped->getItsAmmo() != nullptr && itsDistWeaponEquipped->getItsAmmo()->getItsQuantity()>0)
     {
+        itsDistWeaponEquipped->getItsAmmo()->setItsQuantity(-1);
         itsProjoDirection = itsDirection;
         itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
     }
@@ -239,6 +265,11 @@ int Hero::getItsMaxHealth()
     return itsMaxHealth;
 }
 
+int Hero::getItsHeroBadge()
+{
+    return itsHeroBadge;
+}
+
 hurtState Hero::isHurt()
 {
     return hurt;
@@ -295,7 +326,7 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
     {
         for (Ennemi* ennemy : *someEnnemies)
         {
-            vector<QRect> vect;
+            std::vector<QRect> vect;
             vect.push_back(QRect(itsAvatar.x()-96, itsAvatar.y(), 96, 96));
             vect.push_back(QRect(itsAvatar.x()+96, itsAvatar.y(), 96, 96));
             vect.push_back(QRect(itsAvatar.x(), itsAvatar.y()-96, 96, 96));
@@ -366,6 +397,16 @@ QRect * Hero::getItsProjo()
     return itsProjo;
 }
 
+bool Hero::isCloseToMerchant()
+{
+    return closeToMerchant;
+}
+
+void Hero::setItsCloseToMerchant(bool enable)
+{
+    closeToMerchant = enable;
+}
+
 void Hero::useConsommable()
 {
     if (itsConsoEquipped != nullptr and itsHealth > 0)
@@ -423,16 +464,65 @@ void Hero::collect(Items * item)
             }
         }
 
-        // else
-        // {
-        //     std::pair<Munitions *, int> * aPair = new std::pair<Munitions *, int>;
-        //     Munitions * aConso = new Consommable(item->first.second.first, item->first.first.first);
-        //     aPair->first = aConso;
-        //     aPair->second = item->first.second.second;
-        //     itsConso.push_back(aPair);
-        // }
-    }
+        else if (item->getItsType() == "Munitions")
+        {
+            for (Munitions * heroAmmo : itsAmmo)
+            {
+                if(item->getItsName() == heroAmmo->getItsName())
+                {
+                    heroAmmo->setItsQuantity(item->getItsQuantity());
+                    return ;
+                }
+            }
 
+            Munitions * anAmmo = new Munitions(item->getItsCapacity(), *item);
+            itsAmmo.push_back(anAmmo);
+
+            for (Dist * aDistWeapon :itsDistWeapons)
+            {
+                if (aDistWeapon->getItsName() == DistAmmo.find(anAmmo->getItsName())->second)
+                {
+                    aDistWeapon->setItsAmmo(anAmmo);
+                }
+            }
+        }
+
+        else if (item->getItsType() == "Buff")
+        {
+            itsMaxHealth += item->getItsCapacity();
+        }
+
+        else if (item->getItsType() == "CaCWeapon")
+        {
+            CaC * aCaCWeapon = new CaC(item->getItsName(), item->getItsQRect(), item->getItsCapacity(), item->getItsQuantity());
+            itsCaCWeapons.push_back(aCaCWeapon);
+        }
+
+        else if (item->getItsType() == "CaCWeapon")
+        {
+            CaC * aCaCWeapon = new CaC(item->getItsName(), item->getItsQRect(), item->getItsCapacity(), item->getItsQuantity());
+            itsCaCWeapons.push_back(aCaCWeapon);
+        }
+
+        else
+        {
+            Dist * aDistWeapon = new Dist(item->getItsName(), item->getItsQRect(), item->getItsCapacity(), item->getItsQuantity());
+            itsDistWeapons.push_back(aDistWeapon);
+
+            for (Munitions * anAmmo :itsAmmo)
+            {
+                if (anAmmo->getItsName() == DistAmmo.find(aDistWeapon->getItsName())->second)
+                {
+                    aDistWeapon->setItsAmmo(anAmmo);
+                }
+            }
+
+            if (itsDistWeaponEquipped == nullptr && aDistWeapon->getItsType() == "Dist")
+            {
+                itsDistWeaponEquipped = new Dist(aDistWeapon->getItsName(), aDistWeapon->getItsQRect(), aDistWeapon->getItsQuantity(), aDistWeapon->getItsCapacity());
+            }
+        }
+    }
 }
 
 void Hero::interact()
