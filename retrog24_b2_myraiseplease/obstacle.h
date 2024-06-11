@@ -1,7 +1,7 @@
 #ifndef OBSTACLE_H
 #define OBSTACLE_H
 
-#include <QRect>
+#include "include.h"
 
 enum State{
     FIXED,
@@ -19,4 +19,5 @@ public:
     QRect getRect();
     State getItsState();
 };
+
 #endif // OBSTACLE_H

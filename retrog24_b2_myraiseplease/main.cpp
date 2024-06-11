@@ -1,7 +1,6 @@
-#include "gui.h"
+#include "include.h"
 #include "game.h"
-
-#include <QApplication>
+#include "gui.h"
 
 int main(int argc, char *argv[])
 {

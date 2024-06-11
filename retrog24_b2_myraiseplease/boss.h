@@ -1,8 +1,8 @@
 #ifndef BOSS_H
 #define BOSS_H
 
-#include <ennemi.h>
-#include <QDebug>
+#include "include.h"
+#include "ennemi.h"
 
 enum typeOfAttack{
     cac,

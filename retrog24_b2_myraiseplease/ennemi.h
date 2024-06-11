@@ -1,12 +1,11 @@
 #ifndef ENNEMI_H
 #define ENNEMI_H
+
+#include "include.h"
 #include "avatar.h"
 #include "hero.h"
 #include "obstacle.h"
-#include <list>
-#include <cstdlib>
-
-class Hero;
+#include "items.h"
 
 enum etat{
 
@@ -27,6 +26,7 @@ protected:
     int itsDamage;
     int itsHealth;
     etat itsEtat;
+    int itsBadge;
 
     QElapsedTimer itsHurtTimer;
     ennemiHurtState hurt=E_SAFE;
@@ -35,7 +35,7 @@ protected:
     std::vector<Items *> * itsItemsList;
 
 public:
-    Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth);
+    Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, int aNbBadge = 10);
 
     virtual void updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles);
     virtual void attack(Hero* aHero, std::list<Obstacle*> * someObstacles);
@@ -48,6 +48,7 @@ public:
     // getters
     etat getItsEtat();
     int getItsID();
+    virtual int getItsBadge();
     virtual int getItsDirection();
     virtual bool IsAttacking();
     virtual QElapsedTimer getItsHurtTimer();

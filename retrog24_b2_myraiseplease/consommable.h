@@ -1,8 +1,8 @@
 #ifndef CONSOMMABLE_H
 #define CONSOMMABLE_H
 
+#include "include.h"
 #include "items.h"
-#include "string"
 
 class Consommable : public Items
 {

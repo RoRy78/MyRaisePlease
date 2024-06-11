@@ -1,6 +1,7 @@
 #ifndef MUNITIONS_H
 #define MUNITIONS_H
 
+#include "include.h"
 #include "items.h"
 
 class Munitions : public Items

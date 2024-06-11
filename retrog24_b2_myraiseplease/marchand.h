@@ -3,8 +3,9 @@
 
 #include "items.h"
 #include "avatar.h"
+#include "include.h"
 
-using namespace std;
+
 
 class Marchand : public Avatar
 {

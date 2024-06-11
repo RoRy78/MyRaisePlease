@@ -1,7 +1,5 @@
 #include "salle.h"
 
-#include <QDebug>
-
 Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string,int> doors)
 {
     int itsWidth = 1920;

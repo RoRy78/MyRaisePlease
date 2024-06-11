@@ -1,7 +1,5 @@
 #include "hero.h"
 
-#include <QDebug>
-
 Hero::Hero()
     : Avatar(QRect(1110, 750, 80, 80), 6, 6),
     itsMaxHealth(6),
@@ -16,6 +14,10 @@ Hero::Hero()
     itsDistWeaponEquipped(new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2))
 {
     itsAttackTimer.invalidate();
+    DistAmmo.insert(std::pair<std::string, std::string>("Agrafeuse", "Agraffe"));
+    DistAmmo.insert(std::pair<std::string, std::string>("Agraffe", "Agrafeuse"));
+    DistAmmo.insert(std::pair<std::string, std::string>("PistoletAColle", "BatonDeColle"));
+    DistAmmo.insert(std::pair<std::string, std::string>("BatonDeColle", "PistoletAColle"));
 }
 
 Hero::~Hero()
@@ -165,6 +167,7 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
                 {
                     delete itsProjo;
                     itsProjo = nullptr;
+                    itsHeroBadge+=ennemi->getItsBadge();
                     ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
                     ennemi->setItsHurt(E_HURTING);
                     if(ennemi->getItsHealth() <= 0)
@@ -189,8 +192,9 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
 
 void Hero::distance_attack()
 {
-    if (!isShooting())
+    if (!isShooting() && itsDistWeaponEquipped != nullptr && itsDistWeaponEquipped->getItsAmmo() != nullptr && itsDistWeaponEquipped->getItsAmmo()->getItsQuantity()>0)
     {
+        itsDistWeaponEquipped->getItsAmmo()->setItsQuantity(-1);
         itsProjoDirection = itsDirection;
         itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
     }
@@ -262,6 +266,11 @@ int Hero::getItsMaxHealth()
     return itsMaxHealth;
 }
 
+int Hero::getItsHeroBadge()
+{
+    return itsHeroBadge;
+}
+
 hurtState Hero::isHurt()
 {
     return hurt;
@@ -318,7 +327,7 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
     {
         for (Ennemi* ennemy : *someEnnemies)
         {
-            vector<QRect> vect;
+            std::vector<QRect> vect;
             vect.push_back(QRect(itsAvatar.x()-96, itsAvatar.y(), 96, 96));
             vect.push_back(QRect(itsAvatar.x()+96, itsAvatar.y(), 96, 96));
             vect.push_back(QRect(itsAvatar.x(), itsAvatar.y()-96, 96, 96));
@@ -456,16 +465,65 @@ void Hero::collect(Items * item)
             }
         }
 
-        // else
-        // {
-        //     std::pair<Munitions *, int> * aPair = new std::pair<Munitions *, int>;
-        //     Munitions * aConso = new Consommable(item->first.second.first, item->first.first.first);
-        //     aPair->first = aConso;
-        //     aPair->second = item->first.second.second;
-        //     itsConso.push_back(aPair);
-        // }
-    }
+        else if (item->getItsType() == "Munitions")
+        {
+            for (Munitions * heroAmmo : itsAmmo)
+            {
+                if(item->getItsName() == heroAmmo->getItsName())
+                {
+                    heroAmmo->setItsQuantity(item->getItsQuantity());
+                    return ;
+                }
+            }
 
+            Munitions * anAmmo = new Munitions(item->getItsCapacity(), *item);
+            itsAmmo.push_back(anAmmo);
+
+            for (Dist * aDistWeapon :itsDistWeapons)
+            {
+                if (aDistWeapon->getItsName() == DistAmmo.find(anAmmo->getItsName())->second)
+                {
+                    aDistWeapon->setItsAmmo(anAmmo);
+                }
+            }
+        }
+
+        else if (item->getItsType() == "Buff")
+        {
+            itsMaxHealth += item->getItsCapacity();
+        }
+
+        else if (item->getItsType() == "CaCWeapon")
+        {
+            CaC * aCaCWeapon = new CaC(item->getItsName(), item->getItsQRect(), item->getItsCapacity(), item->getItsQuantity());
+            itsCaCWeapons.push_back(aCaCWeapon);
+        }
+
+        else if (item->getItsType() == "CaCWeapon")
+        {
+            CaC * aCaCWeapon = new CaC(item->getItsName(), item->getItsQRect(), item->getItsCapacity(), item->getItsQuantity());
+            itsCaCWeapons.push_back(aCaCWeapon);
+        }
+
+        else
+        {
+            Dist * aDistWeapon = new Dist(item->getItsName(), item->getItsQRect(), item->getItsCapacity(), item->getItsQuantity());
+            itsDistWeapons.push_back(aDistWeapon);
+
+            for (Munitions * anAmmo :itsAmmo)
+            {
+                if (anAmmo->getItsName() == DistAmmo.find(aDistWeapon->getItsName())->second)
+                {
+                    aDistWeapon->setItsAmmo(anAmmo);
+                }
+            }
+
+            if (itsDistWeaponEquipped == nullptr && aDistWeapon->getItsType() == "Dist")
+            {
+                itsDistWeaponEquipped = new Dist(aDistWeapon->getItsName(), aDistWeapon->getItsQRect(), aDistWeapon->getItsQuantity(), aDistWeapon->getItsCapacity());
+            }
+        }
+    }
 }
 
 void Hero::interact()
