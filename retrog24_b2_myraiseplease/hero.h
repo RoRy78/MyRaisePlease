@@ -1,19 +1,20 @@
 #ifndef HERO_H
 #define HERO_H
 
-#include "vector"
-#include "list"
-#include "QElapsedTimer"
-
-#include "items.h"
+#include "include.h"
 #include "avatar.h"
 #include "cac.h"
-#include "dist.h"
-#include "obstacle.h"
 #include "ennemi.h"
+#include "dist.h"
 #include "consommable.h"
+#include "marchand.h"
+#include "munitions.h"
+#include "items.h"
+#include "buff.h"
 #include "obstacle.h"
+
 class Ennemi;
+
 
 enum animation{
     IDLE,
@@ -33,6 +34,8 @@ class Hero : public Avatar
 private:
     int itsMaxHealth;
 
+    int itsHeroBadge;
+
     int itsXSpeed;
     int itsYSpeed;
 
@@ -40,6 +43,7 @@ private:
     bool itsLeft;
     bool itsUp;
     bool itsDown;
+    std::map<std::string, std::string> DistAmmo;
 
     hurtState hurt=SAFE;
     QElapsedTimer itsTimer;
@@ -49,13 +53,16 @@ private:
     dir itsDirection=DOWN;
     bool itsAttacking = false;
 
+    bool closeToMerchant = false;
+
     CaC * itsCaCWeaponEquipped = nullptr;
     Dist * itsDistWeaponEquipped = nullptr;
-    std::pair<Consommable *, int> * itsConsoEquipped = nullptr;
+    Consommable * itsConsoEquipped = nullptr;
 
-    vector<Armes *> itsArmes;
-    vector<std::pair<Consommable *, int> *> itsConso;
-    vector<Munitions *> itsAmmo;
+    std::vector<Dist *> itsDistWeapons;
+    std::vector<CaC *> itsCaCWeapons;
+    std::vector<Consommable *> itsConso;
+    std::vector<Munitions *> itsAmmo;
 
     QRect * itsProjo = nullptr;
     dir itsProjoDirection;
@@ -64,7 +71,8 @@ public:
     Hero();
     ~Hero();
 
-    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * someItems);
+
+    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *> * someItems,  Marchand * aMarchand);
     void isObstacleMoveable(std::list<Obstacle *>* someObstacles, Obstacle* obstacle);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
@@ -82,8 +90,9 @@ public:
     dir getItsDirection();
     animation getItsAnimation();
     int getItsMaxHealth();
+    int getItsHeroBadge();
     hurtState isHurt();
-    std::pair<Consommable *, int> * getItsConsoEquipped();
+    Consommable * getItsConsoEquipped();
 
     QElapsedTimer getItsTimer();
     void startItsTimer();
@@ -100,10 +109,11 @@ public:
     void setItsDirection(dir);
     void setItsHealth(int damage);
     void setItsHurt(hurtState hurtState);
+    void setItsHeroBadge(int amount);
 
 
     void useConsommable();
-    void collect(std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * item);
+    void collect(Items * item);
     void interact();
     void buy();
 
@@ -111,6 +121,11 @@ public:
     bool isShooting();
     int isChangingSalle();
     QRect * getItsProjo();
+
+    bool isCloseToMerchant();
+    void setItsCloseToMerchant(bool enable);
+
+    Dist* getItsDistWeapon();
 
 };
 

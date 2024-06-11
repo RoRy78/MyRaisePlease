@@ -1,16 +1,15 @@
 #ifndef SALLE_H
 #define SALLE_H
-//#include "cell.h"
-#include "ennemi.h"
-#include <list>
-#include <map>
+
+
+#include "marchand.h"
+#include "dist_ennemi.h"
+#include "boss.h"
+#include "include.h"
+#include "cinematique.h"
 #include "obstacle.h"
 #include "cac_ennemi.h"
 
-#include "items.h"
-
-#include "boss.h"
-#include "cinematique.h"
 
 enum CellType {
     NONE,
@@ -19,7 +18,8 @@ enum CellType {
     PLANT,
     CHAIR,
     FURNITURE,
-    SOFA
+    SOFA,
+    STAIRS
 };
 
 class Salle
@@ -27,26 +27,28 @@ class Salle
 private:
     int itsNumber;
     bool itsEnemiesClear=false;
-    std::list<Obstacle *>* itsObstacles;
-    std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * itsItems;
+    std::list<Obstacle *> * itsObstacles;
+    std::vector<Items *> * itsItems;
 
-    std::vector<vector<CellType>> itsCells;
+    std::vector<std::vector<CellType>> itsCells;
 
     //std::map<CellType,State,string> Cell;
 
     std::list<Ennemi*> * itsEnnemis;
+    Marchand * itsMarchand = nullptr;
     std::map<std::string, int> itsDoors;
     cinematique* itsCinematique=nullptr;
 public:
-    Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells, std::map<std::string,int> doors);
+    Salle(int number, bool enemiesClear, std::vector<std::vector<CellType>> cells, std::map<std::string,int> doors);
     bool getItsState();
     int getItsNumber();
-    std::list<Obstacle *>* getItsObstacles();
-    std::vector<vector<CellType>> getItsCells();
-    std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * getItsItems();
+    std::list<Obstacle *> * getItsObstacles();
+    std::vector<std::vector<CellType>> getItsCells();
+    std::vector<Items *> * getItsItems();
     std::map<std::string, int> getItsDoors();
     void updateEnnemies();
     std::list<Ennemi*> * getItsEnnemis();
+    Marchand * getItsMarchand();
     void setItsCinematique(cinematique* cinematique);
     cinematique* getItsCinematique();
 };

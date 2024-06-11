@@ -1,6 +1,6 @@
 #include "cac_ennemi.h"
-#include <QDebug>
-CaC_Ennemi::CaC_Ennemi(int ID,int damage, float aSpeed, int aHealth, QRect aAvatar, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * itsItemsList) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth, itsItemsList), direction(0), isAttacking(false), currentIndex(0)
+
+CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
 {
    detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
@@ -26,21 +26,24 @@ void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
 bool CaC_Ennemi::heroDetection(Hero* aHero)
 {
         QRect detectionZone;
-        // switch(direction)
-        // {
-        // case 0 ... 19: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width(), itsAvatar.height()); break;
-        // case 20 ... 39: detectionZone = QRect(itsAvatar.x() - 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-        // case 40 ... 59: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - 90, itsAvatar.width(), itsAvatar.height()); break;
-        // case 60 ... 79: detectionZone = QRect(itsAvatar.x() + 90, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
-        // default: return false;
-        // }
 
-        qDebug() << detectionTimer.elapsed();
+        int sizeOfDetection = 40;
+
+        switch(direction)
+        {
+        case 0 ... 19: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + sizeOfDetection, itsAvatar.width(), itsAvatar.height()); break;
+        case 20 ... 39: detectionZone = QRect(itsAvatar.x() - sizeOfDetection, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        case 40 ... 59: detectionZone = QRect(itsAvatar.x(), itsAvatar.y() - sizeOfDetection, itsAvatar.width(), itsAvatar.height()); break;
+        case 60 ... 79: detectionZone = QRect(itsAvatar.x() + sizeOfDetection, itsAvatar.y(), itsAvatar.width(), itsAvatar.height()); break;
+        default: return false;
+        }
+
+        //qDebug() << detectionTimer.elapsed();
 
         if (detectionZone.intersects(aHero->getItsAvatar()))
         {
-            // 300 ms detection
-            if (detectionTimer.elapsed() >= 300)
+            // timer detection
+            if (detectionTimer.elapsed() >= 100)
             {
                 detectionCooldownTimer.start();
                 detectionTimer.restart();
@@ -65,6 +68,16 @@ void CaC_Ennemi::add_point(int x, int y)
 void CaC_Ennemi::setItsEtat()
 {
     itsEtat = DEAD;
+}
+
+void CaC_Ennemi::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
+{
+
+}
+
+bool CaC_Ennemi::isShooting()
+{
+    return false;
 }
 
 void CaC_Ennemi::updatePosition(Hero* aHero, std::list<Obstacle*> * someObstacles)

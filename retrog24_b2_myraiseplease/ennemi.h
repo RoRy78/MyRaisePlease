@@ -1,12 +1,11 @@
 #ifndef ENNEMI_H
 #define ENNEMI_H
+
+#include "include.h"
 #include "avatar.h"
 #include "hero.h"
 #include "obstacle.h"
-#include <list>
-#include <cstdlib>
-
-class Hero;
+#include "items.h"
 
 enum etat{
 
@@ -27,20 +26,21 @@ protected:
     int itsDamage;
     int itsHealth;
     etat itsEtat;
+    int itsBadge;
 
     QElapsedTimer itsHurtTimer;
     ennemiHurtState hurt=E_SAFE;
     QRect * itsProjo = nullptr;
     dir itsProjoDirection;
-    std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *>* itsItemsList;
+    std::vector<Items *> * itsItemsList;
 
 public:
-    Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *>* itsItemsList);
+    Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, int aNbBadge = 10);
 
     virtual void updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles);
     virtual void attack(Hero* aHero, std::list<Obstacle*> * someObstacles);
     virtual bool heroDetection(Hero* aHero);
-    std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * dropItems();
+    Items * dropItems();
     virtual void add_point(int x, int y);
     virtual void startItsHurtTimer();
     virtual qint64 itsTimeHurtElapsed();
@@ -48,6 +48,7 @@ public:
     // getters
     etat getItsEtat();
     int getItsID();
+    virtual int getItsBadge();
     virtual int getItsDirection();
     virtual bool IsAttacking();
     virtual QElapsedTimer getItsHurtTimer();
@@ -60,6 +61,8 @@ public:
     virtual void setItsHurt(ennemiHurtState hurtState);
     virtual void setItsEtat();
     virtual QRect * getItsProjo();
+    virtual void updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles);
+    virtual bool isShooting();
 };
 
 #endif // ENNEMI_H

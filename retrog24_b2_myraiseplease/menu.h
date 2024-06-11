@@ -1,6 +1,8 @@
 #ifndef MENU_H
 #define MENU_H
 
+#include "include.h"
+
 class Menu
 {
 public:

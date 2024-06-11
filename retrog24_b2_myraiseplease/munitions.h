@@ -1,6 +1,7 @@
 #ifndef MUNITIONS_H
 #define MUNITIONS_H
 
+#include "include.h"
 #include "items.h"
 
 class Munitions : public Items
@@ -8,8 +9,7 @@ class Munitions : public Items
 private:
     int itsDamage;
 public:
-    Munitions(int aDamage, std::string aName, QRect aSprite);
-    Munitions(int aDamage, Items * anItem);
+    Munitions(int aDamage, Items anItem);
 };
 
 #endif // MUNITIONS_H

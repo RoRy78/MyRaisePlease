@@ -1,11 +1,14 @@
 #ifndef OBSTACLE_H
 #define OBSTACLE_H
 
-#include <QRect>
+#include "include.h"
 
 enum State{
     FIXED,
-    MOVEABLE
+    MOVEABLE,
+    THROUGH,
+    MERCHANT,
+    DETECTION
 };
 
 class Obstacle
@@ -18,4 +21,5 @@ public:
     State getItsState();
     void moveObstacle(int aX,int aY);
 };
+
 #endif // OBSTACLE_H

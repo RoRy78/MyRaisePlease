@@ -1,8 +1,6 @@
 #include "boss.h"
 
-#include "cmath"
-
-Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * ItemsList) : Ennemi( ID, damage, aAvatar, aSpeed, aHealth,ItemsList), direction(0), isAttacking(false), currentIndex(0), itsAttack(none)
+Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi( ID, damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0), itsAttack(none)
 {
     detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
@@ -252,10 +250,16 @@ int Boss::getItsDirection()
 
 bool Boss::isShooting()
 {
-    return (itsProjo != nullptr)?true : false;
+    //return (itsProjo != nullptr)?true : false;
+    return false;
 }
 
 typeOfAttack Boss::getItsAttack()
 {
     return itsAttack;
+}
+
+void Boss::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
+{
+
 }

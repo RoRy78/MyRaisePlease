@@ -15,19 +15,20 @@ bool Ennemi::heroDetection(Hero* aHero)
 
 }
 
-std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> * Ennemi::dropItems()
+Items * Ennemi::dropItems()
 {
     if (!itsItemsList->empty()) {
+
         uint32_t upper_bound = itsItemsList->size();
         uint32_t aRandom_number = arc4random_uniform(upper_bound);
         int randomNumber = static_cast<int>(aRandom_number);
-        auto item = itsItemsList->at(randomNumber);
+        Items * item = itsItemsList->at(randomNumber);
 
         // Set the position of the item to the enemy's position
-        item->first.first.first->setPosition(getItsAvatar().x(), getItsAvatar().y());
-
+        item->setPosition(getItsAvatar().x(), getItsAvatar().y());
         return item;
     }
+
     return nullptr;
 
     // Consommable * aConso = new Consommable(2, "GrossePuffDansLeCul", getItsAvatar()); // Position de l'ennemi
@@ -55,6 +56,11 @@ bool Ennemi::IsAttacking()
 int Ennemi::getItsDirection()
 {
 
+}
+
+int Ennemi::getItsBadge()
+{
+    return itsBadge;
 }
 
 
@@ -93,9 +99,13 @@ void Ennemi::setItsHurt(ennemiHurtState hurtState)
    hurt = hurtState;
 }
 
-Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *>* itsItemsList) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID), itsEtat(ALIVE), itsItemsList(itsItemsList)
+Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, int aNbBadge) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID), itsEtat(ALIVE), itsBadge(aNbBadge)
 {
-
+   itsItemsList = new std::vector<Items *>;
+   Items * anItem = new Items("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
+   Items * anItem2 = new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2);
+   itsItemsList->push_back(anItem);
+   itsItemsList->push_back(anItem2);
 }
 
 etat Ennemi::getItsEtat()
@@ -114,6 +124,16 @@ void Ennemi::setItsEtat()
 }
 
 QRect *Ennemi::getItsProjo()
+{
+
+}
+
+void Ennemi::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
+{
+
+}
+
+bool Ennemi::isShooting()
 {
 
 }

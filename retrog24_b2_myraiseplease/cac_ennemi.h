@@ -1,21 +1,11 @@
 #ifndef CAC_ENNEMI_H
 #define CAC_ENNEMI_H
 
+#include "include.h"
 #include "ennemi.h"
-#include "hero.h"
-#include <QElapsedTimer>
-#include <vector>
-#include <cmath>
-#include <QPoint>
-#include <QTimer>
-#include <QObject>
-#include <QWidget>
-
 
 class CaC_Ennemi : public Ennemi
 {
-
-
 private:
     int direction;
     bool isAttacking;
@@ -32,10 +22,9 @@ private:
     ennemiHurtState hurt=E_SAFE;
 
 public:
-    CaC_Ennemi(int ID,int damage, float aSpeed, int aHealth, QRect aAvatar, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * itsItemsList)  ;
+    CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth)  ;
 
     // définition des fonctions virtuelles
-
     void updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles);
     void attack(Hero* aHero, std::list<Obstacle*> * someObstacles);
     bool heroDetection(Hero* aHero);
@@ -55,6 +44,9 @@ public:
     void setIsAttacking(bool attacking);
     void setItsHurt(ennemiHurtState hurtState);
     void setItsEtat();
+    void updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles);
+    bool isShooting();
 
 };
+
 #endif // CAC_ENNEMI_H

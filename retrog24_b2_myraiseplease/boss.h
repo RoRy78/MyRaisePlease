@@ -1,8 +1,8 @@
 #ifndef BOSS_H
 #define BOSS_H
 
-#include <ennemi.h>
-#include <QDebug>
+#include "include.h"
+#include "ennemi.h"
 
 enum typeOfAttack{
     cac,
@@ -26,7 +26,7 @@ private:
 
 
 public:
-    Boss(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth, std::vector<std::pair<std::pair<std::pair<Items *, std::string>, std::pair<int, int>>, bool> *> * ItemsList);
+    Boss(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth);
     void add_point(int x, int y);
     void setItsEtat();
     void attack(Hero* aHero, std::list<Obstacle*> * someObstacles);
@@ -37,6 +37,7 @@ public:
     int getItsDirection();
     bool isShooting();
     typeOfAttack getItsAttack();
+    void updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles);
 };
 
 #endif // BOSS_H
