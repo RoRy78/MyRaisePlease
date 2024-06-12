@@ -650,8 +650,14 @@ void GUI::drawCinematique(QPainter *aPainter)
         QPixmap pixmap;
         if(!pixmap.load(":/images/speech.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(7*96,6*96,10*96,2*96,pixmap);
-
-        if(!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
+        if (currentSalle->getItsCinematique()->getItsCharacter()=="patrick")
+        {
+            if(!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
+        }
+        else if (currentSalle->getItsCinematique()->getItsCharacter()=="cyprien")
+        {
+            if(!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
+        }
         aPainter->drawPixmap(7.3*96,6.5*96,1*96,1*96,pixmap);
 
         QRect rect(8*96,6*96,9*96,2*96);

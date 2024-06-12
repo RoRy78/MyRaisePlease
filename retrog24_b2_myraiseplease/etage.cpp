@@ -49,6 +49,7 @@ etage::etage(std::string name, int number)
                 aCinematique->addReplica("HAHA ! Tu penses vraiment que tu mérites une augmentation ?");
                 aCinematique->addReplica("Je vais t'empêcher d'atteindre le patron...");
                 aCinematique->addReplica("Rejoins-moi dans mon bureau, on verra qui est le plus fort !");
+                aCinematique->setCharacter("patrick");
                 itsSalles->at(room)->setItsCinematique(aCinematique);
                 break;
 
@@ -354,6 +355,7 @@ etage::etage(std::string name, int number)
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
                 itsSalles->back()->setItsEnnemis(someEnnemis);
                 aCinematique->addReplica("Yop tout le monde c'est cyprien");
+                aCinematique->setCharacter("cyprien");
                 itsSalles->at(room)->setItsCinematique(aCinematique);
                 break;
             }
