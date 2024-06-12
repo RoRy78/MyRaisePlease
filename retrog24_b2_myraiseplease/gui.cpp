@@ -593,16 +593,20 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
     }
 
 
-//    QRect rect7(50, 0, 550, 1970);
-//    if (itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo() != nullptr)
-//    {
-//        std::string ItsNumberAmmo = to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo()->getItsQuantity());
-//        aPainter->drawText(rect7, Qt::AlignCenter, tr(ItsNumberAmmo.c_str()));
-//    }
-//    else
-//    {
-//        aPainter->drawText(rect7, Qt::AlignCenter, tr("0"));
-//    }
+   QRect rect7(50, 0, 550, 1970);
+    if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
+   {
+       if (itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo() != nullptr)
+       {
+           std::string ItsNumberAmmo = to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo()->getItsQuantity());
+           aPainter->drawText(rect7, Qt::AlignCenter, tr(ItsNumberAmmo.c_str()));
+       }
+       else
+       {
+           aPainter->drawText(rect7, Qt::AlignCenter, tr("0"));
+       }
+   }
+
 
 
 //    for (Ennemi* ennemi : *ennemis)

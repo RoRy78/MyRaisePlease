@@ -10,32 +10,29 @@ Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(a
     DistDown = new QPushButton("v", this);
 
     Titre = new QLabel("Mes Poches", this);
-
-    if(itsGame->getItsHero()->getItsDistWeapon()->getItsName() == "Agrafeuse")
+    if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
     {
-            QPixmap pixmap1(":/images/agrafe.png");
-        distArme = new QLabel(this);
-        distArme->setPixmap(pixmap1);
+            distArme = new QLabel(this);
+            distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel());
+
+        // else
+        // {
+        //     QPixmap pixmap1(":/images/sofa.png");
+        //     distArme = new QLabel(this);
+        //     distArme->setPixmap(pixmap1);
+        // }
     }
     else
     {
-        QPixmap pixmap1(":/images/sofa.png");
+        QPixmap pixmap1(":/images/chair.png");
         distArme = new QLabel(this);
         distArme->setPixmap(pixmap1);
     }
 
-    if(itsGame->getItsHero()->getItsCacWeapon()->getItsName() == "poing")
-    {
-        QPixmap pixmap1(":/images/fist.png");
+
+
         cacArme = new QLabel(this);
-        cacArme->setPixmap(pixmap1);
-    }
-    else
-    {
-        QPixmap pixmap1(":/images/Stylo bic.png");
-        cacArme = new QLabel(this);
-        cacArme->setPixmap(pixmap1);
-    }
+        cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel());
 
 
     QGridLayout *gridLayout = new QGridLayout();
@@ -100,16 +97,7 @@ void Inventaire::changeCacUp()
                     itsGame->getItsHero()->setItsCaCWeaponEquipped(newWeapons);
             }
 
-            if(itsGame->getItsHero()->getItsCacWeapon()->getItsName() == "poing")
-            {
-                QPixmap pixmap1(":/images/fist.png");
-                cacArme->setPixmap(pixmap1);
-            }
-            else
-            {
-                QPixmap pixmap1(":/images/Stylo bic.png");
-                cacArme->setPixmap(pixmap1);
-            }
+            cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel());
         }
 
     }
@@ -134,16 +122,7 @@ void Inventaire::changeCacDown()
                 itsGame->getItsHero()->setItsCaCWeaponEquipped(newWeapons);
             }
 
-            if(itsGame->getItsHero()->getItsCacWeapon()->getItsName() == "poing")
-            {
-                QPixmap pixmap1(":/images/fist.png");
-                cacArme->setPixmap(pixmap1);
-            }
-            else
-            {
-                QPixmap pixmap1(":/images/Stylo bic.png");
-                cacArme->setPixmap(pixmap1);
-            }
+           cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel());
         }
 
     }
@@ -151,71 +130,61 @@ void Inventaire::changeCacDown()
 
 void Inventaire::changeDistUp()
 {
-    if(itsGame->getItsHero()->getItsListOfDistWeapon().size() > 1)
+     if(itsGame->getItsHero()->getItsListOfDistWeapon().empty())
     {
-        auto it = std::find(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), itsGame->getItsHero()->getItsListOfDistWeapon().end(), itsGame->getItsHero()->getItsDistWeapon());
-        if (it != itsGame->getItsHero()->getItsListOfDistWeapon().end()) {
-            // Calcul de l'indice
-            int index = std::distance(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), it);
+        if(itsGame->getItsHero()->getItsListOfDistWeapon().size() > 1)
+        {
+            auto it = std::find(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), itsGame->getItsHero()->getItsListOfDistWeapon().end(), itsGame->getItsHero()->getItsDistWeapon());
+            if (it != itsGame->getItsHero()->getItsListOfDistWeapon().end()) {
+                // Calcul de l'indice
+                int index = std::distance(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), it);
 
-            // Vérification si l'élément suivant existe
-            if (index + 1 < itsGame->getItsHero()->getItsListOfDistWeapon().size()) {
-                Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(index + 1);
-                itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
+                // Vérification si l'élément suivant existe
+                if (index + 1 < itsGame->getItsHero()->getItsListOfDistWeapon().size()) {
+                    Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(index + 1);
+                    itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
 
-            } else {
-                Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(0);
-                itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
+                } else {
+                    Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(0);
+                    itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
+                }
+
+                distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel());
             }
 
-            if(itsGame->getItsHero()->getItsDistWeapon()->getItsName() == "Agrafeuse")
-            {
-                QPixmap pixmap1(":/images/agrafe.png");
-                distArme->setPixmap(pixmap1);
-            }
-            else
-            {
-                QPixmap pixmap1(":/images/sofa.png");
-                distArme->setPixmap(pixmap1);
-            }
         }
-
     }
+
 }
 
 void Inventaire::changeDistDown()
 {
-    if(itsGame->getItsHero()->getItsListOfDistWeapon().size() > 1)
+    if(itsGame->getItsHero()->getItsListOfDistWeapon().empty())
     {
-        auto it = std::find(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), itsGame->getItsHero()->getItsListOfDistWeapon().end(), itsGame->getItsHero()->getItsDistWeapon());
-        if (it != itsGame->getItsHero()->getItsListOfDistWeapon().end()) {
-            // Calcul de l'indice
-            int index = std::distance(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), it);
+        if(itsGame->getItsHero()->getItsListOfDistWeapon().size() > 1)
+        {
+            auto it = std::find(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), itsGame->getItsHero()->getItsListOfDistWeapon().end(), itsGame->getItsHero()->getItsDistWeapon());
+            if (it != itsGame->getItsHero()->getItsListOfDistWeapon().end()) {
+                // Calcul de l'indice
+                int index = std::distance(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), it);
 
-            // Vérification si l'élément suivant existe
-            if (index - 1 >= 0) {
-                Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(index - 1);
-                itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
+                // Vérification si l'élément suivant existe
+                if (index - 1 >= 0) {
+                    Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(index - 1);
+                    itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
 
-            } else {
-                Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(itsGame->getItsHero()->getItsListOfDistWeapon().size() - 1);
-                itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
-            }
+                } else {
+                    Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(itsGame->getItsHero()->getItsListOfDistWeapon().size() - 1);
+                    itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
+                }
 
-            if(itsGame->getItsHero()->getItsDistWeapon()->getItsName() == "Agrafeuse")
-            {
-                QPixmap pixmap1(":/images/agrafe.png");
-                distArme->setPixmap(pixmap1);
-            }
-            else
-            {
-                QPixmap pixmap1(":/images/sofa.png");
-                distArme->setPixmap(pixmap1);
+                distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel());
+
             }
 
         }
-
     }
+
 }
 
 void Inventaire::keyPressEvent(QKeyEvent *event)

@@ -20,10 +20,10 @@ Hero::Hero()
     DistAmmo.insert(std::pair<std::string, std::string>("pistoletAColle", "batonDeColle"));
     DistAmmo.insert(std::pair<std::string, std::string>("batonDeColle", "pistoletAColle"));
 
-    itsDistWeapons.push_back(itsDistWeaponEquipped);
+    //itsDistWeapons.push_back(itsDistWeaponEquipped);
     itsCaCWeapons.push_back(itsCaCWeaponEquipped);
     itsCaCWeapons.push_back(new CaC("Stylo bic", QRect(0, 0, 0, 0), 1, 1));
-    itsDistWeapons.push_back(new Dist("PistoletAColle", QRect(0, 0, 0, 0), 10, 1));
+    itsDistWeapons.push_back(new Dist("pistoletAColle", QRect(0, 0, 0, 0), 10, 1));
     qDebug() << itsCaCWeapons.size();
 
     itsHeroBadge = 10;

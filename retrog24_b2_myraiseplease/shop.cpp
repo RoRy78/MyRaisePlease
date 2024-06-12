@@ -61,7 +61,7 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     characterLabel->setPixmap(characterPixmap.scaled(400, 400, Qt::KeepAspectRatio));
 
     // Chargez et affichez les images
-    QStringList imagePaths = {":/images/coffee.png", ":/images/agrafe.png", ":/images/fist.png"};
+    QStringList imagePaths = {":/images/cafe.png", ":/images/agrafe.png", ":/images/poing.png"};
     QLabel* labels[] = {firstItem, secondItem, thirdItem};
 
     for (int i = 0; i < imagePaths.size(); ++i) {
