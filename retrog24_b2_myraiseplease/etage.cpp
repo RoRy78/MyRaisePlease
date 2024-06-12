@@ -5,6 +5,7 @@ etage::etage(std::string name, int number)
     itsName = name;
     itsNumber = number;
     itsSalles = new std::vector<Salle*>;
+
     if (itsNumber==0)
     {
         itsGroundColor.setRgb(245, 228, 156);
@@ -29,7 +30,7 @@ etage::etage(std::string name, int number)
                 someCells->at(9).at(1) = PLANT;
                 someCells->at(5).at(0) = SOFA;
                 someCells->at(8).at(3) = TABLE;
-
+                someCells->at(6).at(3) = BOOKSHELF;
                 someDoors = {{"North", -1}, {"East", -1}, {"South", -1}, {"West", 1}};
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
                 aCinematique->addReplica("HAHA ! Tu penses vraiment que tu mérites une augmentation ?");
@@ -41,6 +42,7 @@ etage::etage(std::string name, int number)
             case 1:
                 someCells->at(6).at(3) = PLANT;
                 someCells->at(5).at(3) = TABLE;
+
                 someDoors = {{"North", 2}, {"East", 0}, {"South", -1}, {"West", -1}};
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
                 break;

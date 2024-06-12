@@ -40,7 +40,7 @@ void GUI::paintEvent(QPaintEvent *event)
     drawHero(&painter);
 
     //Uncomment to see the obstacles hit box
-    //drawObstacle(&painter, itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsObstacles());
+    drawObstacle(&painter, itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsObstacles());
 
     drawEnnemi(&painter, aSalle->getItsEnnemis());
     
@@ -311,11 +311,6 @@ void GUI::drawSalle(QPainter *aPainter)
             CellType myCell;
             myCell=itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsCells().at(i).at(j);
 
-            if (myCell == BOOKSHELF)
-            {
-                if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
-                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
-            }
             if (myCell == PLANT)
             {
                 if(!pixmap.load(":/images/plant.png")) exit(EXIT_FAILURE);
@@ -366,13 +361,12 @@ void GUI::drawObstacle(QPainter *aPainter, std::list<Obstacle *> * obstacles )
 {
     for (Obstacle* obstacle : *obstacles)
     {
-
+        QPixmap pixmap;
         if (obstacle->getItsState()==MOVEABLE)
-            aPainter->setPen(QPen(Qt::blue));
-        else
-            aPainter->setPen(QPen(Qt::red));
-        aPainter->setBrush(QBrush(Qt::black));
-        aPainter->drawRect(obstacle->getRect());
+        {
+            if(!pixmap.load(":/images/bookshelf.png")) exit(EXIT_FAILURE);
+             aPainter->drawPixmap(obstacle->getRect(), pixmap);
+        }
     }
 }
 
