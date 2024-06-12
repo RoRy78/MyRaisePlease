@@ -102,14 +102,19 @@ void GUI::keyPressEvent(QKeyEvent * event)
         {
             if(itsGame->getItsMenu() == Playing)
             {
-                itsGame->showInventory();
+                itsGame->pauseGame();
+                if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
+                {
+                    inventoryMenu->getDegDist()->setText(QString::number(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage()));
+                    inventoryMenu->getDistArme()->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
+                }
                 inventoryMenu->show();
                 itsGame->getItsHero()->moveRight(false);
                 itsGame->getItsHero()->moveUp(false);
                 itsGame->getItsHero()->moveDown(false);
                 itsGame->getItsHero()->moveLeft(false);
             }
-            else if(itsGame->getItsMenu() == Inventory)
+            else if(itsGame->getItsMenu() == Paused)
             {
                 inventoryMenu->close();
                 itsGame->resumeGame();
@@ -197,6 +202,11 @@ void GUI::mouseReleaseEvent(QMouseEvent *event)
 void GUI::drawHero(QPainter *aPainter)
 {
     QPixmap pixmap;
+    QTransform TRotate;
+
+    QTransform TMirror;
+    TMirror.scale(1, -1);
+
     QRect heroRect = itsGame->getItsHero()->getItsAvatar();
 
     const QString images[4][3] = {
@@ -272,26 +282,33 @@ void GUI::drawHero(QPainter *aPainter)
     if(itsGame->getItsHero()->isAttacking())
     {
         std::vector<QRect> vect;
-        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-TILE, itsGame->getItsHero()->getItsAvatar().y()-8, TILE, TILE));
         vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()+80, itsGame->getItsHero()->getItsAvatar().y()-8, TILE, TILE));
-        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-8, itsGame->getItsHero()->getItsAvatar().y()-TILE, TILE, TILE));
         vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-8, itsGame->getItsHero()->getItsAvatar().y()+80, TILE, TILE));
+        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-TILE, itsGame->getItsHero()->getItsAvatar().y()-8, TILE, TILE));
+        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-8, itsGame->getItsHero()->getItsAvatar().y()-TILE, TILE, TILE));
 
         QRect attackRect = vect.at(itsGame->getItsHero()->getItsDirection());
 
-        aPainter->drawPixmap(attackRect, itsGame->getItsHero()->getItsCaCWeapon()->getItsModel());
+        TRotate.rotate(itsGame->getItsHero()->getItsDirection()*90);
+        QPixmap rotated = itsGame->getItsHero()->getItsCaCWeapon()->getItsModel().transformed(TRotate);
+        if (itsGame->getItsHero()->getItsDirection() == LEFT)
+            aPainter->drawPixmap(attackRect, rotated.transformed(TMirror));
+        else
+            aPainter->drawPixmap(attackRect, rotated);
     }
 
     if (itsGame->getItsHero()->isShooting())
     {
-        aPainter->setBrush(Qt::SolidPattern);
-        aPainter->drawRect(*itsGame->getItsHero()->getItsProjo());
+        TRotate.rotate(itsGame->getItsHero()->getItsProjoDir()*90);
+        QPixmap rotated = itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo()->getItsModel().transformed(TRotate);
+        aPainter->drawPixmap(*itsGame->getItsHero()->getItsProjo(), rotated);
     }
 }
 
 void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
+
     aPainter->setBrush(QBrush(itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsWallColor()));
     aPainter->drawRect(4*TILE,0,16*TILE,11*TILE);
 
@@ -333,7 +350,12 @@ void GUI::drawSalle(QPainter *aPainter)
             }
             if (myCell == STAIRS)
             {
-                if(!pixmap.load(":/images/stairs.jpg")) exit(EXIT_FAILURE);
+                if(!pixmap.load(":/images/stairs.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
+            }
+            if (myCell == FOUNTAIN)
+            {
+                if(!pixmap.load(":/images/fontaine.png")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
         }
@@ -381,7 +403,13 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                 if (!pixmap.load(":/images/employe1ereclasse.png")) exit(EXIT_FAILURE);
                 break;
             case 3:
+                if (!pixmap.load(":/images/chefProjet.png")) exit(EXIT_FAILURE);
+                break;
+            case 100:
                 if (!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
+                break;
+            case 101:
+                if (!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
                 break;
             default:
                 break;
@@ -433,7 +461,7 @@ void GUI::drawMarchand(QPainter *aPainter, Marchand * aMarchand)
     if (itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsMarchand() != nullptr)
     {
         QPixmap pixmap;
-        if (!pixmap.load(":/images/employe1ereclasse.png")) exit(EXIT_FAILURE);
+        if (!pixmap.load(":/images/marchand.png")) exit(EXIT_FAILURE);
         QRect marchandQRect = aMarchand->getItsAvatar();
         aPainter->drawPixmap(marchandQRect, pixmap);
     }
@@ -564,12 +592,12 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
     {
         if (!(i%2))
         {
-            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurGauchePX);
+            aPainter->drawPixmap(QRect(((i/2*10+3)%60)*6, ((i/12)*10+3)*6, 8*6, 8*6), coeurGauchePX);
         }
 
         else
         {
-            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurDroitePX);
+            aPainter->drawPixmap(QRect(((i/2*10+3)%60)*6, ((i/12)*10+3)*6, 8*6, 8*6), coeurDroitePX);
         }
     }
 
@@ -592,6 +620,36 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
         aPainter->drawText(rect6, Qt::AlignCenter, tr("0"));
     }
 
+    std::string itsHeroBadge = to_string(itsGame->getItsHero()->getItsHeroBadge());
+    QRect rectBadge(100, 0, 250, 1000);
+    aPainter->drawText(rectBadge, Qt::AlignCenter, tr(itsHeroBadge.c_str()));
+
+    QPixmap distPixmap;
+    QPixmap CaCPixmap;
+    string lienCac;
+    string lienDist;
+    if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
+    {
+        lienDist = ":/images/"+itsGame->getItsHero()->getItsDistWeapon()->getItsName()+".png";
+        if(!distPixmap.load(QString::fromStdString(lienDist))) exit(EXIT_FAILURE);
+    }
+    else
+    {
+        lienDist = "";
+    }
+    if(itsGame->getItsHero()->getItsCaCWeapon() != nullptr)
+    {
+        lienCac = ":/images/"+itsGame->getItsHero()->getItsCaCWeapon()->getItsName()+".png";
+        if(!CaCPixmap.load(QString::fromStdString(lienCac))) exit(EXIT_FAILURE);
+    }
+    else
+    {
+        lienCac = ":/images/poing.png";
+        if(!CaCPixmap.load(QString::fromStdString(lienCac))) exit(EXIT_FAILURE);
+    }
+
+    aPainter->drawPixmap(QRect(50,910,100,100), CaCPixmap);
+    aPainter->drawPixmap(QRect(240,910,100,100), distPixmap);
 
    QRect rect7(50, 0, 550, 1970);
     if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
@@ -607,8 +665,6 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
        }
    }
 
-
-
 //    for (Ennemi* ennemi : *ennemis)
 //    {
 //        aPainter->setPen(QPen(Qt::black, 2));
@@ -617,6 +673,9 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 //        QRect rect(ennemi->getItsAvatar().x()-20, ennemi->getItsAvatar().y()-20, 100, 100);
 //        aPainter->drawText(rect, Qt::AlignCenter, tr(itsHealth.c_str()));
 //    }
+
+   shopMenu->update();
+
 }
 
 
@@ -639,8 +698,14 @@ void GUI::drawCinematique(QPainter *aPainter)
         QPixmap pixmap;
         if(!pixmap.load(":/images/speech.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(7*96,6*96,10*96,2*96,pixmap);
-
-        if(!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
+        if (currentSalle->getItsCinematique()->getItsCharacter()=="patrick")
+        {
+            if(!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
+        }
+        else if (currentSalle->getItsCinematique()->getItsCharacter()=="cyprien")
+        {
+            if(!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
+        }
         aPainter->drawPixmap(7.3*96,6.5*96,1*96,1*96,pixmap);
 
         QRect rect(8*96,6*96,9*96,2*96);
@@ -684,6 +749,10 @@ void GUI::drawAccueil(QPainter *aPainter)
 void GUI::animate()
 {
     if(!pauseMenu->isActiveWindow())
+    {
+        itsGame->resumeGame();
+    }
+    if(!inventoryMenu->isActiveWindow())
     {
         itsGame->resumeGame();
     }

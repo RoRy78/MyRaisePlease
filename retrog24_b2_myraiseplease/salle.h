@@ -19,6 +19,7 @@ enum CellType {
     CHAIR,
     FURNITURE,
     SOFA,
+    FOUNTAIN,
     STAIRS
 };
 

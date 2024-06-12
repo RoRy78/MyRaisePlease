@@ -14,7 +14,7 @@ CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHeal
 
    Items * anItem = new Items("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
    Items * anAmmo = new Items("batonDeColle", QRect(1000, 600, 10*6, 10*6), "Munitions", 2, 5, true);
-   Items * aBuff = new Items("plant", QRect(1000, 600, 10*6, 10*6), "Buff", 10, 1, true);
+   Items * aBuff = new Items("buffDeVie", QRect(1000, 600, 10*6, 10*6), "Buff", 2, 1, true);
    itsItemsList->push_back(anItem);
    itsItemsList->push_back(anAmmo);
    itsItemsList->push_back(aBuff);
