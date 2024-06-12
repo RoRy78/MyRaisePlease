@@ -197,6 +197,11 @@ void GUI::mouseReleaseEvent(QMouseEvent *event)
 void GUI::drawHero(QPainter *aPainter)
 {
     QPixmap pixmap;
+    QTransform TRotate;
+
+    QTransform TMirror;
+    TMirror.scale(1, -1);
+
     QRect heroRect = itsGame->getItsHero()->getItsAvatar();
 
     const QString images[4][3] = {
@@ -272,26 +277,33 @@ void GUI::drawHero(QPainter *aPainter)
     if(itsGame->getItsHero()->isAttacking())
     {
         std::vector<QRect> vect;
-        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-TILE, itsGame->getItsHero()->getItsAvatar().y()-8, TILE, TILE));
         vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()+80, itsGame->getItsHero()->getItsAvatar().y()-8, TILE, TILE));
-        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-8, itsGame->getItsHero()->getItsAvatar().y()-TILE, TILE, TILE));
         vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-8, itsGame->getItsHero()->getItsAvatar().y()+80, TILE, TILE));
+        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-TILE, itsGame->getItsHero()->getItsAvatar().y()-8, TILE, TILE));
+        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-8, itsGame->getItsHero()->getItsAvatar().y()-TILE, TILE, TILE));
 
         QRect attackRect = vect.at(itsGame->getItsHero()->getItsDirection());
 
-        aPainter->drawPixmap(attackRect, itsGame->getItsHero()->getItsCaCWeapon()->getItsModel());
+        TRotate.rotate(itsGame->getItsHero()->getItsDirection()*90);
+        QPixmap rotated = itsGame->getItsHero()->getItsCaCWeapon()->getItsModel().transformed(TRotate);
+        if (itsGame->getItsHero()->getItsDirection() == LEFT)
+            aPainter->drawPixmap(attackRect, rotated.transformed(TMirror));
+        else
+            aPainter->drawPixmap(attackRect, rotated);
     }
 
     if (itsGame->getItsHero()->isShooting())
     {
-        aPainter->setBrush(Qt::SolidPattern);
-        aPainter->drawRect(*itsGame->getItsHero()->getItsProjo());
+        TRotate.rotate(itsGame->getItsHero()->getItsProjoDir()*90);
+        QPixmap rotated = itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo()->getItsModel().transformed(TRotate);
+        aPainter->drawPixmap(*itsGame->getItsHero()->getItsProjo(), rotated);
     }
 }
 
 void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
+
     aPainter->setBrush(QBrush(itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsWallColor()));
     aPainter->drawRect(4*TILE,0,16*TILE,11*TILE);
 

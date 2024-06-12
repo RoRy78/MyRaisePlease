@@ -199,10 +199,10 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
 
             switch(itsProjoDirection)
             {
-            case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
-            case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
-            case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
-            case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+            case 0: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+            case 1: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+            case 2: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+            case 3: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
             }
 
             // Find the intersection between the fictive avatar and the obstacle
@@ -229,10 +229,10 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
 
                 switch(itsProjoDirection)
                 {
-                case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
-                case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
-                case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
-                case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+                case 0: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+                case 1: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+                case 2: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+                case 3: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
                 }
 
                 // Find the intersection between the fictive avatar and the obstacle
@@ -261,10 +261,10 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
     {
         switch(itsProjoDirection)
         {
-        case 0: itsProjo->translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
-        case 1: itsProjo->translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
-        case 2: itsProjo->translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
-        case 3: itsProjo->translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+        case 0: itsProjo->translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+        case 1: itsProjo->translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+        case 2: itsProjo->translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+        case 3: itsProjo->translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
         }
     }
 }
@@ -275,7 +275,7 @@ void Hero::distance_attack()
     {
         itsDistWeaponEquipped->getItsAmmo()->setItsQuantity(-1);
         itsProjoDirection = itsDirection;
-        itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
+        itsProjo = new QRect(itsAvatar.x()+20, itsAvatar.y()+20, 40, 40);
     }
 }
 
@@ -412,10 +412,10 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         for (Ennemi* ennemy : *someEnnemies)
         {
             std::vector<QRect> vect;
-            vect.push_back(QRect(itsAvatar.x()-TILE, itsAvatar.y()-8, TILE, TILE));
             vect.push_back(QRect(itsAvatar.x()+80, itsAvatar.y()-8, TILE, TILE));
-            vect.push_back(QRect(itsAvatar.x()-8, itsAvatar.y()-TILE, TILE, TILE));
             vect.push_back(QRect(itsAvatar.x()-8, itsAvatar.y()+80, TILE, TILE));
+            vect.push_back(QRect(itsAvatar.x()-TILE, itsAvatar.y()-8, TILE, TILE));
+            vect.push_back(QRect(itsAvatar.x()-8, itsAvatar.y()-TILE, TILE, TILE));
 
             // Create a fictive avatar to simulate the range
             QRect fictiveAvatar = vect.at(itsDirection);
@@ -648,5 +648,10 @@ void Hero::interact()
 void Hero::buy()
 {
 
+}
+
+dir Hero::getItsProjoDir()
+{
+    return itsProjoDirection;
 }
 

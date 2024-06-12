@@ -148,7 +148,7 @@ void Shop::buySecondItem()
     if (itsGame->getItsHero()->getItsHeroBadge() >= 1)
     {
         itsGame->getItsHero()->setItsHeroBadge(-1);
-        Items * shopItem = new Items("agrafe", QRect(0, 0, 0 ,0), "Munitions", 2, 3, true);
+        Items * shopItem = new Items("agrafe", QRect(0, 0, 0 ,0), "Munitions", 1, 3, true);
         itsGame->getItsHero()->collect(shopItem);
         coinsLabel->setText(QString::number(itsGame->getItsHero()->getItsHeroBadge()));
     }
