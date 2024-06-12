@@ -110,7 +110,7 @@ void Boss::updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles)
 
 bool Boss::heroDetection(Hero *aHero)
 {
-    if(itsID == 3)
+    if(itsID == 100)
     {
         QRect detectionZone;
         detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width() - 80, itsAvatar.height());
@@ -132,7 +132,7 @@ bool Boss::heroDetection(Hero *aHero)
 
         return false;
     }
-    else if(itsID == 2)
+    else if(itsID == 101)
     {
         QRect detectionZone(itsAvatar.x()+10, 0, 100, 1000);
         if (detectionZone.intersects(aHero->getItsAvatar()) && itsAvatar.y() < aHero->getItsAvatar().y())
@@ -143,7 +143,7 @@ bool Boss::heroDetection(Hero *aHero)
                 detectionCooldownTimer.start();
                 detectionTimer.restart();
                 itsProjoDirection = direction;
-                itsProjo = new QRect(itsAvatar.x()+72z, itsAvatar.y()+36, 2*6, 2*6);
+                itsProjo = new QRect(itsAvatar.x()+72, itsAvatar.y()+36, 2*6, 2*6);
                 IsShooting = true;
                 return true;
             }

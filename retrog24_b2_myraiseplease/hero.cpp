@@ -12,7 +12,7 @@ Hero::Hero()
     itsUp(false),
     itsDown(false),
     itsAnimation(POS1),
-    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 10))
+    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 1))
 {
     itsAttackTimer.invalidate();
     DistAmmo.insert(std::pair<std::string, std::string>("agrafeuse", "agrafe"));
@@ -22,7 +22,7 @@ Hero::Hero()
 
     //itsDistWeapons.push_back(itsDistWeaponEquipped);
     itsCaCWeapons.push_back(itsCaCWeaponEquipped);
-    itsCaCWeapons.push_back(new CaC("Stylo bic", QRect(0, 0, 0, 0), 1, 1));
+    itsCaCWeapons.push_back(new CaC("Stylo bic", QRect(0, 0, 0, 0), 1, 2));
     itsDistWeapons.push_back(new Dist("pistoletAColle", QRect(0, 0, 0, 0), 10, 1));
     qDebug() << itsCaCWeapons.size();
 
