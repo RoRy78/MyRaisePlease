@@ -34,7 +34,7 @@ Hero::~Hero()
     delete itsConsoEquipped;
 }
 
-void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems, Marchand * aMarchand)
+void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems, Marchand * aMarchand, bool salleState)
 {
     // Update horizontal speed based on movement flags
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
@@ -88,7 +88,7 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
         // Find the intersection between the fictive avatar and the obstacle
         QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
         // Continue adjusting position until no collision is detected
-        while (!intersection.isEmpty() and obstacle->getItsState()!=DETECTION)
+        while (!intersection.isEmpty() and !(obstacle->getItsState()==DETECTION and salleState))
         {
             // If vertical speed dominates or both are equal, adjust vertical speed
             if (abs(itsYSpeed / intersection.height()) >= abs(itsXSpeed / intersection.width()))
@@ -115,8 +115,6 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
             isObstacleMoveable(someObstacles,obstacle);
         }
     }
-
-
     // Move the avatar by the adjusted speeds
     itsAvatar.translate(itsXSpeed, itsYSpeed);
 }

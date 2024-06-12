@@ -2,8 +2,8 @@
 
 GAME::GAME(QObject *anObject):QObject{anObject}
 {
-    itsCurrentEtage=1;
-    itsCurrentSalle=0;
+    itsCurrentEtage=0;
+    itsCurrentSalle=5;
 
     itsWidth = 1920;
     itsHeight = 1056;
@@ -141,7 +141,8 @@ void GAME::gameLoop()
 
             }
         }
-        itsHero->updatePosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsItems(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsMarchand());
+
+        itsHero->updatePosition(&Obstacles, itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsItems(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsMarchand(), itsEtages->at(itsCurrentEtage)->getItsSalles()->at(itsCurrentSalle)->getItsState());
         for (Obstacle* obstacle : Obstacles)
         {
             if (itsHero->getItsAvatar().intersects(obstacle->getRect()) and obstacle->getItsState()==DETECTION)

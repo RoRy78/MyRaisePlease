@@ -173,7 +173,20 @@ etage::etage(std::string name, int number)
                 someEnnemis->clear();  // Nettoyer les anciens ennemis
                 someEnnemis->push_back(aBoss);
 
-                itsSalles->push_back(new Salle(room, true, *someCells, someDoors));
+//                // Initialiser les ennemis
+//                rect = QRect(650,395,90,90);
+//                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3);
+//                someEnnemis->push_back(anEnnemiCaC);
+
+//                rect = QRect(960,395,90,90);
+//                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,2);
+//                someEnnemis->push_back(anEnnemiCaC);
+
+//                rect = QRect(1250,395,90,90);
+//                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3);
+//                someEnnemis->push_back(anEnnemiCaC);
+
+                itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
                 itsSalles->back()->setItsEnnemis(someEnnemis);
                 break;
             }
