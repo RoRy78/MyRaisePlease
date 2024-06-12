@@ -345,7 +345,12 @@ void GUI::drawSalle(QPainter *aPainter)
             }
             if (myCell == STAIRS)
             {
-                if(!pixmap.load(":/images/stairs.jpg")) exit(EXIT_FAILURE);
+                if(!pixmap.load(":/images/stairs.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
+            }
+            if (myCell == FOUNTAIN)
+            {
+                if(!pixmap.load(":/images/fontaine.png")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
         }
@@ -393,7 +398,13 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                 if (!pixmap.load(":/images/employe1ereclasse.png")) exit(EXIT_FAILURE);
                 break;
             case 3:
+                if (!pixmap.load(":/images/chefProjet.png")) exit(EXIT_FAILURE);
+                break;
+            case 100:
                 if (!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
+                break;
+            case 101:
+                if (!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
                 break;
             default:
                 break;
@@ -445,7 +456,7 @@ void GUI::drawMarchand(QPainter *aPainter, Marchand * aMarchand)
     if (itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsMarchand() != nullptr)
     {
         QPixmap pixmap;
-        if (!pixmap.load(":/images/employe1ereclasse.png")) exit(EXIT_FAILURE);
+        if (!pixmap.load(":/images/marchand.png")) exit(EXIT_FAILURE);
         QRect marchandQRect = aMarchand->getItsAvatar();
         aPainter->drawPixmap(marchandQRect, pixmap);
     }
@@ -682,8 +693,14 @@ void GUI::drawCinematique(QPainter *aPainter)
         QPixmap pixmap;
         if(!pixmap.load(":/images/speech.png")) exit(EXIT_FAILURE);
         aPainter->drawPixmap(7*96,6*96,10*96,2*96,pixmap);
-
-        if(!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
+        if (currentSalle->getItsCinematique()->getItsCharacter()=="patrick")
+        {
+            if(!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
+        }
+        else if (currentSalle->getItsCinematique()->getItsCharacter()=="cyprien")
+        {
+            if(!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
+        }
         aPainter->drawPixmap(7.3*96,6.5*96,1*96,1*96,pixmap);
 
         QRect rect(8*96,6*96,9*96,2*96);

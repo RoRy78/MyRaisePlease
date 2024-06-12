@@ -59,8 +59,13 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
             }
             if (myCell == STAIRS)
             {
-                Obstacle * sofa= new Obstacle(DETECTION,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
-                itsObstacles->push_back(sofa);
+                Obstacle * stairs= new Obstacle(DETECTION,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(stairs);
+            }
+            if (myCell == FOUNTAIN)
+            {
+                Obstacle * fountain= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(fountain);
             }
         }
     }
