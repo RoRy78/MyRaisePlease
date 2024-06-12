@@ -24,6 +24,9 @@ Hero::Hero()
 
     itsDistWeapons.push_back(itsDistWeaponEquipped);
     itsCaCWeapons.push_back(itsCaCWeaponEquipped);
+    itsCaCWeapons.push_back(new CaC("Stylo bic", QRect(0, 0, 0, 0), 1, 1));
+    itsDistWeapons.push_back(new Dist("PistoletAColle", QRect(0, 0, 0, 0), 10, 1));
+    qDebug() << itsCaCWeapons.size();
 
     itsHeroBadge = 10;
 }
@@ -464,6 +467,26 @@ CaC *Hero::getItsCacWeapon()
     return itsCaCWeaponEquipped;
 }
 
+std::vector<Dist *> Hero::getItsListOfDistWeapon()
+{
+    return itsDistWeapons;
+}
+
+std::vector<CaC *> Hero::getItsListOfCaCWeapons()
+{
+    return itsCaCWeapons;
+}
+
+void Hero::setItsCaCWeaponEquipped(CaC *cacWeapon)
+{
+    itsCaCWeaponEquipped = cacWeapon;
+}
+
+void Hero::setItsDistWeaponEquipped(Dist *distWeapon)
+{
+    itsDistWeaponEquipped = distWeapon;
+}
+
 void Hero::useConsommable()
 {
     if (itsConsoEquipped != nullptr and itsHealth > 0)
@@ -535,7 +558,7 @@ void Hero::collect(Items * item)
             Munitions * anAmmo = new Munitions(item->getItsCapacity(), *item);
             itsAmmo.push_back(anAmmo);
 
-            for (Dist * aDistWeapon :itsDistWeapons)
+            for (Dist * aDistWeapon : itsDistWeapons)
             {
                 if (aDistWeapon->getItsName() == DistAmmo.find(anAmmo->getItsName())->second)
                 {
