@@ -3,7 +3,7 @@
 const int TILE = 96;
 
 Hero::Hero()
-    : Avatar(QRect(1110, 750, 80, 80), 5, 6),
+    : Avatar(QRect(1110, 750, 80, 80), 15, 6),
     itsMaxHealth(6),
     itsXSpeed(false),
     itsYSpeed(false),
