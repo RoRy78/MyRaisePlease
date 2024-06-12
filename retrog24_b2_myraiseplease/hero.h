@@ -55,8 +55,8 @@ private:
 
     bool closeToMerchant = false;
 
-    CaC * itsCaCWeaponEquipped = nullptr;
-    Dist * itsDistWeaponEquipped = nullptr;
+    CaC* itsCaCWeaponEquipped = nullptr;
+    Dist* itsDistWeaponEquipped = nullptr;
     Consommable * itsConsoEquipped = nullptr;
 
     std::vector<Dist *> itsDistWeapons;
@@ -127,7 +127,13 @@ public:
 
     CaC * getItsCaCWeapon();
     Dist* getItsDistWeapon();
+    CaC* getItsCacWeapon();
 
+    std::vector<Dist *> getItsListOfDistWeapon();
+    std::vector<CaC *>  getItsListOfCaCWeapons();
+
+    void setItsCaCWeaponEquipped(CaC* cacWeapon);
+    void setItsDistWeaponEquipped(Dist* distWeapon);
 };
 
 #endif // HERO_H

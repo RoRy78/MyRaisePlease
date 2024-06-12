@@ -19,7 +19,7 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     connect(animationTimer, SIGNAL(timeout()), this, SLOT(animate()));
     animationTimer->start(200); // Update every 200 milliseconds.
 
-    inventoryMenu = new Inventaire();
+    inventoryMenu = new Inventaire(itsGame);
     pauseMenu = new Pause();
     shopMenu = new Shop(itsGame);
     homePage = new Menu();
@@ -95,6 +95,23 @@ void GUI::keyPressEvent(QKeyEvent * event)
             else if(itsGame->getItsMenu() == Shopping)
             {
                 shopMenu->close();
+                itsGame->resumeGame();
+            }
+        }
+        if(event->key() == Qt::Key_I)
+        {
+            if(itsGame->getItsMenu() == Playing)
+            {
+                itsGame->showInventory();
+                inventoryMenu->show();
+                itsGame->getItsHero()->moveRight(false);
+                itsGame->getItsHero()->moveUp(false);
+                itsGame->getItsHero()->moveDown(false);
+                itsGame->getItsHero()->moveLeft(false);
+            }
+            else if(itsGame->getItsMenu() == Inventory)
+            {
+                inventoryMenu->close();
                 itsGame->resumeGame();
             }
         }
