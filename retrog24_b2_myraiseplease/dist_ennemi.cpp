@@ -8,8 +8,8 @@ Dist_Ennemi::Dist_Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aH
     detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
     detectionCooldownTimer.invalidate();
-    add_point(itsAvatar.x() + 5, itsAvatar.y());
-    add_point(itsAvatar.x() + 500, itsAvatar.y());
+    add_point(itsAvatar.x() + 1, itsAvatar.y());
+    add_point(itsAvatar.x() + 96*5, itsAvatar.y());
 }
 
 void Dist_Ennemi::updatePosition(Hero *aHero, std::list<Obstacle *> *someObstacles)

@@ -217,6 +217,18 @@ cinematique* Salle::getItsCinematique()
     return itsCinematique;
 }
 
+void Salle::setItsEnnemis(std::list<Ennemi*>* ennemis) {
+    if (itsEnnemis != nullptr) {
+        delete itsEnnemis;  // Libérer l'ancienne liste si nécessaire
+    }
+    itsEnnemis = ennemis;
+}
+
+void Salle::setItsMarchand(Marchand *marchand)
+{
+    itsMarchand=marchand;
+}
+
 void Salle::updateEnnemies()
 {
     // int nbOfDead = 0;

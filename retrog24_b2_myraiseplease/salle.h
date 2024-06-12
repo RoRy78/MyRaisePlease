@@ -29,11 +29,7 @@ private:
     bool itsEnemiesClear=false;
     std::list<Obstacle *> * itsObstacles;
     std::vector<Items *> * itsItems;
-
     std::vector<std::vector<CellType>> itsCells;
-
-    //std::map<CellType,State,string> Cell;
-
     std::list<Ennemi*> * itsEnnemis;
     Marchand * itsMarchand = nullptr;
     std::map<std::string, int> itsDoors;
@@ -51,6 +47,8 @@ public:
     Marchand * getItsMarchand();
     void setItsCinematique(cinematique* cinematique);
     cinematique* getItsCinematique();
+    void setItsEnnemis(std::list<Ennemi*>* ennemis);
+    void setItsMarchand(Marchand * itsMarchand);
 };
 
 #endif // SALLE_H
