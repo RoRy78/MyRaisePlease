@@ -131,6 +131,11 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
 
 }
 
+void Shop::update()
+{
+    coinsLabel->setText(QString::number(itsGame->getItsHero()->getItsHeroBadge()));
+}
+
 
 void Shop::buyFirstItem()
 {

@@ -44,10 +44,6 @@ etage::etage(std::string name, int number)
                 anEnnemiCaC = new CaC_Ennemi(0,0,rect,1.5,10000);
                 someEnnemis->push_back(anEnnemiCaC);
 
-                rect = QRect(1000,400,90,90);
-                anEnnemiDist = new Dist_Ennemi(0,1,rect,1.5,2);
-                someEnnemis->push_back(anEnnemiDist);
-
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
                 itsSalles->back()->setItsEnnemis(someEnnemis);
 

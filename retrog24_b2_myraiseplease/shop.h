@@ -15,6 +15,7 @@ class Shop : public QWidget
     Q_OBJECT
 public:
     Shop(GAME * aGame, QWidget *parent = nullptr);
+    void update();
 
 protected:
     void keyPressEvent(QKeyEvent *event) override;

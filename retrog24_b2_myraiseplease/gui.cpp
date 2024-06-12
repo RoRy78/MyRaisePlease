@@ -649,8 +649,6 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
        }
    }
 
-
-
 //    for (Ennemi* ennemi : *ennemis)
 //    {
 //        aPainter->setPen(QPen(Qt::black, 2));
@@ -659,6 +657,9 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 //        QRect rect(ennemi->getItsAvatar().x()-20, ennemi->getItsAvatar().y()-20, 100, 100);
 //        aPainter->drawText(rect, Qt::AlignCenter, tr(itsHealth.c_str()));
 //    }
+
+   shopMenu->update();
+
 }
 
 
