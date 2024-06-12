@@ -51,6 +51,7 @@
         <file>badge.png</file>
         <file>batonDeColle.png</file>
         <file>pistoletAColle.png</file>
+        <file>buffDeVie.png</file>
     </qresource>
     <qresource prefix="/playlist">
         <file>Succession_Theme(8-bit).wav</file>
