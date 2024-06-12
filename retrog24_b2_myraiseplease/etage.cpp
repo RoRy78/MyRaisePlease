@@ -352,7 +352,8 @@ etage::etage(std::string name, int number)
 
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
                 itsSalles->back()->setItsEnnemis(someEnnemis);
-                aCinematique->addReplica("Yop tout le monde c'est cyprien");
+                aCinematique->addReplica("Rappelle moi ton prénom");
+                aCinematique->addReplica("SEBASTIEN !!");
                 aCinematique->setCharacter("cyprien");
                 itsSalles->at(room)->setItsCinematique(aCinematique);
                 break;
@@ -394,7 +395,6 @@ etage::etage(std::string name, int number)
                 someCells->at(9).at(2) = TABLE;
 
                 someCells->at(11).at(0) = PLANT;
-                someCells->at(1).at(0) = PLANT;
 
                 rect = QRect(14.5*96,3*96,90,90);
                 aMarchand = new Marchand(rect, 0, 99999);
