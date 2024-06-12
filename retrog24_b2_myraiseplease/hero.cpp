@@ -1,10 +1,9 @@
 #include "hero.h"
-#include <QDebug>
 
-
+const int TILE = 96;
 
 Hero::Hero()
-    : Avatar(QRect(1110, 750, 80, 80), 5, 6),
+    : Avatar(QRect(1110, 750, 80, 80), 15, 6),
     itsMaxHealth(6),
     itsXSpeed(false),
     itsYSpeed(false),
@@ -13,14 +12,13 @@ Hero::Hero()
     itsUp(false),
     itsDown(false),
     itsAnimation(POS1),
-    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 2)),
-    itsDistWeaponEquipped(new Dist("Agrafeuse", QRect(0, 0, 0, 0), 20, 2))
+    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 10))
 {
     itsAttackTimer.invalidate();
-    DistAmmo.insert(std::pair<std::string, std::string>("Agrafeuse", "Agraffe"));
-    DistAmmo.insert(std::pair<std::string, std::string>("Agraffe", "Agrafeuse"));
-    DistAmmo.insert(std::pair<std::string, std::string>("PistoletAColle", "BatonDeColle"));
-    DistAmmo.insert(std::pair<std::string, std::string>("BatonDeColle", "PistoletAColle"));
+    DistAmmo.insert(std::pair<std::string, std::string>("agrafeuse", "agrafe"));
+    DistAmmo.insert(std::pair<std::string, std::string>("agrafe", "agrafeuse"));
+    DistAmmo.insert(std::pair<std::string, std::string>("pistoletAColle", "batonDeColle"));
+    DistAmmo.insert(std::pair<std::string, std::string>("batonDeColle", "pistoletAColle"));
 
     itsDistWeapons.push_back(itsDistWeaponEquipped);
     itsCaCWeapons.push_back(itsCaCWeaponEquipped);
@@ -38,7 +36,7 @@ Hero::~Hero()
     delete itsConsoEquipped;
 }
 
-void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems, Marchand * aMarchand)
+void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems, Marchand * aMarchand, bool salleState)
 {
     // Update horizontal speed based on movement flags
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
@@ -92,7 +90,7 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
         // Find the intersection between the fictive avatar and the obstacle
         QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
         // Continue adjusting position until no collision is detected
-        while (!intersection.isEmpty() and obstacle->getItsState()!=DETECTION)
+        while (!intersection.isEmpty() and !(obstacle->getItsState()==DETECTION and salleState))
         {
             // If vertical speed dominates or both are equal, adjust vertical speed
             if (abs(itsYSpeed / intersection.height()) >= abs(itsXSpeed / intersection.width()))
@@ -119,8 +117,6 @@ void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Ite
             isObstacleMoveable(someObstacles,obstacle);
         }
     }
-
-
     // Move the avatar by the adjusted speeds
     itsAvatar.translate(itsXSpeed, itsYSpeed);
 }
@@ -211,11 +207,14 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
                 {
                     delete itsProjo;
                     itsProjo = nullptr;
-                    itsHeroBadge+=ennemi->getItsBadge();
                     ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
+                    ennemi->setItsSpeed(itsDistWeaponEquipped->getItsAmmo()->getItsCapacity());
                     ennemi->setItsHurt(E_HURTING);
                     if(ennemi->getItsHealth() <= 0)
+                    {
+                        itsHeroBadge+=ennemi->getItsBadge();
                         ennemi->setItsEtat();
+                    }
                     break;
                 }
             }
@@ -377,10 +376,10 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         for (Ennemi* ennemy : *someEnnemies)
         {
             std::vector<QRect> vect;
-            vect.push_back(QRect(itsAvatar.x()-96, itsAvatar.y(), 96, 96));
-            vect.push_back(QRect(itsAvatar.x()+96, itsAvatar.y(), 96, 96));
-            vect.push_back(QRect(itsAvatar.x(), itsAvatar.y()-96, 96, 96));
-            vect.push_back(QRect(itsAvatar.x(), itsAvatar.y()+96, 96, 96));
+            vect.push_back(QRect(itsAvatar.x()-TILE, itsAvatar.y()-8, TILE, TILE));
+            vect.push_back(QRect(itsAvatar.x()+80, itsAvatar.y()-8, TILE, TILE));
+            vect.push_back(QRect(itsAvatar.x()-8, itsAvatar.y()-TILE, TILE, TILE));
+            vect.push_back(QRect(itsAvatar.x()-8, itsAvatar.y()+80, TILE, TILE));
 
             // Create a fictive avatar to simulate the range
             QRect fictiveAvatar = vect.at(itsDirection);
@@ -396,6 +395,7 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
                 ennemy->setItsHurt(E_HURTING);
                 if(ennemy->getItsHealth() <= 0)
                 {
+                    itsHeroBadge+=ennemy->getItsBadge();
                     ennemy->setItsEtat();
                 }
             }
@@ -457,7 +457,12 @@ void Hero::setItsCloseToMerchant(bool enable)
     closeToMerchant = enable;
 }
 
-Dist *Hero::getItsDistWeapon()
+CaC * Hero::getItsCaCWeapon()
+{
+    return itsCaCWeaponEquipped;
+}
+
+Dist * Hero::getItsDistWeapon()
 {
     return itsDistWeaponEquipped;
 }
@@ -593,7 +598,7 @@ void Hero::collect(Items * item)
 
             if (itsDistWeaponEquipped == nullptr && aDistWeapon->getItsType() == "DistWeapon")
             {
-                itsDistWeaponEquipped = new Dist(aDistWeapon->getItsName(), aDistWeapon->getItsQRect(), aDistWeapon->getItsQuantity(), aDistWeapon->getItsCapacity());
+                itsDistWeaponEquipped = aDistWeapon;
             }
         }
     }
