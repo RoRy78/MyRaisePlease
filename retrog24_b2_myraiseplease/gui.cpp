@@ -102,14 +102,19 @@ void GUI::keyPressEvent(QKeyEvent * event)
         {
             if(itsGame->getItsMenu() == Playing)
             {
-                itsGame->showInventory();
+                itsGame->pauseGame();
+                if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
+                {
+                    inventoryMenu->getDegDist()->setText(QString::number(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage()));
+                    inventoryMenu->getDistArme()->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
+                }
                 inventoryMenu->show();
                 itsGame->getItsHero()->moveRight(false);
                 itsGame->getItsHero()->moveUp(false);
                 itsGame->getItsHero()->moveDown(false);
                 itsGame->getItsHero()->moveLeft(false);
             }
-            else if(itsGame->getItsMenu() == Inventory)
+            else if(itsGame->getItsMenu() == Paused)
             {
                 inventoryMenu->close();
                 itsGame->resumeGame();
@@ -744,6 +749,10 @@ void GUI::drawAccueil(QPainter *aPainter)
 void GUI::animate()
 {
     if(!pauseMenu->isActiveWindow())
+    {
+        itsGame->resumeGame();
+    }
+    if(!inventoryMenu->isActiveWindow())
     {
         itsGame->resumeGame();
     }
