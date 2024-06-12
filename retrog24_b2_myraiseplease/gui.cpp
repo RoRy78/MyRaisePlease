@@ -333,7 +333,12 @@ void GUI::drawSalle(QPainter *aPainter)
             }
             if (myCell == STAIRS)
             {
-                if(!pixmap.load(":/images/stairs.jpg")) exit(EXIT_FAILURE);
+                if(!pixmap.load(":/images/stairs.png")) exit(EXIT_FAILURE);
+                aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
+            }
+            if (myCell == FOUNTAIN)
+            {
+                if(!pixmap.load(":/images/fontaine.png")) exit(EXIT_FAILURE);
                 aPainter->drawPixmap((6+i)*TILE,(2+j)*TILE, TILE, TILE,pixmap);
             }
         }
@@ -381,7 +386,13 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                 if (!pixmap.load(":/images/employe1ereclasse.png")) exit(EXIT_FAILURE);
                 break;
             case 3:
+                if (!pixmap.load(":/images/chefProjet.png")) exit(EXIT_FAILURE);
+                break;
+            case 100:
                 if (!pixmap.load(":/images/patrick.png")) exit(EXIT_FAILURE);
+                break;
+            case 101:
+                if (!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
                 break;
             default:
                 break;
@@ -433,7 +444,7 @@ void GUI::drawMarchand(QPainter *aPainter, Marchand * aMarchand)
     if (itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsMarchand() != nullptr)
     {
         QPixmap pixmap;
-        if (!pixmap.load(":/images/employe1ereclasse.png")) exit(EXIT_FAILURE);
+        if (!pixmap.load(":/images/marchand.png")) exit(EXIT_FAILURE);
         QRect marchandQRect = aMarchand->getItsAvatar();
         aPainter->drawPixmap(marchandQRect, pixmap);
     }

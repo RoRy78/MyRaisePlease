@@ -57,7 +57,7 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     price3->setFont(pixelFont);
 
     // Load character image
-    QPixmap characterPixmap(":/images/employe1.png");
+    QPixmap characterPixmap(":/images/marchand.png");
     characterLabel->setPixmap(characterPixmap.scaled(400, 400, Qt::KeepAspectRatio));
 
     // Chargez et affichez les images
