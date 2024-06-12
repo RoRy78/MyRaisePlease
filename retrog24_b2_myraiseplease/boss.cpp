@@ -7,9 +7,6 @@ Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennem
     detectionCooldownTimer.invalidate();
     add_point(itsAvatar.x()+5,itsAvatar.y());
     add_point(itsAvatar.x() + 500,itsAvatar.y());
-
-
-
 }
 
 void Boss::add_point(int x, int y)

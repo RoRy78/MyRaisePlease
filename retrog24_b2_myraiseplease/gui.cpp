@@ -250,41 +250,19 @@ void GUI::drawHero(QPainter *aPainter)
    // drawing the image
     aPainter->drawPixmap(heroRect, pixmap);
 
-    if(itsGame->getItsHero()->getItsDirection()==UP)
+
+
+    if(itsGame->getItsHero()->isAttacking())
     {
-        if(itsGame->getItsHero()->isAttacking())
-        {
-            QRect attackRect(heroRect.x()+(TILE/1.75)-15, heroRect.y()-(TILE/2), 20, TILE/2);
-            aPainter->setBrush(Qt::SolidPattern);
-            aPainter->drawRect(attackRect);
-        }
-    }
-    else if (itsGame->getItsHero()->getItsDirection()==RIGHT)
-    {
-        if(itsGame->getItsHero()->isAttacking())
-        {
-            QRect attackRect(heroRect.x()+TILE/2+15, heroRect.y()+(TILE/2)-10, TILE/2, 20);
-            aPainter->setBrush(Qt::SolidPattern);
-            aPainter->drawRect(attackRect);
-        }
-    }
-    else if (itsGame->getItsHero()->getItsDirection()==LEFT)
-    {        
-        if(itsGame->getItsHero()->isAttacking())
-        {
-            QRect attackRect(heroRect.x()-(TILE/2)+20, heroRect.y()+(TILE/2)-15, TILE/2, 20);
-            aPainter->setBrush(Qt::SolidPattern);
-            aPainter->drawRect(attackRect);
-        }
-    }
-    else
-    {
-        if(itsGame->getItsHero()->isAttacking())
-        {
-            QRect attackRect(heroRect.x()+(TILE/2)-10, heroRect.y()+TILE, 20, TILE/2);
-            aPainter->setBrush(Qt::SolidPattern);
-            aPainter->drawRect(attackRect);
-        }
+        std::vector<QRect> vect;
+        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-TILE, itsGame->getItsHero()->getItsAvatar().y()-8, TILE, TILE));
+        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()+80, itsGame->getItsHero()->getItsAvatar().y()-8, TILE, TILE));
+        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-8, itsGame->getItsHero()->getItsAvatar().y()-TILE, TILE, TILE));
+        vect.push_back(QRect(itsGame->getItsHero()->getItsAvatar().x()-8, itsGame->getItsHero()->getItsAvatar().y()+80, TILE, TILE));
+
+        QRect attackRect = vect.at(itsGame->getItsHero()->getItsDirection());
+
+        aPainter->drawPixmap(attackRect, itsGame->getItsHero()->getItsCaCWeapon()->getItsModel());
     }
 
     if (itsGame->getItsHero()->isShooting())
@@ -350,14 +328,9 @@ void GUI::drawSalle(QPainter *aPainter)
     }
     drawDoor(aPainter);
     for (auto item : *itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsItems()) {
-        if (item->isOnTheFloor()) {
-            QRect itemRect = item->getItsQRect();
-            if (pixmap.load(":/images/coffee.png")) {  // Adjust the path to the correct item image
-                aPainter->drawPixmap(itemRect.x(), itemRect.y(), itemRect.width(), itemRect.height(), pixmap);
-            } else {
-                aPainter->setBrush(Qt::SolidPattern);
-                aPainter->drawRect(itemRect);
-            }
+        if (item->isOnTheFloor())
+        {
+            aPainter->drawPixmap(item->getItsQRect(), item->getItsModel());
         }
     }
 }
@@ -609,16 +582,16 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
     }
 
 
-    QRect rect7(50, 0, 550, 1970);
-    if (itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo() != nullptr)
-    {
-        std::string ItsNumberAmmo = to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo()->getItsQuantity());
-        aPainter->drawText(rect7, Qt::AlignCenter, tr(ItsNumberAmmo.c_str()));
-    }
-    else
-    {
-        aPainter->drawText(rect7, Qt::AlignCenter, tr("0"));
-    }
+//    QRect rect7(50, 0, 550, 1970);
+//    if (itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo() != nullptr)
+//    {
+//        std::string ItsNumberAmmo = to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo()->getItsQuantity());
+//        aPainter->drawText(rect7, Qt::AlignCenter, tr(ItsNumberAmmo.c_str()));
+//    }
+//    else
+//    {
+//        aPainter->drawText(rect7, Qt::AlignCenter, tr("0"));
+//    }
 
 
 //    for (Ennemi* ennemi : *ennemis)

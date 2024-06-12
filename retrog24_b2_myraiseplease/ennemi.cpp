@@ -1,5 +1,12 @@
 #include "ennemi.h"
 
+Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, int aNbBadge) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID), itsEtat(ALIVE), itsBadge(aNbBadge)
+{
+    itsItemsList = new std::vector<Items *>;
+    Items * anItem = new Items("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
+    itsItemsList->push_back(anItem);
+}
+
 void Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
 {
 
@@ -97,15 +104,6 @@ int Ennemi::getItsDetectionTimer()
 void Ennemi::setItsHurt(ennemiHurtState hurtState)
 {
    hurt = hurtState;
-}
-
-Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, int aNbBadge) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID), itsEtat(ALIVE), itsBadge(aNbBadge)
-{
-   itsItemsList = new std::vector<Items *>;
-   Items * anItem = new Items("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
-   Items * anItem2 = new Dist("bazinga", QRect(0, 0, 0, 0), 20, 2);
-   itsItemsList->push_back(anItem);
-   itsItemsList->push_back(anItem2);
 }
 
 etat Ennemi::getItsEtat()

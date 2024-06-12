@@ -17,6 +17,7 @@
 #include <QVBoxLayout>
 #include <QApplication>
 #include <QPainter>
+#include <QString>
 
 #include <vector>
 #include <list>
