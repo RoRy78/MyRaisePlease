@@ -4,10 +4,15 @@
 #include "include.h"
 
 enum dir{
-    LEFT,
     RIGHT,
-    UP,
-    DOWN
+    DOWN,
+    LEFT,
+    UP
+
+//    LEFT,
+//    RIGHT,
+//    UP,
+//    DOWN
 };
 
 class Avatar

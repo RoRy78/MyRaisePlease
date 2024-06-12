@@ -3,7 +3,7 @@
 const int TILE = 96;
 
 Hero::Hero()
-    : Avatar(QRect(1110, 750, 80, 80), 15, 6),
+    : Avatar(QRect(1110, 750, 80, 80), 5, 6),
     itsMaxHealth(6),
     itsXSpeed(false),
     itsYSpeed(false),
@@ -146,46 +146,19 @@ void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles, Obstacle* ob
             aY = -96;
         }
 
-        // Déplacer l'obstacle
-        for (Obstacle* obstacle : *someObstacles)
+        for (Obstacle* otherObstacle : *someObstacles)
         {
-            // Create a fictive avatar to predict collisions
-            QRect fictiveAvatar = itsAvatar;
-            fictiveAvatar.translate(itsXSpeed, itsYSpeed);
+            QRect fictiveObstacle = obstacle->getRect();
+            fictiveObstacle.translate(aX,aY);
+            QRect intersectionObstacle= fictiveObstacle.intersected(otherObstacle->getRect());
 
-            // Find the intersection between the fictive avatar and the obstacle
-            QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
-            // Continue adjusting position until no collision is detected
-            while (!intersection.isEmpty() and obstacle->getItsState()!=DETECTION)
+            if (!intersectionObstacle.isEmpty())
             {
-                // If vertical speed dominates or both are equal, adjust vertical speed
-                if (abs(itsYSpeed / intersection.height()) >= abs(itsXSpeed / intersection.width()))
-                {
-                    // Adjust vertical speed based on collision direction
-                    if (itsYSpeed > 0)
-                        itsYSpeed -= intersection.height();
-                    else if (itsYSpeed < 0)
-                        itsYSpeed += intersection.height();
-                }
-                else
-                {
-                    // Adjust horizontal speed based on collision direction
-                    if (itsXSpeed > 0)
-                        itsXSpeed -= intersection.width();
-                    else if (itsXSpeed < 0)
-                        itsXSpeed += intersection.width();
-                }
-                // Recalculate intersection to check for new collisions after adjustment
-                fictiveAvatar = itsAvatar;
-                fictiveAvatar.translate(itsXSpeed, itsYSpeed);
-
-                intersection = fictiveAvatar.intersected(obstacle->getRect());
-                isObstacleMoveable(someObstacles,obstacle);
+                return;
             }
         }
-        obstacle->moveObstacle(aX, aY);
 
-        qDebug()<<"x : "<<(obstacle->getRect().x()-576)<<"y : "<<(obstacle->getRect().y()-192);
+        obstacle->moveObstacle(aX, aY);
     }
 }
 
@@ -199,10 +172,10 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
 
             switch(itsProjoDirection)
             {
-            case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
-            case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
-            case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
-            case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+            case 0: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+            case 1: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+            case 2: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+            case 3: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
             }
 
             // Find the intersection between the fictive avatar and the obstacle
@@ -229,10 +202,10 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
 
                 switch(itsProjoDirection)
                 {
-                case 0: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
-                case 1: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
-                case 2: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
-                case 3: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+                case 0: fictiveAvatar.translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+                case 1: fictiveAvatar.translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+                case 2: fictiveAvatar.translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+                case 3: fictiveAvatar.translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
                 }
 
                 // Find the intersection between the fictive avatar and the obstacle
@@ -261,10 +234,10 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
     {
         switch(itsProjoDirection)
         {
-        case 0: itsProjo->translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
-        case 1: itsProjo->translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
-        case 2: itsProjo->translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
-        case 3: itsProjo->translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+        case 0: itsProjo->translate(+itsDistWeaponEquipped->getItsSpeed(), 0); break;
+        case 1: itsProjo->translate(0, +itsDistWeaponEquipped->getItsSpeed()); break;
+        case 2: itsProjo->translate(-itsDistWeaponEquipped->getItsSpeed(), 0); break;
+        case 3: itsProjo->translate(0, -itsDistWeaponEquipped->getItsSpeed()); break;
         }
     }
 }
@@ -275,7 +248,7 @@ void Hero::distance_attack()
     {
         itsDistWeaponEquipped->getItsAmmo()->setItsQuantity(-1);
         itsProjoDirection = itsDirection;
-        itsProjo = new QRect(itsAvatar.x()+36, itsAvatar.y()+36, 2*6, 2*6);
+        itsProjo = new QRect(itsAvatar.x()+20, itsAvatar.y()+20, 40, 40);
     }
 }
 
@@ -412,10 +385,10 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
         for (Ennemi* ennemy : *someEnnemies)
         {
             std::vector<QRect> vect;
-            vect.push_back(QRect(itsAvatar.x()-TILE, itsAvatar.y()-8, TILE, TILE));
             vect.push_back(QRect(itsAvatar.x()+80, itsAvatar.y()-8, TILE, TILE));
-            vect.push_back(QRect(itsAvatar.x()-8, itsAvatar.y()-TILE, TILE, TILE));
             vect.push_back(QRect(itsAvatar.x()-8, itsAvatar.y()+80, TILE, TILE));
+            vect.push_back(QRect(itsAvatar.x()-TILE, itsAvatar.y()-8, TILE, TILE));
+            vect.push_back(QRect(itsAvatar.x()-8, itsAvatar.y()-TILE, TILE, TILE));
 
             // Create a fictive avatar to simulate the range
             QRect fictiveAvatar = vect.at(itsDirection);
@@ -648,5 +621,10 @@ void Hero::interact()
 void Hero::buy()
 {
 
+}
+
+dir Hero::getItsProjoDir()
+{
+    return itsProjoDirection;
 }
 

@@ -18,6 +18,7 @@
 #include <QApplication>
 #include <QPainter>
 #include <QString>
+#include <QTransform>
 
 #include <vector>
 #include <list>
