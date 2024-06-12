@@ -146,46 +146,19 @@ void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles, Obstacle* ob
             aY = -96;
         }
 
-        // Déplacer l'obstacle
-        for (Obstacle* obstacle : *someObstacles)
+        for (Obstacle* otherObstacle : *someObstacles)
         {
-            // Create a fictive avatar to predict collisions
-            QRect fictiveAvatar = itsAvatar;
-            fictiveAvatar.translate(itsXSpeed, itsYSpeed);
+            QRect fictiveObstacle = obstacle->getRect();
+            fictiveObstacle.translate(aX,aY);
+            QRect intersectionObstacle= fictiveObstacle.intersected(otherObstacle->getRect());
 
-            // Find the intersection between the fictive avatar and the obstacle
-            QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
-            // Continue adjusting position until no collision is detected
-            while (!intersection.isEmpty() and obstacle->getItsState()!=DETECTION)
+            if (!intersectionObstacle.isEmpty())
             {
-                // If vertical speed dominates or both are equal, adjust vertical speed
-                if (abs(itsYSpeed / intersection.height()) >= abs(itsXSpeed / intersection.width()))
-                {
-                    // Adjust vertical speed based on collision direction
-                    if (itsYSpeed > 0)
-                        itsYSpeed -= intersection.height();
-                    else if (itsYSpeed < 0)
-                        itsYSpeed += intersection.height();
-                }
-                else
-                {
-                    // Adjust horizontal speed based on collision direction
-                    if (itsXSpeed > 0)
-                        itsXSpeed -= intersection.width();
-                    else if (itsXSpeed < 0)
-                        itsXSpeed += intersection.width();
-                }
-                // Recalculate intersection to check for new collisions after adjustment
-                fictiveAvatar = itsAvatar;
-                fictiveAvatar.translate(itsXSpeed, itsYSpeed);
-
-                intersection = fictiveAvatar.intersected(obstacle->getRect());
-                isObstacleMoveable(someObstacles,obstacle);
+                return;
             }
         }
-        obstacle->moveObstacle(aX, aY);
 
-        qDebug()<<"x : "<<(obstacle->getRect().x()-576)<<"y : "<<(obstacle->getRect().y()-192);
+        obstacle->moveObstacle(aX, aY);
     }
 }
 
