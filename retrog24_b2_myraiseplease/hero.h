@@ -121,6 +121,7 @@ public:
     bool isShooting();
     int isChangingSalle();
     QRect * getItsProjo();
+    dir getItsProjoDir();
 
     bool isCloseToMerchant();
     void setItsCloseToMerchant(bool enable);
