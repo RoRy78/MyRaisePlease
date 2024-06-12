@@ -173,25 +173,14 @@ etage::etage(std::string name, int number)
                 someEnnemis->clear();  // Nettoyer les anciens ennemis
                 someEnnemis->push_back(aBoss);
 
-//                // Initialiser les ennemis
-//                rect = QRect(650,395,90,90);
-//                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3);
-//                someEnnemis->push_back(anEnnemiCaC);
-
-//                rect = QRect(960,395,90,90);
-//                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,2);
-//                someEnnemis->push_back(anEnnemiCaC);
-
-//                rect = QRect(1250,395,90,90);
-//                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3);
-//                someEnnemis->push_back(anEnnemiCaC);
-
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
                 itsSalles->back()->setItsEnnemis(someEnnemis);
                 break;
             }
         }
     }
+
+
     else
     {
         itsGroundColor.setRgb(250,250,250);
@@ -237,56 +226,13 @@ etage::etage(std::string name, int number)
                 someCells->at(6).at(3) = TABLE;
                 someCells->at(7).at(3) = TABLE;
 
-                someDoors = {{"North", 3}, {"East", -1}, {"South", -1}, {"West", -1}};
+                someDoors = {{"North", 1}, {"East", -1}, {"South", -1}, {"West", -1}};
 
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
                 itsSalles->back()->setItsEnnemis(someEnnemis);
                 break;
 
             case 1:
-                someCells->at(0).at(0) = PLANT;
-                someCells->at(11).at(0) = PLANT;
-                someCells->at(0).at(6) = PLANT;
-                someCells->at(11).at(6) = PLANT;
-
-                someCells->at(6).at(3) = TABLE;
-                someCells->at(5).at(3) = TABLE;
-
-                someDoors = {{"North", 2}, {"East", -1}, {"South", -1}, {"West", -1}};
-                itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
-
-                //Placer le marchand
-                rect = QRect(11.5*96,6*96,90,90);
-                aMarchand = new Marchand(rect, 0, 99999);
-                itsSalles->back()->setItsMarchand(aMarchand);
-                itsSalles->back()->setItsEnnemis(someEnnemis);
-                break;
-
-            case 2:
-                someCells->at(1).at(0) = CHAIR;
-                someCells->at(2).at(0) = CHAIR;
-                someCells->at(3).at(0) = CHAIR;
-
-                someCells->at(8).at(0) = CHAIR;
-                someCells->at(9).at(0) = CHAIR;
-                someCells->at(10).at(0) = CHAIR;
-
-                someDoors = {{"North", 4}, {"East", 3}, {"South", 1}, {"West", -1}};
-
-                // Placer les ennemis
-                rect = QRect(6*96, 3*96, 90, 90);
-                anEnnemiDist = new Dist_Ennemi(1,1,rect,1.5,2);
-                someEnnemis->push_back(anEnnemiDist);
-
-                rect = QRect(12*96, 3*96, 90, 90);
-                anEnnemiDist = new Dist_Ennemi(1,1,rect,1.5,2);
-                someEnnemis->push_back(anEnnemiDist);
-
-                itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
-                itsSalles->back()->setItsEnnemis(someEnnemis);
-                break;
-
-            case 3:
                 someCells->at(0).at(0) = PLANT;
                 someCells->at(11).at(0) = PLANT;
                 someCells->at(0).at(6) = PLANT;
@@ -305,7 +251,7 @@ etage::etage(std::string name, int number)
                 someCells->at(9).at(3) = TABLE;
                 someCells->at(9).at(2) = TABLE;
 
-                someDoors = {{"North", 5}, {"East", -1}, {"South", 0}, {"West", 2}};
+                someDoors = {{"North", 2}, {"East", -1}, {"South", 0}, {"West", 3}};
 
 
                 // Placer les ennemis
@@ -317,30 +263,8 @@ etage::etage(std::string name, int number)
                 itsSalles->back()->setItsEnnemis(someEnnemis);
                 break;
 
-            case 4:
-                someCells->at(7).at(0) = SOFA;
-                someCells->at(6).at(1) = TABLE;
-                someCells->at(7).at(1) = TABLE;
-
-                someCells->at(0).at(6) = PLANT;
-                someCells->at(11).at(6) = PLANT;
-
-                someCells->at(0).at(0) = STAIRS;
-
-                someDoors = {{"North", -1}, {"East", -1}, {"South", 2}, {"West", -1}};
-
-                // Initialiser les ennemis (boss)
-                rect = QRect(800,295,180,180);
-                aBoss = new Boss(3,2,rect,2,20);
-                someEnnemis->clear();  // Nettoyer les anciens ennemis
-                someEnnemis->push_back(aBoss);
-
-                itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
-                itsSalles->back()->setItsEnnemis(someEnnemis);
-                break;
-
-            case 5:
-                someDoors = {{"North", -1}, {"East", -1}, {"South", 3}, {"West", -1}};
+            case 2:
+                someDoors = {{"North", -1}, {"East", -1}, {"South", 1}, {"West", -1}};
 
                 // Placer les ennemis
                 rect = QRect(9*96, 3*96, 90, 90);  // Empilé au centre droit
@@ -354,6 +278,75 @@ etage::etage(std::string name, int number)
                 rect = QRect(14*96, 5*96, 90, 90);
                 anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3);
                 someEnnemis->push_back(anEnnemiCaC);
+
+                itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+                itsSalles->back()->setItsEnnemis(someEnnemis);
+                break;
+
+            case 3:
+                someCells->at(1).at(0) = CHAIR;
+                someCells->at(2).at(0) = CHAIR;
+                someCells->at(3).at(0) = CHAIR;
+
+                someCells->at(8).at(0) = CHAIR;
+                someCells->at(9).at(0) = CHAIR;
+                someCells->at(10).at(0) = CHAIR;
+
+                someDoors = {{"North", 5}, {"East", 1}, {"South", 4}, {"West", -1}};
+
+                // Placer les ennemis
+                rect = QRect(6*96, 3*96, 90, 90);
+                anEnnemiDist = new Dist_Ennemi(1,1,rect,1.5,2);
+                someEnnemis->push_back(anEnnemiDist);
+
+                rect = QRect(12*96, 3*96, 90, 90);
+                anEnnemiDist = new Dist_Ennemi(1,1,rect,1.5,2);
+                someEnnemis->push_back(anEnnemiDist);
+
+                rect = QRect(10.5*96, 5*96, 90, 90);
+                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3);
+                someEnnemis->push_back(anEnnemiCaC);
+
+                itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+                itsSalles->back()->setItsEnnemis(someEnnemis);
+                break;
+
+            case 4:
+                someCells->at(0).at(0) = PLANT;
+                someCells->at(11).at(0) = PLANT;
+                someCells->at(0).at(6) = PLANT;
+                someCells->at(11).at(6) = PLANT;
+
+                someCells->at(6).at(3) = TABLE;
+                someCells->at(5).at(3) = TABLE;
+
+                someDoors = {{"North", 3}, {"East", -1}, {"South", -1}, {"West", -1}};
+                itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+
+                //Placer le marchand
+                rect = QRect(11.5*96,6*96,90,90);
+                aMarchand = new Marchand(rect, 0, 99999);
+                itsSalles->back()->setItsMarchand(aMarchand);
+                itsSalles->back()->setItsEnnemis(someEnnemis);
+                break;
+
+            case 5:
+                someCells->at(7).at(0) = SOFA;
+                someCells->at(6).at(1) = TABLE;
+                someCells->at(7).at(1) = TABLE;
+
+                someCells->at(0).at(6) = PLANT;
+                someCells->at(11).at(6) = PLANT;
+
+                someCells->at(0).at(0) = STAIRS;
+
+                someDoors = {{"North", -1}, {"East", -1}, {"South", 3}, {"West", -1}};
+
+                // Initialiser les ennemis (boss)
+                rect = QRect(800,295,180,180);
+                aBoss = new Boss(3,2,rect,2,20);
+                someEnnemis->clear();  // Nettoyer les anciens ennemis
+                someEnnemis->push_back(aBoss);
 
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
                 itsSalles->back()->setItsEnnemis(someEnnemis);
