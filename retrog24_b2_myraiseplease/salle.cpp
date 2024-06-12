@@ -21,10 +21,6 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     std::vector<Items *> itsEnnemyItemList;
     Items anItem("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
 
-    /*string agraphe="Agraphe";
-    QRect agrapheSprite(0,0,55,55);
-    Items * myItem = new Items(agraphe,agrapheSprite);*/
-
     for(int i=0; i<12; ++i)
     {
         for(int j=0; j<7; ++j)
@@ -73,28 +69,6 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
             }
         }
     }
-
-//    if (itsDoors["North"]==-1)
-//    {
-//        Obstacle *northDoor = new Obstacle(FIXED, 11.5*96, 0, 1*96, 2*96);
-//        itsObstacles->push_back(northDoor);
-//    }
-//    if (itsDoors["East"]==-1)
-//    {
-//        Obstacle *eastDoor = new Obstacle(FIXED, 18*96, 5*96, 2*96, 1*96);
-//        itsObstacles->push_back(eastDoor);
-//    }
-//    if (itsDoors["South"]==-1)
-//    {
-//        Obstacle *southDoor = new Obstacle(FIXED, 11.5*96, 9*96, 1*96, 2*96);
-//        itsObstacles->push_back(southDoor);
-//    }
-//    if (itsDoors["West"]==-1)
-//    {
-//        Obstacle *westDoor = new Obstacle(FIXED, 0, 5*96, 6*96, 1*96);
-//        itsObstacles->push_back(westDoor);
-//    }
-
 }
 
 bool Salle::getItsState()
