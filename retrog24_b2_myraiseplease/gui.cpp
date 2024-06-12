@@ -564,12 +564,12 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
     {
         if (!(i%2))
         {
-            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurGauchePX);
+            aPainter->drawPixmap(QRect(((i/2*10+3)%60)*6, ((i/12)*10+3)*6, 8*6, 8*6), coeurGauchePX);
         }
 
         else
         {
-            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurDroitePX);
+            aPainter->drawPixmap(QRect(((i/2*10+3)%60)*6, ((i/12)*10+3)*6, 8*6, 8*6), coeurDroitePX);
         }
     }
 
@@ -592,6 +592,36 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
         aPainter->drawText(rect6, Qt::AlignCenter, tr("0"));
     }
 
+    std::string itsHeroBadge = to_string(itsGame->getItsHero()->getItsHeroBadge());
+    QRect rectBadge(100, 0, 250, 1000);
+    aPainter->drawText(rectBadge, Qt::AlignCenter, tr(itsHeroBadge.c_str()));
+
+    QPixmap distPixmap;
+    QPixmap CaCPixmap;
+    string lienCac;
+    string lienDist;
+    if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
+    {
+        lienDist = ":/images/"+itsGame->getItsHero()->getItsDistWeapon()->getItsName()+".png";
+        if(!distPixmap.load(QString::fromStdString(lienDist))) exit(EXIT_FAILURE);
+    }
+    else
+    {
+        lienDist = "";
+    }
+    if(itsGame->getItsHero()->getItsCaCWeapon() != nullptr)
+    {
+        lienCac = ":/images/"+itsGame->getItsHero()->getItsCaCWeapon()->getItsName()+".png";
+        if(!CaCPixmap.load(QString::fromStdString(lienCac))) exit(EXIT_FAILURE);
+    }
+    else
+    {
+        lienCac = ":/images/poing.png";
+        if(!CaCPixmap.load(QString::fromStdString(lienCac))) exit(EXIT_FAILURE);
+    }
+
+    aPainter->drawPixmap(QRect(50,910,100,100), CaCPixmap);
+    aPainter->drawPixmap(QRect(240,910,100,100), distPixmap);
 
    QRect rect7(50, 0, 550, 1970);
     if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)

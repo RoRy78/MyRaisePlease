@@ -27,7 +27,7 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
 
 
     coinsLabel = new QLabel(QString::number(itsGame->getItsHero()->getItsHeroBadge()), this);
-    bulleDeTexte = new QLabel("Prenez ce qui vous tente, étranger !", this);
+    bulleDeTexte = new QLabel("J'ai récolté ceci dans les tiroirs de l'étage.", this);
     title = new QLabel("Marchand", this);
     characterLabel = new QLabel(this);
 
