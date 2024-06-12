@@ -10,16 +10,16 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     // Initialisation des widgets
     buy1 = new QPushButton("ACHETER", this);
     buy2 = new QPushButton("ACHETER", this);
-    buy3 = new QPushButton("ACHETER", this);
+    //buy3 = new QPushButton("ACHETER", this);
     quitToMenuButton = new QPushButton("QUITTER", this);
 
     price1 = new QLabel("5", this);
     price2 = new QLabel("1", this);
-    price3 = new QLabel("2", this);
+    //price3 = new QLabel("2", this);
 
     firstItem = new QLabel(this);
     secondItem = new QLabel(this);
-    thirdItem = new QLabel(this);
+    //thirdItem = new QLabel(this);
 
     QPixmap pixmap1(":/images/cafe.png");
     QLabel *image1 = new QLabel(this);
@@ -35,9 +35,6 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     // Import fonts
     int id1 = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
     QString pixelfont = QFontDatabase::applicationFontFamilies(id1).at(0);
-    QPixmap pixmap3(":/images/poing.png");
-    QLabel *image3 = new QLabel(this);
-    image3->setPixmap(pixmap3);
 
     int id2 = QFontDatabase::addApplicationFont(":/images/fonts/Kanit-ExtraBold.ttf");
     QString otherfont = QFontDatabase::applicationFontFamilies(id2).at(0);
@@ -54,16 +51,17 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     bulleDeTexte->setFont(otherFont);
     price1->setFont(pixelFont);
     price2->setFont(pixelFont);
-    price3->setFont(pixelFont);
+    //price3->setFont(pixelFont);
 
     // Load character image
     QPixmap characterPixmap(":/images/employe1.png");
     characterLabel->setPixmap(characterPixmap.scaled(400, 400, Qt::KeepAspectRatio));
 
     // Chargez et affichez les images
-    QStringList imagePaths = {":/images/cafe.png", ":/images/agrafe.png", ":/images/poing.png"};
-    QLabel* labels[] = {firstItem, secondItem, thirdItem};
-
+//    QStringList imagePaths = {":/images/cafe.png", ":/images/agrafe.png", ":/images/poing.png"};
+    QStringList imagePaths = {":/images/cafe.png", ":/images/agrafe.png"};
+//    QLabel* labels[] = {firstItem, secondItem, thirdItem};
+    QLabel* labels[] = {firstItem, secondItem};
     for (int i = 0; i < imagePaths.size(); ++i) {
         QPixmap pixmap(imagePaths[i]);
         if (!pixmap.isNull()) {
@@ -96,9 +94,9 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     gridLayout->addWidget(secondItem, 0, 1, Qt::AlignCenter);
     gridLayout->addWidget(price2, 1, 1, Qt::AlignCenter);
     gridLayout->addWidget(buy2, 2, 1, Qt::AlignCenter);
-    gridLayout->addWidget(thirdItem, 0, 2, Qt::AlignCenter);
+    //gridLayout->addWidget(thirdItem, 0, 2, Qt::AlignCenter);
     gridLayout->addWidget(price3, 1, 2, Qt::AlignCenter);
-    gridLayout->addWidget(buy3, 2, 2, Qt::AlignCenter);
+    //gridLayout->addWidget(buy3, 2, 2, Qt::AlignCenter);
 
     // Layout pieces
     QLabel *coinsImage = new QLabel(this);
@@ -110,7 +108,6 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     coinsLayout->addWidget(coinsLabel);
 
     // Layout pour le bas
-    bottomLayout->addWidget(new QLabel("Mes poches", this));
     bottomLayout->addSpacerItem(new QSpacerItem(20, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
     bottomLayout->addWidget(quitToMenuButton);
 
@@ -129,7 +126,7 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     // Connecter les boutons aux slots
     connect(buy1, &QPushButton::clicked, this, &Shop::buyFirstItem);
     connect(buy2, &QPushButton::clicked, this, &Shop::buySecondItem);
-    connect(buy3, &QPushButton::clicked, this, &Shop::buyThirdItem);
+    //connect(buy3, &QPushButton::clicked, this, &Shop::buyThirdItem);
     connect(quitToMenuButton, &QPushButton::clicked, this, &Shop::quitToMenuClicked);
 
 }
