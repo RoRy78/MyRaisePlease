@@ -8,8 +8,8 @@ Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennem
     add_point(itsAvatar.x()+5,itsAvatar.y());
     add_point(itsAvatar.x() + 500,itsAvatar.y());
 
-
-
+    Items * aWeapon = new Items("pistoletAColle", QRect(1000, 600, 10*6, 10*6), "DistWeapon", 5, 2, true);
+    itsItemsList->push_back(aWeapon);
 }
 
 void Boss::add_point(int x, int y)
@@ -31,14 +31,10 @@ void Boss::attack(Hero *aHero, std::list<Obstacle*> * someObstacles)
         detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 192, itsAvatar.width(), itsAvatar.height()*2);
 
         if (detectionZone.intersects(aHero->getItsAvatar())) {
-
-
-                aHero->setItsHealth(itsDamage);
-                isAttacking = true;
-                attackCooldownTimer.start(); // Reset the cooldown timer after the attack
-                detectionTimer.invalidate();
-                qDebug() << aHero->getItsHealth();
-
+            aHero->setItsHealth(itsDamage);
+            isAttacking = true;
+            attackCooldownTimer.start(); // Reset the cooldown timer after the attack
+            detectionTimer.invalidate();
         }
     }
     // else{

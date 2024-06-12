@@ -17,3 +17,8 @@ void Avatar::getHurt(int aDamage)
     itsHealth -= aDamage;
 }
 
+void Avatar::setItsSpeed(int aMultiplier)
+{
+    itsSpeed /= aMultiplier;
+}
+
