@@ -2,7 +2,7 @@
 
 GAME::GAME(QObject *anObject):QObject{anObject}
 {
-    itsCurrentEtage=0;
+    itsCurrentEtage=1;
     itsCurrentSalle=0;
 
     itsWidth = 1920;
