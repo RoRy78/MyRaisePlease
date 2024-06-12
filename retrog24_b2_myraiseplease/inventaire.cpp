@@ -1,54 +1,128 @@
 #include "inventaire.h"
 
-
-
 Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
 {
-    CacUp = new QPushButton("^", this);
-    CacDown = new QPushButton("v", this);
-    DistUp = new QPushButton("^", this);
-    DistDown = new QPushButton("v", this);
+    int id1 = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
+    QString pixelfont = QFontDatabase::applicationFontFamilies(id1).at(0);
+    QFont pixelFont(pixelfont);
+    pixelFont.setPointSize(50);
+
+    QTransform TRotate;
+    TRotate.rotate(180);
+
+    QSize iconSize(200, 200);
+    QSize buttonSize(150, 150);
+
+    QIcon buttonUpIcon;
+    QIcon buttonDownIcon;
+
+    QPixmap buttonUpIdle;
+    QPixmap buttonUpHover;
+    QPixmap buttonUpPressed;
+
+    if(!buttonUpIdle.load(":/images/button-idle.png")) exit(EXIT_FAILURE);
+    if(!buttonUpHover.load(":/images/button-hover.png")) exit(EXIT_FAILURE);
+    if(!buttonUpPressed.load(":/images/button-pressed.png")) exit(EXIT_FAILURE);
+
+    buttonUpIdle = buttonUpIdle.scaled(buttonSize);
+    buttonUpHover = buttonUpHover.scaled(buttonSize);
+    buttonUpPressed = buttonUpPressed.scaled(buttonSize);
+
+    QPixmap buttonDownIdle = buttonUpIdle.transformed(TRotate);
+    QPixmap buttonDownHover = buttonUpHover.transformed(TRotate);
+    QPixmap buttonDownPressed = buttonUpPressed.transformed(TRotate);
+
+    buttonUpIcon.addPixmap(buttonUpIdle, QIcon::Normal, QIcon::Off);
+    buttonUpIcon.addPixmap(buttonUpHover, QIcon::Active, QIcon::Off);
+    buttonUpIcon.addPixmap(buttonUpPressed, QIcon::Selected, QIcon::Off);
+
+    buttonDownIcon.addPixmap(buttonDownIdle, QIcon::Normal, QIcon::Off);
+    buttonDownIcon.addPixmap(buttonDownHover, QIcon::Active, QIcon::Off);
+    buttonDownIcon.addPixmap(buttonDownPressed, QIcon::Selected, QIcon::Off);
+
+    CacUp = new QPushButton(this);
+    CacDown = new QPushButton(this);
+    DistUp = new QPushButton(this);
+    DistDown = new QPushButton(this);
+
+    CacUp->setStyleSheet(
+    "QPushButton {"
+    "   border-image: url(:/images/button-idle.png) 0 0 0 0 stretch stretch;"
+    "}"
+    "QPushButton:hover {"
+    "   border-image: url(:/images/button-hover.png) 0 0 0 0 stretch stretch;"
+    "}"
+    "QPushButton:pressed {"
+    "   border-image: url(:/images/button-pressed.png) 0 0 0 0 stretch stretch;"
+    "}"
+    );
+
+    CacDown->setStyleSheet(
+    "QPushButton {"
+    "   border-image: url(:/images/normal.png) 0 0 0 0 stretch stretch;"
+    "}"
+    "QPushButton:hover {"
+    "   border-image: url(:/images/hover.png) 0 0 0 0 stretch stretch;"
+    "}"
+    "QPushButton:pressed {"
+    "   border-image: url(:/images/pressed.png) 0 0 0 0 stretch stretch;"
+    "}"
+    );
+
+    DistUp->setStyleSheet(
+    "QPushButton {"
+    "   border-image: url(:/images/button-idle.png) 0 0 0 0 stretch stretch;"
+    "}"
+    "QPushButton:hover {"
+    "   border-image: url(:/images/button-hover.png) 0 0 0 0 stretch stretch;"
+    "}"
+    "QPushButton:pressed {"
+    "   border-image: url(:/images/button-pressed.png) 0 0 0 0 stretch stretch;"
+    "}"
+    );
+
+    DistDown->setStyleSheet(
+    "QPushButton {"
+    "   border-image: url(:/images/normal.png) 0 0 0 0 stretch stretch;"
+    "}"
+    "QPushButton:hover {"
+    "   border-image: url(:/images/hover.png) 0 0 0 0 stretch stretch;"
+    "}"
+    "QPushButton:pressed {"
+    "   border-image: url(:/images/pressed.png) 0 0 0 0 stretch stretch;"
+    "}"
+    );
+
+    CacUp->setFixedSize(buttonSize);
+    DistUp->setFixedSize(buttonSize);
+    CacDown->setFixedSize(buttonSize);
+    DistDown->setFixedSize(buttonSize);
 
     Titre = new QLabel("Mes Poches", this);
+    Titre->setFont(pixelFont);
     if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
     {
-            distArme = new QLabel(this);
-            distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel());
-
-        // else
-        // {
-        //     QPixmap pixmap1(":/images/sofa.png");
-        //     distArme = new QLabel(this);
-        //     distArme->setPixmap(pixmap1);
-        // }
-    }
-    else
-    {
-        QPixmap pixmap1(":/images/chair.png");
         distArme = new QLabel(this);
-        distArme->setPixmap(pixmap1);
+        distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel());
     }
 
-
-
-        cacArme = new QLabel(this);
-        cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel());
-
+    cacArme = new QLabel(this);
+    cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel());
 
     QGridLayout *gridLayout = new QGridLayout();
 
-    gridLayout->addWidget(Titre, 0, 10);
-    gridLayout->addWidget(CacUp, 5, 3);
-    gridLayout->addWidget(cacArme, 6, 5);
-    gridLayout->addWidget(CacDown, 7, 3);
+    gridLayout->addWidget(Titre, 0, 1);
 
-    gridLayout->addWidget(DistUp,5, 17);
-    gridLayout->addWidget(distArme, 6, 15);
-    gridLayout->addWidget(DistDown, 7, 17);
+    gridLayout->addWidget(CacUp, 1, 0);
+    gridLayout->addWidget(cacArme, 2, 0);
+    gridLayout->addWidget(CacDown, 3, 0);
 
-    // Centrer les widgets dans la grille
-    // gridLayout->setColumnStretch(3, 1);
-    // gridLayout->setRowStretch(3, 1);
+    gridLayout->addWidget(DistUp,1, 2);
+    gridLayout->addWidget(distArme, 2, 2);
+    gridLayout->addWidget(DistDown, 3, 2);
+
+    //Centrer les widgets dans la grille
+    gridLayout->setColumnStretch(1, 1);
 
     // Créer une disposition verticale pour le layout principal
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
@@ -113,11 +187,14 @@ void Inventaire::changeCacDown()
             int index = std::distance(itsGame->getItsHero()->getItsListOfCaCWeapons().begin(), it);
 
             // Vérification si l'élément suivant existe
-            if (index - 1 >= 0 ) {
+            if (index - 1 >= 0 )
+            {
                 CaC* newWeapons = itsGame->getItsHero()->getItsListOfCaCWeapons().at(index - 1);
                 itsGame->getItsHero()->setItsCaCWeaponEquipped(newWeapons);
+            }
 
-            } else {
+            else
+            {
                 CaC* newWeapons = itsGame->getItsHero()->getItsListOfCaCWeapons().at(itsGame->getItsHero()->getItsListOfCaCWeapons().size()-1);
                 itsGame->getItsHero()->setItsCaCWeaponEquipped(newWeapons);
             }

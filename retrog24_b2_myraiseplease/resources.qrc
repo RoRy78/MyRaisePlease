@@ -52,6 +52,12 @@
         <file>batonDeColle.png</file>
         <file>pistoletAColle.png</file>
         <file>buffDeVie.png</file>
+        <file>button-pressed.png</file>
+        <file>button-hover.png</file>
+        <file>button-idle.png</file>
+        <file>button-downHover.png</file>
+        <file>button-downIdle.png</file>
+        <file>button-downPressed.png</file>
     </qresource>
     <qresource prefix="/playlist">
         <file>Succession_Theme(8-bit).wav</file>
