@@ -21,6 +21,7 @@ public:
     QRect getItsAvatar();
     int getItsHealth();
     void getHurt(int aDamage);
+    void setItsSpeed(int aMultiplier);
 };
 
 #endif // AVATAR_H

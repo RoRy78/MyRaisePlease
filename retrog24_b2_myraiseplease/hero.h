@@ -55,8 +55,8 @@ private:
 
     bool closeToMerchant = false;
 
-    CaC * itsCaCWeaponEquipped = nullptr;
-    Dist * itsDistWeaponEquipped = nullptr;
+    CaC* itsCaCWeaponEquipped = nullptr;
+    Dist* itsDistWeaponEquipped = nullptr;
     Consommable * itsConsoEquipped = nullptr;
 
     std::vector<Dist *> itsDistWeapons;
@@ -72,7 +72,7 @@ public:
     ~Hero();
 
 
-    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *> * someItems,  Marchand * aMarchand);
+    void updatePosition(std::list<Obstacle *>* someObstacles, std::vector<Items *> * someItems,  Marchand * aMarchand, bool salleState);
     void isObstacleMoveable(std::list<Obstacle *>* someObstacles, Obstacle* obstacle);
     void updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<Ennemi*> * someEnnemies);
 
@@ -125,8 +125,15 @@ public:
     bool isCloseToMerchant();
     void setItsCloseToMerchant(bool enable);
 
+    CaC * getItsCaCWeapon();
     Dist* getItsDistWeapon();
+    CaC* getItsCacWeapon();
 
+    std::vector<Dist *> getItsListOfDistWeapon();
+    std::vector<CaC *>  getItsListOfCaCWeapons();
+
+    void setItsCaCWeaponEquipped(CaC* cacWeapon);
+    void setItsDistWeaponEquipped(Dist* distWeapon);
 };
 
 #endif // HERO_H
