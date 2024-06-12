@@ -539,12 +539,12 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
     {
         if (!(i%2))
         {
-            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurGaucheFiltre);
+            aPainter->drawPixmap(QRect(((i/2*10+3)%60)*6, ((i/12)*10+3)*6, 8*6, 8*6), coeurGaucheFiltre);
         }
 
         else
         {
-            aPainter->drawPixmap(QRect(((i/2*10+3)%61)*6, ((i/61)*10+3)*6, 8*6, 8*6), coeurDroiteFiltre);
+            aPainter->drawPixmap(QRect(((i/2*10+3)%60)*6, ((i/12)*10+3)*6, 8*6, 8*6), coeurDroiteFiltre);
         }
     }
 
