@@ -204,6 +204,7 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
                     delete itsProjo;
                     itsProjo = nullptr;
                     ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
+                    ennemi->setItsSpeed(itsDistWeaponEquipped->getItsAmmo()->getItsCapacity());
                     ennemi->setItsHurt(E_HURTING);
                     if(ennemi->getItsHealth() <= 0)
                     {

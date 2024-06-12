@@ -33,18 +33,18 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
         itsItems->push_back(new Items(anItem));
 
         QRect ennemi(1445,480,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(0,0,ennemi,1.5,10000);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(0,0,ennemi,5,10000);
         itsEnnemis->push_back(anEnnemi1);
 
         QRect ennemi2(1000,400,90,90);
-        Dist_Ennemi * anEnnemi2 = new Dist_Ennemi(0,1,ennemi2,1.5,hp_ennemi);
+        Dist_Ennemi * anEnnemi2 = new Dist_Ennemi(0,1,ennemi2,5,hp_ennemi);
         itsEnnemis->push_back(anEnnemi2);
 
     }
     else if(itsNumber == 1){
 
         QRect ennemi(960,200,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,1.5,hp_ennemi);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,5,hp_ennemi);
         itsEnnemis->push_back(anEnnemi1);
 
 
@@ -52,22 +52,22 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     else if(itsNumber == 2){
 
         QRect ennemi(770,200,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,1.5,hp_ennemi);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,5,hp_ennemi);
         itsEnnemis->push_back(anEnnemi1);
 
         QRect ennemi2(1250,200,90,90);
-        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(1,1,ennemi2,1.5,hp_ennemi);
+        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(1,1,ennemi2,5,hp_ennemi);
         itsEnnemis->push_back(anEnnemi2);
     }
     else if(itsNumber == 3){
 
         QRect ennemi(770,295,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,1.5,hp_ennemi);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(1,1,ennemi,5,hp_ennemi);
         itsEnnemis->push_back(anEnnemi1);
 
 
         QRect ennemi2(1150,295,90,90);
-        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,2,hp_ennemi_premiere_classe);
+        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(2,1,ennemi2,5,hp_ennemi_premiere_classe);
         itsEnnemis->push_back(anEnnemi2);
 
 
@@ -76,16 +76,16 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     else if(itsNumber == 4){
 
         QRect ennemi(650,395,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(2,1,ennemi,2,hp_ennemi_premiere_classe);
+        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(2,1,ennemi,5,hp_ennemi_premiere_classe);
         itsEnnemis->push_back(anEnnemi1);
 
         QRect ennemi2(960,395,90,90);
-        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(1,1,ennemi2,1.5,hp_ennemi);
+        CaC_Ennemi * anEnnemi2 = new CaC_Ennemi(1,1,ennemi2,5,hp_ennemi);
         itsEnnemis->push_back(anEnnemi2);
 
 
         QRect ennemi3(1250,395,90,90);
-        CaC_Ennemi * anEnnemi3 = new CaC_Ennemi(2,1,ennemi3,2,hp_ennemi_premiere_classe);
+        CaC_Ennemi * anEnnemi3 = new CaC_Ennemi(2,1,ennemi3,5,hp_ennemi_premiere_classe);
         itsEnnemis->push_back(anEnnemi3);
 
         QRect qmarchand(7*96,2*96,90,90);
@@ -96,7 +96,7 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     else if(itsNumber == 5)
     {
         QRect boss(800,295,180,180);
-        Boss* Patrick = new Boss(3,2,boss,2,20);
+        Boss* Patrick = new Boss(3,2,boss,10,20);
         itsEnnemis->push_back(Patrick);
     }
 
