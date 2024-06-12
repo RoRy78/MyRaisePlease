@@ -32,13 +32,13 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     {
         itsItems->push_back(new Items(anItem));
 
-        QRect ennemi(1445,480,90,90);
-        CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(0,0,ennemi,5,10000);
-        itsEnnemis->push_back(anEnnemi1);
+        // QRect ennemi(1445,480,90,90);
+        // CaC_Ennemi * anEnnemi1 = new CaC_Ennemi(0,0,ennemi,5,10000);
+        // itsEnnemis->push_back(anEnnemi1);
 
-        QRect ennemi2(1000,400,90,90);
-        Dist_Ennemi * anEnnemi2 = new Dist_Ennemi(0,1,ennemi2,5,hp_ennemi);
-        itsEnnemis->push_back(anEnnemi2);
+        // QRect ennemi2(1000,400,90,90);
+        // Dist_Ennemi * anEnnemi2 = new Dist_Ennemi(0,1,ennemi2,5,hp_ennemi);
+        // itsEnnemis->push_back(anEnnemi2);
 
     }
     else if(itsNumber == 1){

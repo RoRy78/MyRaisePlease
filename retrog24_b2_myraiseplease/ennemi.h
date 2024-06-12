@@ -32,7 +32,6 @@ protected:
     QElapsedTimer itsHurtTimer;
     ennemiHurtState hurt=E_SAFE;
     QRect * itsProjo = nullptr;
-    dir itsProjoDirection;
     std::vector<Items *> * itsItemsList;
 
 public:

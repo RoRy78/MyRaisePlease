@@ -15,6 +15,9 @@ class Inventaire : public QWidget
 public:
     Inventaire( GAME * aGame, QWidget *parent = nullptr);
     bool getQuit();
+    QLabel* getDistArme();
+    QLabel* getDegDist();
+    QLabel* getDegCac();
 
 
 signals:
@@ -32,6 +35,8 @@ private:
     QLabel * Titre;
     QLabel * cacArme;
     QLabel * distArme;
+    QLabel * degDist;
+    QLabel * degCac;
     QPushButton *CacUp;
     QPushButton *CacDown;
     QPushButton *DistUp;

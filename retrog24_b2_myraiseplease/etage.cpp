@@ -347,7 +347,7 @@ etage::etage(std::string name, int number)
 
                 // Initialiser les ennemis (boss)
                 rect = QRect(800,295,180,180);
-                aBoss = new Boss(3,2,rect,2,20);
+                aBoss = new Boss(2,2,rect,2,20);
                 someEnnemis->clear();  // Nettoyer les anciens ennemis
                 someEnnemis->push_back(aBoss);
 

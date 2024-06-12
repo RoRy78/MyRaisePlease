@@ -15,6 +15,7 @@ class Boss : public Ennemi
 private:
     int direction;
     bool isAttacking;
+    bool IsShooting = false;
     QElapsedTimer attackCooldownTimer;
     std::vector<QPoint> chemin;
     int currentIndex;
@@ -22,6 +23,7 @@ private:
     QElapsedTimer detectionCooldownTimer;
     typeOfAttack itsAttack;
 
+    int itsProjoDirection;
     dir itsDirection = UP;
 
 
@@ -38,6 +40,7 @@ public:
     bool isShooting();
     typeOfAttack getItsAttack();
     void updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles);
+    QRect* getItsProjo();
 };
 
 #endif // BOSS_H
