@@ -3,8 +3,8 @@
 const int TILE = 96;
 
 Hero::Hero()
-    : Avatar(QRect(1110, 750, 80, 80), 5, 6),
-    itsMaxHealth(6),
+    : Avatar(QRect(1110, 750, 80, 80), 5, 20),
+    itsMaxHealth(20),
     itsXSpeed(false),
     itsYSpeed(false),
     itsRight(false),
@@ -22,11 +22,11 @@ Hero::Hero()
 
     //itsDistWeapons.push_back(itsDistWeaponEquipped);
     itsCaCWeapons.push_back(itsCaCWeaponEquipped);
-    itsCaCWeapons.push_back(new CaC("Stylo bic", QRect(0, 0, 0, 0), 1, 2));
+
     itsDistWeapons.push_back(new Dist("pistoletAColle", QRect(0, 0, 0, 0), 10, 1));
     qDebug() << itsCaCWeapons.size();
 
-    itsHeroBadge = 10;
+    itsHeroBadge = 0;
 }
 
 Hero::~Hero()
@@ -38,6 +38,7 @@ Hero::~Hero()
 
 void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems, Marchand * aMarchand, bool salleState)
 {
+    qDebug()<<itsHealth;
     // Update horizontal speed based on movement flags
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
     itsYSpeed = itsSpeed * (itsDown - itsUp);
@@ -402,6 +403,7 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
             {
                 ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
                 ennemy->setItsHurt(E_HURTING);
+                qDebug()<< ennemy->getItsHealth();
                 if(ennemy->getItsHealth() <= 0)
                 {
                     itsHeroBadge+=ennemy->getItsBadge();

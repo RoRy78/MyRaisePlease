@@ -411,6 +411,9 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             case 101:
                 if (!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
                 break;
+            case 102:
+                if (!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
+                break;
             default:
                 break;
             }

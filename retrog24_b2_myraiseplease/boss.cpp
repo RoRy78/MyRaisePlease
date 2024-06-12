@@ -1,15 +1,39 @@
 #include "boss.h"
 
-Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi( ID, damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0), itsAttack(none)
+Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, int nbBadge) : Ennemi( ID, damage, aAvatar, aSpeed, aHealth, nbBadge), direction(0), isAttacking(false), currentIndex(0), itsAttack(none)
 {
     detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
     detectionCooldownTimer.invalidate();
-    add_point(itsAvatar.x()+5,itsAvatar.y());
-    add_point(itsAvatar.x() + 500,itsAvatar.y());
 
-    Items * aWeapon = new Items("agrafeuse", QRect(1000, 600, 10*6, 10*6), "DistWeapon", 20, 2, true);
-    itsItemsList->push_back(aWeapon);
+
+    if(itsID == 100)
+    {
+        Items * aWeapon = new Items("agrafeuse", QRect(1000, 600, 10*6, 10*6), "DistWeapon", 20, 2, true);
+        Items * aBuff = new Items("buffDeVie", QRect(1000, 600, 10*6, 10*6), "Buff", 2, 1, true);
+        itsItemsList->push_back(aWeapon);
+        itsItemsList->push_back(aBuff);
+        add_point(itsAvatar.x()+5,itsAvatar.y());
+        add_point(itsAvatar.x() + 500,itsAvatar.y());
+    }
+    else if(itsID == 101)
+    {
+        Items * anWeapon = new Items("Stylo bic", QRect(1000, 600, 10*6, 10*6),"CaCWeapon", 1, 2, true);
+        Items * aBuff = new Items("buffDeVie", QRect(1000, 600, 10*6, 10*6), "Buff", 2, 1, true);
+        itsItemsList->push_back(anWeapon);
+        itsItemsList->push_back(aBuff);
+        add_point(itsAvatar.x()+5,itsAvatar.y());
+        add_point(itsAvatar.x() + 500,itsAvatar.y());
+    }
+    else
+    {
+        add_point(itsAvatar.x()+5,itsAvatar.y());
+        add_point(itsAvatar.x() + 800,itsAvatar.y());
+        add_point(itsAvatar.x()+800,itsAvatar.y()+400);
+        add_point(itsAvatar.x(),itsAvatar.y()+800);
+    }
+
+
 }
 
 void Boss::add_point(int x, int y)
@@ -47,61 +71,129 @@ void Boss::updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles)
 {
     if(itsEtat == ALIVE)
     {
-        if (isAttacking)
+        if(itsID != 102)
         {
-            if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) // 1 second cooldown
-            {
-                isAttacking = false;
-                attackCooldownTimer.invalidate();
+                //qDebug()<<itsHealth;
+                if (isAttacking)
+                {
+                    if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) // 1 second cooldown
+                    {
+                        isAttacking = false;
+                        attackCooldownTimer.invalidate();
+                    }
+                }
+                else if (detectionCooldownTimer.isValid() && detectionCooldownTimer.elapsed() < 1000) // 2 seconds cooldown between detections
+                {
+                    // Do nothing, just wait for the cooldown to finish
+                }
+                else
+                {
+                    if (currentIndex >= chemin.size()) {
+                        currentIndex = 0; // Reset to the start of the path
+                    }
+                    // Calculate the direction vector to the next point
+                    QPoint nextPoint = chemin[currentIndex];
+                    QPoint directionVector = nextPoint - itsAvatar.topLeft();
+
+                    // Normalize the direction vector
+                    double length = std::sqrt(directionVector.x() * directionVector.x() + directionVector.y() * directionVector.y());
+                    QPointF normalizedDirection(directionVector.x() / length, directionVector.y() / length);
+
+                    // Calculate the new position
+                    int newX = itsAvatar.left() + static_cast<int>(normalizedDirection.x() * itsSpeed);
+                    int newY = itsAvatar.top() + static_cast<int>(normalizedDirection.y() * itsSpeed);
+
+                    // Move the QRect to the new position
+                    itsAvatar.moveTo(newX, newY);
+
+                    // Check if we reached (or are very close to) the next point in the path
+                    if (std::abs(newX - nextPoint.x()) < itsSpeed && std::abs(newY - nextPoint.y()) < itsSpeed) {
+                        currentIndex++;
+                    }
+
+                    direction = (direction + 1) % 80;
+
+                    if(itsID == 100)
+                    {
+                        if (heroDetection(aHero)) {
+                            attack(aHero, someObstacles);
+                        }
+                    }
+                    else
+                    {
+                        if (heroDetection(aHero)) {
+                        }
+                    }
+
+
+
             }
-        }
-        else if (detectionCooldownTimer.isValid() && detectionCooldownTimer.elapsed() < 1000) // 2 seconds cooldown between detections
-        {
-            // Do nothing, just wait for the cooldown to finish
+
         }
         else
         {
-            if (currentIndex >= chemin.size()) {
-                currentIndex = 0; // Reset to the start of the path
-            }
-            // Calculate the direction vector to the next point
-            QPoint nextPoint = chemin[currentIndex];
-            QPoint directionVector = nextPoint - itsAvatar.topLeft();
 
-            // Normalize the direction vector
-            double length = std::sqrt(directionVector.x() * directionVector.x() + directionVector.y() * directionVector.y());
-            QPointF normalizedDirection(directionVector.x() / length, directionVector.y() / length);
 
-            // Calculate the new position
-            int newX = itsAvatar.left() + static_cast<int>(normalizedDirection.x() * itsSpeed);
-            int newY = itsAvatar.top() + static_cast<int>(normalizedDirection.y() * itsSpeed);
-
-            // Move the QRect to the new position
-            itsAvatar.moveTo(newX, newY);
-
-            // Check if we reached (or are very close to) the next point in the path
-            if (std::abs(newX - nextPoint.x()) < itsSpeed && std::abs(newY - nextPoint.y()) < itsSpeed) {
-                currentIndex++;
-            }
-
-            direction = (direction + 1) % 80;
-
-            if(itsID == 3)
+            if (isAttacking)
             {
-                if (heroDetection(aHero)) {
-                    attack(aHero, someObstacles);
+                if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) // 1 second cooldown
+                {
+                    isAttacking = false;
+                    attackCooldownTimer.invalidate();
                 }
+            }
+            else if (detectionCooldownTimer.isValid() && detectionCooldownTimer.elapsed() < 1000) // 2 seconds cooldown between detections
+            {
+                // Do nothing, just wait for the cooldown to finish
             }
             else
             {
-                if (heroDetection(aHero)) {
-                }
+
+                    // Directly move towards the hero when health is low
+                    QPoint heroPosition = aHero->getItsAvatar().topLeft(); // Assume aHero has a method topLeft() that returns its position as a QPoint
+
+                    int heroX = heroPosition.x();
+                    int heroY = heroPosition.y();
+                    int avatarX = itsAvatar.left();
+                    int avatarY = itsAvatar.top();
+
+                    if (avatarX != heroX)
+                    {
+                        // Move horizontally towards the hero
+                        int newX = avatarX + ((heroX > avatarX) ? itsSpeed : -itsSpeed);
+
+                        // Ensure we don't overshoot the hero's position
+                        if ((heroX > avatarX && newX > heroX) || (heroX < avatarX && newX < heroX))
+                        {
+                            newX = heroX;
+                        }
+
+                        itsAvatar.moveLeft(newX);
+                    }
+                    else if (avatarY != heroY)
+                    {
+                        // Move vertically towards the hero
+                        int newY = avatarY + ((heroY > avatarY) ? itsSpeed : -itsSpeed);
+
+                        // Ensure we don't overshoot the hero's position
+                        if ((heroY > avatarY && newY > heroY) || (heroY < avatarY && newY < heroY))
+                        {
+                            newY = heroY;
+                        }
+
+                        itsAvatar.moveTop(newY);
+                    }
+
             }
 
 
+
+
         }
+
     }
- }
+
+}
 
 
 
