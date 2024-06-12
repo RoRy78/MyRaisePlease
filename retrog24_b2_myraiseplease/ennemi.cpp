@@ -3,8 +3,6 @@
 Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, int aNbBadge) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID), itsEtat(ALIVE), itsBadge(aNbBadge)
 {
     itsItemsList = new std::vector<Items *>;
-    Items * anItem = new Items("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
-    itsItemsList->push_back(anItem);
 }
 
 void Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
@@ -24,18 +22,20 @@ bool Ennemi::heroDetection(Hero* aHero)
 
 Items * Ennemi::dropItems()
 {
-    if (!itsItemsList->empty()) {
+    if (!itsItemsList->empty() && !hasDropped) {
 
         uint32_t upper_bound = itsItemsList->size();
         uint32_t aRandom_number = arc4random_uniform(upper_bound);
         int randomNumber = static_cast<int>(aRandom_number);
         Items * item = itsItemsList->at(randomNumber);
 
+        hasDropped = true;
         // Set the position of the item to the enemy's position
         item->setPosition(getItsAvatar().x(), getItsAvatar().y());
         return item;
     }
 
+    hasDropped = true;
     return nullptr;
 
     // Consommable * aConso = new Consommable(2, "GrossePuffDansLeCul", getItsAvatar()); // Position de l'ennemi

@@ -40,7 +40,6 @@ QRect Items::getItsQRect()
 
 QPixmap Items::getItsModel()
 {
-    qDebug() << itsName;
     return itsModel;
 }
 

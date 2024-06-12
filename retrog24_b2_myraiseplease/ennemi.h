@@ -27,6 +27,7 @@ protected:
     int itsHealth;
     etat itsEtat;
     int itsBadge;
+    bool hasDropped = false;
 
     QElapsedTimer itsHurtTimer;
     ennemiHurtState hurt=E_SAFE;

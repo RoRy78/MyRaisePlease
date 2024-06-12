@@ -12,7 +12,7 @@ Hero::Hero()
     itsUp(false),
     itsDown(false),
     itsAnimation(POS1),
-    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 2))
+    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 10))
 {
     itsAttackTimer.invalidate();
     DistAmmo.insert(std::pair<std::string, std::string>("agrafeuse", "agrafe"));
@@ -203,11 +203,13 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
                 {
                     delete itsProjo;
                     itsProjo = nullptr;
-                    itsHeroBadge+=ennemi->getItsBadge();
                     ennemi->getHurt(itsDistWeaponEquipped->getItsDamage());
                     ennemi->setItsHurt(E_HURTING);
                     if(ennemi->getItsHealth() <= 0)
+                    {
+                        itsHeroBadge+=ennemi->getItsBadge();
                         ennemi->setItsEtat();
+                    }
                     break;
                 }
             }
@@ -388,6 +390,7 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
                 ennemy->setItsHurt(E_HURTING);
                 if(ennemy->getItsHealth() <= 0)
                 {
+                    itsHeroBadge+=ennemy->getItsBadge();
                     ennemy->setItsEtat();
                 }
             }
@@ -565,7 +568,7 @@ void Hero::collect(Items * item)
 
             if (itsDistWeaponEquipped == nullptr && aDistWeapon->getItsType() == "DistWeapon")
             {
-                itsDistWeaponEquipped = new Dist(aDistWeapon->getItsName(), aDistWeapon->getItsQRect(), aDistWeapon->getItsQuantity(), aDistWeapon->getItsCapacity());
+                itsDistWeaponEquipped = aDistWeapon;
             }
         }
     }

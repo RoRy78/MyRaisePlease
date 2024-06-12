@@ -8,13 +8,16 @@ CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHeal
 
    detectionCooldownTimer.invalidate();
    add_point(itsAvatar.x()+1,itsAvatar.y());
-
-
-
-
    add_point(itsAvatar.x() + 200,itsAvatar.y());
    add_point(itsAvatar.x() + 200,itsAvatar.y() + 190);
    add_point(itsAvatar.x(),itsAvatar.y() + 190);
+
+   Items * anItem = new Items("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
+   Items * anAmmo = new Items("agrafe", QRect(1000, 600, 10*6, 10*6), "Munitions", 2, 5, true);
+   Items * aBuff = new Items("plant", QRect(1000, 600, 10*6, 10*6), "Buff", 2, 1, true);
+   itsItemsList->push_back(anItem);
+   itsItemsList->push_back(anAmmo);
+   itsItemsList->push_back(aBuff);
 }
 
 void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)
