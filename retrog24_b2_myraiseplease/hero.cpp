@@ -23,6 +23,7 @@ Hero::Hero()
     DistAmmo.insert(std::pair<std::string, std::string>("BatonDeColle", "PistoletAColle"));
 
     itsDistWeapons.push_back(itsDistWeaponEquipped);
+    itsCaCWeapons.push_back(itsCaCWeaponEquipped);
 
     itsHeroBadge = 10;
 }
@@ -456,6 +457,11 @@ void Hero::setItsCloseToMerchant(bool enable)
 Dist *Hero::getItsDistWeapon()
 {
     return itsDistWeaponEquipped;
+}
+
+CaC *Hero::getItsCacWeapon()
+{
+    return itsCaCWeaponEquipped;
 }
 
 void Hero::useConsommable()

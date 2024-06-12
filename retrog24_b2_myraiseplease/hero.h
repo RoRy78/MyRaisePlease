@@ -126,6 +126,7 @@ public:
     void setItsCloseToMerchant(bool enable);
 
     Dist* getItsDistWeapon();
+    CaC* getItsCacWeapon();
 
 };
 
