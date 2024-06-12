@@ -21,14 +21,23 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     secondItem = new QLabel(this);
     thirdItem = new QLabel(this);
 
+    QPixmap pixmap1(":/images/cafe.png");
+    QLabel *image1 = new QLabel(this);
+    image1->setPixmap(pixmap1);
+
+
     coinsLabel = new QLabel(QString::number(itsGame->getItsHero()->getItsHeroBadge()), this);
     bulleDeTexte = new QLabel("Prenez ce qui vous tente, étranger !", this);
     title = new QLabel("Marchand", this);
     characterLabel = new QLabel(this);
 
+
     // Import fonts
     int id1 = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
     QString pixelfont = QFontDatabase::applicationFontFamilies(id1).at(0);
+    QPixmap pixmap3(":/images/poing.png");
+    QLabel *image3 = new QLabel(this);
+    image3->setPixmap(pixmap3);
 
     int id2 = QFontDatabase::addApplicationFont(":/images/fonts/Kanit-ExtraBold.ttf");
     QString otherfont = QFontDatabase::applicationFontFamilies(id2).at(0);
@@ -142,7 +151,7 @@ void Shop::buySecondItem()
     if (itsGame->getItsHero()->getItsHeroBadge() >= 1)
     {
         itsGame->getItsHero()->setItsHeroBadge(-1);
-        Items * shopItem = new Items("Agraffe", QRect(0, 0, 0 ,0), "Munitions", 2, 3, true);
+        Items * shopItem = new Items("agrafe", QRect(0, 0, 0 ,0), "Munitions", 2, 3, true);
         itsGame->getItsHero()->collect(shopItem);
         coinsLabel->setText(QString::number(itsGame->getItsHero()->getItsHeroBadge()));
     }

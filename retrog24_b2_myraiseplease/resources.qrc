@@ -31,10 +31,10 @@
         <file>fonts/Kanit-ExtraBold.ttf</file>
         <file>fonts/Tiny5-Regular.ttf</file>
         <file>chair.png</file>
-        <file>coffee.png</file>
+        <file>cafe.png</file>
         <file>sofa.png</file>
         <file>furniture.png</file>
-        <file>fist.png</file>
+        <file>poing.png</file>
         <file>patrick.png</file>
         <file>employe1.png</file>
         <file>ennemi.cpp</file>
@@ -49,6 +49,8 @@
         <file>stairs.jpg</file>
         <file>villager.jpeg</file>
         <file>badge.png</file>
+        <file>batonDeColle.png</file>
+        <file>pistoletAColle.png</file>
     </qresource>
     <qresource prefix="/playlist">
         <file>Succession_Theme(8-bit).wav</file>
