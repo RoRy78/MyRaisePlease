@@ -24,7 +24,6 @@ Hero::Hero()
     itsCaCWeapons.push_back(itsCaCWeaponEquipped);
 
     itsDistWeapons.push_back(new Dist("pistoletAColle", QRect(0, 0, 0, 0), 10, 1));
-    qDebug() << itsCaCWeapons.size();
 
     itsHeroBadge = 0;
 }
@@ -38,7 +37,6 @@ Hero::~Hero()
 
 void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems, Marchand * aMarchand, bool salleState)
 {
-    qDebug()<<itsHealth;
     // Update horizontal speed based on movement flags
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
     itsYSpeed = itsSpeed * (itsDown - itsUp);

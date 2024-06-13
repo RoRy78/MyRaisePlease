@@ -77,6 +77,7 @@ GAME::~GAME() {}
 
 void GAME::gameLoop()
 {
+    if(currentState == Paused) return;
     if(currentState == Playing)
     {
         //itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
@@ -223,11 +224,13 @@ void GAME::showInventory()
 void GAME::pauseGame()
 {
     currentState = Paused;
+    itsTimer->stop();
 }
 
 void GAME::resumeGame()
 {
     currentState = Playing;
+    itsTimer->start(10);
 }
 
 void GAME::goToShop()
@@ -248,5 +251,83 @@ void GAME::startGame()
 GameState GAME::getItsMenu()
 {
     return currentState;
+}
+
+void GAME::resetGame()
+{
+    // Reset the current stage and room
+    itsCurrentEtage = 0;
+    itsCurrentSalle = 0;
+
+    // Reset hero state
+    delete itsHero;
+    itsHero = new Hero();
+
+    // Clear existing obstacles
+    for (auto obstacle : *itsObstacles) {
+        delete obstacle;
+    }
+    itsObstacles->clear();
+
+    for (auto etage : *itsEtages) {
+        delete etage;
+    }
+    itsEtages->clear();
+    etage* anEtage = new etage("Bureaux", 0);
+    itsEtages->push_back(anEtage);
+
+    anEtage = new etage("Réunions", 1);
+              itsEtages->push_back(anEtage);
+
+    anEtage = new etage("Boss Final", 2);
+    itsEtages->push_back(anEtage);
+
+
+
+    // Re-initialize obstacles
+    int widthTile = itsWidth / 20;
+    int heightTile = itsHeight / 11;
+
+    Obstacle *hg1 = new Obstacle(FIXED, 0, 0, 11 * widthTile, 2 * heightTile); //haut-gauche 1
+    Obstacle *hg2 = new Obstacle(FIXED, 0, 2 * heightTile, 6 * widthTile, 2.5 * heightTile); //haut-gauche 2
+
+    Obstacle *bg1 = new Obstacle(FIXED, 0, 9 * heightTile, 11 * widthTile, 2 * heightTile); //bas-gauche 1
+    Obstacle *bg2 = new Obstacle(FIXED, 0, 6.5 * heightTile, 6 * widthTile, 2.5 * heightTile); //bas-gauche 2
+
+    Obstacle *hd1 = new Obstacle(FIXED, 13 * widthTile, 0, 7 * widthTile, 2 * heightTile); //haut-droite 1
+    Obstacle *hd2 = new Obstacle(FIXED, 18 * widthTile, 2 * heightTile, 2 * widthTile, 2.5 * heightTile); //haut-droite 2
+
+    Obstacle *bd1 = new Obstacle(FIXED, 13 * widthTile, 9 * heightTile, 7 * widthTile, 2 * heightTile); //bas-droite 1
+    Obstacle *bd2 = new Obstacle(FIXED, 18 * widthTile, 6.5 * heightTile, 2 * widthTile, 2.5 * heightTile); //bas-droite 2
+
+    Obstacle *northBack = new Obstacle(FIXED, 11 * widthTile, 0, 2 * widthTile, 1 * heightTile);
+    Obstacle *eastBack = new Obstacle(FIXED, 19 * widthTile, 4.5 * heightTile, 1 * widthTile, 2 * heightTile);
+    Obstacle *southBack = new Obstacle(FIXED, 11 * widthTile, 10 * heightTile, 2 * widthTile, 1 * heightTile);
+    Obstacle *westBack = new Obstacle(FIXED, 4 * widthTile, 4.5 * heightTile, 1 * widthTile, 2 * heightTile);
+
+    itsObstacles->push_back(hg1);
+    itsObstacles->push_back(hg2);
+    itsObstacles->push_back(bg1);
+    itsObstacles->push_back(bg2);
+    itsObstacles->push_back(hd1);
+    itsObstacles->push_back(hd2);
+    itsObstacles->push_back(bd1);
+    itsObstacles->push_back(bd2);
+
+    itsObstacles->push_back(northBack);
+    itsObstacles->push_back(southBack);
+    itsObstacles->push_back(eastBack);
+    itsObstacles->push_back(westBack);
+
+    Obstacle *northDoor = new Obstacle(FIXED, 11.5 * widthTile, 0, 1 * widthTile, 2 * heightTile);
+    itsObstacles->push_back(northDoor);
+    Obstacle *southDoor = new Obstacle(FIXED, 18 * widthTile, 5 * heightTile, 2 * widthTile, 1 * heightTile);
+    itsObstacles->push_back(southDoor);
+    Obstacle *eastDoor = new Obstacle(FIXED, 11.5 * widthTile, 9 * heightTile, 1 * widthTile, 2 * heightTile);
+    itsObstacles->push_back(eastDoor);
+    Obstacle *westDoor = new Obstacle(FIXED, 0, 5 * heightTile, 6 * widthTile, 1 * heightTile);
+    itsObstacles->push_back(westDoor);
+
+    currentState = Playing;
 }
 
