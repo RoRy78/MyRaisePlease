@@ -34,7 +34,7 @@ class Hero : public Avatar
 private:
     int itsMaxHealth;
 
-    int itsHeroBadge;
+    int itsHeroBadge = 0;
 
     int itsXSpeed;
     int itsYSpeed;

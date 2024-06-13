@@ -1,13 +1,13 @@
 #include "inventaire.h"
 
-const string damage = "Dégats : ";
-
 Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
 {
     int id1 = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
     QString pixelfont = QFontDatabase::applicationFontFamilies(id1).at(0);
     QFont pixelFont(pixelfont);
-    pixelFont.setPointSize(50);
+    QFont titleFont(pixelfont);
+    titleFont.setPointSize(50);
+    pixelFont.setPointSize(20);
 
     QTransform TRotate;
     TRotate.rotate(180);
@@ -88,10 +88,11 @@ Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(a
     );
 
     Titre = new QLabel("Mes Poches", this);
-    Titre->setFont(pixelFont);
+    Titre->setFont(titleFont);
 
     distArme = new QLabel(this);
     degDist = new QLabel(this);
+    degDist->setFont(pixelFont);
     if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
     {
         distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
@@ -102,6 +103,7 @@ Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(a
     cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
 
     degCac = new QLabel(this);
+    degCac->setFont(pixelFont);
     degCac->setText(QString::fromStdString(damage+to_string(itsGame->getItsHero()->getItsCacWeapon()->getItsDamage())));
 
     QGridLayout *gridLayout = new QGridLayout();
@@ -214,12 +216,10 @@ void Inventaire::changeDistUp()
 
             // Passer à l'élément suivant, ou revenir au début si on est à la fin
             index = (index + 1) % itsGame->getItsHero()->getItsListOfDistWeapon().size();
-            degDist->setText(QString::fromStdString(damage+to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage())));
-            distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
-
-            // Mettre à jour l'arme équipée
 
             itsGame->getItsHero()->setItsDistWeaponEquipped(itsGame->getItsHero()->getItsListOfDistWeapon().at(index));
+            degDist->setText(QString::fromStdString(damage+to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage())));
+            distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
         }
     }
 }
@@ -237,12 +237,9 @@ void Inventaire::changeDistDown()
             // Passer à l'élément précédent, ou revenir à la fin si on est au début
             index = (index - 1 + itsGame->getItsHero()->getItsListOfDistWeapon().size()) % itsGame->getItsHero()->getItsListOfDistWeapon().size();
 
+            itsGame->getItsHero()->setItsDistWeaponEquipped(itsGame->getItsHero()->getItsListOfDistWeapon().at(index));
             degDist->setText(QString::fromStdString(damage+to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage())));
             distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
-
-            // Mettre à jour l'arme équipée
-
-            itsGame->getItsHero()->setItsDistWeaponEquipped(itsGame->getItsHero()->getItsListOfDistWeapon().at(index));
         }
     }
 }
