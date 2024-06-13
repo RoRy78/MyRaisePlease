@@ -20,6 +20,10 @@ public:
     std::vector<Salle*>* getItsSalles();
     QColor getItsWallColor();
     QColor getItsGroundColor();
+
+    void createEtage1();
+    void createEtage2();
+    void createEtage3();
 };
 
 #endif // ETAGE_H
