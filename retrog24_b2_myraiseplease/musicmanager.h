@@ -1,18 +1,27 @@
-//#ifndef MUSICMANAGER_H
-//#define MUSICMANAGER_H
+#ifndef MUSICMANAGER_H
+#define MUSICMANAGER_H
 
-//#include <QMediaPlayer>
-//#include <QAudioOutput>
-//class MusicManager
-//{
-//public:
-//    MusicManager();
-//    void playBackgroundMusic();
-//    void setVolume(int volume);
+#include <QMediaPlayer>
+#include <QAudioOutput>
+#include <QUrl>
+class MusicManager
+{
+private:
+    QMediaPlayer *musicPlayer;
+    QAudioOutput* audioOutput;
+    std::vector<QUrl> musicTitles;
 
-//private:
-//    QMediaPlayer *musicPlayer;
-//    QAudioOutput* audioOutput;
-//};
+public:
+   MusicManager();
+   void playBackgroundMusic(QUrl aTitle);
+   void stopBackgroundMusic();
+   void changeMusic(QUrl aTitle);
+   void addMusicTitle(QUrl aTitle);
 
-//#endif // MUSICMANAGER_H
+   std::vector<QUrl> getMusicTitles();
+
+
+
+};
+
+#endif // MUSICMANAGER_H

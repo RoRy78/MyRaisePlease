@@ -59,5 +59,6 @@
     </qresource>
     <qresource prefix="/playlist">
         <file>Succession_Theme(8-bit).wav</file>
+        <file>Succession_ Strings 808 Beat Loop.wav</file>
     </qresource>
 </RCC>

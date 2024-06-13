@@ -9,10 +9,9 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     itsHeight = 1056;
     int widthTile=itsWidth/20;
     int heightTile=itsHeight/11;
-    //musicPlayer = new MusicManager();
+
 
     itsHero = new Hero();
-    //musicPlayer->playBackgroundMusic();
     itsEtages = new std::vector<etage*>;
 
     etage* anEtage = new etage("Bureaux", 0);

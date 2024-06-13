@@ -8,7 +8,7 @@
 #include "game.h"
 #include <shop.h>
 #include "ennemi.h"
-
+#include "musicmanager.h"
 
 class GUI : public QWidget
 {
@@ -25,7 +25,7 @@ private :
     Pause* pauseMenu;
     class Shop* shopMenu;
     Menu* homePage;
-
+    MusicManager *musicPlayer;
     bool accueilActive = true;    /**< Flag indicating whether the space key is pressed. */
 public:
     GUI(GAME* aGame, QWidget *parent = nullptr);

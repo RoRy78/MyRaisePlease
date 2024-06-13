@@ -23,7 +23,7 @@ private:
     int itsCurrentEtage;
     int itsCurrentSalle;
     GameState currentState;
-    //MusicManager *musicPlayer;
+
 
 
 public:

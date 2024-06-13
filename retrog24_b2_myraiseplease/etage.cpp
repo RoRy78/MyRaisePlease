@@ -144,6 +144,7 @@ etage::etage(std::string name, int number)
                 break;
 
             case 5:
+
                 someCells->at(0).at(2) = PLANT;
                 someCells->at(1).at(3) = BOOKSHELF;
                 someCells->at(2).at(3) = PLANT;
