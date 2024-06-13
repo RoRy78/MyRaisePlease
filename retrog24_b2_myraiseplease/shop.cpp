@@ -59,7 +59,7 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
 
     // Chargez et affichez les images
 //    QStringList imagePaths = {":/images/cafe.png", ":/images/agrafe.png", ":/images/poing.png"};
-    QStringList imagePaths = {":/images/cafe.png", ":/images/agrafe.png"};
+    QStringList imagePaths = {":/images/cafe.png", ":/images/batonDeColle.png"};
 //    QLabel* labels[] = {firstItem, secondItem, thirdItem};
     QLabel* labels[] = {firstItem, secondItem};
     for (int i = 0; i < imagePaths.size(); ++i) {
@@ -153,7 +153,7 @@ void Shop::buySecondItem()
     if (itsGame->getItsHero()->getItsHeroBadge() >= 1)
     {
         itsGame->getItsHero()->setItsHeroBadge(-1);
-        Items * shopItem = new Items("agrafe", QRect(0, 0, 0 ,0), "Munitions", 1, 3, true);
+        Items * shopItem = new Items("batonDeColle", QRect(0, 0, 0 ,0), "Munitions", 2, 3, true);
         itsGame->getItsHero()->collect(shopItem);
         coinsLabel->setText(QString::number(itsGame->getItsHero()->getItsHeroBadge()));
     }

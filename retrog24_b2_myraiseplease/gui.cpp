@@ -120,7 +120,7 @@ void GUI::keyPressEvent(QKeyEvent * event)
                 itsGame->pauseGame();
                 if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
                 {
-                    inventoryMenu->getDegDist()->setText(QString::number(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage()));
+                    inventoryMenu->getDegDist()->setText(QString::fromStdString(damage+to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage())));
                     inventoryMenu->getDistArme()->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
                 }
                 inventoryMenu->show();

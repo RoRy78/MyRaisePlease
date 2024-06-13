@@ -426,9 +426,6 @@ void etage::createEtage2()
             itsSalles->at(room)->setItsCinematique(aCinematique);
             break;
         case 6:
-            //                Items anItem("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
-            //                anItem.setItsOnTheFloor(true);
-
             someDoors = {{"North", -1}, {"East", 4}, {"South", -1}, {"West", -1}};
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
         }

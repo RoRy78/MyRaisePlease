@@ -9,6 +9,7 @@
 #include <shop.h>
 #include "ennemi.h"
 
+const string damage = "Dégats : ";
 
 class GUI : public QWidget
 {

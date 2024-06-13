@@ -15,17 +15,13 @@ Hero::Hero()
     itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 1))
 {
     itsAttackTimer.invalidate();
+
     DistAmmo.insert(std::pair<std::string, std::string>("agrafeuse", "agrafe"));
     DistAmmo.insert(std::pair<std::string, std::string>("agrafe", "agrafeuse"));
     DistAmmo.insert(std::pair<std::string, std::string>("pistoletAColle", "batonDeColle"));
     DistAmmo.insert(std::pair<std::string, std::string>("batonDeColle", "pistoletAColle"));
 
-    //itsDistWeapons.push_back(itsDistWeaponEquipped);
     itsCaCWeapons.push_back(itsCaCWeaponEquipped);
-
-    itsDistWeapons.push_back(new Dist("pistoletAColle", QRect(0, 0, 0, 0), 10, 1));
-
-    itsHeroBadge = 0;
 }
 
 Hero::~Hero()
