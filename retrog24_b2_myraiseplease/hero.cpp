@@ -465,7 +465,7 @@ void Hero::setItsCloseToMerchant(bool enable)
     closeToMerchant = enable;
 }
 
-CaC * Hero::getItsCaCWeapon()
+CaC * Hero::getItsCacWeapon()
 {
     return itsCaCWeaponEquipped;
 }
@@ -475,10 +475,6 @@ Dist * Hero::getItsDistWeapon()
     return itsDistWeaponEquipped;
 }
 
-CaC *Hero::getItsCacWeapon()
-{
-    return itsCaCWeaponEquipped;
-}
 
 std::vector<Dist *> Hero::getItsListOfDistWeapon()
 {

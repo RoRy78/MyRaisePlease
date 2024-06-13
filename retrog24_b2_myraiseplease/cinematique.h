@@ -3,22 +3,64 @@
 
 #include "include.h"
 
+/**
+ * @class cinematique
+ * @brief Classe représentant une cinématique dans le jeu.
+ *
+ * La classe cinematique gère les dialogues et interactions cinématiques entre les personnages.
+ */
 class cinematique
 {
 private:
-    bool itsBool;
-    std::vector<std::string> itsReplicas;
-    std::string itsCharacter;
+    bool itsBool; /**< État booléen pour gérer la cinématique. */
+    std::vector<std::string> itsReplicas; /**< Liste des répliques de la cinématique. */
+    std::string itsCharacter; /**< Nom du personnage actuel dans la cinématique. */
+    int itsCurrentReplica; /**< Index de la réplique actuelle. */
 
-    int itsCurrentReplica;
 public:
+    /**
+     * @brief Constructeur par défaut de la classe cinematique.
+     */
     cinematique();
+
+    /**
+     * @brief Définit le personnage actuel de la cinématique.
+     *
+     * @param character Nom du personnage.
+     */
     void setCharacter(std::string character);
+
+    /**
+     * @brief Ajoute une réplique à la cinématique.
+     *
+     * @param replica Texte de la réplique.
+     */
     void addReplica(std::string replica);
+
+    /**
+     * @brief Obtient l'état booléen de la cinématique.
+     *
+     * @return L'état booléen de la cinématique.
+     */
     bool getItsBool();
+
+    /**
+     * @brief Obtient la réplique actuelle de la cinématique.
+     *
+     * @return La réplique actuelle.
+     */
     std::string getItsReplica();
+
+    /**
+     * @brief Obtient le nom du personnage actuel de la cinématique.
+     *
+     * @return Le nom du personnage.
+     */
     std::string getItsCharacter();
 
+    /**
+     * @brief Passe à la réplique suivante dans la cinématique.
+     */
     void nextReplica();
 };
 
