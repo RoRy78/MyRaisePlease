@@ -183,7 +183,7 @@ etage::etage(std::string name, int number)
     {
         itsGroundColor.setRgb(250,250,250);
         itsWallColor.setRgb(120,120,120);
-        for (int room = 0; room < 6; ++room)
+        for (int room = 0; room < 7; ++room)
         {
             std::vector<std::vector<CellType>>* someCells = new std::vector<std::vector<CellType>>;
             for (int i = 0; i < 12; ++i)
@@ -314,19 +314,55 @@ etage::etage(std::string name, int number)
                 break;
 
             case 4:
-                someCells->at(0).at(0) = PLANT;
-                someCells->at(11).at(0) = PLANT;
-                someCells->at(0).at(6) = PLANT;
-                someCells->at(11).at(6) = PLANT;
+                someCells->at(2).at(0) = TABLE;
+                someCells->at(4).at(0) = TABLE;
+                someCells->at(7).at(0) = TABLE;
+                someCells->at(9).at(0) = TABLE;
 
-                someCells->at(6).at(3) = TABLE;
+                someCells->at(2).at(1) = TABLE;
+                someCells->at(10).at(1) = TABLE;
+
+                someCells->at(1).at(2) = TABLE;
+                someCells->at(4).at(2) = TABLE;
+                someCells->at(5).at(2) = TABLE;
+                someCells->at(7).at(2) = TABLE;
+                someCells->at(9).at(2) = TABLE;
+
+                someCells->at(2).at(3) = TABLE;
                 someCells->at(5).at(3) = TABLE;
+                someCells->at(10).at(3) = TABLE;
 
-                someDoors = {{"North", 3}, {"East", -1}, {"South", -1}, {"West", -1}};
+                someCells->at(5).at(4) = TABLE;
+                someCells->at(7).at(4) = TABLE;
+                someCells->at(9).at(4) = TABLE;
+
+                someCells->at(2).at(5) = TABLE;
+                someCells->at(3).at(5) = TABLE;
+                someCells->at(5).at(5) = TABLE;
+                someCells->at(6).at(5) = TABLE;
+                someCells->at(7).at(5) = TABLE;
+                someCells->at(9).at(5) = TABLE;
+                someCells->at(10).at(5) = TABLE;
+
+                someCells->at(2).at(6) = TABLE;
+
+
+                someCells->at(3).at(1) = BOOKSHELF;
+                someCells->at(7).at(1) = BOOKSHELF;
+
+                someCells->at(6).at(2) = BOOKSHELF;
+
+                someCells->at(8).at(3) = BOOKSHELF;
+
+                someCells->at(1).at(4) = BOOKSHELF;
+                someCells->at(4).at(4) = BOOKSHELF;
+
+
+                someDoors = {{"North", 3}, {"East", -1}, {"South", -1}, {"West", 6}};
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
 
                 //Placer le marchand
-                rect = QRect(11.5*96,6*96,90,90);
+                rect = QRect(12*96,8*96,90,90);
                 aMarchand = new Marchand(rect, 0, 99999);
                 itsSalles->back()->setItsMarchand(aMarchand);
                 break;
@@ -359,6 +395,9 @@ etage::etage(std::string name, int number)
                 aCinematique->setCharacter("cyprien");
                 itsSalles->at(room)->setItsCinematique(aCinematique);
                 break;
+            case 6:
+                someDoors = {{"North", -1}, {"East", 4}, {"South", -1}, {"West", -1}};
+                itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
             }
         }
     }
@@ -407,8 +446,15 @@ etage::etage(std::string name, int number)
                 itsSalles->back()->setItsMarchand(aMarchand);
                 break;
             case 1:
+
+                // Initialiser les ennemis (boss)
+                rect = QRect(800,295,180,180);
+                aBoss = new Boss(102,2,rect,2.5,40,0);
+                someEnnemis->clear();  // Nettoyer les anciens ennemis
+                someEnnemis->push_back(aBoss);
                 someDoors = {{"North", -1}, {"East", -1}, {"South", 0}, {"West", -1}};
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+                itsSalles->back()->setItsEnnemis(someEnnemis);
                 break;
             }
         }
