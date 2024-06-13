@@ -411,6 +411,9 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             case 101:
                 if (!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
                 break;
+            case 102:
+                if (!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
+                break;
             default:
                 break;
             }
@@ -656,6 +659,7 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
    {
        if (itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo() != nullptr)
        {
+           aPainter->setPen(QPen(Qt::gray, 2));
            std::string ItsNumberAmmo = to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo()->getItsQuantity());
            aPainter->drawText(rect7, Qt::AlignCenter, tr(ItsNumberAmmo.c_str()));
        }

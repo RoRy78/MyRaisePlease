@@ -27,6 +27,7 @@ protected:
     int itsHealth;
     etat itsEtat;
     int itsBadge;
+    int nbOfDrop;
     bool hasDropped = false;
 
     QElapsedTimer itsHurtTimer;

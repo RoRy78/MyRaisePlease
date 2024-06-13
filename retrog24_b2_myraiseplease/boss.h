@@ -28,7 +28,7 @@ private:
 
 
 public:
-    Boss(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth);
+    Boss(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth, int nbBadge);
     void add_point(int x, int y);
     void setItsEtat();
     void attack(Hero* aHero, std::list<Obstacle*> * someObstacles);

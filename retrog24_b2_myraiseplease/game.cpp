@@ -3,7 +3,7 @@
 GAME::GAME(QObject *anObject):QObject{anObject}
 {
     itsCurrentEtage=0;
-    itsCurrentSalle=0 ;
+    itsCurrentSalle=0;
 
     itsWidth = 1920;
     itsHeight = 1056;
@@ -19,6 +19,9 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     itsEtages->push_back(anEtage);
 
     anEtage = new etage("Réunions", 1);
+    itsEtages->push_back(anEtage);
+
+    anEtage = new etage("Boss Final", 2);
     itsEtages->push_back(anEtage);
 
     itsTimer = new QTimer(this);
