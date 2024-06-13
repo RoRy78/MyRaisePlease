@@ -22,7 +22,6 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     inventoryMenu = new Inventaire(itsGame);
     pauseMenu = new Pause();
     shopMenu = new Shop(itsGame);
-    homePage = new Menu();
 }
 
 void GUI::paintEvent(QPaintEvent *event)
@@ -305,7 +304,7 @@ void GUI::drawHero(QPainter *aPainter)
         QRect attackRect = vect.at(itsGame->getItsHero()->getItsDirection());
 
         TRotate.rotate(itsGame->getItsHero()->getItsDirection()*90);
-        QPixmap rotated = itsGame->getItsHero()->getItsCaCWeapon()->getItsModel().transformed(TRotate);
+        QPixmap rotated = itsGame->getItsHero()->getItsCacWeapon()->getItsModel().transformed(TRotate);
         if (itsGame->getItsHero()->getItsDirection() == LEFT)
             aPainter->drawPixmap(attackRect, rotated.transformed(TMirror));
         else
@@ -655,9 +654,9 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
     {
         lienDist = "";
     }
-    if(itsGame->getItsHero()->getItsCaCWeapon() != nullptr)
+    if(itsGame->getItsHero()->getItsCacWeapon() != nullptr)
     {
-        lienCac = ":/images/"+itsGame->getItsHero()->getItsCaCWeapon()->getItsName()+".png";
+        lienCac = ":/images/"+itsGame->getItsHero()->getItsCacWeapon()->getItsName()+".png";
         if(!CaCPixmap.load(QString::fromStdString(lienCac))) exit(EXIT_FAILURE);
     }
     else

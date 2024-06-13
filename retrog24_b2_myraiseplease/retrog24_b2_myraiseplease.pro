@@ -28,7 +28,6 @@ SOURCES += \
     main.cpp \
     gui.cpp \
     marchand.cpp \
-    menu.cpp \
     munitions.cpp \
     musicmanager.cpp \
     obstacle.cpp \
@@ -43,7 +42,6 @@ HEADERS += \
     buff.h \
     cac.h \
     cac_ennemi.h \
-    cell.h \
     cinematique.h \
     consommable.h \
     dist.h \
@@ -57,7 +55,6 @@ HEADERS += \
     inventaire.h \
     items.h \
     marchand.h \
-    menu.h \
     munitions.h \
     musicmanager.h \
     obstacle.h \

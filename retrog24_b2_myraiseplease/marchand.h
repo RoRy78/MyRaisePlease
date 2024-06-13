@@ -5,31 +5,72 @@
 #include "avatar.h"
 #include "include.h"
 
-
-
+/**
+ * @class Marchand
+ * @brief Classe représentant un marchand dans le jeu.
+ *
+ * Cette classe hérite de la classe Avatar et encapsule les attributs et méthodes spécifiques au marchand.
+ */
 class Marchand : public Avatar
 {
 private:
-    std::string itsName;
-    int itsEtage;
-    int itsSalle;
-
-    vector<pair<Items, int>> * itsSellings = nullptr;
+    std::string itsName;                        /**< Nom du marchand. */
+    int itsEtage;                               /**< Étage où se trouve le marchand. */
+    int itsSalle;                               /**< Salle où se trouve le marchand. */
+    std::vector<std::pair<Items, int>> * itsSellings; /**< Liste des articles vendus par le marchand avec leur prix. */
 
 public:
+    /**
+     * @brief Constructeur de la classe Marchand.
+     *
+     * @param aRect Rectangle définissant l'avatar du marchand.
+     * @param aSpeed Vitesse du marchand.
+     * @param aHealth Points de vie du marchand.
+     */
     Marchand(QRect aRect, float aSpeed, int aHealth);
 
+    /**
+     * @brief Fonction de vente d'un article.
+     *
+     * @return Items* Pointeur vers l'article vendu.
+     */
     Items * sell();
 
+    /**
+     * @brief Ajoute un article à la liste des articles vendus par le marchand avec un prix associé.
+     *
+     * @param anItem Article à vendre.
+     * @param aPrice Prix de l'article.
+     */
     void addASelling(Items anItem, int aPrice);
 
+    /**
+     * @brief Setter pour définir l'étage où se trouve le marchand.
+     *
+     * @param anEtage Numéro de l'étage.
+     */
     void setItsEtage(int anEtage);
+
+    /**
+     * @brief Setter pour définir la salle où se trouve le marchand.
+     *
+     * @param aSalle Numéro de la salle.
+     */
     void setItsSalle(int aSalle);
 
+    /**
+     * @brief Getter pour récupérer le numéro de l'étage où se trouve le marchand.
+     *
+     * @return int Numéro de l'étage.
+     */
     int getItsEtage();
+
+    /**
+     * @brief Getter pour récupérer le numéro de la salle où se trouve le marchand.
+     *
+     * @return int Numéro de la salle.
+     */
     int getItsSalle();
-
-
 };
 
 #endif // MARCHAND_H
