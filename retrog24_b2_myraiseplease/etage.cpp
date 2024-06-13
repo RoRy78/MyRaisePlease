@@ -423,7 +423,7 @@ void etage::createEtage2()
             itsSalles->back()->setItsEnnemis(someEnnemis);
             aCinematique->addReplica("Yop tout le monde c'est cyprien !");
             aCinematique->addReplica("Aujourd'hui on se retrouve pour une nouvelle vidéo...");
-                aCinematique->addReplica("Mais... T'es qui toi?");
+            aCinematique->addReplica("Mais... T'es qui toi?");
             aCinematique->addReplica("Pourquoi tu me déranges en pleine création de vidéo ?");
             aCinematique->addReplica("Tailles-toi de là, morveux !");
                 aCinematique->setCharacter("cyprien");
@@ -494,6 +494,11 @@ void etage::createEtage3()
             someDoors = {{"North", -1}, {"East", -1}, {"South", 0}, {"West", -1}};
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
             itsSalles->back()->setItsEnnemis(someEnnemis);
+            aCinematique->addReplica("Tu pense vraiment que tu mérite une augmentation ?");
+            aCinematique->addReplica("Alors que tu n'as que 16 ans d'ancienneté ?");
+            aCinematique->addReplica("Quelle arrogance !");
+            aCinematique->setCharacter("BOSS");
+            itsSalles->at(room)->setItsCinematique(aCinematique);
             break;
         }
     }
