@@ -95,7 +95,7 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     gridLayout->addWidget(price2, 1, 1, Qt::AlignCenter);
     gridLayout->addWidget(buy2, 2, 1, Qt::AlignCenter);
     //gridLayout->addWidget(thirdItem, 0, 2, Qt::AlignCenter);
-    gridLayout->addWidget(price3, 1, 2, Qt::AlignCenter);
+    //gridLayout->addWidget(price3, 1, 2, Qt::AlignCenter);
     //gridLayout->addWidget(buy3, 2, 2, Qt::AlignCenter);
 
     // Layout pieces

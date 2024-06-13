@@ -20,6 +20,7 @@
 #include <QString>
 #include <QTransform>
 #include <time.h>
+#include <QIcon>
 
 #include <vector>
 #include <list>

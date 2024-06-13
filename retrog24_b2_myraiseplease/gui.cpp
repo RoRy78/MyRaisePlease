@@ -50,6 +50,14 @@ void GUI::paintEvent(QPaintEvent *event)
     if(itsGame->getItsHero()->getItsHealth() <= 0)
     {
         drawDeath(&painter);
+        //itsGame->resetGame();
+    }
+    for(Ennemi* anEnnemi: *aSalle->getItsEnnemis())
+    {
+        if(anEnnemi->getItsID() == 102 && anEnnemi->getItsHealth() <= 0)
+        {
+            drawFin(&painter);
+        }
     }
 }
 
@@ -59,6 +67,11 @@ void GUI::keyPressEvent(QKeyEvent * event)
     if (accueilActive && event->key() == Qt::Key_Return) {
         accueilActive = false;
         update();
+        return;
+    }
+
+    if (itsGame->getItsHero()->getItsHealth() <= 0  && event->key() == Qt::Key_Return) {
+        itsGame->resetGame();
         return;
     }
     else {
@@ -102,6 +115,8 @@ void GUI::keyPressEvent(QKeyEvent * event)
         {
             if(itsGame->getItsMenu() == Playing)
             {
+                itsGame->showInventory();
+                inventoryMenu->showFullScreen();
                 itsGame->pauseGame();
                 if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
                 {
@@ -411,6 +426,9 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
             case 101:
                 if (!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
                 break;
+            case 102:
+                if (!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
+                break;
             default:
                 break;
             }
@@ -656,6 +674,7 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
    {
        if (itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo() != nullptr)
        {
+           aPainter->setPen(QPen(Qt::gray, 2));
            std::string ItsNumberAmmo = to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo()->getItsQuantity());
            aPainter->drawText(rect7, Qt::AlignCenter, tr(ItsNumberAmmo.c_str()));
        }
@@ -687,7 +706,10 @@ void GUI::drawDeath(QPainter *aPainter)
     aPainter->drawRect(-5,-5,2500,2500);
 
     QRect rect5(50, 0, itsGame->getItsWidth()/2, itsGame->getItsHeight());
+     QRect rect4(50, 0, itsGame->getItsWidth()/2 + 200, itsGame->getItsHeight() + 200);
     aPainter->drawText(rect5, Qt::AlignCenter, tr("Vous êtes mort..."));
+    aPainter->drawText(rect4, Qt::AlignCenter, tr("Appuyez sur Entrée pour relancer le jeu"));
+
 }
 
 void GUI::drawCinematique(QPainter *aPainter)
@@ -736,22 +758,54 @@ void GUI::drawAccueil(QPainter *aPainter)
         aPainter->drawRect(back);
         aPainter->drawPixmap(450, 0, height(), height(), pixmap);
 
-        QFont titleFont("Arial", 48, QFont::Bold);
-        aPainter->setFont(titleFont);
+        int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
+        QString family = QFontDatabase::applicationFontFamilies(fontId).at(0);
+        QFont gameFont(family, 90);
+        aPainter->setFont(gameFont);
         aPainter->setPen(Qt::white);
+
 
         QRect instructionRect(0, 850, width(), 100);
         aPainter->drawText(instructionRect, Qt::AlignCenter, "Appuyez sur Entrée pour commencer");
 
 
+
+
+
+}
+
+void GUI::drawFin(QPainter *aPainter)
+{
+
+
+    QRect back(0, 0, width(), height());
+    aPainter->setPen(QPen(Qt::black));
+    aPainter->setBrush(QBrush(Qt::black));
+
+    aPainter->drawRect(back);
+
+    int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
+    QString family = QFontDatabase::applicationFontFamilies(fontId).at(0);
+    QFont gameFont(family, 90);
+    aPainter->setFont(gameFont);
+    aPainter->setPen(Qt::white);
+
+    QRect instructionRect(0, 100, width(), 100);
+    QRect instructionRect2(0, 300, width(), 100);
+    QRect instructionRect3(0, 500, width(), 100);
+    QRect instructionRect4(0, 600, width(), 100);
+    QRect instructionRect5(0, 800, width(), 100);
+
+    aPainter->drawText(instructionRect, Qt::AlignCenter, "BRAVO!");
+    aPainter->drawText(instructionRect2, Qt::AlignCenter, "VOUS AVEZ BATTU LE BOSS FINAL");
+    aPainter->drawText(instructionRect3, Qt::AlignCenter, "GRACE À ÇA, VOUS GAGNEZ : ");
+    aPainter->drawText(instructionRect4, Qt::AlignCenter, "UN LICENCIEMENT ET UN PASSAGE EN PRISON ");
+    aPainter->drawText(instructionRect5, Qt::AlignCenter, "FIN ");
+
 }
 
 void GUI::animate()
 {
-    if(!pauseMenu->isActiveWindow())
-    {
-        itsGame->resumeGame();
-    }
     if(!inventoryMenu->isActiveWindow())
     {
         itsGame->resumeGame();

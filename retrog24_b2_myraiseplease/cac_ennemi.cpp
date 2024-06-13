@@ -1,6 +1,6 @@
 #include "cac_ennemi.h"
 
-CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
+CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth , int nbBadge) : Ennemi(ID,damage, aAvatar, aSpeed, aHealth , nbBadge), direction(0), isAttacking(false), currentIndex(0)
 {
    detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
@@ -14,10 +14,8 @@ CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHeal
 
    Items * anItem = new Items("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
    Items * anAmmo = new Items("batonDeColle", QRect(1000, 600, 10*6, 10*6), "Munitions", 2, 5, true);
-   Items * aBuff = new Items("buffDeVie", QRect(1000, 600, 10*6, 10*6), "Buff", 2, 1, true);
    itsItemsList->push_back(anItem);
    itsItemsList->push_back(anAmmo);
-   itsItemsList->push_back(aBuff);
 }
 
 void CaC_Ennemi::attack(Hero* aHero, std::list<Obstacle*> * someObstacles)

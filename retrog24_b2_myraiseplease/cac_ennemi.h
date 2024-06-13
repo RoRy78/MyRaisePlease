@@ -22,7 +22,7 @@ private:
     ennemiHurtState hurt=E_SAFE;
 
 public:
-    CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth)  ;
+    CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHealth , int nbBadge)  ;
 
     // définition des fonctions virtuelles
     void updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles);

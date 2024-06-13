@@ -2,8 +2,8 @@
 #include <cmath>
 #include <QDebug>
 
-Dist_Ennemi::Dist_Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth)
-    : Ennemi(ID, damage, aAvatar, aSpeed, aHealth), direction(0), isAttacking(false), currentIndex(0)
+Dist_Ennemi::Dist_Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, int nbBadge)
+    : Ennemi(ID, damage, aAvatar, aSpeed, aHealth, nbBadge), direction(0), isAttacking(false), currentIndex(0)
 {
     detectionTimer.invalidate();
     attackCooldownTimer.invalidate();
@@ -132,7 +132,6 @@ bool Dist_Ennemi::heroDetection(Hero *aHero)
         direction = 2;
         if (detectionTimer.elapsed() >= 300)
         {
-            qDebug() << "detecte";
             detectionCooldownTimer.start();
             detectionTimer.restart();
             itsProjoDirection = direction;
