@@ -13,7 +13,7 @@ CaC_Ennemi::CaC_Ennemi(int ID,int damage, QRect aAvatar, float aSpeed, int aHeal
    add_point(itsAvatar.x(),itsAvatar.y() + 190);
 
    Items * anItem = new Items("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
-   Items * anAmmo = new Items("batonDeColle", QRect(1000, 600, 10*6, 10*6), "Munitions", 2, 5, true);
+   Items * anAmmo = new Items("agrafe", QRect(1000, 600, 10*6, 10*6), "Munitions", 1, 5, true);
    itsItemsList->push_back(anItem);
    itsItemsList->push_back(anAmmo);
 }
@@ -87,7 +87,6 @@ void CaC_Ennemi::updatePosition(Hero* aHero, std::list<Obstacle*> * someObstacle
     {
         if(itsID != 0)
         {
-            qDebug() << itsHealth;
             if (isAttacking)
             {
                 if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) // 1 second cooldown

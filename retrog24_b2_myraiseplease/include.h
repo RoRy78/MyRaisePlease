@@ -15,10 +15,13 @@
 #include <QPushButton>
 #include <QKeyEvent>
 #include <QVBoxLayout>
+#include <QMessageBox>
 #include <QApplication>
 #include <QPainter>
 #include <QString>
 #include <QTransform>
+#include <time.h>
+#include <QIcon>
 
 #include <vector>
 #include <list>

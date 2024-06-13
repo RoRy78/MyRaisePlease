@@ -15,18 +15,15 @@ Hero::Hero()
     itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 1))
 {
     itsAttackTimer.invalidate();
+
     DistAmmo.insert(std::pair<std::string, std::string>("agrafeuse", "agrafe"));
     DistAmmo.insert(std::pair<std::string, std::string>("agrafe", "agrafeuse"));
     DistAmmo.insert(std::pair<std::string, std::string>("pistoletAColle", "batonDeColle"));
     DistAmmo.insert(std::pair<std::string, std::string>("batonDeColle", "pistoletAColle"));
 
-    //itsDistWeapons.push_back(itsDistWeaponEquipped);
     itsCaCWeapons.push_back(itsCaCWeaponEquipped);
-
-    itsDistWeapons.push_back(new Dist("pistoletAColle", QRect(0, 0, 0, 0), 10, 1));
-    qDebug() << itsCaCWeapons.size();
-
     itsHeroBadge = 0;
+
 }
 
 Hero::~Hero()
@@ -38,7 +35,6 @@ Hero::~Hero()
 
 void Hero::updatePosition(std::list<Obstacle *> * someObstacles, std::vector<Items *> * someItems, Marchand * aMarchand, bool salleState)
 {
-    qDebug()<<itsHealth;
     // Update horizontal speed based on movement flags
     itsXSpeed = itsSpeed * (itsRight - itsLeft);
     itsYSpeed = itsSpeed * (itsDown - itsUp);
@@ -153,13 +149,14 @@ void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles, Obstacle* ob
             fictiveObstacle.translate(aX,aY);
             QRect intersectionObstacle= fictiveObstacle.intersected(otherObstacle->getRect());
 
-            if (!intersectionObstacle.isEmpty())
+            if (!intersectionObstacle.isEmpty() or fictiveObstacle.x()<576 or fictiveObstacle.x()>1632  or fictiveObstacle.y() >768 or fictiveObstacle.y()> 1344)
             {
                 return;
             }
         }
 
         obstacle->moveObstacle(aX, aY);
+        qDebug()<<"(x,y)"<<"(" <<obstacle->getRect().x()<<"," << obstacle->getRect().y()<<")";
     }
 }
 
@@ -468,7 +465,7 @@ void Hero::setItsCloseToMerchant(bool enable)
     closeToMerchant = enable;
 }
 
-CaC * Hero::getItsCaCWeapon()
+CaC * Hero::getItsCacWeapon()
 {
     return itsCaCWeaponEquipped;
 }
@@ -478,10 +475,6 @@ Dist * Hero::getItsDistWeapon()
     return itsDistWeaponEquipped;
 }
 
-CaC *Hero::getItsCacWeapon()
-{
-    return itsCaCWeaponEquipped;
-}
 
 std::vector<Dist *> Hero::getItsListOfDistWeapon()
 {

@@ -3,29 +3,121 @@
 
 #include "include.h"
 
+/**
+ * @class Items
+ * @brief Classe de base représentant un objet du jeu.
+ *
+ * Cette classe encapsule les attributs communs des objets du jeu.
+ */
 class Items
 {
 protected:
-    std::string itsName;
-    QRect itsSprite;
-    std::string itsType;
-    int itsCapacity = 1;
-    int itsQuantity = 1;
-    bool itsOnTheFloor = false;
-    QPixmap itsModel;
+    std::string itsName;        /**< Nom de l'objet. */
+    QRect itsSprite;            /**< Rectangle délimitant le sprite de l'objet. */
+    std::string itsType;        /**< Type de l'objet. */
+    int itsCapacity = 1;        /**< Capacité maximale de l'objet. */
+    int itsQuantity = 1;        /**< Quantité actuelle de l'objet. */
+    bool itsOnTheFloor = false; /**< Indique si l'objet est sur le sol. */
+    QPixmap itsModel;           /**< Modèle graphique de l'objet. */
+
 public:
+    /**
+     * @brief Constructeur par copie de la classe Items.
+     *
+     * @param anItem Objet à copier.
+     */
     Items(const Items &anItem);
+
+    /**
+     * @brief Constructeur de la classe Items.
+     *
+     * @param aName Nom de l'objet.
+     * @param aSprite Rectangle délimitant le sprite de l'objet.
+     * @param aType Type de l'objet.
+     */
     Items(std::string aName, QRect aSprite, std::string aType);
-    Items(std::string aName, QRect aSprite, std::string aType, int aCapacity, int aQuantity, bool isOnTheFloor);
+
+    /**
+     * @brief Constructeur de la classe Items.
+     *
+     * @param aName Nom de l'objet.
+     * @param aSprite Rectangle délimitant le sprite de l'objet.
+     * @param aType Type de l'objet.
+     * @param aCapacity Capacité maximale de l'objet.
+     * @param aQuantity Quantité initiale de l'objet.
+     * @param isOnTheFloor Indique si l'objet est sur le sol (par défaut false).
+     */
+    Items(std::string aName, QRect aSprite, std::string aType, int aCapacity, int aQuantity, bool isOnTheFloor = false);
+
+    /**
+     * @brief Getter pour récupérer le rectangle délimitant le sprite de l'objet.
+     *
+     * @return QRect Rectangle délimitant le sprite de l'objet.
+     */
     QRect getItsQRect();
+
+    /**
+     * @brief Getter pour récupérer le nom de l'objet.
+     *
+     * @return std::string Nom de l'objet.
+     */
     std::string getItsName();
+
+    /**
+     * @brief Getter pour récupérer le type de l'objet.
+     *
+     * @return std::string Type de l'objet.
+     */
     std::string getItsType();
+
+    /**
+     * @brief Getter pour récupérer la quantité actuelle de l'objet.
+     *
+     * @return int Quantité actuelle de l'objet.
+     */
     int getItsQuantity();
+
+    /**
+     * @brief Getter pour récupérer la capacité maximale de l'objet.
+     *
+     * @return int Capacité maximale de l'objet.
+     */
     int getItsCapacity();
+
+    /**
+     * @brief Setter pour définir la quantité actuelle de l'objet.
+     *
+     * @param aQuantity Nouvelle quantité de l'objet.
+     */
     void setItsQuantity(int aQuantity);
+
+    /**
+     * @brief Définit la position de l'objet.
+     *
+     * @param x Coordonnée en x.
+     * @param y Coordonnée en y.
+     */
     void setPosition(int x, int y);
+
+    /**
+     * @brief Indique si l'objet est sur le sol.
+     *
+     * @return true si l'objet est sur le sol, false sinon.
+     */
     bool isOnTheFloor();
+
+    /**
+     * @brief Setter pour définir si l'objet est sur le sol.
+     *
+     * @param aState true pour indiquer que l'objet est sur le sol, false sinon.
+     */
     void setItsOnTheFloor(bool aState);
+
+    /**
+     * @brief Getter pour récupérer le modèle graphique de l'objet.
+     *
+     * @return QPixmap Modèle graphique de l'objet.
+     */
     QPixmap getItsModel();
 };
 

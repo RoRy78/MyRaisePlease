@@ -24,12 +24,12 @@ Items * Ennemi::dropItems()
 {
     if(itsID != 100 && itsID != 101)
     {
-        if (!itsItemsList->empty() && !hasDropped) {
+        if (!itsItemsList->empty() && !hasDropped) 
+        {
 
-            uint32_t upper_bound = itsItemsList->size();
-            uint32_t aRandom_number = arc4random_uniform(upper_bound);
-            int randomNumber = static_cast<int>(aRandom_number);
-            Items * item = itsItemsList->at(randomNumber);
+            srand(time(nullptr));
+            int upper_bound = itsItemsList->size();
+            Items * item = itsItemsList->at(rand()%upper_bound);
 
             hasDropped = true;
             // Set the position of the item to the enemy's position
@@ -40,6 +40,7 @@ Items * Ennemi::dropItems()
         hasDropped = true;
         return nullptr;
     }
+
     else
     {
         if (!itsItemsList->empty() && !hasDropped) {
@@ -58,9 +59,6 @@ Items * Ennemi::dropItems()
                 return item;
             }
         }
-
-
-
 
         return nullptr;
     }

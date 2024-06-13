@@ -1,6 +1,6 @@
 <RCC>
     <qresource prefix="/images">
-        <file>salle1_étage1.png</file>
+        <file>salle1_etage1.png</file>
         <file>ennemi1.png</file>
         <file>heroBack.png</file>
         <file>heroFront.png</file>
@@ -51,11 +51,15 @@
         <file>batonDeColle.png</file>
         <file>pistoletAColle.png</file>
         <file>buffDeVie.png</file>
+        <file>button-pressed.png</file>
+        <file>button-hover.png</file>
+        <file>button-idle.png</file>
         <file>fontaine.png</file>
         <file>stairs.png</file>
         <file>chefProjet.png</file>
         <file>cyprien.png</file>
         <file>marchand.png</file>
+        <file>BOSS.png</file>
     </qresource>
     <qresource prefix="/playlist">
         <file>Succession_Theme(8-bit).wav</file>
