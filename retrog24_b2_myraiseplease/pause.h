@@ -38,7 +38,7 @@ private slots:
 
     /**
      * @brief Slot pour gérer le clic sur le bouton "Options".
-     * @author Esteban Guy
+     * @author Jules Lengronne
      */
     void optionsClicked();
 

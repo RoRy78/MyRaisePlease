@@ -108,7 +108,7 @@ private:
 
     /**
      * @brief Dessine le marchand sur l'écran.
-     *
+     * @author Jules Lengronne
      * @param aPainter Le peintre utilisé pour dessiner.
      * @param aMarchand Le marchand à dessiner.
      */
@@ -130,7 +130,7 @@ private:
 
     /**
      * @brief Dessine les statistiques sur l'écran.
-     *
+     * @author Jules Lengronne
      * @param aPainter Le peintre utilisé pour dessiner.
      * @param ennemis Liste des ennemis à partir desquels extraire les statistiques.
      */
@@ -138,7 +138,8 @@ private:
 
     /**
      * @brief Dessine l'écran de fin du jeu.
-     *
+     * @author Jules Lengronne
+     * @author Esteban Guy
      * @param aPainter Le peintre utilisé pour dessiner.
      */
     void drawDeath(QPainter* aPainter);
