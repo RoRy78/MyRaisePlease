@@ -92,7 +92,8 @@ private:
 
     /**
      * @brief Dessine les obstacles sur l'écran.
-     *
+     * @author Awen Quillien
+     * @author Arthur Promis
      * @param aPainter Le peintre utilisé pour dessiner.
      * @param obstacles Liste des obstacles à dessiner.
      */
@@ -123,7 +124,7 @@ private:
 
     /**
      * @brief Dessine les portes sur l'écran.
-     *
+     * @author Awen Quillien
      * @param aPainter Le peintre utilisé pour dessiner.
      */
     void drawDoor(QPainter* aPainter);
@@ -146,7 +147,8 @@ private:
 
     /**
      * @brief Dessine la cinématique sur l'écran.
-     * @author Esteban Guy
+     * @author Awen Quillien
+     * @author Jules Lengronne
      * @param aPainter Le peintre utilisé pour dessiner.
      */
     void drawCinematique(QPainter *aPainter);
@@ -167,6 +169,7 @@ private:
 
 public slots:
     /**
+     * @author Awen Quillien
      * @brief Slot pour l'animation de l'interface graphique.
      */
     void animate();
