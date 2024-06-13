@@ -218,6 +218,7 @@ void Inventaire::changeDistUp()
             distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
 
             // Mettre à jour l'arme équipée
+
             itsGame->getItsHero()->setItsDistWeaponEquipped(itsGame->getItsHero()->getItsListOfDistWeapon().at(index));
         }
     }
@@ -240,6 +241,7 @@ void Inventaire::changeDistDown()
             distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
 
             // Mettre à jour l'arme équipée
+
             itsGame->getItsHero()->setItsDistWeaponEquipped(itsGame->getItsHero()->getItsListOfDistWeapon().at(index));
         }
     }

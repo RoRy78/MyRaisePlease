@@ -7,7 +7,8 @@ GUI::GUI(GAME *aGame, QWidget *parent)
 {
     // Set the fixed size of the GUI widget
     setFixedSize(itsGame->getItsWidth(), itsGame->getItsHeight());
-
+    setWindowTitle("My Raise Please !");
+    setWindowIcon(QIcon("Logo.png"));
 
     // Create and start the timer for updating the GUI
     itsTimer = new QTimer(this);
