@@ -23,20 +23,6 @@ public:
     Pause(QWidget *parent = nullptr);
 
 
-    /**
-     * @brief Obtient l'état de quitter du menu de pause.
-     * @author Esteban Guy
-     * @return true si le menu de pause est en cours de fermeture, sinon false.
-     */
-    bool getQuit();
-
-
-signals:
-    /**
-     * @brief Signal émis lorsqu'on souhaite reprendre le jeu depuis le menu de pause.
-     * @author Esteban Guy
-     */
-    void resumeGameSignal();
 private slots:
     /**
      * @brief Slot pour gérer le clic sur le bouton "Reprendre".
@@ -72,10 +58,10 @@ protected:
 
 private:
     QPushButton *resumeButton;       /**< Bouton pour reprendre le jeu. */
-    QPushButton *saveButton;         /**< Bouton pour sauvegarder la partie. */
     QPushButton *optionsButton;      /**< Bouton pour accéder aux options. */
     QPushButton *quitToMenuButton;   /**< Bouton pour quitter vers le menu principal. */
     bool quit = true;                /**< Indicateur pour fermer le menu de pause. */
+
 };
 
 #endif // PAUSE_H

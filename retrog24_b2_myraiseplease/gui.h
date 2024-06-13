@@ -9,6 +9,8 @@
 #include <shop.h>
 #include "ennemi.h"
 
+const string damage = "Dégats : ";
+
 /**
  * @class GUI
  * @brief Interface graphique principale du jeu.

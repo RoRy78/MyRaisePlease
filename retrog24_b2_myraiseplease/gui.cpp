@@ -7,7 +7,8 @@ GUI::GUI(GAME *aGame, QWidget *parent)
 {
     // Set the fixed size of the GUI widget
     setFixedSize(itsGame->getItsWidth(), itsGame->getItsHeight());
-
+    setWindowTitle("My Raise Please !");
+    setWindowIcon(QIcon("Logo.png"));
 
     // Create and start the timer for updating the GUI
     itsTimer = new QTimer(this);
@@ -119,7 +120,7 @@ void GUI::keyPressEvent(QKeyEvent * event)
                 itsGame->pauseGame();
                 if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
                 {
-                    inventoryMenu->getDegDist()->setText(QString::number(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage()));
+                    inventoryMenu->getDegDist()->setText(QString::fromStdString(damage+to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage())));
                     inventoryMenu->getDistArme()->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
                 }
                 inventoryMenu->show();
@@ -426,7 +427,7 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
                 if (!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
                 break;
             case 102:
-                if (!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
+                if (!pixmap.load(":/images/BOSS.png")) exit(EXIT_FAILURE);
                 break;
             default:
                 break;
@@ -726,6 +727,10 @@ void GUI::drawCinematique(QPainter *aPainter)
         else if (currentSalle->getItsCinematique()->getItsCharacter()=="cyprien")
         {
             if(!pixmap.load(":/images/cyprien.png")) exit(EXIT_FAILURE);
+        }
+        else if (currentSalle->getItsCinematique()->getItsCharacter()=="BOSS")
+        {
+            if(!pixmap.load(":/images/BOSS.png")) exit(EXIT_FAILURE);
         }
         aPainter->drawPixmap(7.3*96,6.5*96,1*96,1*96,pixmap);
 

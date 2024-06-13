@@ -143,6 +143,7 @@ public:
      * @param itsMarchand Pointeur vers le marchand à définir.
      */
     void setItsMarchand(Marchand * itsMarchand);
+    void setAnItem(Items *);
 };
 
 #endif // SALLE_H

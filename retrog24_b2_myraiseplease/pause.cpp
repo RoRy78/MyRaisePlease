@@ -3,46 +3,50 @@
 Pause::Pause(QWidget *parent): QWidget(parent)
 {
     resumeButton = new QPushButton("CONTINUER", this);
-    saveButton = new QPushButton("SAUVEGARDER", this);
     optionsButton = new QPushButton("OPTIONS", this);
     quitToMenuButton = new QPushButton("QUITTER", this);
 
-    // Placement des boutons dans une mise en page (layout) appropriée
-    QVBoxLayout *layout = new QVBoxLayout(this);
-    layout->addWidget(resumeButton);
-    layout->addWidget(saveButton);
-    layout->addWidget(optionsButton);
-    layout->addWidget(quitToMenuButton);
+    QHBoxLayout *resumeButtonLayout = new QHBoxLayout();
+    resumeButtonLayout->addStretch();
+    resumeButtonLayout->addWidget(resumeButton);
+    resumeButtonLayout->addStretch();
+
+    QHBoxLayout *optionsButtonLayout = new QHBoxLayout();
+    optionsButtonLayout->addStretch();
+    optionsButtonLayout->addWidget(optionsButton);
+    optionsButtonLayout->addStretch();
+
+    QHBoxLayout *quitToMenuButtonLayout = new QHBoxLayout();
+    quitToMenuButtonLayout->addStretch();
+    quitToMenuButtonLayout->addWidget(quitToMenuButton);
+    quitToMenuButtonLayout->addStretch();
+
+    // Layout principal
+    QVBoxLayout *mainLayout = new QVBoxLayout(this);
+    mainLayout->addLayout(resumeButtonLayout);
+    mainLayout->addLayout(optionsButtonLayout);
+    mainLayout->addLayout(quitToMenuButtonLayout);
 
     // Configuration du widget pour afficher le menu de pause
-    setLayout(layout);
+    setLayout(mainLayout);
 
     connect(resumeButton, &QPushButton::clicked, this, &Pause::resumeClicked);
-    connect(saveButton, &QPushButton::clicked, this, &Pause::saveClicked);
     connect(optionsButton, &QPushButton::clicked, this, &Pause::optionsClicked);
     connect(quitToMenuButton, &QPushButton::clicked, this, &Pause::quitToMenuClicked);
-}
-
-bool Pause::getQuit()
-{
-
 }
 
 void Pause::resumeClicked()
 {
     close();
 }
-void Pause::saveClicked()
-{
 
-}
 void Pause::optionsClicked()
 {
-
+    QMessageBox::information(this, "Touches du jeu", "Z - Aller vers le haut\n Q - Aller à gauche\n D - Aller à droite\n S - Aller vers le bas\nE - Utiliser l'item\n I - Inventaire\n P - Pause\n M - Ouvrir le marchand (attention : bien se coller au marchand lors de l'appui de la touche)");
 }
 void Pause::quitToMenuClicked()
 {
-
+    exit(EXIT_FAILURE);
 }
 
 void Pause::keyPressEvent(QKeyEvent *event)

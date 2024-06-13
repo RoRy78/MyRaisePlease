@@ -59,6 +59,7 @@
         <file>chefProjet.png</file>
         <file>cyprien.png</file>
         <file>marchand.png</file>
+        <file>BOSS.png</file>
     </qresource>
     <qresource prefix="/playlist">
         <file>Succession_Theme(8-bit).wav</file>
