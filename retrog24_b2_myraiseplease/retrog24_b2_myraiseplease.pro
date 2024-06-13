@@ -15,7 +15,6 @@ SOURCES += \
     buff.cpp \
     cac.cpp \
     cac_ennemi.cpp \
-    cell.cpp \
     cinematique.cpp \
     consommable.cpp \
     dist.cpp \

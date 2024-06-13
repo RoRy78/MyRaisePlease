@@ -176,7 +176,6 @@ void GAME::gameLoop()
                 {
                     anEnnemi->updateProjo(itsHero, itsObstacles);
                 }
-
             }
         }
     }
