@@ -35,7 +35,6 @@ etage::etage(std::string name, int number)
                 someCells->at(9).at(1) = PLANT;
                 someCells->at(5).at(0) = SOFA;
                 someCells->at(8).at(3) = TABLE;
-                someCells->at(6).at(3) = BOOKSHELF;
                 someDoors = {{"North", -1}, {"East", -1}, {"South", -1}, {"West", 1}};
 
                 // Initialiser les ennemis
@@ -61,7 +60,7 @@ etage::etage(std::string name, int number)
 
                 // Initialiser les ennemis
                 rect = QRect(960,200,90,90);
-                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,2,1);
+                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,3,1);
                 someEnnemis->clear();  // Nettoyer les anciens ennemis
                 someEnnemis->push_back(anEnnemiCaC);
 
@@ -78,12 +77,12 @@ etage::etage(std::string name, int number)
 
                 // Initialiser les ennemis
                 rect = QRect(770,200,90,90);
-                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,2,1);
+                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,3,1);
                 someEnnemis->clear();  // Nettoyer les anciens ennemis
                 someEnnemis->push_back(anEnnemiCaC);
 
                 rect = QRect(1250,200,90,90);
-                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,2,1);
+                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,3,1);
                 someEnnemis->push_back(anEnnemiCaC);
 
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
@@ -103,12 +102,12 @@ etage::etage(std::string name, int number)
 
                 // Initialiser les ennemis
                 rect = QRect(770,295,90,90);
-                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,2,1);
+                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,3,1);
                 someEnnemis->clear();  // Nettoyer les anciens ennemis
                 someEnnemis->push_back(anEnnemiCaC);
 
                 rect = QRect(1150,295,90,90);
-                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3,2);
+                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,4,2);
                 someEnnemis->push_back(anEnnemiCaC);
 
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
@@ -128,16 +127,16 @@ etage::etage(std::string name, int number)
 
                 // Initialiser les ennemis
                 rect = QRect(650,395,90,90);
-                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3,2);
+                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,4,2);
                 someEnnemis->clear();  // Nettoyer les anciens ennemis
                 someEnnemis->push_back(anEnnemiCaC);
 
                 rect = QRect(960,395,90,90);
-                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,2,1);
+                anEnnemiCaC = new CaC_Ennemi(1,1,rect,1.5,3,1);
                 someEnnemis->push_back(anEnnemiCaC);
 
                 rect = QRect(1250,395,90,90);
-                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3,2);
+                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,4,2);
                 someEnnemis->push_back(anEnnemiCaC);
 
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
@@ -168,7 +167,7 @@ etage::etage(std::string name, int number)
 
                 // Initialiser les ennemis (boss)
                 rect = QRect(800,295,180,180);
-                aBoss = new Boss(100,2,rect,1,30,0);
+                aBoss = new Boss(100,2,rect,1,25,0);
                 someEnnemis->clear();  // Nettoyer les anciens ennemis
                 someEnnemis->push_back(aBoss);
 
@@ -257,7 +256,7 @@ etage::etage(std::string name, int number)
 
                 // Placer les ennemis
                 rect = QRect(9*96, 4*96, 90, 90);
-                anEnnemiDist = new Dist_Ennemi(3,1,rect,1.5,2,3);
+                anEnnemiDist = new Dist_Ennemi(3,1,rect,2.5,6,3);
                 someEnnemis->push_back(anEnnemiDist);
 
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
@@ -269,15 +268,15 @@ etage::etage(std::string name, int number)
 
                 // Placer les ennemis
                 rect = QRect(9*96, 3*96, 90, 90);  // Empilé au centre droit
-                anEnnemiDist = new Dist_Ennemi(3,1,rect,1.5,2,3);
+                anEnnemiDist = new Dist_Ennemi(3,1,rect,2.5,6,3);
                 someEnnemis->push_back(anEnnemiDist);
 
                 rect = QRect(7*96, 5*96, 90, 90);
-                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3,2);
+                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,4,2);
                 someEnnemis->push_back(anEnnemiCaC);
 
                 rect = QRect(14*96, 5*96, 90, 90);
-                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3,2);
+                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,4,2);
                 someEnnemis->push_back(anEnnemiCaC);
 
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
@@ -300,15 +299,15 @@ etage::etage(std::string name, int number)
 
                 // Placer les ennemis
                 rect = QRect(6*96, 3*96, 90, 90);
-                anEnnemiDist = new Dist_Ennemi(3,1,rect,1.5,2,3);
+                anEnnemiDist = new Dist_Ennemi(3,1,rect,2.5,6,3);
                 someEnnemis->push_back(anEnnemiDist);
 
                 rect = QRect(12*96, 3*96, 90, 90);
-                anEnnemiDist = new Dist_Ennemi(3,1,rect,1.5,2,3);
+                anEnnemiDist = new Dist_Ennemi(3,1,rect,2.5,6,3);
                 someEnnemis->push_back(anEnnemiDist);
 
                 rect = QRect(10.5*96, 5*96, 90, 90);
-                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,3,2);
+                anEnnemiCaC = new CaC_Ennemi(2,1,rect,2,4,2);
                 someEnnemis->push_back(anEnnemiCaC);
 
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
@@ -348,13 +347,17 @@ etage::etage(std::string name, int number)
 
                 // Initialiser les ennemis (boss)
                 rect = QRect(800,295,180,180);
-                aBoss = new Boss(101,2,rect,2,10,0);
+                aBoss = new Boss(101,2,rect,2.5,40,0);
                 someEnnemis->clear();  // Nettoyer les anciens ennemis
                 someEnnemis->push_back(aBoss);
 
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
                 itsSalles->back()->setItsEnnemis(someEnnemis);
-                aCinematique->addReplica("Yop tout le monde c'est cyprien");
+                aCinematique->addReplica("Yop tout le monde c'est cyprien !");
+                aCinematique->addReplica("Aujourd'hui on se retrouve pour une nouvelle vidéo...");
+                aCinematique->addReplica("Mais... T'es qui toi?");
+                aCinematique->addReplica("Pourquoi tu me déranges en pleine création de vidéo ?");
+                aCinematique->addReplica("Tailles-toi de là, morveux !");
                 aCinematique->setCharacter("cyprien");
                 itsSalles->at(room)->setItsCinematique(aCinematique);
                 break;

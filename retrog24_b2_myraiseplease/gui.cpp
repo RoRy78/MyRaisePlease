@@ -659,6 +659,7 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
    {
        if (itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo() != nullptr)
        {
+           aPainter->setPen(QPen(Qt::gray, 2));
            std::string ItsNumberAmmo = to_string(itsGame->getItsHero()->getItsDistWeapon()->getItsAmmo()->getItsQuantity());
            aPainter->drawText(rect7, Qt::AlignCenter, tr(ItsNumberAmmo.c_str()));
        }

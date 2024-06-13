@@ -132,7 +132,6 @@ bool Dist_Ennemi::heroDetection(Hero *aHero)
         direction = 2;
         if (detectionTimer.elapsed() >= 300)
         {
-            qDebug() << "detecte";
             detectionCooldownTimer.start();
             detectionTimer.restart();
             itsProjoDirection = direction;

@@ -9,7 +9,7 @@ Boss::Boss(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, int nbB
 
     if(itsID == 100)
     {
-        Items * aWeapon = new Items("agrafeuse", QRect(1000, 600, 10*6, 10*6), "DistWeapon", 20, 2, true);
+        Items * aWeapon = new Items("agrafeuse", QRect(1000, 600, 10*6, 10*6), "DistWeapon", 20, 1, true);
         Items * aBuff = new Items("buffDeVie", QRect(1000, 600, 10*6, 10*6), "Buff", 2, 1, true);
         itsItemsList->push_back(aWeapon);
         itsItemsList->push_back(aBuff);
@@ -249,7 +249,7 @@ bool Boss::heroDetection(Hero *aHero)
         detectionZone = QRect(itsAvatar.x(), itsAvatar.y() + 90, itsAvatar.width() - 80, itsAvatar.height());
         if (detectionZone.intersects(aHero->getItsAvatar())) {
 
-            if (detectionTimer.elapsed() >= 250) {
+            if (detectionTimer.elapsed() >= 400) {
                 detectionCooldownTimer.start();
                 detectionTimer.restart();
 
@@ -307,7 +307,7 @@ bool Boss::heroDetection(Hero *aHero)
         QRect detectionZone2(itsAvatar.x(), itsAvatar.y(), itsAvatar.width(), itsAvatar.height());
 
 
-        int sizeOfDetection = 40;
+        int sizeOfDetection = 20;
 
         switch(direction)
         {
@@ -382,7 +382,7 @@ typeOfAttack Boss::getItsAttack()
 
 void Boss::updateProjo(Hero *aHero, std::list<Obstacle *> *someObstacles)
 {
-    int projoSpeed = 7;
+    int projoSpeed = 10;
     for (Obstacle *obstacle : *someObstacles) {
         if (obstacle->getItsState() != THROUGH)
         {
