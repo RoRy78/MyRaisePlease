@@ -19,6 +19,7 @@
 #include <QPainter>
 #include <QString>
 #include <QTransform>
+#include <QIcon>
 
 #include <vector>
 #include <list>

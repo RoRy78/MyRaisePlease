@@ -115,6 +115,8 @@ void GUI::keyPressEvent(QKeyEvent * event)
         {
             if(itsGame->getItsMenu() == Playing)
             {
+                itsGame->showInventory();
+                inventoryMenu->showFullScreen();
                 itsGame->pauseGame();
                 if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
                 {
