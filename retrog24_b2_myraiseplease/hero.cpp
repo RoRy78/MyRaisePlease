@@ -152,13 +152,14 @@ void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles, Obstacle* ob
             fictiveObstacle.translate(aX,aY);
             QRect intersectionObstacle= fictiveObstacle.intersected(otherObstacle->getRect());
 
-            if (!intersectionObstacle.isEmpty())
+            if (!intersectionObstacle.isEmpty() or fictiveObstacle.x()<576 or fictiveObstacle.x()>1632  or fictiveObstacle.y() >768 or fictiveObstacle.y()> 1344)
             {
                 return;
             }
         }
 
         obstacle->moveObstacle(aX, aY);
+        qDebug()<<"(x,y)"<<"(" <<obstacle->getRect().x()<<"," << obstacle->getRect().y()<<")";
     }
 }
 
