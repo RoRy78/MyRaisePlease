@@ -87,7 +87,6 @@ void CaC_Ennemi::updatePosition(Hero* aHero, std::list<Obstacle*> * someObstacle
     {
         if(itsID != 0)
         {
-            qDebug() << itsHealth;
             if (isAttacking)
             {
                 if (attackCooldownTimer.isValid() && attackCooldownTimer.elapsed() >= 1000) // 1 second cooldown

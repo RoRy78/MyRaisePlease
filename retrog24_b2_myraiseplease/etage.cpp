@@ -345,7 +345,7 @@ etage::etage(std::string name, int number)
 
                 // Initialiser les ennemis (boss)
                 rect = QRect(800,295,180,180);
-                aBoss = new Boss(101,2,rect,2.5,40,0);
+                aBoss = new Boss(101,2,rect,2.5,40,30);
                 someEnnemis->clear();  // Nettoyer les anciens ennemis
                 someEnnemis->push_back(aBoss);
 
@@ -409,7 +409,14 @@ etage::etage(std::string name, int number)
             case 1:
                 someDoors = {{"North", -1}, {"East", -1}, {"South", 0}, {"West", -1}};
                 itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+                rect = QRect(800,295,180,180);
+                aBoss = new Boss(102,2,rect,2.5,40,0);
+                someEnnemis->clear();
+                someEnnemis->push_back(aBoss);
+                itsSalles->back()->setItsEnnemis(someEnnemis);
                 break;
+
+
             }
         }
     }

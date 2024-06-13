@@ -77,6 +77,7 @@ GAME::~GAME() {}
 
 void GAME::gameLoop()
 {
+    if(currentState == Paused) return;
     if(currentState == Playing)
     {
         //itsEtages->at(0)->getItsSalles()->front()->updateEnnemies();
@@ -224,11 +225,13 @@ void GAME::showInventory()
 void GAME::pauseGame()
 {
     currentState = Paused;
+    itsTimer->stop();
 }
 
 void GAME::resumeGame()
 {
     currentState = Playing;
+    itsTimer->start(10);
 }
 
 void GAME::goToShop()
