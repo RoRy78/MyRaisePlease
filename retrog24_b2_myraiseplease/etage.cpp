@@ -315,36 +315,38 @@ etage::etage(std::string name, int number)
 
             case 4:
                 someCells->at(2).at(0) = TABLE;
-                someCells->at(4).at(0) = TABLE;
-                someCells->at(7).at(0) = TABLE;
+                someCells->at(4).at(0) = PLANT;
+                someCells->at(7).at(0) = FURNITURE;
                 someCells->at(9).at(0) = TABLE;
 
-                someCells->at(2).at(1) = TABLE;
-                someCells->at(10).at(1) = TABLE;
+                someCells->at(2).at(1) = PLANT;
+                someCells->at(10).at(1) = FURNITURE;
 
                 someCells->at(1).at(2) = TABLE;
-                someCells->at(4).at(2) = TABLE;
-                someCells->at(5).at(2) = TABLE;
+                someCells->at(4).at(2) = PLANT;
+                someCells->at(5).at(2) = FURNITURE;
                 someCells->at(7).at(2) = TABLE;
-                someCells->at(9).at(2) = TABLE;
+                someCells->at(9).at(2) = PLANT;
 
-                someCells->at(2).at(3) = TABLE;
+                someCells->at(2).at(3) = FURNITURE;
                 someCells->at(5).at(3) = TABLE;
-                someCells->at(10).at(3) = TABLE;
+                someCells->at(10).at(3) = PLANT;
 
-                someCells->at(5).at(4) = TABLE;
+                someCells->at(5).at(4) = FURNITURE;
                 someCells->at(7).at(4) = TABLE;
-                someCells->at(9).at(4) = TABLE;
+                someCells->at(9).at(4) = PLANT;
 
                 someCells->at(2).at(5) = TABLE;
-                someCells->at(3).at(5) = TABLE;
-                someCells->at(5).at(5) = TABLE;
+                someCells->at(3).at(5) = PLANT;
+                someCells->at(5).at(5) = FURNITURE;
                 someCells->at(6).at(5) = TABLE;
-                someCells->at(7).at(5) = TABLE;
-                someCells->at(9).at(5) = TABLE;
+                someCells->at(7).at(5) = PLANT;
+                someCells->at(9).at(5) = FURNITURE;
                 someCells->at(10).at(5) = TABLE;
 
-                someCells->at(2).at(6) = TABLE;
+                someCells->at(2).at(6) = PLANT;
+
+
 
 
                 someCells->at(3).at(1) = BOOKSHELF;

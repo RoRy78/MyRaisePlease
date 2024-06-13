@@ -1,27 +1,27 @@
-#ifndef CELL_H
-#define CELL_H
+//#ifndef CELL_H
+//#define CELL_H
 
-#include "include.h"
-#include "obstacle.h"
+//#include "include.h"
+//#include "obstacle.h"
 
-enum CellType {
-    NONE,
-    BOOKSHELF,
-    TABLE,
-    PLANT,
-    CHAIR,
-    FURNITURE,
-    SOFA
-};
+//enum CellType {
+//    NONE,
+//    BOOKSHELF,
+//    TABLE,
+//    PLANT,
+//    CHAIR,
+//    FURNITURE,
+//    SOFA
+//};
 
-class Cell
-{
-private:
-    CellType itsCellType;
-public:
-    Cell(CellType aType);
-    void setItsObstacle(Obstacle * obstacle);
+//class Cell
+//{
+//private:
+//    CellType itsCellType;
+//public:
+//    Cell(CellType aType);
+//    void setItsObstacle(Obstacle * obstacle);
 
-};
+//};
 
-#endif // CELL_H
+//#endif // CELL_H
