@@ -152,8 +152,8 @@ void Boss::updatePosition(Hero *aHero, std::list<Obstacle*> * someObstacles)
                     // Directly move towards the hero when health is low
                 QPoint heroPosition = aHero->getItsAvatar().topLeft(); // Assume aHero has a method topLeft() that returns its position as a QPoint
 
-                int heroX = heroPosition.x();
-                int heroY = heroPosition.y();
+                int heroX = heroPosition.x()-60;
+                int heroY = heroPosition.y() ;
                 int avatarX = itsAvatar.left();
                 int avatarY = itsAvatar.top();
 

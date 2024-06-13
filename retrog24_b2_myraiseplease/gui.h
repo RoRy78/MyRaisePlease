@@ -80,6 +80,8 @@ private:
     void drawCinematique(QPainter *aPainter);
 
     void drawAccueil(QPainter *aPainter);
+    void drawFin(QPainter *aPainter);
+
 
 
 public slots:
