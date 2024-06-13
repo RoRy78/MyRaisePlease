@@ -494,9 +494,11 @@ void etage::createEtage3()
             someDoors = {{"North", -1}, {"East", -1}, {"South", 0}, {"West", -1}};
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
             itsSalles->back()->setItsEnnemis(someEnnemis);
-            aCinematique->addReplica("Tu pense vraiment que tu mérite une augmentation ?");
+            aCinematique->addReplica("Tu penses vraiment que tu mérites une augmentation ?");
             aCinematique->addReplica("Alors que tu n'as que 16 ans d'ancienneté ?");
             aCinematique->addReplica("Quelle arrogance !");
+            aCinematique->addReplica("Maintenant nous allons nous battre toi et moi...");
+            aCinematique->addReplica("Nous verons bien qui est le plus fort !");
             aCinematique->setCharacter("BOSS");
             itsSalles->at(room)->setItsCinematique(aCinematique);
             break;
