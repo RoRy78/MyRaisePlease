@@ -103,7 +103,7 @@ void GUI::keyPressEvent(QKeyEvent * event)
             if(itsGame->getItsMenu() == Playing)
             {
                 itsGame->showInventory();
-                inventoryMenu->show();
+                inventoryMenu->showFullScreen();
                 itsGame->getItsHero()->moveRight(false);
                 itsGame->getItsHero()->moveUp(false);
                 itsGame->getItsHero()->moveDown(false);

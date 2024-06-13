@@ -10,8 +10,7 @@ Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(a
     QTransform TRotate;
     TRotate.rotate(180);
 
-    QSize iconSize(200, 200);
-    QSize buttonSize(150, 150);
+    QSize buttonSize(200, 200);
 
     QIcon buttonUpIcon;
     QIcon buttonDownIcon;
@@ -24,9 +23,9 @@ Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(a
     if(!buttonUpHover.load(":/images/button-hover.png")) exit(EXIT_FAILURE);
     if(!buttonUpPressed.load(":/images/button-pressed.png")) exit(EXIT_FAILURE);
 
-    buttonUpIdle = buttonUpIdle.scaled(buttonSize);
-    buttonUpHover = buttonUpHover.scaled(buttonSize);
-    buttonUpPressed = buttonUpPressed.scaled(buttonSize);
+    buttonUpIdle = buttonUpIdle.scaled(buttonSize, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    buttonUpHover = buttonUpHover.scaled(buttonSize, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    buttonUpPressed = buttonUpPressed.scaled(buttonSize, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
 
     QPixmap buttonDownIdle = buttonUpIdle.transformed(TRotate);
     QPixmap buttonDownHover = buttonUpHover.transformed(TRotate);
@@ -45,58 +44,46 @@ Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(a
     DistUp = new QPushButton(this);
     DistDown = new QPushButton(this);
 
-    CacUp->setStyleSheet(
-    "QPushButton {"
-    "   border-image: url(:/images/button-idle.png) 0 0 0 0 stretch stretch;"
-    "}"
-    "QPushButton:hover {"
-    "   border-image: url(:/images/button-hover.png) 0 0 0 0 stretch stretch;"
-    "}"
-    "QPushButton:pressed {"
-    "   border-image: url(:/images/button-pressed.png) 0 0 0 0 stretch stretch;"
-    "}"
-    );
+    CacUp->setIcon(buttonUpIcon);
+    CacDown->setIcon(buttonDownIcon);
+    DistUp->setIcon(buttonUpIcon);
+    DistDown->setIcon(buttonDownIcon);
 
-    CacDown->setStyleSheet(
-    "QPushButton {"
-    "   border-image: url(:/images/normal.png) 0 0 0 0 stretch stretch;"
-    "}"
-    "QPushButton:hover {"
-    "   border-image: url(:/images/hover.png) 0 0 0 0 stretch stretch;"
-    "}"
-    "QPushButton:pressed {"
-    "   border-image: url(:/images/pressed.png) 0 0 0 0 stretch stretch;"
-    "}"
-    );
-
-    DistUp->setStyleSheet(
-    "QPushButton {"
-    "   border-image: url(:/images/button-idle.png) 0 0 0 0 stretch stretch;"
-    "}"
-    "QPushButton:hover {"
-    "   border-image: url(:/images/button-hover.png) 0 0 0 0 stretch stretch;"
-    "}"
-    "QPushButton:pressed {"
-    "   border-image: url(:/images/button-pressed.png) 0 0 0 0 stretch stretch;"
-    "}"
-    );
-
-    DistDown->setStyleSheet(
-    "QPushButton {"
-    "   border-image: url(:/images/normal.png) 0 0 0 0 stretch stretch;"
-    "}"
-    "QPushButton:hover {"
-    "   border-image: url(:/images/hover.png) 0 0 0 0 stretch stretch;"
-    "}"
-    "QPushButton:pressed {"
-    "   border-image: url(:/images/pressed.png) 0 0 0 0 stretch stretch;"
-    "}"
-    );
+    CacUp->setIconSize(buttonSize);
+    DistUp->setIconSize(buttonSize);
+    CacDown->setIconSize(buttonSize);
+    DistDown->setIconSize(buttonSize);
 
     CacUp->setFixedSize(buttonSize);
     DistUp->setFixedSize(buttonSize);
     CacDown->setFixedSize(buttonSize);
     DistDown->setFixedSize(buttonSize);
+
+    // Appliquer une feuille de style pour gérer l'état de survol
+    CacUp->setStyleSheet(
+    "QPushButton { border: none; }"     // Supprime les bordures pour ne pas interférer avec les icônes
+    "QPushButton:hover { background: transparent; }"
+    "QPushButton:pressed { background: transparent; }"
+    );
+
+    // Appliquer une feuille de style pour gérer l'état de survol
+    DistUp->setStyleSheet(
+    "QPushButton { border: none; }"  // Supprime les bordures pour ne pas interférer avec les icônes
+    "QPushButton:hover { background: transparent; }"
+    "QPushButton:pressed { background: transparent; }"
+    );
+    // Appliquer une feuille de style pour gérer l'état de survol
+    CacDown->setStyleSheet(
+    "QPushButton { border: none; }"  // Supprime les bordures pour ne pas interférer avec les icônes
+    "QPushButton:hover { background: transparent; }"
+    "QPushButton:pressed { background: transparent; }"
+    );
+    // Appliquer une feuille de style pour gérer l'état de survol
+    DistDown->setStyleSheet(
+    "QPushButton { border: none; }"  // Supprime les bordures pour ne pas interférer avec les icônes
+    "QPushButton:hover { background: transparent; }"
+    "QPushButton:pressed { background: transparent; }"
+    );
 
     Titre = new QLabel("Mes Poches", this);
     Titre->setFont(pixelFont);
@@ -154,114 +141,82 @@ bool Inventaire::getQuit()
 
 void Inventaire::changeCacUp()
 {
-    if(itsGame->getItsHero()->getItsListOfCaCWeapons().size() > 1)
-    {
-        auto it = std::find(itsGame->getItsHero()->getItsListOfCaCWeapons().begin(), itsGame->getItsHero()->getItsListOfCaCWeapons().end(), itsGame->getItsHero()->getItsCacWeapon());
+    auto currentWeapon = itsGame->getItsHero()->getItsCacWeapon();
+
+    if (itsGame->getItsHero()->getItsListOfCaCWeapons().size() > 1) {
+        auto it = std::find(itsGame->getItsHero()->getItsListOfCaCWeapons().begin(), itsGame->getItsHero()->getItsListOfCaCWeapons().end(), currentWeapon);
         if (it != itsGame->getItsHero()->getItsListOfCaCWeapons().end()) {
             // Calcul de l'indice
             int index = std::distance(itsGame->getItsHero()->getItsListOfCaCWeapons().begin(), it);
 
-                // Vérification si l'élément suivant existe
-                if (index + 1 < itsGame->getItsHero()->getItsListOfCaCWeapons().size()) {
-                CaC* newWeapons = itsGame->getItsHero()->getItsListOfCaCWeapons().at(index + 1);
-                    itsGame->getItsHero()->setItsCaCWeaponEquipped(newWeapons);
+            // Passer à l'élément suivant, ou revenir au début si on est à la fin
+            index = (index + 1) % itsGame->getItsHero()->getItsListOfCaCWeapons().size();
 
-            } else {
-                    CaC* newWeapons = itsGame->getItsHero()->getItsListOfCaCWeapons().at(0);
-                    itsGame->getItsHero()->setItsCaCWeaponEquipped(newWeapons);
-            }
-
+            // Mettre à jour l'arme équipée
+            itsGame->getItsHero()->setItsCaCWeaponEquipped(itsGame->getItsHero()->getItsListOfCaCWeapons().at(index));
             cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel());
         }
-
     }
 }
 
 void Inventaire::changeCacDown()
 {
-    if(itsGame->getItsHero()->getItsListOfCaCWeapons().size() > 1)
-    {
-        auto it = std::find(itsGame->getItsHero()->getItsListOfCaCWeapons().begin(), itsGame->getItsHero()->getItsListOfCaCWeapons().end(), itsGame->getItsHero()->getItsCacWeapon());
+    auto currentWeapon = itsGame->getItsHero()->getItsCacWeapon();
+
+    if (itsGame->getItsHero()->getItsListOfCaCWeapons().size() > 1) {
+        auto it = std::find(itsGame->getItsHero()->getItsListOfCaCWeapons().begin(), itsGame->getItsHero()->getItsListOfCaCWeapons().end(), currentWeapon);
         if (it != itsGame->getItsHero()->getItsListOfCaCWeapons().end()) {
             // Calcul de l'indice
             int index = std::distance(itsGame->getItsHero()->getItsListOfCaCWeapons().begin(), it);
 
-            // Vérification si l'élément suivant existe
-            if (index - 1 >= 0 )
-            {
-                CaC* newWeapons = itsGame->getItsHero()->getItsListOfCaCWeapons().at(index - 1);
-                itsGame->getItsHero()->setItsCaCWeaponEquipped(newWeapons);
-            }
+            // Passer à l'élément précédent, ou revenir à la fin si on est au début
+            index = (index - 1 + itsGame->getItsHero()->getItsListOfCaCWeapons().size()) % itsGame->getItsHero()->getItsListOfCaCWeapons().size();
 
-            else
-            {
-                CaC* newWeapons = itsGame->getItsHero()->getItsListOfCaCWeapons().at(itsGame->getItsHero()->getItsListOfCaCWeapons().size()-1);
-                itsGame->getItsHero()->setItsCaCWeaponEquipped(newWeapons);
-            }
-
-           cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel());
+            // Mettre à jour l'arme équipée
+            itsGame->getItsHero()->setItsCaCWeaponEquipped(itsGame->getItsHero()->getItsListOfCaCWeapons().at(index));
+            cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel());
         }
-
     }
 }
 
 void Inventaire::changeDistUp()
 {
-     if(itsGame->getItsHero()->getItsListOfDistWeapon().empty())
-    {
-        if(itsGame->getItsHero()->getItsListOfDistWeapon().size() > 1)
-        {
-            auto it = std::find(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), itsGame->getItsHero()->getItsListOfDistWeapon().end(), itsGame->getItsHero()->getItsDistWeapon());
-            if (it != itsGame->getItsHero()->getItsListOfDistWeapon().end()) {
-                // Calcul de l'indice
-                int index = std::distance(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), it);
+    auto currentWeapon = itsGame->getItsHero()->getItsDistWeapon();
 
-                // Vérification si l'élément suivant existe
-                if (index + 1 < itsGame->getItsHero()->getItsListOfDistWeapon().size()) {
-                    Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(index + 1);
-                    itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
+    if (itsGame->getItsHero()->getItsListOfDistWeapon().size() > 1) {
+        auto it = std::find(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), itsGame->getItsHero()->getItsListOfDistWeapon().end(), currentWeapon);
+        if (it != itsGame->getItsHero()->getItsListOfDistWeapon().end()) {
+            // Calcul de l'indice
+            int index = std::distance(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), it);
 
-                } else {
-                    Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(0);
-                    itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
-                }
+            // Passer à l'élément suivant, ou revenir au début si on est à la fin
+            index = (index + 1) % itsGame->getItsHero()->getItsListOfDistWeapon().size();
 
-                distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel());
-            }
-
+            // Mettre à jour l'arme équipée
+            itsGame->getItsHero()->setItsDistWeaponEquipped(itsGame->getItsHero()->getItsListOfDistWeapon().at(index));
+            distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel());
         }
     }
-
 }
 
 void Inventaire::changeDistDown()
 {
-    if(itsGame->getItsHero()->getItsListOfDistWeapon().empty())
-    {
-        if(itsGame->getItsHero()->getItsListOfDistWeapon().size() > 1)
-        {
-            auto it = std::find(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), itsGame->getItsHero()->getItsListOfDistWeapon().end(), itsGame->getItsHero()->getItsDistWeapon());
-            if (it != itsGame->getItsHero()->getItsListOfDistWeapon().end()) {
-                // Calcul de l'indice
-                int index = std::distance(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), it);
+    auto currentWeapon = itsGame->getItsHero()->getItsDistWeapon();
 
-                // Vérification si l'élément suivant existe
-                if (index - 1 >= 0) {
-                    Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(index - 1);
-                    itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
+    if (itsGame->getItsHero()->getItsListOfDistWeapon().size() > 1) {
+        auto it = std::find(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), itsGame->getItsHero()->getItsListOfDistWeapon().end(), currentWeapon);
+        if (it != itsGame->getItsHero()->getItsListOfDistWeapon().end()) {
+            // Calcul de l'indice
+            int index = std::distance(itsGame->getItsHero()->getItsListOfDistWeapon().begin(), it);
 
-                } else {
-                    Dist* newWeapons = itsGame->getItsHero()->getItsListOfDistWeapon().at(itsGame->getItsHero()->getItsListOfDistWeapon().size() - 1);
-                    itsGame->getItsHero()->setItsDistWeaponEquipped(newWeapons);
-                }
+            // Passer à l'élément précédent, ou revenir à la fin si on est au début
+            index = (index - 1 + itsGame->getItsHero()->getItsListOfDistWeapon().size()) % itsGame->getItsHero()->getItsListOfDistWeapon().size();
 
-                distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel());
-
-            }
-
+            // Mettre à jour l'arme équipée
+            itsGame->getItsHero()->setItsDistWeaponEquipped(itsGame->getItsHero()->getItsListOfDistWeapon().at(index));
+            distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel());
         }
     }
-
 }
 
 void Inventaire::keyPressEvent(QKeyEvent *event)
