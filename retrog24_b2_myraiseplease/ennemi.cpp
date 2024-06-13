@@ -22,12 +22,11 @@ bool Ennemi::heroDetection(Hero* aHero)
 
 Items * Ennemi::dropItems()
 {
-    if (!itsItemsList->empty() && !hasDropped) {
-
-        uint32_t upper_bound = itsItemsList->size();
-        uint32_t aRandom_number = arc4random_uniform(upper_bound);
-        int randomNumber = static_cast<int>(aRandom_number);
-        Items * item = itsItemsList->at(randomNumber);
+    if (!itsItemsList->empty() && !hasDropped)
+    {
+        srand(time(nullptr));
+        int upper_bound = itsItemsList->size();
+        Items * item = itsItemsList->at(rand()%upper_bound);
 
         hasDropped = true;
         // Set the position of the item to the enemy's position

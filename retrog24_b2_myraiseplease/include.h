@@ -19,6 +19,7 @@
 #include <QPainter>
 #include <QString>
 #include <QTransform>
+#include <time.h>
 
 #include <vector>
 #include <list>
