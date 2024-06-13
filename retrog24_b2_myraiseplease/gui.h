@@ -8,8 +8,10 @@
 #include "game.h"
 #include <shop.h>
 #include "ennemi.h"
+#include "musicmanager.h"
 
 const string damage = "Dégats : ";
+
 
 /**
  * @class GUI

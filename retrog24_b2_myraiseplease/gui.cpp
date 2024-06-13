@@ -19,6 +19,11 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     animationTimer = new QTimer(this);
     connect(animationTimer, SIGNAL(timeout()), this, SLOT(animate()));
     animationTimer->start(200); // Update every 200 milliseconds.
+    musicPlayer = new MusicManager();
+    musicPlayer->addMusicTitle(QUrl("qrc:/playlist/Succession_Theme(8-bit).wav"));
+    musicPlayer->addMusicTitle(QUrl("qrc:/playlist/Succession_ Strings 808 Beat Loop.wav"));
+    std::vector<QUrl> titles = musicPlayer->getMusicTitles();
+    musicPlayer->playBackgroundMusic(titles[1]);
 
     inventoryMenu = new Inventaire(itsGame);
     pauseMenu = new Pause();
@@ -66,6 +71,8 @@ void GUI::keyPressEvent(QKeyEvent * event)
 
     if (accueilActive && event->key() == Qt::Key_Return) {
         accueilActive = false;
+        std::vector<QUrl> titles = musicPlayer->getMusicTitles();
+        musicPlayer->changeMusic(titles[0]);
         update();
         return;
     }
@@ -324,6 +331,7 @@ void GUI::drawSalle(QPainter *aPainter)
 {
     QPixmap pixmap;
 
+
     aPainter->setBrush(QBrush(itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsWallColor()));
     aPainter->drawRect(4*TILE,0,16*TILE,11*TILE);
 
@@ -331,6 +339,8 @@ void GUI::drawSalle(QPainter *aPainter)
     aPainter->drawRect(6*TILE,2*TILE,12*TILE,7*TILE);
     if(!pixmap.load(":/images/SallePreset.png")) exit(EXIT_FAILURE);
     aPainter->drawPixmap(0,0,20*16*6,1056  ,pixmap);
+
+
     for(int i=0; i<12; ++i)
     {
         for(int j=0; j<7; ++j)
@@ -751,10 +761,12 @@ void GUI::drawAccueil(QPainter *aPainter)
 {
 
         QPixmap pixmap;
+
         if (!pixmap.load(":/images/Logo.png")) {
             exit(EXIT_FAILURE);
-        }
 
+
+        }
         QRect back(0, 0, width(), height());
         aPainter->setPen(QPen(Qt::black));
         aPainter->setBrush(QBrush(Qt::black));

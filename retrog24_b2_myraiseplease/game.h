@@ -39,7 +39,7 @@ private:
     int itsCurrentEtage;                    /**< Indice de l'étage actuel dans la liste. */
     int itsCurrentSalle;                    /**< Indice de la salle actuelle dans l'étage. */
     GameState currentState;                 /**< État actuel du jeu. */
-    //MusicManager *musicPlayer;            /**< Gestionnaire de musique pour le jeu. */
+
 
 public:
     /**
