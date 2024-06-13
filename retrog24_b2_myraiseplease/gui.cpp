@@ -21,8 +21,13 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     animationTimer->start(200); // Update every 200 milliseconds.
 
     inventoryMenu = new Inventaire(itsGame);
-    pauseMenu = new Pause();
+    pauseMenu = new Pause(itsGameTime);
     shopMenu = new Shop(itsGame);
+}
+
+GUI::~GUI()
+{
+    delete itsGameTime;
 }
 
 void GUI::paintEvent(QPaintEvent *event)
@@ -49,13 +54,26 @@ void GUI::paintEvent(QPaintEvent *event)
     // death event
     if(itsGame->getItsHero()->getItsHealth() <= 0)
     {
+        if (itsGameState)
+        {
+            itsTotalGameTime+=itsGameTime->elapsed();
+            itsGameTime->invalidate();
+            itsGameState = false;
+        }
         drawDeath(&painter);
         //itsGame->resetGame();
     }
+
     for(Ennemi* anEnnemi: *aSalle->getItsEnnemis())
     {
         if(anEnnemi->getItsID() == 102 && anEnnemi->getItsHealth() <= 0)
         {
+            if (itsGameState)
+            {
+                itsTotalGameTime+=itsGameTime->elapsed();
+                itsGameTime->invalidate();
+                itsGameState = false;
+            }
             drawFin(&painter);
         }
     }
@@ -66,11 +84,14 @@ void GUI::keyPressEvent(QKeyEvent * event)
 
     if (accueilActive && event->key() == Qt::Key_Return) {
         accueilActive = false;
+        itsGameTime->start();
         update();
         return;
     }
 
     if (itsGame->getItsHero()->getItsHealth() <= 0  && event->key() == Qt::Key_Return) {
+        itsGameState = true;
+        itsGameTime->start();
         itsGame->resetGame();
         return;
     }
@@ -81,6 +102,9 @@ void GUI::keyPressEvent(QKeyEvent * event)
         {
             if(itsGame->getItsMenu() == Playing)
             {
+                itsTotalGameTime+=itsGameTime->elapsed();
+                itsGameTime->invalidate();
+                qDebug() << itsGame->getItsHero()->getItsScore() << itsTotalGameTime/1000/60 << itsTotalGameTime;
                 itsGame->pauseGame();
                 pauseMenu->show();
                 itsGame->getItsHero()->moveRight(false);
@@ -90,6 +114,8 @@ void GUI::keyPressEvent(QKeyEvent * event)
             }
             else if(itsGame->getItsMenu() == Paused)
             {
+                itsGameTime->start();
+                qDebug() << "RATIO";
                 pauseMenu->close();
                 itsGame->resumeGame();
             }
@@ -706,7 +732,7 @@ void GUI::drawDeath(QPainter *aPainter)
     aPainter->drawRect(-5,-5,2500,2500);
 
     QRect rect5(50, 0, itsGame->getItsWidth()/2, itsGame->getItsHeight());
-     QRect rect4(50, 0, itsGame->getItsWidth()/2 + 200, itsGame->getItsHeight() + 200);
+    QRect rect4(50, 0, itsGame->getItsWidth()/2 + 200, itsGame->getItsHeight() + 200);
     aPainter->drawText(rect5, Qt::AlignCenter, tr("Vous êtes mort..."));
     aPainter->drawText(rect4, Qt::AlignCenter, tr("Appuyez sur Entrée pour relancer le jeu"));
 
@@ -780,8 +806,6 @@ void GUI::drawAccueil(QPainter *aPainter)
 
 void GUI::drawFin(QPainter *aPainter)
 {
-
-
     QRect back(0, 0, width(), height());
     aPainter->setPen(QPen(Qt::black));
     aPainter->setBrush(QBrush(Qt::black));
@@ -790,22 +814,27 @@ void GUI::drawFin(QPainter *aPainter)
 
     int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
     QString family = QFontDatabase::applicationFontFamilies(fontId).at(0);
-    QFont gameFont(family, 90);
+    QFont gameFont(family, 50);
     aPainter->setFont(gameFont);
     aPainter->setPen(Qt::white);
 
     QRect instructionRect(0, 100, width(), 100);
-    QRect instructionRect2(0, 300, width(), 100);
-    QRect instructionRect3(0, 500, width(), 100);
-    QRect instructionRect4(0, 600, width(), 100);
-    QRect instructionRect5(0, 800, width(), 100);
+    QRect instructionRect2(0, 250, width(), 100);
+    QRect instructionRect3(0, 400, width(), 100);
+    QRect instructionRect4(0, 550, width(), 100);
+    QRect instructionRect5(0, 700, width(), 100);
+    QRect instructionRect6(0, 850, width(), 100);
+
+    string score = "SCORE : "+to_string(itsGame->getItsHero()->getItsScore()*(300/(itsTotalGameTime/1000)+1));
+
+    qDebug() << itsGame->getItsHero()->getItsScore() << itsTotalGameTime;
 
     aPainter->drawText(instructionRect, Qt::AlignCenter, "BRAVO!");
     aPainter->drawText(instructionRect2, Qt::AlignCenter, "VOUS AVEZ BATTU LE BOSS FINAL");
     aPainter->drawText(instructionRect3, Qt::AlignCenter, "GRACE À ÇA, VOUS GAGNEZ : ");
     aPainter->drawText(instructionRect4, Qt::AlignCenter, "UN LICENCIEMENT ET UN PASSAGE EN PRISON ");
     aPainter->drawText(instructionRect5, Qt::AlignCenter, "FIN ");
-
+    aPainter->drawText(instructionRect6, Qt::AlignCenter, QString::fromStdString(score));
 }
 
 void GUI::animate()
@@ -824,8 +853,3 @@ void GUI::animate()
     else
         itsGame->getItsHero()->setItsAnimation(IDLE);
 }
-
-
-
-
-GUI::~GUI() {}

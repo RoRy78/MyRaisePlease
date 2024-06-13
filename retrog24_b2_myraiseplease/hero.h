@@ -45,9 +45,10 @@ enum animation{
      class Hero : public Avatar
      {
       private:
-          int itsMaxHealth;                       /**< Santé maximale du héros. */
+    int itsMaxHealth;                       /**< Santé maximale du héros. */
 
-      int itsHeroBadge;                       /**< Badges du héros. */
+    int itsHeroBadge;                       /**< Badges du héro. */
+    int itsScore;                            /**< Score du héro. */
 
     int itsXSpeed;                          /**< Vitesse horizontale du héros. */
     int itsYSpeed;                          /**< Vitesse verticale du héros. */
@@ -206,6 +207,13 @@ public:
      * @return Badges du héros.
      */
       int getItsHeroBadge();
+
+      /**
+     * @brief Obtient le score du héro.
+     *
+     * @return score du héro.
+     */
+      int getItsScore();
 
       /**
      * @brief Obtient l'état de blessure du héros.

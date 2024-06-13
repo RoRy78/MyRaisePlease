@@ -31,10 +31,13 @@ private:
     Pause* pauseMenu;            /**< Menu de pause. */
     class Shop* shopMenu;        /**< Menu du magasin. */
     bool accueilActive = true;   /**< Indicateur pour l'écran d'accueil actif. */
+    QElapsedTimer * itsGameTime;   /**< Chronomètre de partie. */
+    qint64 itsTotalGameTime = 0;     /**< Contient le temps de jeu, en excluant les pause. */
+    bool itsGameState = true;           /**< Si la partie est fini ou non. */
 
 public:
     /**
-     * @brief Constructeur pour initialiser l'interface graphique avec un objet de jeu.
+     * @brief Constructeur pour initialiser l'interface graphique avec un objetchg de jeu.
      *
      * @param aGame Objet GAME gérant la logique du jeu.
      * @param parent Widget parent optionnel.

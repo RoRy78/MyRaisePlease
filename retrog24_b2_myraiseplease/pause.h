@@ -20,7 +20,7 @@ public:
      * @author Esteban Guy
      * @param parent Widget parent (par défaut nullptr).
      */
-    Pause(QWidget *parent = nullptr);
+    Pause(QElapsedTimer * anElapsedTimer, QWidget *parent = nullptr);
 
 
 private slots:
@@ -61,6 +61,7 @@ private:
     QPushButton *optionsButton;      /**< Bouton pour accéder aux options. */
     QPushButton *quitToMenuButton;   /**< Bouton pour quitter vers le menu principal. */
     bool quit = true;                /**< Indicateur pour fermer le menu de pause. */
+    QElapsedTimer * GUITimer;          /**< Chronomètre de partie. */
 
 };
 

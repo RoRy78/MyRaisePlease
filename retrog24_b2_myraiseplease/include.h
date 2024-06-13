@@ -22,6 +22,7 @@
 #include <QTransform>
 #include <time.h>
 #include <QIcon>
+#include <QTimer>
 
 #include <vector>
 #include <list>

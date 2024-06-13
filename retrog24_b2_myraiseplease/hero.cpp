@@ -23,7 +23,7 @@ Hero::Hero()
 
     itsCaCWeapons.push_back(itsCaCWeaponEquipped);
     itsHeroBadge = 0;
-
+    itsScore = 0;
 }
 
 Hero::~Hero()
@@ -220,6 +220,7 @@ void Hero::updateProjoPosition(std::list<Obstacle *>* someObstacles, std::list<E
                     if(ennemi->getItsHealth() <= 0)
                     {
                         itsHeroBadge+=ennemi->getItsBadge();
+                        itsScore += ennemi->getItsBadge()*5-itsDistWeaponEquipped->getItsDamage();
                         ennemi->setItsEtat();
                     }
                     break;
@@ -254,7 +255,6 @@ void Hero::distance_attack()
  * @function moveUp
  * @brief Activer le mouvement vers le haut
  */
-
 void Hero::moveUp(bool enable)
 {
     itsUp = enable;
@@ -324,6 +324,11 @@ int Hero::getItsMaxHealth()
 int Hero::getItsHeroBadge()
 {
     return itsHeroBadge;
+}
+
+int Hero::getItsScore()
+{
+    return itsScore;
 }
 
 hurtState Hero::isHurt()
@@ -403,7 +408,8 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
                 qDebug()<< ennemy->getItsHealth();
                 if(ennemy->getItsHealth() <= 0)
                 {
-                    itsHeroBadge+=ennemy->getItsBadge();
+                    itsHeroBadge += ennemy->getItsBadge();
+                    itsScore += ennemy->getItsBadge()*5-itsCaCWeaponEquipped->getItsDamage();
                     ennemy->setItsEtat();
                 }
             }

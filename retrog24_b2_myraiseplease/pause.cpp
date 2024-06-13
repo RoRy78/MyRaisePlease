@@ -1,6 +1,6 @@
 #include "pause.h"
 
-Pause::Pause(QWidget *parent): QWidget(parent)
+Pause::Pause(QElapsedTimer * anElapsedTimer, QWidget *parent): QWidget(parent), GUITimer(anElapsedTimer)
 {
     resumeButton = new QPushButton("CONTINUER", this);
     optionsButton = new QPushButton("OPTIONS", this);
@@ -53,6 +53,7 @@ void Pause::keyPressEvent(QKeyEvent *event)
 {
     if (event->key() == Qt::Key_P)
     {
+        GUITimer->start();
         close(); // Ferme la fenêtre de pause
     }
     else
