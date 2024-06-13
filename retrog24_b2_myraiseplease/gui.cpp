@@ -50,6 +50,7 @@ void GUI::paintEvent(QPaintEvent *event)
     if(itsGame->getItsHero()->getItsHealth() <= 0)
     {
         drawDeath(&painter);
+        //itsGame->resetGame();
     }
     for(Ennemi* anEnnemi: *aSalle->getItsEnnemis())
     {
@@ -66,6 +67,11 @@ void GUI::keyPressEvent(QKeyEvent * event)
     if (accueilActive && event->key() == Qt::Key_Return) {
         accueilActive = false;
         update();
+        return;
+    }
+
+    if (itsGame->getItsHero()->getItsHealth() <= 0  && event->key() == Qt::Key_Return) {
+        itsGame->resetGame();
         return;
     }
     else {
@@ -698,7 +704,10 @@ void GUI::drawDeath(QPainter *aPainter)
     aPainter->drawRect(-5,-5,2500,2500);
 
     QRect rect5(50, 0, itsGame->getItsWidth()/2, itsGame->getItsHeight());
+     QRect rect4(50, 0, itsGame->getItsWidth()/2 + 200, itsGame->getItsHeight() + 200);
     aPainter->drawText(rect5, Qt::AlignCenter, tr("Vous êtes mort..."));
+    aPainter->drawText(rect4, Qt::AlignCenter, tr("Appuyez sur Entrée pour relancer le jeu"));
+
 }
 
 void GUI::drawCinematique(QPainter *aPainter)
