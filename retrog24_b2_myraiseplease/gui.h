@@ -31,7 +31,8 @@ private:
 
     Inventaire* inventoryMenu;   /**< Menu de l'inventaire. */
     Pause* pauseMenu;            /**< Menu de pause. */
-    class Shop* shopMenu;        /**< Menu du magasin. */
+    class Shop* shopMenu;    /**< Menu du magasin. */
+    MusicManager *musicPlayer;
     bool accueilActive = true;   /**< Indicateur pour l'écran d'accueil actif. */
 
 public:
