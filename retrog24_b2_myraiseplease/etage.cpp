@@ -14,7 +14,6 @@ etage::etage(std::string name, int number)
     {
         createEtage2();
     }
-
     else if(itsNumber==2)
     {
         createEtage3();
@@ -77,8 +76,8 @@ void etage::createEtage1()
             itsSalles->back()->setItsEnnemis(someEnnemis);
 
             aCinematique->addReplica("HAHA ! Tu penses vraiment que tu mérites une augmentation ?");
-                aCinematique->addReplica("Je vais t'empêcher d'atteindre le patron...");
-                aCinematique->addReplica("Rejoins-moi dans mon bureau, on verra qui est le plus fort !");
+            aCinematique->addReplica("Je vais t'empêcher d'atteindre le patron...");
+            aCinematique->addReplica("Rejoins-moi dans mon bureau, on verra qui est le plus fort !");
             aCinematique->setCharacter("patrick");
             itsSalles->at(room)->setItsCinematique(aCinematique);
             break;
@@ -204,6 +203,11 @@ void etage::createEtage1()
 
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
             itsSalles->back()->setItsEnnemis(someEnnemis);
+
+            aCinematique->addReplica("Te voilà enfin...");
+            aCinematique->addReplica("Viens te battre !");
+            aCinematique->setCharacter("patrick");
+            itsSalles->at(room)->setItsCinematique(aCinematique);
             break;
         }
     }
@@ -426,11 +430,13 @@ void etage::createEtage2()
             itsSalles->at(room)->setItsCinematique(aCinematique);
             break;
         case 6:
-            //                Items anItem("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
-            //                anItem.setItsOnTheFloor(true);
+
+
+            Items* anItem = new Items("pistoletAColle", QRect(11.5*96, 5*96, 90, 90), "Dist", 20, 1, true);
 
             someDoors = {{"North", -1}, {"East", 4}, {"South", -1}, {"West", -1}};
             itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+            itsSalles->back()->setAnItem(anItem);
         }
     }
 }
