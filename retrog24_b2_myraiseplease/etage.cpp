@@ -179,7 +179,7 @@ etage::etage(std::string name, int number)
     }
 
 
-    else
+    else if(itsNumber==1)
     {
         itsGroundColor.setRgb(250,250,250);
         itsWallColor.setRgb(120,120,120);
@@ -265,7 +265,6 @@ etage::etage(std::string name, int number)
 
             case 2:
                 someDoors = {{"North", -1}, {"East", -1}, {"South", 1}, {"West", -1}};
-
                 // Placer les ennemis
                 rect = QRect(9*96, 3*96, 90, 90);  // Empilé au centre droit
                 anEnnemiDist = new Dist_Ennemi(3,1,rect,2.5,6,3);
@@ -330,7 +329,6 @@ etage::etage(std::string name, int number)
                 rect = QRect(11.5*96,6*96,90,90);
                 aMarchand = new Marchand(rect, 0, 99999);
                 itsSalles->back()->setItsMarchand(aMarchand);
-                itsSalles->back()->setItsEnnemis(someEnnemis);
                 break;
 
             case 5:
@@ -360,6 +358,57 @@ etage::etage(std::string name, int number)
                 aCinematique->addReplica("Tailles-toi de là, morveux !");
                 aCinematique->setCharacter("cyprien");
                 itsSalles->at(room)->setItsCinematique(aCinematique);
+                break;
+            }
+        }
+    }
+
+    else if(itsNumber==2)
+    {
+        itsGroundColor.setRgb(200,100,100);
+        itsWallColor.setRgb(200,50,50);
+        for (int room = 0; room < 2; ++room)
+        {
+            std::vector<std::vector<CellType>>* someCells = new std::vector<std::vector<CellType>>;
+            for (int i = 0; i < 12; ++i)
+            {
+                someCells->push_back(std::vector<CellType>());
+                for (int j = 0; j < 7; ++j)
+                    someCells->at(i).push_back(NONE);
+            }
+
+            std::map<std::string, int> someDoors;
+            cinematique * aCinematique = new cinematique();
+            std::list<Ennemi*>* someEnnemis = new std::list<Ennemi*>;
+
+            // Déclaration de variables pour les ennemis
+            QRect rect;
+            CaC_Ennemi* anEnnemiCaC;
+            Dist_Ennemi* anEnnemiDist;
+            Boss* aBoss;
+            Marchand * aMarchand;
+
+            switch (room)
+            {
+            case 0:
+                someCells->at(8).at(0) = SOFA;
+
+                someCells->at(8).at(2) = TABLE;
+                someCells->at(9).at(2) = TABLE;
+
+                someCells->at(11).at(0) = PLANT;
+
+                rect = QRect(14.5*96,3*96,90,90);
+                aMarchand = new Marchand(rect, 0, 99999);
+
+                someDoors = {{"North", 1}, {"East", -1}, {"South", -1}, {"West", -1}};
+                itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
+
+                itsSalles->back()->setItsMarchand(aMarchand);
+                break;
+            case 1:
+                someDoors = {{"North", -1}, {"East", -1}, {"South", 0}, {"West", -1}};
+                itsSalles->push_back(new Salle(room, false, *someCells, someDoors));
                 break;
             }
         }

@@ -21,6 +21,9 @@ GAME::GAME(QObject *anObject):QObject{anObject}
     anEtage = new etage("Réunions", 1);
     itsEtages->push_back(anEtage);
 
+    anEtage = new etage("Boss Final", 2);
+    itsEtages->push_back(anEtage);
+
     itsTimer = new QTimer(this);
     connect(itsTimer, SIGNAL(timeout()), this, SLOT(gameLoop()));
     itsTimer->start(10);
