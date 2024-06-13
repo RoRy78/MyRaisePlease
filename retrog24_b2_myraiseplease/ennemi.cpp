@@ -1,6 +1,6 @@
 #include "ennemi.h"
 
-Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, int aNbBadge) : Avatar(aAvatar,aSpeed,aHealth), itsDamage(damage), itsID(ID), itsEtat(ALIVE), itsBadge(aNbBadge)
+Ennemi::Ennemi(int ID, int damage, QRect aAvatar, float aSpeed, int aHealth, int aNbBadge) : Avatar(aAvatar,aSpeed,aHealth),itsID(ID),  itsDamage(damage), itsEtat(ALIVE), itsBadge(aNbBadge), nbOfDrop(0)
 {
     itsItemsList = new std::vector<Items *>;
 }
@@ -22,21 +22,49 @@ bool Ennemi::heroDetection(Hero* aHero)
 
 Items * Ennemi::dropItems()
 {
-    if (!itsItemsList->empty() && !hasDropped) {
+    if(itsID != 100 && itsID != 101)
+    {
+        if (!itsItemsList->empty() && !hasDropped) {
 
-        uint32_t upper_bound = itsItemsList->size();
-        uint32_t aRandom_number = arc4random_uniform(upper_bound);
-        int randomNumber = static_cast<int>(aRandom_number);
-        Items * item = itsItemsList->at(randomNumber);
+            uint32_t upper_bound = itsItemsList->size();
+            uint32_t aRandom_number = arc4random_uniform(upper_bound);
+            int randomNumber = static_cast<int>(aRandom_number);
+            Items * item = itsItemsList->at(randomNumber);
+
+            hasDropped = true;
+            // Set the position of the item to the enemy's position
+            item->setPosition(getItsAvatar().x(), getItsAvatar().y());
+            return item;
+        }
 
         hasDropped = true;
-        // Set the position of the item to the enemy's position
-        item->setPosition(getItsAvatar().x(), getItsAvatar().y());
-        return item;
+        return nullptr;
+    }
+    else
+    {
+        if (!itsItemsList->empty() && !hasDropped) {
+            if(nbOfDrop == 0)
+            {
+                Items * item = itsItemsList->at(0);
+                item->setPosition(getItsAvatar().x(), getItsAvatar().y()+ 96);
+                nbOfDrop++;
+                return item;
+            }
+            else
+            {
+                Items * item = itsItemsList->at(1);
+                item->setPosition(getItsAvatar().x() + 96, getItsAvatar().y()+ 96);
+                hasDropped = true;
+                return item;
+            }
+        }
+
+
+
+
+        return nullptr;
     }
 
-    hasDropped = true;
-    return nullptr;
 
     // Consommable * aConso = new Consommable(2, "GrossePuffDansLeCul", getItsAvatar()); // Position de l'ennemi
 
