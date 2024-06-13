@@ -10,16 +10,16 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     // Initialisation des widgets
     buy1 = new QPushButton("ACHETER", this);
     buy2 = new QPushButton("ACHETER", this);
-    //buy3 = new QPushButton("ACHETER", this);
+    buy3 = new QPushButton("ACHETER", this);
     quitToMenuButton = new QPushButton("QUITTER", this);
 
     price1 = new QLabel("5", this);
     price2 = new QLabel("1", this);
-    //price3 = new QLabel("2", this);
+    price3 = new QLabel("2", this);
 
     firstItem = new QLabel(this);
     secondItem = new QLabel(this);
-    //thirdItem = new QLabel(this);
+    thirdItem = new QLabel(this);
 
     QPixmap pixmap1(":/images/cafe.png");
     QLabel *image1 = new QLabel(this);
@@ -27,7 +27,7 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
 
 
     coinsLabel = new QLabel(QString::number(itsGame->getItsHero()->getItsHeroBadge()), this);
-    bulleDeTexte = new QLabel("J'ai récolté ceci dans les tiroirs de l'étage.", this);
+    bulleDeTexte = new QLabel("J'ai volé ceci dans les tiroirs de l'étage.", this);
     title = new QLabel("Marchand", this);
     characterLabel = new QLabel(this);
 
@@ -51,17 +51,15 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     bulleDeTexte->setFont(otherFont);
     price1->setFont(pixelFont);
     price2->setFont(pixelFont);
-    //price3->setFont(pixelFont);
+    price3->setFont(pixelFont);
 
     // Load character image
     QPixmap characterPixmap(":/images/marchand.png");
     characterLabel->setPixmap(characterPixmap.scaled(400, 400, Qt::KeepAspectRatio));
 
     // Chargez et affichez les images
-//    QStringList imagePaths = {":/images/cafe.png", ":/images/agrafe.png", ":/images/poing.png"};
-    QStringList imagePaths = {":/images/cafe.png", ":/images/batonDeColle.png"};
-//    QLabel* labels[] = {firstItem, secondItem, thirdItem};
-    QLabel* labels[] = {firstItem, secondItem};
+    QStringList imagePaths = {":/images/cafe.png", ":/images/agrafe.png", ":/images/batonDeColle.png"};
+    QLabel* labels[] = {firstItem, secondItem, thirdItem};
     for (int i = 0; i < imagePaths.size(); ++i) {
         QPixmap pixmap(imagePaths[i]);
         if (!pixmap.isNull()) {
@@ -94,9 +92,9 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     gridLayout->addWidget(secondItem, 0, 1, Qt::AlignCenter);
     gridLayout->addWidget(price2, 1, 1, Qt::AlignCenter);
     gridLayout->addWidget(buy2, 2, 1, Qt::AlignCenter);
-    //gridLayout->addWidget(thirdItem, 0, 2, Qt::AlignCenter);
-    //gridLayout->addWidget(price3, 1, 2, Qt::AlignCenter);
-    //gridLayout->addWidget(buy3, 2, 2, Qt::AlignCenter);
+    gridLayout->addWidget(thirdItem, 0, 2, Qt::AlignCenter);
+    gridLayout->addWidget(price3, 1, 2, Qt::AlignCenter);
+    gridLayout->addWidget(buy3, 2, 2, Qt::AlignCenter);
 
     // Layout pieces
     QLabel *coinsImage = new QLabel(this);
@@ -126,7 +124,7 @@ Shop::Shop( GAME * aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
     // Connecter les boutons aux slots
     connect(buy1, &QPushButton::clicked, this, &Shop::buyFirstItem);
     connect(buy2, &QPushButton::clicked, this, &Shop::buySecondItem);
-    //connect(buy3, &QPushButton::clicked, this, &Shop::buyThirdItem);
+    connect(buy3, &QPushButton::clicked, this, &Shop::buyThirdItem);
     connect(quitToMenuButton, &QPushButton::clicked, this, &Shop::quitToMenuClicked);
 
 }
@@ -153,7 +151,7 @@ void Shop::buySecondItem()
     if (itsGame->getItsHero()->getItsHeroBadge() >= 1)
     {
         itsGame->getItsHero()->setItsHeroBadge(-1);
-        Items * shopItem = new Items("batonDeColle", QRect(0, 0, 0 ,0), "Munitions", 2, 3, true);
+        Items * shopItem = new Items("agrafe", QRect(0, 0, 0 ,0), "Munitions", 1, 3, true);
         itsGame->getItsHero()->collect(shopItem);
         coinsLabel->setText(QString::number(itsGame->getItsHero()->getItsHeroBadge()));
     }
@@ -161,7 +159,13 @@ void Shop::buySecondItem()
 
 void Shop::buyThirdItem()
 {
-    return;
+    if (itsGame->getItsHero()->getItsHeroBadge() >= 2)
+    {
+        itsGame->getItsHero()->setItsHeroBadge(-2);
+        Items * shopItem = new Items("batonDeColle", QRect(0, 0, 0 ,0), "Munitions", 2, 1, true);
+        itsGame->getItsHero()->collect(shopItem);
+        coinsLabel->setText(QString::number(itsGame->getItsHero()->getItsHeroBadge()));
+    }
 }
 
 void Shop::quitToMenuClicked()
