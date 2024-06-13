@@ -12,7 +12,7 @@ Hero::Hero()
     itsUp(false),
     itsDown(false),
     itsAnimation(POS1),
-    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 10))
+    itsCaCWeaponEquipped(new CaC("poing", QRect(0, 0, 0, 0), 1, 1))
 {
     itsAttackTimer.invalidate();
     DistAmmo.insert(std::pair<std::string, std::string>("agrafeuse", "agrafe"));
@@ -22,11 +22,10 @@ Hero::Hero()
 
     //itsDistWeapons.push_back(itsDistWeaponEquipped);
     itsCaCWeapons.push_back(itsCaCWeaponEquipped);
-    itsCaCWeapons.push_back(new CaC("Stylo bic", QRect(0, 0, 0, 0), 1, 1));
-    itsDistWeapons.push_back(new Dist("pistoletAColle", QRect(0, 0, 0, 0), 10, 1));
-    qDebug() << itsCaCWeapons.size();
 
-    itsHeroBadge = 10;
+    itsDistWeapons.push_back(new Dist("pistoletAColle", QRect(0, 0, 0, 0), 10, 1));
+
+    itsHeroBadge = 0;
 }
 
 Hero::~Hero()
@@ -146,46 +145,20 @@ void Hero::isObstacleMoveable(std::list<Obstacle *> *someObstacles, Obstacle* ob
             aY = -96;
         }
 
-        // Déplacer l'obstacle
-        for (Obstacle* obstacle : *someObstacles)
+        for (Obstacle* otherObstacle : *someObstacles)
         {
-            // Create a fictive avatar to predict collisions
-            QRect fictiveAvatar = itsAvatar;
-            fictiveAvatar.translate(itsXSpeed, itsYSpeed);
+            QRect fictiveObstacle = obstacle->getRect();
+            fictiveObstacle.translate(aX,aY);
+            QRect intersectionObstacle= fictiveObstacle.intersected(otherObstacle->getRect());
 
-            // Find the intersection between the fictive avatar and the obstacle
-            QRect intersection = fictiveAvatar.intersected(obstacle->getRect());
-            // Continue adjusting position until no collision is detected
-            while (!intersection.isEmpty() and obstacle->getItsState()!=DETECTION)
+            if (!intersectionObstacle.isEmpty() or fictiveObstacle.x()<576 or fictiveObstacle.x()>1632  or fictiveObstacle.y() >768 or fictiveObstacle.y()> 1344)
             {
-                // If vertical speed dominates or both are equal, adjust vertical speed
-                if (abs(itsYSpeed / intersection.height()) >= abs(itsXSpeed / intersection.width()))
-                {
-                    // Adjust vertical speed based on collision direction
-                    if (itsYSpeed > 0)
-                        itsYSpeed -= intersection.height();
-                    else if (itsYSpeed < 0)
-                        itsYSpeed += intersection.height();
-                }
-                else
-                {
-                    // Adjust horizontal speed based on collision direction
-                    if (itsXSpeed > 0)
-                        itsXSpeed -= intersection.width();
-                    else if (itsXSpeed < 0)
-                        itsXSpeed += intersection.width();
-                }
-                // Recalculate intersection to check for new collisions after adjustment
-                fictiveAvatar = itsAvatar;
-                fictiveAvatar.translate(itsXSpeed, itsYSpeed);
-
-                intersection = fictiveAvatar.intersected(obstacle->getRect());
-                isObstacleMoveable(someObstacles,obstacle);
+                return;
             }
         }
-        obstacle->moveObstacle(aX, aY);
 
-        qDebug()<<"x : "<<(obstacle->getRect().x()-576)<<"y : "<<(obstacle->getRect().y()-192);
+        obstacle->moveObstacle(aX, aY);
+        qDebug()<<"(x,y)"<<"(" <<obstacle->getRect().x()<<"," << obstacle->getRect().y()<<")";
     }
 }
 
@@ -429,6 +402,7 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
             {
                 ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
                 ennemy->setItsHurt(E_HURTING);
+                qDebug()<< ennemy->getItsHealth();
                 if(ennemy->getItsHealth() <= 0)
                 {
                     itsHeroBadge+=ennemy->getItsBadge();

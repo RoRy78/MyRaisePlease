@@ -46,7 +46,6 @@
         <file>agrafe.png</file>
         <file>agrafeuse.png</file>
         <file>Stylo bic.png</file>
-        <file>stairs.jpg</file>
         <file>villager.jpeg</file>
         <file>badge.png</file>
         <file>batonDeColle.png</file>
@@ -55,6 +54,11 @@
         <file>button-pressed.png</file>
         <file>button-hover.png</file>
         <file>button-idle.png</file>
+        <file>fontaine.png</file>
+        <file>stairs.png</file>
+        <file>chefProjet.png</file>
+        <file>cyprien.png</file>
+        <file>marchand.png</file>
     </qresource>
     <qresource prefix="/playlist">
         <file>Succession_Theme(8-bit).wav</file>

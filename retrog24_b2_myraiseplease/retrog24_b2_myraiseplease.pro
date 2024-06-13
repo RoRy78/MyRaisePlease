@@ -1,5 +1,5 @@
 QT       += core gui
-
+            #multimedia
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 CONFIG += c++17
@@ -15,7 +15,6 @@ SOURCES += \
     buff.cpp \
     cac.cpp \
     cac_ennemi.cpp \
-    cell.cpp \
     cinematique.cpp \
     consommable.cpp \
     dist.cpp \

@@ -90,12 +90,20 @@ Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(a
     if(itsGame->getItsHero()->getItsDistWeapon() != nullptr)
     {
         distArme = new QLabel(this);
-        distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel());
+        distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
+        degDist->setText(QString::number(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage()));
+
     }
+    // else
+    // {
+    //     QPixmap pixmap1(":/images/chair.png");
+    //     distArme = new QLabel(this);
+    //     distArme->setPixmap(pixmap1.scaled(200, 200, Qt::KeepAspectRatio));
+    // }
 
     cacArme = new QLabel(this);
-    cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel());
-
+    cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
+    degCac->setText(QString::number(itsGame->getItsHero()->getItsCaCWeapon()->getItsDamage()));
     QGridLayout *gridLayout = new QGridLayout();
 
     gridLayout->addWidget(Titre, 0, 1);
@@ -118,11 +126,6 @@ Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(a
     // Ajouter un espaceur pour centrer les boutons
     mainLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Minimum, QSizePolicy::Expanding));
 
-    // Ajouter les boutons en bas et centrer
-    // QHBoxLayout *buttonLayout = new QHBoxLayout();
-    // buttonLayout->addWidget(quitToMenuButton);
-    // buttonLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
-    // mainLayout->addLayout(buttonLayout);
 
     // Connecter les boutons aux slots
     connect(CacUp, &QPushButton::clicked, this, &Inventaire::changeCacUp);
@@ -137,6 +140,21 @@ Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(a
 bool Inventaire::getQuit()
 {
     return false;
+}
+
+QLabel *Inventaire::getDistArme()
+{
+    return distArme;
+}
+
+QLabel *Inventaire::getDegDist()
+{
+    return degDist;
+}
+
+QLabel *Inventaire::getDegCac()
+{
+    return degDist;
 }
 
 void Inventaire::changeCacUp()
@@ -154,7 +172,10 @@ void Inventaire::changeCacUp()
 
             // Mettre à jour l'arme équipée
             itsGame->getItsHero()->setItsCaCWeaponEquipped(itsGame->getItsHero()->getItsListOfCaCWeapons().at(index));
-            cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel());
+
+            degCac->setText(QString::number(itsGame->getItsHero()->getItsCaCWeapon()->getItsDamage()));
+            cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
+
         }
     }
 }
@@ -174,7 +195,9 @@ void Inventaire::changeCacDown()
 
             // Mettre à jour l'arme équipée
             itsGame->getItsHero()->setItsCaCWeaponEquipped(itsGame->getItsHero()->getItsListOfCaCWeapons().at(index));
-            cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel());
+
+            degCac->setText(QString::number(itsGame->getItsHero()->getItsCaCWeapon()->getItsDamage()));
+           cacArme->setPixmap(itsGame->getItsHero()->getItsCacWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
         }
     }
 }
@@ -191,6 +214,9 @@ void Inventaire::changeDistUp()
 
             // Passer à l'élément suivant, ou revenir au début si on est à la fin
             index = (index + 1) % itsGame->getItsHero()->getItsListOfDistWeapon().size();
+                degDist->setText(QString::number(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage()));
+                distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
+            }
 
             // Mettre à jour l'arme équipée
             itsGame->getItsHero()->setItsDistWeaponEquipped(itsGame->getItsHero()->getItsListOfDistWeapon().at(index));
@@ -211,6 +237,12 @@ void Inventaire::changeDistDown()
 
             // Passer à l'élément précédent, ou revenir à la fin si on est au début
             index = (index - 1 + itsGame->getItsHero()->getItsListOfDistWeapon().size()) % itsGame->getItsHero()->getItsListOfDistWeapon().size();
+
+                degDist->setText(QString::number(itsGame->getItsHero()->getItsDistWeapon()->getItsDamage()));
+                distArme->setPixmap(itsGame->getItsHero()->getItsDistWeapon()->getItsModel().scaled(200, 200, Qt::KeepAspectRatio));
+
+            }
+
 
             // Mettre à jour l'arme équipée
             itsGame->getItsHero()->setItsDistWeaponEquipped(itsGame->getItsHero()->getItsListOfDistWeapon().at(index));

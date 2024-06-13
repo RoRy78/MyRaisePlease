@@ -27,12 +27,12 @@ protected:
     int itsHealth;
     etat itsEtat;
     int itsBadge;
+    int nbOfDrop;
     bool hasDropped = false;
 
     QElapsedTimer itsHurtTimer;
     ennemiHurtState hurt=E_SAFE;
     QRect * itsProjo = nullptr;
-    dir itsProjoDirection;
     std::vector<Items *> * itsItemsList;
 
 public:
