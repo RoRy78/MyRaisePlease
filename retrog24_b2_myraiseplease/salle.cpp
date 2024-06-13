@@ -133,6 +133,11 @@ void Salle::setItsMarchand(Marchand *marchand)
     itsMarchand=marchand;
 }
 
+void Salle::setAnItem(Items * anItem)
+{
+    itsItems->push_back(anItem);
+}
+
 void Salle::updateEnnemies()
 {
     // int nbOfDead = 0;

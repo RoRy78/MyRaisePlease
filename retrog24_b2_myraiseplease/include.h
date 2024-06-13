@@ -15,6 +15,7 @@
 #include <QPushButton>
 #include <QKeyEvent>
 #include <QVBoxLayout>
+#include <QMessageBox>
 #include <QApplication>
 #include <QPainter>
 #include <QString>

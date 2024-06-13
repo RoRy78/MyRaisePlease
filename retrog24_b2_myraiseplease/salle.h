@@ -50,6 +50,7 @@ public:
     cinematique* getItsCinematique();
     void setItsEnnemis(std::list<Ennemi*>* ennemis);
     void setItsMarchand(Marchand * itsMarchand);
+    void setAnItem(Items *);
 };
 
 #endif // SALLE_H
