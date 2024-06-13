@@ -50,7 +50,7 @@ public:
 
         /**
      * @brief Getter pour récupérer l'état actuel de l'obstacle.
-     *
+     * @author Awen Quillien
      * @return State État actuel de l'obstacle.
      */
         State getItsState();

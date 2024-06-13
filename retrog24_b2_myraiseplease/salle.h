@@ -10,6 +10,7 @@
 #include "cac_ennemi.h"
 
 /**
+ * @author Awen Quillien
  * @brief Enumération des types de cellules dans une salle.
  */
 enum CellType {
@@ -46,6 +47,7 @@ private:
 
 public:
     /**
+     * @author Awen Quillien
      * @brief Constructeur de la classe Salle.
      *
      * @param number Numéro de la salle.
@@ -56,6 +58,7 @@ public:
     Salle(int number, bool enemiesClear, std::vector<std::vector<CellType>> cells, std::map<std::string,int> doors);
 
     /**
+     * @author Awen Quillien
      * @brief Obtient l'état des ennemis dans la salle.
      *
      * @return true si tous les ennemis ont été éliminés, sinon false.
@@ -63,6 +66,7 @@ public:
     bool getItsState();
 
     /**
+     * @author Awen Quillien
      * @brief Obtient le numéro de la salle.
      *
      * @return Numéro de la salle.
@@ -70,6 +74,7 @@ public:
     int getItsNumber();
 
     /**
+     * @author Awen Quillien
      * @brief Obtient la liste des obstacles dans la salle.
      *
      * @return Liste des obstacles.
@@ -77,6 +82,7 @@ public:
     std::list<Obstacle *> * getItsObstacles();
 
     /**
+     * @author Awen Quillien
      * @brief Obtient la matrice des types de cellules dans la salle.
      *
      * @return Matrice des types de cellules.
@@ -91,6 +97,7 @@ public:
     std::vector<Items *> * getItsItems();
 
     /**
+     * @author Awen Quillien
      * @brief Obtient la map des portes dans la salle.
      *
      * @return Map des portes avec leurs états.
@@ -117,6 +124,8 @@ public:
     Marchand * getItsMarchand();
 
     /**
+     * @author Awen Quillien
+     * @author Jules Lengronne
      * @brief Définit la cinématique associée à la salle.
      *
      * @param cinematique Pointeur vers l'objet cinematique associé à la salle.
@@ -124,6 +133,8 @@ public:
     void setItsCinematique(cinematique* cinematique);
 
     /**
+     * @author Awen Quillien
+     * @author Jules Lengronne
      * @brief Obtient la cinématique associée à la salle.
      *
      * @return Pointeur vers l'objet cinematique (peut être nullptr si aucune cinématique associée).

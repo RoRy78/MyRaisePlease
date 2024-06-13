@@ -24,7 +24,7 @@ class etage
 public:
     /**
      * @brief Constructeur pour créer un nouvel étage avec un nom et un numéro.
-     *
+     * @author Awen Quillien
      * @param name Nom de l'étage.
      * @param number Numéro de l'étage.
      */
@@ -32,42 +32,42 @@ public:
 
     /**
      * @brief Obtient la liste des salles de l'étage.
-     *
+     * @author Awen Quillien
      * @return Pointeur vers la liste des salles.
      */
     std::vector<Salle*>* getItsSalles();
 
     /**
      * @brief Obtient la couleur des murs de l'étage.
-     *
+     * @author Awen Quillien
      * @return Couleur des murs.
      */
     QColor getItsWallColor();
 
     /**
      * @brief Obtient la couleur du sol de l'étage.
-     *
+     * @author Awen Quillien
      * @return Couleur du sol.
      */
     QColor getItsGroundColor();
 
     /**
      * @brief Crée le premier étage du jeu.
-     *
+     * @author Awen Quillien
      * Cette méthode est spécifique à la création du premier étage.
      */
     void createEtage1();
 
     /**
      * @brief Crée le deuxième étage du jeu.
-     *
+     * @author Awen Quillien
      * Cette méthode est spécifique à la création du deuxième étage.
      */
     void createEtage2();
 
     /**
      * @brief Crée le troisième étage du jeu.
-     *
+     * @author Awen Quillien
      * Cette méthode est spécifique à la création du troisième étage.
      */
     void createEtage3();
