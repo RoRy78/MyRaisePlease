@@ -19,53 +19,37 @@ Salle::Salle(int number, bool enemiesClear, std::vector<vector<CellType>> cells,
     itsItems = new std::vector<Items *>;
 
     std::vector<Items *> itsEnnemyItemList;
-    Items anItem("cafe", QRect(1000, 600, 10*6, 10*6), "Consommable", 2, 1, true);
 
+    //Double boucle pour parcourir itsCells (un vecteur de vecteur de CellType)
     for(int i=0; i<12; ++i)
     {
         for(int j=0; j<7; ++j)
         {
             CellType myCell;
             myCell=itsCells.at(i).at(j);
+            //Si la cell est une bibliothèque, un obstacle mouvable est créé
             if (myCell == BOOKSHELF)
             {
-                Obstacle * bookshelf= new Obstacle(MOVEABLE,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
-                itsObstacles->push_back(bookshelf);
+                Obstacle * moveable= new Obstacle(MOVEABLE,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(moveable);
             }
-            if (myCell == PLANT)
+            //Si la cell est une plante, une table, une chaise ou un sofa, un obstacle fixe traversable par les balles est créé
+            if (myCell == PLANT or myCell == TABLE or myCell == CHAIR or myCell == SOFA)
             {
-                Obstacle * plant= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
-                itsObstacles->push_back(plant);
+                Obstacle * through= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(through);
             }
-            if (myCell == TABLE)
+            //Si la cell est une commode ou une fontaine, un obstacle fixe est créé
+            if (myCell == FURNITURE or myCell == FOUNTAIN)
             {
-                Obstacle * table= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
-                itsObstacles->push_back(table);
+                Obstacle * fixed= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(fixed);
             }
-            if (myCell == CHAIR)
-            {
-                Obstacle * chair= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
-                itsObstacles->push_back(chair);
-            }
-            if (myCell == FURNITURE)
-            {
-                Obstacle * furniture= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
-                itsObstacles->push_back(furniture);
-            }
-            if (myCell == SOFA)
-            {
-                Obstacle * sofa= new Obstacle(THROUGH,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
-                itsObstacles->push_back(sofa);
-            }
+            //Si la cell est un escalier, un obstacle de type detection est créé
             if (myCell == STAIRS)
             {
-                Obstacle * stairs= new Obstacle(DETECTION,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
-                itsObstacles->push_back(stairs);
-            }
-            if (myCell == FOUNTAIN)
-            {
-                Obstacle * fountain= new Obstacle(FIXED,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
-                itsObstacles->push_back(fountain);
+                Obstacle * detection= new Obstacle(DETECTION,(6+i)*widthTile,(2+j)*heightTile, 96, 96);
+                itsObstacles->push_back(detection);
             }
         }
     }
@@ -123,7 +107,7 @@ cinematique* Salle::getItsCinematique()
 
 void Salle::setItsEnnemis(std::list<Ennemi*>* ennemis) {
     if (itsEnnemis != nullptr) {
-        delete itsEnnemis;  // Libérer l'ancienne liste si nécessaire
+        delete itsEnnemis;
     }
     itsEnnemis = ennemis;
 }
@@ -140,55 +124,21 @@ void Salle::setAnItem(Items * anItem)
 
 void Salle::updateEnnemies()
 {
-    // int nbOfDead = 0;
-    // for (Ennemi* ennemy : *itsEnnemis)
-    // {
-    //     //if(ennemy->getItsEtat())
-    //     //{
-    //         //cout<<"vie de l'ennemy "<<ennemy->getItsID()<<" : "<<ennemy->getItsHealth()<<endl;
-    //         if(ennemy->getItsHealth() <= 0)
-    //         {
-    //             ennemy->setItsEtat();
-    //             itsItems->push_back(ennemy->dropItems());
-    //             nbOfDead++;
-    //         }
-    //     //}
-    //         //itsEnnemis->remove(ennemy);
-    // }
-    // if (nbOfDead == itsEnnemis->size())
-    // {
-    //     itsEnemiesClear=true;
-    // }
-
-    // int nbOfDead = 0;
-    // for (auto it = itsEnnemis->begin(); it != itsEnnemis->end();) {
-    //     Ennemi* ennemy = *it;
-    //     if (ennemy->getItsHealth() <= 0) {
-    //         ennemy->setItsEtat();
-    //         auto droppedItem = ennemy->dropItems();
-    //         if (droppedItem != nullptr) {
-    //             itsItems->push_back(droppedItem);
-    //         }
-    //         it = itsEnnemis->erase(it);  // Remove dead enemy from the list
-    //         nbOfDead++;
-    //     } else {
-    //         ++it;
-    //     }
-    // }
-    // if (nbOfDead == itsEnnemis->size()) {
-    //     itsEnemiesClear = true;
-    // }
-
     int nbOfDead = 0;
-    for (Ennemi * ennemy : * itsEnnemis/*auto it = itsEnnemis->begin(); it != itsEnnemis->end();*/) {
+    //Boucle qui parcours les ennemis de la pièce
+    for (Ennemi * ennemy : * itsEnnemis) {
+        //Tuer le stagiaire n’est pas nécessaire pour quitter la pièce
         if(ennemy->getItsID() != 0)
         {
-            if (ennemy->getItsHealth() <= 0) {
+            if (ennemy->getItsHealth() <= 0)
+            {
+                //Mettre l’état de l’ennemi à mort
                 ennemy->setItsEtat();
                 auto droppedItem = ennemy->dropItems();
-                if (droppedItem != nullptr) {
+                if (droppedItem != nullptr)
+                {
                     itsItems->push_back(droppedItem);
-                }  // Remove dead enemy from the list
+                }
                 nbOfDead++;
             }
         }
@@ -196,9 +146,10 @@ void Salle::updateEnnemies()
         {
             nbOfDead++;
         }
-
     }
-    if (nbOfDead == itsEnnemis->size()) {
+    //S’il y a autant d’ennemis morts que d’ennemis, alors tous les ennemis sont morts
+    if (nbOfDead == itsEnnemis->size())
+    {
         itsEnemiesClear = true;
     }
 }

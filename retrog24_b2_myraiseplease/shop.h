@@ -20,7 +20,7 @@ class Shop : public QWidget
 public:
     /**
      * @brief Constructeur de la classe Shop.
-     *
+     * @author Jules Lengronne
      * @param aGame Pointeur vers l'objet GAME, gérant la logique du jeu.
      * @param parent Widget parent (par défaut nullptr).
      */
@@ -34,7 +34,7 @@ public:
 protected:
     /**
      * @brief Surcharge de la méthode pour gérer les événements de pression des touches.
-     *
+     * @author Jules Lengronne
      * @param event Événement de pression d'une touche.
      */
     void keyPressEvent(QKeyEvent *event) override;
@@ -68,21 +68,25 @@ private:
 private slots:
     /**
      * @brief Slot appelé lors de l'achat du premier article.
+     * @author Jules Lengronne
      */
     void buyFirstItem();
 
     /**
      * @brief Slot appelé lors de l'achat du deuxième article.
+     * @author Jules Lengronne
      */
     void buySecondItem();
 
     /**
      * @brief Slot appelé lors de l'achat du troisième article.
+     * @author Jules Lengronne
      */
     void buyThirdItem();
 
     /**
      * @brief Slot appelé lors du clic sur le bouton pour quitter vers le menu principal.
+     * @author Jules Lengronne
      */
     void quitToMenuClicked();
 };

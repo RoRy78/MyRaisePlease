@@ -92,7 +92,8 @@ private:
 
     /**
      * @brief Dessine les obstacles sur l'écran.
-     *
+     * @author Awen Quillien
+     * @author Arthur Promis
      * @param aPainter Le peintre utilisé pour dessiner.
      * @param obstacles Liste des obstacles à dessiner.
      */
@@ -108,7 +109,7 @@ private:
 
     /**
      * @brief Dessine le marchand sur l'écran.
-     *
+     * @author Jules Lengronne
      * @param aPainter Le peintre utilisé pour dessiner.
      * @param aMarchand Le marchand à dessiner.
      */
@@ -123,14 +124,14 @@ private:
 
     /**
      * @brief Dessine les portes sur l'écran.
-     *
+     * @author Awen Quillien
      * @param aPainter Le peintre utilisé pour dessiner.
      */
     void drawDoor(QPainter* aPainter);
 
     /**
      * @brief Dessine les statistiques sur l'écran.
-     *
+     * @author Jules Lengronne
      * @param aPainter Le peintre utilisé pour dessiner.
      * @param ennemis Liste des ennemis à partir desquels extraire les statistiques.
      */
@@ -138,14 +139,16 @@ private:
 
     /**
      * @brief Dessine l'écran de fin du jeu.
-     *
+     * @author Jules Lengronne
+     * @author Esteban Guy
      * @param aPainter Le peintre utilisé pour dessiner.
      */
     void drawDeath(QPainter* aPainter);
 
     /**
      * @brief Dessine la cinématique sur l'écran.
-     * @author Esteban Guy
+     * @author Awen Quillien
+     * @author Jules Lengronne
      * @param aPainter Le peintre utilisé pour dessiner.
      */
     void drawCinematique(QPainter *aPainter);
@@ -166,6 +169,7 @@ private:
 
 public slots:
     /**
+     * @author Awen Quillien
      * @brief Slot pour l'animation de l'interface graphique.
      */
     void animate();

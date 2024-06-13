@@ -122,7 +122,7 @@ public:
 
     /**
      * @brief Permet au joueur d'aller faire des achats.
-     * @author Esteban Guy
+     * @author Jules Lengronne
      */
     void goToShop();
 

@@ -52,7 +52,7 @@ public:
 
     /**
      * @brief Ajoute un point au chemin du boss.
-     *@author Esteban Guy
+     * @author Esteban Guy
      * @param x Coordonnée x du point.
      * @param y Coordonnée y du point.
      */

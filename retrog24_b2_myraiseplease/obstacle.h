@@ -50,14 +50,14 @@ public:
 
         /**
      * @brief Getter pour récupérer l'état actuel de l'obstacle.
-     *
+     * @author Awen Quillien
      * @return State État actuel de l'obstacle.
      */
         State getItsState();
 
         /**
      * @brief Déplace l'obstacle aux coordonnées spécifiées.
-     *
+     * @author Arthur Promis
      * @param aX Nouvelle position horizontale de l'obstacle.
      * @param aY Nouvelle position verticale de l'obstacle.
      */
