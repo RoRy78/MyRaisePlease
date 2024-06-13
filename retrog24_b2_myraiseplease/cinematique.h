@@ -6,6 +6,7 @@
 /**
  * @class cinematique
  * @brief Classe représentant une cinématique dans le jeu.
+ *
  * @author Awen Quillien
  * @author Jules Lengronne
  * La classe cinematique gère les dialogues et interactions cinématiques entre les personnages.

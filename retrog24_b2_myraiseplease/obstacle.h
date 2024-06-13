@@ -57,7 +57,7 @@ public:
 
         /**
      * @brief Déplace l'obstacle aux coordonnées spécifiées.
-     *
+     * @author Arthur Promis
      * @param aX Nouvelle position horizontale de l'obstacle.
      * @param aY Nouvelle position verticale de l'obstacle.
      */

@@ -105,7 +105,7 @@ public:
     std::map<std::string, int> getItsDoors();
 
     /**
-     * @brief Met à jour l'état des ennemis dans la salle.
+     * @brief Met à jour l'état des ennemis dans la salle, itsEnemiesClear est mis a true si tous les ennemis sont mort.
      */
     void updateEnnemies();
 
@@ -154,7 +154,13 @@ public:
      * @param itsMarchand Pointeur vers le marchand à définir.
      */
     void setItsMarchand(Marchand * itsMarchand);
-    void setAnItem(Items *);
+
+    /**
+     * @brief Rajoute un item dans itsItems.
+     * @author Awen Quillien
+     * @param anItem Pointeur vers l'item a rajouter a la liste d'item de la salle.
+     */
+    void setAnItem(Items * anItem);
 };
 
 #endif // SALLE_H
