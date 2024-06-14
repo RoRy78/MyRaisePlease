@@ -1,0 +1,73 @@
+\doxysection{salle.\+h}
+\hypertarget{salle_8h_source}{}\label{salle_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SALLE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SALLE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}marchand.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}dist\_ennemi.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}boss.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}include.h"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}cinematique.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}obstacle.h"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}cac\_ennemi.h"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{enum}\ CellType\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ NONE,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00017\ \ \ \ \ BOOKSHELF,\ \ }
+\DoxyCodeLine{00018\ \ \ \ \ TABLE,\ \ \ \ \ \ }
+\DoxyCodeLine{00019\ \ \ \ \ PLANT,\ \ \ \ \ \ }
+\DoxyCodeLine{00020\ \ \ \ \ CHAIR,\ \ \ \ \ \ }
+\DoxyCodeLine{00021\ \ \ \ \ FURNITURE,\ \ }
+\DoxyCodeLine{00022\ \ \ \ \ SOFA,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00023\ \ \ \ \ FOUNTAIN,\ \ \ }
+\DoxyCodeLine{00024\ \ \ \ \ STAIRS\ \ \ \ \ \ }
+\DoxyCodeLine{00025\ \};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_salle}{Salle}}}
+\DoxyCodeLine{00035\ \{}
+\DoxyCodeLine{00036\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{int}\ itsNumber;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ itsEnemiesClear\ =\ \textcolor{keyword}{false};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00039\ \ \ \ \ std::list<Obstacle\ *>\ *\ itsObstacles;\ \ \ \ }
+\DoxyCodeLine{00040\ \ \ \ \ std::vector<Items\ *>\ *\ itsItems;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ std::vector<std::vector<CellType>>\ itsCells;\ }
+\DoxyCodeLine{00042\ \ \ \ \ std::list<Ennemi*>\ *\ itsEnnemis;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00043\ \ \ \ \ \mbox{\hyperlink{class_marchand}{Marchand}}\ *\ itsMarchand\ =\ \textcolor{keyword}{nullptr};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00044\ \ \ \ \ std::map<std::string,\ int>\ itsDoors;\ \ \ \ \ }
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{classcinematique}{cinematique}}*\ itsCinematique\ =\ \textcolor{keyword}{nullptr};\ \ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00056\ \ \ \ \ \mbox{\hyperlink{class_salle_ab1ac9d86b717f1571b92869f8d16c222}{Salle}}(\textcolor{keywordtype}{int}\ number,\ \textcolor{keywordtype}{bool}\ enemiesClear,\ std::vector<std::vector<CellType>>\ cells,\ std::map<std::string,int>\ doors);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_salle_a83965e9d53402b97a563a967239a0089}{getItsState}}();}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_salle_a14a909b048a4ccb9648236f0fd53bfa1}{getItsNumber}}();}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00077\ \ \ \ \ std::list<Obstacle\ *>\ *\ \mbox{\hyperlink{class_salle_acc2c05a6d601f8aa498e85d8b6fa6a93}{getItsObstacles}}();}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00084\ \ \ \ \ std::vector<std::vector<CellType>>\ \mbox{\hyperlink{class_salle_ad3cb39fda411e2446ae040f9a863b4ea}{getItsCells}}();}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00091\ \ \ \ \ std::vector<Items\ *>\ *\ \mbox{\hyperlink{class_salle_a94449be552787e3066b6f5f13229cbb8}{getItsItems}}();}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00098\ \ \ \ \ std::map<std::string,\ int>\ \mbox{\hyperlink{class_salle_a3c8019f9e4e2a22494b76c7ca65364ec}{getItsDoors}}();}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_salle_a808432527417dfc09f22325f2360b5be}{updateEnnemies}}();}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00111\ \ \ \ \ std::list<Ennemi*>\ *\ \mbox{\hyperlink{class_salle_a8218e0893d52e3046af133f412aa32be}{getItsEnnemis}}();}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00118\ \ \ \ \ \mbox{\hyperlink{class_marchand}{Marchand}}\ *\ \mbox{\hyperlink{class_salle_acd42d52d95507be76d1d8e3eb0fc8282}{getItsMarchand}}();}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_salle_aeb8b5a5c2c5d842750d10d14f9cb4e01}{setItsCinematique}}(\mbox{\hyperlink{classcinematique}{cinematique}}*\ \mbox{\hyperlink{classcinematique}{cinematique}});}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00132\ \ \ \ \ \mbox{\hyperlink{classcinematique}{cinematique}}*\ \mbox{\hyperlink{class_salle_a2903354bafae304d51c64dbb6d632004}{getItsCinematique}}();}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_salle_a11cacacc206fe9d655357f2cdd40875a}{setItsEnnemis}}(std::list<Ennemi*>*\ ennemis);}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_salle_a68e655a9ad7b25150ae1080755cc1f3c}{setItsMarchand}}(\mbox{\hyperlink{class_marchand}{Marchand}}\ *\ itsMarchand);}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_salle_afccd9123fc1389ad90f18cfe43fd9c01}{setAnItem}}(\mbox{\hyperlink{class_items}{Items}}\ *\ anItem);}
+\DoxyCodeLine{00154\ \ \ \ \ \};}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ SALLE\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,80 @@
+\doxysection{Pause Class Reference}
+\hypertarget{class_pause}{}\label{class_pause}\index{Pause@{Pause}}
+
+
+Classe représentant le menu de pause dans le jeu.  
+
+
+
+
+{\ttfamily \#include $<$pause.\+h$>$}
+
+Inheritance diagram for Pause\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_pause}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_pause_aedc675c9695673d0b0b1deee44ac2c9f}{Pause}} (QElapsed\+Timer \texorpdfstring{$\ast$}{*}an\+Elapsed\+Timer, QWidget \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_pause}{Pause}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_pause_abfc4fa9ac9f77b7470a4cdc908662c36}{key\+Press\+Event}} (QKey\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Gestionnaire d\textquotesingle{}événements pour les pressions de touche. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant le menu de pause dans le jeu. 
+
+Ce menu permet de mettre en pause le jeu et offre plusieurs options comme reprendre le jeu, sauvegarder, accéder aux options ou quitter vers le menu principal. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_pause_aedc675c9695673d0b0b1deee44ac2c9f}\index{Pause@{Pause}!Pause@{Pause}}
+\index{Pause@{Pause}!Pause@{Pause}}
+\doxysubsubsection{\texorpdfstring{Pause()}{Pause()}}
+{\footnotesize\ttfamily \label{class_pause_aedc675c9695673d0b0b1deee44ac2c9f} 
+Pause\+::\+Pause (\begin{DoxyParamCaption}\item[{QElapsed\+Timer \texorpdfstring{$\ast$}{*}}]{an\+Elapsed\+Timer}{, }\item[{QWidget \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Constructeur de la classe \doxylink{class_pause}{Pause}. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em parent} & Widget parent (par défaut nullptr). \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_pause_abfc4fa9ac9f77b7470a4cdc908662c36}\index{Pause@{Pause}!keyPressEvent@{keyPressEvent}}
+\index{keyPressEvent@{keyPressEvent}!Pause@{Pause}}
+\doxysubsubsection{\texorpdfstring{keyPressEvent()}{keyPressEvent()}}
+{\footnotesize\ttfamily \label{class_pause_abfc4fa9ac9f77b7470a4cdc908662c36} 
+void Pause\+::key\+Press\+Event (\begin{DoxyParamCaption}\item[{QKey\+Event \texorpdfstring{$\ast$}{*}}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Gestionnaire d\textquotesingle{}événements pour les pressions de touche. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Événement de touche pressée. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+pause.\+h\item 
+pause.\+cpp\end{DoxyCompactItemize}

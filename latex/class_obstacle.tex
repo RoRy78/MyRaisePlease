@@ -1,0 +1,114 @@
+\doxysection{Obstacle Class Reference}
+\hypertarget{class_obstacle}{}\label{class_obstacle}\index{Obstacle@{Obstacle}}
+
+
+Classe représentant un obstacle dans le jeu.  
+
+
+
+
+{\ttfamily \#include $<$obstacle.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_obstacle_a2f2b3a01703a60631e003d2ba3f1465b}{Obstacle}} (State a\+State, int aX, int aY, int a\+Width, int a\+Height)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_obstacle}{Obstacle}. \end{DoxyCompactList}\item 
+QRect \mbox{\hyperlink{class_obstacle_a0290ba779bc395daf9779f0a24152b1f}{get\+Rect}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le rectangle définissant l\textquotesingle{}avatar de l\textquotesingle{}obstacle. \end{DoxyCompactList}\item 
+State \mbox{\hyperlink{class_obstacle_a2a250f98bdaa1116b2366b64339447c1}{get\+Its\+State}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer l\textquotesingle{}état actuel de l\textquotesingle{}obstacle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_obstacle_a661cc8c4c9f020fcac911d0175f19711}{move\+Obstacle}} (int aX, int aY)
+\begin{DoxyCompactList}\small\item\em Déplace l\textquotesingle{}obstacle aux coordonnées spécifiées. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant un obstacle dans le jeu. 
+
+Un obstacle est défini par un rectangle (avatar) et un état. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_obstacle_a2f2b3a01703a60631e003d2ba3f1465b}\index{Obstacle@{Obstacle}!Obstacle@{Obstacle}}
+\index{Obstacle@{Obstacle}!Obstacle@{Obstacle}}
+\doxysubsubsection{\texorpdfstring{Obstacle()}{Obstacle()}}
+{\footnotesize\ttfamily \label{class_obstacle_a2f2b3a01703a60631e003d2ba3f1465b} 
+Obstacle\+::\+Obstacle (\begin{DoxyParamCaption}\item[{State}]{a\+State}{, }\item[{int}]{aX}{, }\item[{int}]{aY}{, }\item[{int}]{a\+Width}{, }\item[{int}]{a\+Height}{}\end{DoxyParamCaption})}
+
+
+
+Constructeur de la classe \doxylink{class_obstacle}{Obstacle}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a\+State} & État initial de l\textquotesingle{}obstacle. \\
+\hline
+{\em aX} & Position horizontale de l\textquotesingle{}obstacle. \\
+\hline
+{\em aY} & Position verticale de l\textquotesingle{}obstacle. \\
+\hline
+{\em a\+Width} & Largeur de l\textquotesingle{}obstacle. \\
+\hline
+{\em a\+Height} & Hauteur de l\textquotesingle{}obstacle. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_obstacle_a2a250f98bdaa1116b2366b64339447c1}\index{Obstacle@{Obstacle}!getItsState@{getItsState}}
+\index{getItsState@{getItsState}!Obstacle@{Obstacle}}
+\doxysubsubsection{\texorpdfstring{getItsState()}{getItsState()}}
+{\footnotesize\ttfamily \label{class_obstacle_a2a250f98bdaa1116b2366b64339447c1} 
+State Obstacle\+::get\+Its\+State (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter pour récupérer l\textquotesingle{}état actuel de l\textquotesingle{}obstacle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+State État actuel de l\textquotesingle{}obstacle. 
+\end{DoxyReturn}
+\Hypertarget{class_obstacle_a0290ba779bc395daf9779f0a24152b1f}\index{Obstacle@{Obstacle}!getRect@{getRect}}
+\index{getRect@{getRect}!Obstacle@{Obstacle}}
+\doxysubsubsection{\texorpdfstring{getRect()}{getRect()}}
+{\footnotesize\ttfamily \label{class_obstacle_a0290ba779bc395daf9779f0a24152b1f} 
+QRect Obstacle\+::get\+Rect (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter pour récupérer le rectangle définissant l\textquotesingle{}avatar de l\textquotesingle{}obstacle. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+QRect Rectangle représentant l\textquotesingle{}avatar de l\textquotesingle{}obstacle. 
+\end{DoxyReturn}
+\Hypertarget{class_obstacle_a661cc8c4c9f020fcac911d0175f19711}\index{Obstacle@{Obstacle}!moveObstacle@{moveObstacle}}
+\index{moveObstacle@{moveObstacle}!Obstacle@{Obstacle}}
+\doxysubsubsection{\texorpdfstring{moveObstacle()}{moveObstacle()}}
+{\footnotesize\ttfamily \label{class_obstacle_a661cc8c4c9f020fcac911d0175f19711} 
+void Obstacle\+::move\+Obstacle (\begin{DoxyParamCaption}\item[{int}]{aX}{, }\item[{int}]{aY}{}\end{DoxyParamCaption})}
+
+
+
+Déplace l\textquotesingle{}obstacle aux coordonnées spécifiées. 
+
+\begin{DoxyAuthor}{Author}
+Arthur Promis 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em aX} & Nouvelle position horizontale de l\textquotesingle{}obstacle. \\
+\hline
+{\em aY} & Nouvelle position verticale de l\textquotesingle{}obstacle. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+obstacle.\+h\item 
+obstacle.\+cpp\end{DoxyCompactItemize}

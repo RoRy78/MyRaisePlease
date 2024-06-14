@@ -1,0 +1,361 @@
+\doxysection{Items Class Reference}
+\hypertarget{class_items}{}\label{class_items}\index{Items@{Items}}
+
+
+Classe de base représentant un objet du jeu.  
+
+
+
+
+{\ttfamily \#include $<$items.\+h$>$}
+
+Inheritance diagram for Items\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_items}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_items_acfb4e9caa93c9b3fdf2e528fbcb66111}{Items}} (const \mbox{\hyperlink{class_items}{Items}} \&an\+Item)
+\begin{DoxyCompactList}\small\item\em Constructeur par copie de la classe \doxylink{class_items}{Items}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_items_abcde82ea9e99cccfe8fd6ec7ada72067}{Items}} (std\+::string a\+Name, QRect a\+Sprite, std\+::string a\+Type)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_items}{Items}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_items_afa78ed904fb484f27b9518a465dece13}{Items}} (std\+::string a\+Name, QRect a\+Sprite, std\+::string a\+Type, int a\+Capacity, int a\+Quantity, bool \mbox{\hyperlink{class_items_aebdaebe35dce7527ae30545e2535efd3}{is\+On\+The\+Floor}}=false)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_items}{Items}. \end{DoxyCompactList}\item 
+QRect \mbox{\hyperlink{class_items_a7fbfbb086c07decbd9e9ade7cadf5a34}{get\+Its\+QRect}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le rectangle délimitant le sprite de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_items_a85ad9edd0b6e94444c33e4a95d6b80d9}{get\+Its\+Name}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le nom de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_items_aa2440afd51381d24f2de4ae8621914b8}{get\+Its\+Type}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le type de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_items_ad7fbdb0d8595a65916d5f210381688b0}{get\+Its\+Quantity}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer la quantité actuelle de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_items_a6d354d12e450d36f56c55e41a6d7fc76}{get\+Its\+Capacity}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer la capacité maximale de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_items_a84048a5456eafe35a08a875701c72a6d}{set\+Its\+Quantity}} (int a\+Quantity)
+\begin{DoxyCompactList}\small\item\em Setter pour définir la quantité actuelle de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_items_aa4cd1fce3415d1d19b51966f94ea65e0}{set\+Position}} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Définit la position de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_items_aebdaebe35dce7527ae30545e2535efd3}{is\+On\+The\+Floor}} ()
+\begin{DoxyCompactList}\small\item\em Indique si l\textquotesingle{}objet est sur le sol. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_items_a2a00032c795e11440d70f42fd5083f38}{set\+Its\+On\+The\+Floor}} (bool a\+State)
+\begin{DoxyCompactList}\small\item\em Setter pour définir si l\textquotesingle{}objet est sur le sol. \end{DoxyCompactList}\item 
+QPixmap \mbox{\hyperlink{class_items_a0dc954f0bb2e2fb818c46ab2ab28469d}{get\+Its\+Model}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le modèle graphique de l\textquotesingle{}objet. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{class_items_a0455fca06e434247d223299eb916d279}{its\+Name}}
+\item 
+QRect \mbox{\hyperlink{class_items_a60b3b1fff4a57202143e28168c1dc8dd}{its\+Sprite}}
+\item 
+std\+::string \mbox{\hyperlink{class_items_a01be684820b3d439e383ef985eb13c5b}{its\+Type}}
+\item 
+int \mbox{\hyperlink{class_items_a1fbe54f857c28e9c0554ee35e12c40ea}{its\+Capacity}} = 1
+\item 
+int \mbox{\hyperlink{class_items_ab4424b602bef8c6f0bfacb30a2c202d3}{its\+Quantity}} = 1
+\item 
+bool \mbox{\hyperlink{class_items_a6e8822a190a9f47e3312c0f8717c09ed}{its\+On\+The\+Floor}} = false
+\item 
+QPixmap \mbox{\hyperlink{class_items_a9fe9f31a0003192018ccc9d07b22781d}{its\+Model}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe de base représentant un objet du jeu. 
+
+Cette classe encapsule les attributs communs des objets du jeu. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_items_acfb4e9caa93c9b3fdf2e528fbcb66111}\index{Items@{Items}!Items@{Items}}
+\index{Items@{Items}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{Items()}{Items()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{class_items_acfb4e9caa93c9b3fdf2e528fbcb66111} 
+Items\+::\+Items (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_items}{Items}} \&}]{an\+Item}{}\end{DoxyParamCaption})}
+
+
+
+Constructeur par copie de la classe \doxylink{class_items}{Items}. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em an\+Item} & Objet à copier. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_items_abcde82ea9e99cccfe8fd6ec7ada72067}\index{Items@{Items}!Items@{Items}}
+\index{Items@{Items}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{Items()}{Items()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{class_items_abcde82ea9e99cccfe8fd6ec7ada72067} 
+Items\+::\+Items (\begin{DoxyParamCaption}\item[{std\+::string}]{a\+Name}{, }\item[{QRect}]{a\+Sprite}{, }\item[{std\+::string}]{a\+Type}{}\end{DoxyParamCaption})}
+
+
+
+Constructeur de la classe \doxylink{class_items}{Items}. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Name} & Nom de l\textquotesingle{}objet. \\
+\hline
+{\em a\+Sprite} & Rectangle délimitant le sprite de l\textquotesingle{}objet. \\
+\hline
+{\em a\+Type} & Type de l\textquotesingle{}objet. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_items_afa78ed904fb484f27b9518a465dece13}\index{Items@{Items}!Items@{Items}}
+\index{Items@{Items}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{Items()}{Items()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{class_items_afa78ed904fb484f27b9518a465dece13} 
+Items\+::\+Items (\begin{DoxyParamCaption}\item[{std\+::string}]{a\+Name}{, }\item[{QRect}]{a\+Sprite}{, }\item[{std\+::string}]{a\+Type}{, }\item[{int}]{a\+Capacity}{, }\item[{int}]{a\+Quantity}{, }\item[{bool}]{is\+On\+The\+Floor}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+
+
+
+Constructeur de la classe \doxylink{class_items}{Items}. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Name} & Nom de l\textquotesingle{}objet. \\
+\hline
+{\em a\+Sprite} & Rectangle délimitant le sprite de l\textquotesingle{}objet. \\
+\hline
+{\em a\+Type} & Type de l\textquotesingle{}objet. \\
+\hline
+{\em a\+Capacity} & Capacité maximale de l\textquotesingle{}objet. \\
+\hline
+{\em a\+Quantity} & Quantité initiale de l\textquotesingle{}objet. \\
+\hline
+{\em is\+On\+The\+Floor} & Indique si l\textquotesingle{}objet est sur le sol (par défaut false). \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_items_a6d354d12e450d36f56c55e41a6d7fc76}\index{Items@{Items}!getItsCapacity@{getItsCapacity}}
+\index{getItsCapacity@{getItsCapacity}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{getItsCapacity()}{getItsCapacity()}}
+{\footnotesize\ttfamily \label{class_items_a6d354d12e450d36f56c55e41a6d7fc76} 
+int Items\+::get\+Its\+Capacity (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter pour récupérer la capacité maximale de l\textquotesingle{}objet. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+int Capacité maximale de l\textquotesingle{}objet. 
+\end{DoxyReturn}
+\Hypertarget{class_items_a0dc954f0bb2e2fb818c46ab2ab28469d}\index{Items@{Items}!getItsModel@{getItsModel}}
+\index{getItsModel@{getItsModel}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{getItsModel()}{getItsModel()}}
+{\footnotesize\ttfamily \label{class_items_a0dc954f0bb2e2fb818c46ab2ab28469d} 
+QPixmap Items\+::get\+Its\+Model (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter pour récupérer le modèle graphique de l\textquotesingle{}objet. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+QPixmap Modèle graphique de l\textquotesingle{}objet. 
+\end{DoxyReturn}
+\Hypertarget{class_items_a85ad9edd0b6e94444c33e4a95d6b80d9}\index{Items@{Items}!getItsName@{getItsName}}
+\index{getItsName@{getItsName}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{getItsName()}{getItsName()}}
+{\footnotesize\ttfamily \label{class_items_a85ad9edd0b6e94444c33e4a95d6b80d9} 
+std\+::string Items\+::get\+Its\+Name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter pour récupérer le nom de l\textquotesingle{}objet. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+std\+::string Nom de l\textquotesingle{}objet. 
+\end{DoxyReturn}
+\Hypertarget{class_items_a7fbfbb086c07decbd9e9ade7cadf5a34}\index{Items@{Items}!getItsQRect@{getItsQRect}}
+\index{getItsQRect@{getItsQRect}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{getItsQRect()}{getItsQRect()}}
+{\footnotesize\ttfamily \label{class_items_a7fbfbb086c07decbd9e9ade7cadf5a34} 
+QRect Items\+::get\+Its\+QRect (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter pour récupérer le rectangle délimitant le sprite de l\textquotesingle{}objet. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+QRect Rectangle délimitant le sprite de l\textquotesingle{}objet. 
+\end{DoxyReturn}
+\Hypertarget{class_items_ad7fbdb0d8595a65916d5f210381688b0}\index{Items@{Items}!getItsQuantity@{getItsQuantity}}
+\index{getItsQuantity@{getItsQuantity}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{getItsQuantity()}{getItsQuantity()}}
+{\footnotesize\ttfamily \label{class_items_ad7fbdb0d8595a65916d5f210381688b0} 
+int Items\+::get\+Its\+Quantity (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter pour récupérer la quantité actuelle de l\textquotesingle{}objet. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+int Quantité actuelle de l\textquotesingle{}objet. 
+\end{DoxyReturn}
+\Hypertarget{class_items_aa2440afd51381d24f2de4ae8621914b8}\index{Items@{Items}!getItsType@{getItsType}}
+\index{getItsType@{getItsType}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{getItsType()}{getItsType()}}
+{\footnotesize\ttfamily \label{class_items_aa2440afd51381d24f2de4ae8621914b8} 
+std\+::string Items\+::get\+Its\+Type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter pour récupérer le type de l\textquotesingle{}objet. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+std\+::string Type de l\textquotesingle{}objet. 
+\end{DoxyReturn}
+\Hypertarget{class_items_aebdaebe35dce7527ae30545e2535efd3}\index{Items@{Items}!isOnTheFloor@{isOnTheFloor}}
+\index{isOnTheFloor@{isOnTheFloor}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{isOnTheFloor()}{isOnTheFloor()}}
+{\footnotesize\ttfamily \label{class_items_aebdaebe35dce7527ae30545e2535efd3} 
+bool Items\+::is\+On\+The\+Floor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Indique si l\textquotesingle{}objet est sur le sol. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+true si l\textquotesingle{}objet est sur le sol, false sinon. 
+\end{DoxyReturn}
+\Hypertarget{class_items_a2a00032c795e11440d70f42fd5083f38}\index{Items@{Items}!setItsOnTheFloor@{setItsOnTheFloor}}
+\index{setItsOnTheFloor@{setItsOnTheFloor}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{setItsOnTheFloor()}{setItsOnTheFloor()}}
+{\footnotesize\ttfamily \label{class_items_a2a00032c795e11440d70f42fd5083f38} 
+void Items\+::set\+Its\+On\+The\+Floor (\begin{DoxyParamCaption}\item[{bool}]{a\+State}{}\end{DoxyParamCaption})}
+
+
+
+Setter pour définir si l\textquotesingle{}objet est sur le sol. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+State} & true pour indiquer que l\textquotesingle{}objet est sur le sol, false sinon. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_items_a84048a5456eafe35a08a875701c72a6d}\index{Items@{Items}!setItsQuantity@{setItsQuantity}}
+\index{setItsQuantity@{setItsQuantity}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{setItsQuantity()}{setItsQuantity()}}
+{\footnotesize\ttfamily \label{class_items_a84048a5456eafe35a08a875701c72a6d} 
+void Items\+::set\+Its\+Quantity (\begin{DoxyParamCaption}\item[{int}]{a\+Quantity}{}\end{DoxyParamCaption})}
+
+
+
+Setter pour définir la quantité actuelle de l\textquotesingle{}objet. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Quantity} & Nouvelle quantité de l\textquotesingle{}objet. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_items_aa4cd1fce3415d1d19b51966f94ea65e0}\index{Items@{Items}!setPosition@{setPosition}}
+\index{setPosition@{setPosition}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{setPosition()}{setPosition()}}
+{\footnotesize\ttfamily \label{class_items_aa4cd1fce3415d1d19b51966f94ea65e0} 
+void Items\+::set\+Position (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int}]{y}{}\end{DoxyParamCaption})}
+
+
+
+Définit la position de l\textquotesingle{}objet. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Coordonnée en x. \\
+\hline
+{\em y} & Coordonnée en y. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_items_a1fbe54f857c28e9c0554ee35e12c40ea}\index{Items@{Items}!itsCapacity@{itsCapacity}}
+\index{itsCapacity@{itsCapacity}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{itsCapacity}{itsCapacity}}
+{\footnotesize\ttfamily \label{class_items_a1fbe54f857c28e9c0554ee35e12c40ea} 
+int Items\+::its\+Capacity = 1\hspace{0.3cm}{\ttfamily [protected]}}
+
+Capacité maximale de l\textquotesingle{}objet. \Hypertarget{class_items_a9fe9f31a0003192018ccc9d07b22781d}\index{Items@{Items}!itsModel@{itsModel}}
+\index{itsModel@{itsModel}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{itsModel}{itsModel}}
+{\footnotesize\ttfamily \label{class_items_a9fe9f31a0003192018ccc9d07b22781d} 
+QPixmap Items\+::its\+Model\hspace{0.3cm}{\ttfamily [protected]}}
+
+Modèle graphique de l\textquotesingle{}objet. \Hypertarget{class_items_a0455fca06e434247d223299eb916d279}\index{Items@{Items}!itsName@{itsName}}
+\index{itsName@{itsName}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{itsName}{itsName}}
+{\footnotesize\ttfamily \label{class_items_a0455fca06e434247d223299eb916d279} 
+std\+::string Items\+::its\+Name\hspace{0.3cm}{\ttfamily [protected]}}
+
+Nom de l\textquotesingle{}objet. \Hypertarget{class_items_a6e8822a190a9f47e3312c0f8717c09ed}\index{Items@{Items}!itsOnTheFloor@{itsOnTheFloor}}
+\index{itsOnTheFloor@{itsOnTheFloor}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{itsOnTheFloor}{itsOnTheFloor}}
+{\footnotesize\ttfamily \label{class_items_a6e8822a190a9f47e3312c0f8717c09ed} 
+bool Items\+::its\+On\+The\+Floor = false\hspace{0.3cm}{\ttfamily [protected]}}
+
+Indique si l\textquotesingle{}objet est sur le sol. \Hypertarget{class_items_ab4424b602bef8c6f0bfacb30a2c202d3}\index{Items@{Items}!itsQuantity@{itsQuantity}}
+\index{itsQuantity@{itsQuantity}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{itsQuantity}{itsQuantity}}
+{\footnotesize\ttfamily \label{class_items_ab4424b602bef8c6f0bfacb30a2c202d3} 
+int Items\+::its\+Quantity = 1\hspace{0.3cm}{\ttfamily [protected]}}
+
+Quantité actuelle de l\textquotesingle{}objet. \Hypertarget{class_items_a60b3b1fff4a57202143e28168c1dc8dd}\index{Items@{Items}!itsSprite@{itsSprite}}
+\index{itsSprite@{itsSprite}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{itsSprite}{itsSprite}}
+{\footnotesize\ttfamily \label{class_items_a60b3b1fff4a57202143e28168c1dc8dd} 
+QRect Items\+::its\+Sprite\hspace{0.3cm}{\ttfamily [protected]}}
+
+Rectangle délimitant le sprite de l\textquotesingle{}objet. \Hypertarget{class_items_a01be684820b3d439e383ef985eb13c5b}\index{Items@{Items}!itsType@{itsType}}
+\index{itsType@{itsType}!Items@{Items}}
+\doxysubsubsection{\texorpdfstring{itsType}{itsType}}
+{\footnotesize\ttfamily \label{class_items_a01be684820b3d439e383ef985eb13c5b} 
+std\+::string Items\+::its\+Type\hspace{0.3cm}{\ttfamily [protected]}}
+
+Type de l\textquotesingle{}objet. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+items.\+h\item 
+items.\+cpp\end{DoxyCompactItemize}

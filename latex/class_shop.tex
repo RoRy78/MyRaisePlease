@@ -1,0 +1,95 @@
+\doxysection{Shop Class Reference}
+\hypertarget{class_shop}{}\label{class_shop}\index{Shop@{Shop}}
+
+
+Classe représentant l\textquotesingle{}interface graphique de la boutique dans le jeu.  
+
+
+
+
+{\ttfamily \#include $<$shop.\+h$>$}
+
+Inheritance diagram for Shop\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_shop}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_shop_ad4d5f2236f7bc2df430dd2eee9f763d0}{Shop}} (\mbox{\hyperlink{class_g_a_m_e}{GAME}} \texorpdfstring{$\ast$}{*}a\+Game, QWidget \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_shop}{Shop}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_shop_ac950de88e9d30dea1d9c88afe43d1c84}{update}} ()
+\begin{DoxyCompactList}\small\item\em Met à jour l\textquotesingle{}affichage de la boutique. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_shop_abaeec9f48543bb352cb873cc5d15f570}{key\+Press\+Event}} (QKey\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Surcharge de la méthode pour gérer les événements de pression des touches. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant l\textquotesingle{}interface graphique de la boutique dans le jeu. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_shop_ad4d5f2236f7bc2df430dd2eee9f763d0}\index{Shop@{Shop}!Shop@{Shop}}
+\index{Shop@{Shop}!Shop@{Shop}}
+\doxysubsubsection{\texorpdfstring{Shop()}{Shop()}}
+{\footnotesize\ttfamily \label{class_shop_ad4d5f2236f7bc2df430dd2eee9f763d0} 
+Shop\+::\+Shop (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_g_a_m_e}{GAME}} \texorpdfstring{$\ast$}{*}}]{a\+Game}{, }\item[{QWidget \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Constructeur de la classe \doxylink{class_shop}{Shop}. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Game} & Pointeur vers l\textquotesingle{}objet \doxylink{class_g_a_m_e}{GAME}, gérant la logique du jeu. \\
+\hline
+{\em parent} & Widget parent (par défaut nullptr). \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_shop_abaeec9f48543bb352cb873cc5d15f570}\index{Shop@{Shop}!keyPressEvent@{keyPressEvent}}
+\index{keyPressEvent@{keyPressEvent}!Shop@{Shop}}
+\doxysubsubsection{\texorpdfstring{keyPressEvent()}{keyPressEvent()}}
+{\footnotesize\ttfamily \label{class_shop_abaeec9f48543bb352cb873cc5d15f570} 
+void Shop\+::key\+Press\+Event (\begin{DoxyParamCaption}\item[{QKey\+Event \texorpdfstring{$\ast$}{*}}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Surcharge de la méthode pour gérer les événements de pression des touches. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Événement de pression d\textquotesingle{}une touche. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_shop_ac950de88e9d30dea1d9c88afe43d1c84}\index{Shop@{Shop}!update@{update}}
+\index{update@{update}!Shop@{Shop}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{class_shop_ac950de88e9d30dea1d9c88afe43d1c84} 
+void Shop\+::update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Met à jour l\textquotesingle{}affichage de la boutique. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+shop.\+h\item 
+shop.\+cpp\end{DoxyCompactItemize}

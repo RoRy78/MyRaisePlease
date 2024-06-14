@@ -1,0 +1,332 @@
+\doxysection{GAME Class Reference}
+\hypertarget{class_g_a_m_e}{}\label{class_g_a_m_e}\index{GAME@{GAME}}
+
+
+Classe principale du jeu.  
+
+
+
+
+{\ttfamily \#include $<$game.\+h$>$}
+
+Inheritance diagram for GAME\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_g_a_m_e}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_g_a_m_e_aab7d8907631ca808f4f34958f817f40d}{GAME}} (QObject \texorpdfstring{$\ast$}{*}an\+Object=nullptr)
+\begin{DoxyCompactList}\small\item\em Constructeur pour initialiser le jeu. \end{DoxyCompactList}\item 
+\Hypertarget{class_g_a_m_e_ad107989279e97754933652a379b3ba78}\label{class_g_a_m_e_ad107989279e97754933652a379b3ba78} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+GAME} ()
+\begin{DoxyCompactList}\small\item\em Destructeur pour nettoyer les ressources du jeu. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_g_a_m_e_a83fa51d6f237521d0f9f76ae7fc75ccc}{get\+Its\+Width}} () const
+\begin{DoxyCompactList}\small\item\em Obtient la largeur de l\textquotesingle{}écran de jeu. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_g_a_m_e_a22fe58176d0468c4247b4c3a0bf313ae}{get\+Its\+Height}} () const
+\begin{DoxyCompactList}\small\item\em Obtient la hauteur de l\textquotesingle{}écran de jeu. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_g_a_m_e_aa54756f489670df9990b887401029417}{get\+Its\+Current\+Etage}} ()
+\begin{DoxyCompactList}\small\item\em Obtient l\textquotesingle{}indice de l\textquotesingle{}étage actuel. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_g_a_m_e_a800020d67be8f4f769da5e1a3be969cf}{get\+Its\+Current\+Salle}} ()
+\begin{DoxyCompactList}\small\item\em Obtient l\textquotesingle{}indice de la salle actuelle. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_hero}{Hero}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_g_a_m_e_adfd5690ba893c1775c77c6aea3dbce95}{get\+Its\+Hero}} () const
+\begin{DoxyCompactList}\small\item\em Obtient le pointeur vers le héros du jeu. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{classetage}{etage}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_g_a_m_e_a0858b922a2e1cff1e0ff5b5ea3c57f43}{get\+Its\+Etages}} () const
+\begin{DoxyCompactList}\small\item\em Obtient la liste des étages du jeu. \end{DoxyCompactList}\item 
+QTimer \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_g_a_m_e_a3529bb6d6b8683071e5e680a504a3eac}{get\+Its\+Timer}} () const
+\begin{DoxyCompactList}\small\item\em Obtient le timer utilisé pour la boucle de jeu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_g_a_m_e_a330fa1b3c92f45f2b047d093fea6cb2a}{show\+Inventory}} ()
+\begin{DoxyCompactList}\small\item\em Affiche l\textquotesingle{}inventaire du joueur. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_g_a_m_e_a4e4732288806a090e180b15a225ec806}{pause\+Game}} ()
+\begin{DoxyCompactList}\small\item\em Met en pause le jeu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_g_a_m_e_a3d7faec25b998778caaf5e0e583d8246}{resume\+Game}} ()
+\begin{DoxyCompactList}\small\item\em Reprend le jeu après une pause. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_g_a_m_e_ad0f148c928d50d15c843be846f2eaf0c}{go\+To\+Shop}} ()
+\begin{DoxyCompactList}\small\item\em Permet au joueur d\textquotesingle{}aller faire des achats. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_g_a_m_e_a3f7851514df16fdf2eb2a7e9b3fb28af}{go\+To\+Home\+Page}} ()
+\begin{DoxyCompactList}\small\item\em Ramène le joueur à l\textquotesingle{}écran d\textquotesingle{}accueil. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_g_a_m_e_ab3679b56ec5b38127732aa64dd15573b}{start\+Game}} ()
+\begin{DoxyCompactList}\small\item\em Démarre le jeu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_g_a_m_e_a77136b951851d5b829e3b723a5deb3f2}{toggle\+Pause}} ()
+\begin{DoxyCompactList}\small\item\em Passe entre l\textquotesingle{}état de pause et l\textquotesingle{}état de jeu. \end{DoxyCompactList}\item 
+Game\+State \mbox{\hyperlink{class_g_a_m_e_ab71e23f314b2f0f7f9743f68292f8c28}{get\+Its\+Menu}} ()
+\begin{DoxyCompactList}\small\item\em Obtient l\textquotesingle{}état actuel du menu du jeu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_g_a_m_e_aca84fe2bf90d2a82e5b09cf11b64a79f}{reset\+Game}} ()
+\begin{DoxyCompactList}\small\item\em Réinitialise le jeu à son état initial. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe principale du jeu. 
+
+Cette classe gère l\textquotesingle{}état global du jeu, y compris les étages, le héros, les obstacles, etc. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_g_a_m_e_aab7d8907631ca808f4f34958f817f40d}\index{GAME@{GAME}!GAME@{GAME}}
+\index{GAME@{GAME}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{GAME()}{GAME()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_aab7d8907631ca808f4f34958f817f40d} 
+GAME\+::\+GAME (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{an\+Object}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Constructeur pour initialiser le jeu. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+
+Wilson Maillard 
+
+Arthur Promis 
+
+Jules Lengronne 
+
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em an\+Object} & Objet parent optionnel. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_g_a_m_e_aa54756f489670df9990b887401029417}\index{GAME@{GAME}!getItsCurrentEtage@{getItsCurrentEtage}}
+\index{getItsCurrentEtage@{getItsCurrentEtage}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{getItsCurrentEtage()}{getItsCurrentEtage()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_aa54756f489670df9990b887401029417} 
+int GAME\+::get\+Its\+Current\+Etage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient l\textquotesingle{}indice de l\textquotesingle{}étage actuel. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}indice de l\textquotesingle{}étage. 
+\end{DoxyReturn}
+\Hypertarget{class_g_a_m_e_a800020d67be8f4f769da5e1a3be969cf}\index{GAME@{GAME}!getItsCurrentSalle@{getItsCurrentSalle}}
+\index{getItsCurrentSalle@{getItsCurrentSalle}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{getItsCurrentSalle()}{getItsCurrentSalle()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_a800020d67be8f4f769da5e1a3be969cf} 
+int GAME\+::get\+Its\+Current\+Salle (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient l\textquotesingle{}indice de la salle actuelle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}indice de la salle. 
+\end{DoxyReturn}
+\Hypertarget{class_g_a_m_e_a0858b922a2e1cff1e0ff5b5ea3c57f43}\index{GAME@{GAME}!getItsEtages@{getItsEtages}}
+\index{getItsEtages@{getItsEtages}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{getItsEtages()}{getItsEtages()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_a0858b922a2e1cff1e0ff5b5ea3c57f43} 
+std\+::vector$<$ \mbox{\hyperlink{classetage}{etage}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*} GAME\+::get\+Its\+Etages (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obtient la liste des étages du jeu. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Pointeur vers la liste des étages. 
+\end{DoxyReturn}
+\Hypertarget{class_g_a_m_e_a22fe58176d0468c4247b4c3a0bf313ae}\index{GAME@{GAME}!getItsHeight@{getItsHeight}}
+\index{getItsHeight@{getItsHeight}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{getItsHeight()}{getItsHeight()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_a22fe58176d0468c4247b4c3a0bf313ae} 
+int GAME\+::get\+Its\+Height (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obtient la hauteur de l\textquotesingle{}écran de jeu. 
+
+\begin{DoxyAuthor}{Author}
+Arthur Promis 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+La hauteur de l\textquotesingle{}écran. 
+\end{DoxyReturn}
+\Hypertarget{class_g_a_m_e_adfd5690ba893c1775c77c6aea3dbce95}\index{GAME@{GAME}!getItsHero@{getItsHero}}
+\index{getItsHero@{getItsHero}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{getItsHero()}{getItsHero()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_adfd5690ba893c1775c77c6aea3dbce95} 
+\mbox{\hyperlink{class_hero}{Hero}} \texorpdfstring{$\ast$}{*} GAME\+::get\+Its\+Hero (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obtient le pointeur vers le héros du jeu. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Pointeur vers le héros. 
+\end{DoxyReturn}
+\Hypertarget{class_g_a_m_e_ab71e23f314b2f0f7f9743f68292f8c28}\index{GAME@{GAME}!getItsMenu@{getItsMenu}}
+\index{getItsMenu@{getItsMenu}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{getItsMenu()}{getItsMenu()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_ab71e23f314b2f0f7f9743f68292f8c28} 
+Game\+State GAME\+::get\+Its\+Menu (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient l\textquotesingle{}état actuel du menu du jeu. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}état du menu. 
+\end{DoxyReturn}
+\Hypertarget{class_g_a_m_e_a3529bb6d6b8683071e5e680a504a3eac}\index{GAME@{GAME}!getItsTimer@{getItsTimer}}
+\index{getItsTimer@{getItsTimer}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{getItsTimer()}{getItsTimer()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_a3529bb6d6b8683071e5e680a504a3eac} 
+QTimer \texorpdfstring{$\ast$}{*} GAME\+::get\+Its\+Timer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obtient le timer utilisé pour la boucle de jeu. 
+
+\begin{DoxyAuthor}{Author}
+esteban guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Pointeur vers le timer. 
+\end{DoxyReturn}
+\Hypertarget{class_g_a_m_e_a83fa51d6f237521d0f9f76ae7fc75ccc}\index{GAME@{GAME}!getItsWidth@{getItsWidth}}
+\index{getItsWidth@{getItsWidth}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{getItsWidth()}{getItsWidth()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_a83fa51d6f237521d0f9f76ae7fc75ccc} 
+int GAME\+::get\+Its\+Width (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obtient la largeur de l\textquotesingle{}écran de jeu. 
+
+\begin{DoxyAuthor}{Author}
+Arthur Promis 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+La largeur de l\textquotesingle{}écran. 
+\end{DoxyReturn}
+\Hypertarget{class_g_a_m_e_a3f7851514df16fdf2eb2a7e9b3fb28af}\index{GAME@{GAME}!goToHomePage@{goToHomePage}}
+\index{goToHomePage@{goToHomePage}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{goToHomePage()}{goToHomePage()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_a3f7851514df16fdf2eb2a7e9b3fb28af} 
+void GAME\+::go\+To\+Home\+Page (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Ramène le joueur à l\textquotesingle{}écran d\textquotesingle{}accueil. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\Hypertarget{class_g_a_m_e_ad0f148c928d50d15c843be846f2eaf0c}\index{GAME@{GAME}!goToShop@{goToShop}}
+\index{goToShop@{goToShop}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{goToShop()}{goToShop()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_ad0f148c928d50d15c843be846f2eaf0c} 
+void GAME\+::go\+To\+Shop (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Permet au joueur d\textquotesingle{}aller faire des achats. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\Hypertarget{class_g_a_m_e_a4e4732288806a090e180b15a225ec806}\index{GAME@{GAME}!pauseGame@{pauseGame}}
+\index{pauseGame@{pauseGame}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{pauseGame()}{pauseGame()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_a4e4732288806a090e180b15a225ec806} 
+void GAME\+::pause\+Game (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Met en pause le jeu. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\Hypertarget{class_g_a_m_e_aca84fe2bf90d2a82e5b09cf11b64a79f}\index{GAME@{GAME}!resetGame@{resetGame}}
+\index{resetGame@{resetGame}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{resetGame()}{resetGame()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_aca84fe2bf90d2a82e5b09cf11b64a79f} 
+void GAME\+::reset\+Game (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Réinitialise le jeu à son état initial. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\Hypertarget{class_g_a_m_e_a3d7faec25b998778caaf5e0e583d8246}\index{GAME@{GAME}!resumeGame@{resumeGame}}
+\index{resumeGame@{resumeGame}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{resumeGame()}{resumeGame()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_a3d7faec25b998778caaf5e0e583d8246} 
+void GAME\+::resume\+Game (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Reprend le jeu après une pause. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\Hypertarget{class_g_a_m_e_a330fa1b3c92f45f2b047d093fea6cb2a}\index{GAME@{GAME}!showInventory@{showInventory}}
+\index{showInventory@{showInventory}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{showInventory()}{showInventory()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_a330fa1b3c92f45f2b047d093fea6cb2a} 
+void GAME\+::show\+Inventory (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Affiche l\textquotesingle{}inventaire du joueur. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\Hypertarget{class_g_a_m_e_ab3679b56ec5b38127732aa64dd15573b}\index{GAME@{GAME}!startGame@{startGame}}
+\index{startGame@{startGame}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{startGame()}{startGame()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_ab3679b56ec5b38127732aa64dd15573b} 
+void GAME\+::start\+Game (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Démarre le jeu. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\Hypertarget{class_g_a_m_e_a77136b951851d5b829e3b723a5deb3f2}\index{GAME@{GAME}!togglePause@{togglePause}}
+\index{togglePause@{togglePause}!GAME@{GAME}}
+\doxysubsubsection{\texorpdfstring{togglePause()}{togglePause()}}
+{\footnotesize\ttfamily \label{class_g_a_m_e_a77136b951851d5b829e3b723a5deb3f2} 
+void GAME\+::toggle\+Pause (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Passe entre l\textquotesingle{}état de pause et l\textquotesingle{}état de jeu. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+game.\+h\item 
+game.\+cpp\end{DoxyCompactItemize}

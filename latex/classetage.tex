@@ -1,0 +1,152 @@
+\doxysection{etage Class Reference}
+\hypertarget{classetage}{}\label{classetage}\index{etage@{etage}}
+
+
+Classe représentant un étage dans le jeu.  
+
+
+
+
+{\ttfamily \#include $<$etage.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classetage_a24f3af6b32079b2ac2813d5c63532d49}{etage}} (std\+::string name, int number)
+\begin{DoxyCompactList}\small\item\em Constructeur pour créer un nouvel étage avec un nom et un numéro. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{class_salle}{Salle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classetage_aa81c66e40af409362514b9bbf82b5ee9}{get\+Its\+Salles}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la liste des salles de l\textquotesingle{}étage. \end{DoxyCompactList}\item 
+QColor \mbox{\hyperlink{classetage_a71f194570bdbd79478aa5d2608c90e55}{get\+Its\+Wall\+Color}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la couleur des murs de l\textquotesingle{}étage. \end{DoxyCompactList}\item 
+QColor \mbox{\hyperlink{classetage_a796b8bb3cf67b5e21dd6de843c820a4d}{get\+Its\+Ground\+Color}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la couleur du sol de l\textquotesingle{}étage. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classetage_aa09c14f52d20bc666c4956e69d113f85}{create\+Etage1}} ()
+\begin{DoxyCompactList}\small\item\em Crée le premier étage du jeu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classetage_a0ddc99982b6ba5f61d7dc9a7884112c1}{create\+Etage2}} ()
+\begin{DoxyCompactList}\small\item\em Crée le deuxième étage du jeu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classetage_adb8219a089214e94a9f2a960bd6a04a3}{create\+Etage3}} ()
+\begin{DoxyCompactList}\small\item\em Crée le troisième étage du jeu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant un étage dans le jeu. 
+
+Cette classe gère les informations relatives à un étage, telles que son nom, son numéro, ses salles, ainsi que les couleurs des murs et du sol. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classetage_a24f3af6b32079b2ac2813d5c63532d49}\index{etage@{etage}!etage@{etage}}
+\index{etage@{etage}!etage@{etage}}
+\doxysubsubsection{\texorpdfstring{etage()}{etage()}}
+{\footnotesize\ttfamily \label{classetage_a24f3af6b32079b2ac2813d5c63532d49} 
+etage\+::etage (\begin{DoxyParamCaption}\item[{std\+::string}]{name}{, }\item[{int}]{number}{}\end{DoxyParamCaption})}
+
+
+
+Constructeur pour créer un nouvel étage avec un nom et un numéro. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Nom de l\textquotesingle{}étage. \\
+\hline
+{\em number} & Numéro de l\textquotesingle{}étage. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classetage_aa09c14f52d20bc666c4956e69d113f85}\index{etage@{etage}!createEtage1@{createEtage1}}
+\index{createEtage1@{createEtage1}!etage@{etage}}
+\doxysubsubsection{\texorpdfstring{createEtage1()}{createEtage1()}}
+{\footnotesize\ttfamily \label{classetage_aa09c14f52d20bc666c4956e69d113f85} 
+void etage\+::create\+Etage1 (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Crée le premier étage du jeu. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien Cette méthode est spécifique à la création du premier étage. 
+\end{DoxyAuthor}
+\Hypertarget{classetage_a0ddc99982b6ba5f61d7dc9a7884112c1}\index{etage@{etage}!createEtage2@{createEtage2}}
+\index{createEtage2@{createEtage2}!etage@{etage}}
+\doxysubsubsection{\texorpdfstring{createEtage2()}{createEtage2()}}
+{\footnotesize\ttfamily \label{classetage_a0ddc99982b6ba5f61d7dc9a7884112c1} 
+void etage\+::create\+Etage2 (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Crée le deuxième étage du jeu. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien Cette méthode est spécifique à la création du deuxième étage. 
+\end{DoxyAuthor}
+\Hypertarget{classetage_adb8219a089214e94a9f2a960bd6a04a3}\index{etage@{etage}!createEtage3@{createEtage3}}
+\index{createEtage3@{createEtage3}!etage@{etage}}
+\doxysubsubsection{\texorpdfstring{createEtage3()}{createEtage3()}}
+{\footnotesize\ttfamily \label{classetage_adb8219a089214e94a9f2a960bd6a04a3} 
+void etage\+::create\+Etage3 (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Crée le troisième étage du jeu. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien Cette méthode est spécifique à la création du troisième étage. 
+\end{DoxyAuthor}
+\Hypertarget{classetage_a796b8bb3cf67b5e21dd6de843c820a4d}\index{etage@{etage}!getItsGroundColor@{getItsGroundColor}}
+\index{getItsGroundColor@{getItsGroundColor}!etage@{etage}}
+\doxysubsubsection{\texorpdfstring{getItsGroundColor()}{getItsGroundColor()}}
+{\footnotesize\ttfamily \label{classetage_a796b8bb3cf67b5e21dd6de843c820a4d} 
+QColor etage\+::get\+Its\+Ground\+Color (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la couleur du sol de l\textquotesingle{}étage. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Couleur du sol. 
+\end{DoxyReturn}
+\Hypertarget{classetage_aa81c66e40af409362514b9bbf82b5ee9}\index{etage@{etage}!getItsSalles@{getItsSalles}}
+\index{getItsSalles@{getItsSalles}!etage@{etage}}
+\doxysubsubsection{\texorpdfstring{getItsSalles()}{getItsSalles()}}
+{\footnotesize\ttfamily \label{classetage_aa81c66e40af409362514b9bbf82b5ee9} 
+std\+::vector$<$ \mbox{\hyperlink{class_salle}{Salle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*} etage\+::get\+Its\+Salles (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la liste des salles de l\textquotesingle{}étage. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Pointeur vers la liste des salles. 
+\end{DoxyReturn}
+\Hypertarget{classetage_a71f194570bdbd79478aa5d2608c90e55}\index{etage@{etage}!getItsWallColor@{getItsWallColor}}
+\index{getItsWallColor@{getItsWallColor}!etage@{etage}}
+\doxysubsubsection{\texorpdfstring{getItsWallColor()}{getItsWallColor()}}
+{\footnotesize\ttfamily \label{classetage_a71f194570bdbd79478aa5d2608c90e55} 
+QColor etage\+::get\+Its\+Wall\+Color (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la couleur des murs de l\textquotesingle{}étage. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Couleur des murs. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+etage.\+h\item 
+etage.\+cpp\end{DoxyCompactItemize}

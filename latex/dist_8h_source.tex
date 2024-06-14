@@ -1,0 +1,30 @@
+\doxysection{dist.\+h}
+\hypertarget{dist_8h_source}{}\label{dist_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DIST\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DIST\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}include.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}armes.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}munitions.h"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_dist}{Dist}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_armes}{Armes}}}
+\DoxyCodeLine{00016\ \{}
+\DoxyCodeLine{00017\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{float}\ itsSpeed;\ }
+\DoxyCodeLine{00019\ \ \ \ \ \mbox{\hyperlink{class_munitions}{Munitions}}\ *\ itsMunitions\ =\ \textcolor{keyword}{nullptr};\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00031\ \ \ \ \ \mbox{\hyperlink{class_dist_acc09a2e76aa0d2c7ed57212796356465}{Dist}}(std::string\ aName,\ QRect\ aSprite,\ \textcolor{keywordtype}{float}\ aSpeed,\ \textcolor{keywordtype}{int}\ aDamage,\ std::string\ aType\ =\ \textcolor{stringliteral}{"{}DistWeapon"{}});}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00038\ \ \ \ \ \mbox{\hyperlink{class_dist_abdf4aa52a518fbc19dc855ec8536f47d}{\string~Dist}}();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_dist_a7ed1e0ba88187fc3d53a5449667dc436}{getItsSpeed}}();}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00052\ \ \ \ \ \mbox{\hyperlink{class_munitions}{Munitions}}\ *\ \mbox{\hyperlink{class_dist_a302b34ac31beed1c4a25b86e988ce567}{getItsAmmo}}();}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_dist_a4faf8672aa89878faff60ac974b5913b}{setItsAmmo}}(\mbox{\hyperlink{class_munitions}{Munitions}}\ *\ aAmmo);}
+\DoxyCodeLine{00060\ \};}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DIST\_H}}
+
+\end{DoxyCode}

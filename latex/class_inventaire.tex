@@ -1,0 +1,154 @@
+\doxysection{Inventaire Class Reference}
+\hypertarget{class_inventaire}{}\label{class_inventaire}\index{Inventaire@{Inventaire}}
+
+
+Classe représentant l\textquotesingle{}interface graphique de l\textquotesingle{}inventaire du joueur.  
+
+
+
+
+{\ttfamily \#include $<$inventaire.\+h$>$}
+
+Inheritance diagram for Inventaire\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_inventaire}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_inventaire_ab7692c93abe213586d71a99cddd14b95}{Inventaire}} (\mbox{\hyperlink{class_g_a_m_e}{GAME}} \texorpdfstring{$\ast$}{*}a\+Game, QWidget \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_inventaire}{Inventaire}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_inventaire_a5fda2602c2829c2834a8bb0e50dfbbd9}{get\+Quit}} ()
+\begin{DoxyCompactList}\small\item\em Méthode pour récupérer l\textquotesingle{}état de fermeture de l\textquotesingle{}inventaire. \end{DoxyCompactList}\item 
+QLabel \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_inventaire_a594022653c84adf9be8be287d4eb0238}{get\+Dist\+Arme}} ()
+\begin{DoxyCompactList}\small\item\em Récupère le label représentant l\textquotesingle{}arme à distance dans l\textquotesingle{}inventaire. \end{DoxyCompactList}\item 
+QLabel \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_inventaire_ad17c5dd73d6357cb0118063b4c7a11a1}{get\+Deg\+Dist}} ()
+\begin{DoxyCompactList}\small\item\em Récupère le label représentant les dégâts à distance dans l\textquotesingle{}inventaire. \end{DoxyCompactList}\item 
+QLabel \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_inventaire_a84f5a84d5af58d4f85caa615185499ce}{get\+Deg\+Cac}} ()
+\begin{DoxyCompactList}\small\item\em Récupère le label représentant les dégâts au corps à corps dans l\textquotesingle{}inventaire. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_inventaire_a2b699ccbe2f32e34ce4d98ab17446b7c}{key\+Press\+Event}} (QKey\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Surcharge de la méthode pour gérer les événements de pression de touche. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant l\textquotesingle{}interface graphique de l\textquotesingle{}inventaire du joueur. 
+
+Cette classe hérite de QWidget et gère l\textquotesingle{}affichage et l\textquotesingle{}interaction avec l\textquotesingle{}inventaire du joueur. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_inventaire_ab7692c93abe213586d71a99cddd14b95}\index{Inventaire@{Inventaire}!Inventaire@{Inventaire}}
+\index{Inventaire@{Inventaire}!Inventaire@{Inventaire}}
+\doxysubsubsection{\texorpdfstring{Inventaire()}{Inventaire()}}
+{\footnotesize\ttfamily \label{class_inventaire_ab7692c93abe213586d71a99cddd14b95} 
+Inventaire\+::\+Inventaire (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_g_a_m_e}{GAME}} \texorpdfstring{$\ast$}{*}}]{a\+Game}{, }\item[{QWidget \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Constructeur de la classe \doxylink{class_inventaire}{Inventaire}. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Game} & Pointeur vers l\textquotesingle{}objet \doxylink{class_g_a_m_e}{GAME} principal. \\
+\hline
+{\em parent} & Widget parent de l\textquotesingle{}inventaire (par défaut nullptr). \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_inventaire_a84f5a84d5af58d4f85caa615185499ce}\index{Inventaire@{Inventaire}!getDegCac@{getDegCac}}
+\index{getDegCac@{getDegCac}!Inventaire@{Inventaire}}
+\doxysubsubsection{\texorpdfstring{getDegCac()}{getDegCac()}}
+{\footnotesize\ttfamily \label{class_inventaire_a84f5a84d5af58d4f85caa615185499ce} 
+QLabel \texorpdfstring{$\ast$}{*} Inventaire\+::get\+Deg\+Cac (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Récupère le label représentant les dégâts au corps à corps dans l\textquotesingle{}inventaire. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Pointeur vers le QLabel des dégâts au corps à corps. 
+\end{DoxyReturn}
+\Hypertarget{class_inventaire_ad17c5dd73d6357cb0118063b4c7a11a1}\index{Inventaire@{Inventaire}!getDegDist@{getDegDist}}
+\index{getDegDist@{getDegDist}!Inventaire@{Inventaire}}
+\doxysubsubsection{\texorpdfstring{getDegDist()}{getDegDist()}}
+{\footnotesize\ttfamily \label{class_inventaire_ad17c5dd73d6357cb0118063b4c7a11a1} 
+QLabel \texorpdfstring{$\ast$}{*} Inventaire\+::get\+Deg\+Dist (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Récupère le label représentant les dégâts à distance dans l\textquotesingle{}inventaire. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Pointeur vers le QLabel des dégâts à distance. 
+\end{DoxyReturn}
+\Hypertarget{class_inventaire_a594022653c84adf9be8be287d4eb0238}\index{Inventaire@{Inventaire}!getDistArme@{getDistArme}}
+\index{getDistArme@{getDistArme}!Inventaire@{Inventaire}}
+\doxysubsubsection{\texorpdfstring{getDistArme()}{getDistArme()}}
+{\footnotesize\ttfamily \label{class_inventaire_a594022653c84adf9be8be287d4eb0238} 
+QLabel \texorpdfstring{$\ast$}{*} Inventaire\+::get\+Dist\+Arme (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Récupère le label représentant l\textquotesingle{}arme à distance dans l\textquotesingle{}inventaire. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Pointeur vers le QLabel de l\textquotesingle{}arme à distance. 
+\end{DoxyReturn}
+\Hypertarget{class_inventaire_a5fda2602c2829c2834a8bb0e50dfbbd9}\index{Inventaire@{Inventaire}!getQuit@{getQuit}}
+\index{getQuit@{getQuit}!Inventaire@{Inventaire}}
+\doxysubsubsection{\texorpdfstring{getQuit()}{getQuit()}}
+{\footnotesize\ttfamily \label{class_inventaire_a5fda2602c2829c2834a8bb0e50dfbbd9} 
+bool Inventaire\+::get\+Quit (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Méthode pour récupérer l\textquotesingle{}état de fermeture de l\textquotesingle{}inventaire. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+true si l\textquotesingle{}inventaire est fermé, false sinon. 
+\end{DoxyReturn}
+\Hypertarget{class_inventaire_a2b699ccbe2f32e34ce4d98ab17446b7c}\index{Inventaire@{Inventaire}!keyPressEvent@{keyPressEvent}}
+\index{keyPressEvent@{keyPressEvent}!Inventaire@{Inventaire}}
+\doxysubsubsection{\texorpdfstring{keyPressEvent()}{keyPressEvent()}}
+{\footnotesize\ttfamily \label{class_inventaire_a2b699ccbe2f32e34ce4d98ab17446b7c} 
+void Inventaire\+::key\+Press\+Event (\begin{DoxyParamCaption}\item[{QKey\+Event \texorpdfstring{$\ast$}{*}}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Surcharge de la méthode pour gérer les événements de pression de touche. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em event} & L\textquotesingle{}événement de pression de touche. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+inventaire.\+h\item 
+inventaire.\+cpp\end{DoxyCompactItemize}

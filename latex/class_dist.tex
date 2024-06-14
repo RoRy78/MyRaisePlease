@@ -1,0 +1,200 @@
+\doxysection{Dist Class Reference}
+\hypertarget{class_dist}{}\label{class_dist}\index{Dist@{Dist}}
+
+
+Classe représentant une arme à distance dans le jeu.  
+
+
+
+
+{\ttfamily \#include $<$dist.\+h$>$}
+
+Inheritance diagram for Dist\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_dist}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_dist_acc09a2e76aa0d2c7ed57212796356465}{Dist}} (std\+::string a\+Name, QRect a\+Sprite, float a\+Speed, int a\+Damage, std\+::string a\+Type="{}Dist\+Weapon"{})
+\begin{DoxyCompactList}\small\item\em Constructeur pour créer une arme à distance avec un nom, un sprite, une vitesse, des dégâts et un type. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_dist_abdf4aa52a518fbc19dc855ec8536f47d}{\texorpdfstring{$\sim$}{\string~}\+Dist}} ()
+\begin{DoxyCompactList}\small\item\em Destructeur de la classe \doxylink{class_dist}{Dist}. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_dist_a7ed1e0ba88187fc3d53a5449667dc436}{get\+Its\+Speed}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la vitesse de l\textquotesingle{}arme à distance. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_munitions}{Munitions}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_dist_a302b34ac31beed1c4a25b86e988ce567}{get\+Its\+Ammo}} ()
+\begin{DoxyCompactList}\small\item\em Obtient un pointeur vers les munitions de l\textquotesingle{}arme à distance. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_dist_a4faf8672aa89878faff60ac974b5913b}{set\+Its\+Ammo}} (\mbox{\hyperlink{class_munitions}{Munitions}} \texorpdfstring{$\ast$}{*}a\+Ammo)
+\begin{DoxyCompactList}\small\item\em Définit les munitions de l\textquotesingle{}arme à distance. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_armes}{Armes}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_armes_a5230fd5710b8f3451804247c0c5f6b58}{Armes}} (std\+::string a\+Name, QRect a\+Sprite, int a\+Damage, std\+::string a\+Type)
+\begin{DoxyCompactList}\small\item\em Constructeur pour créer une arme avec un nom, un sprite, des dégâts et un type. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_armes_a468fb12883269322798be1fe5ec5c220}{Armes}} (int a\+Damage, \mbox{\hyperlink{class_items}{Items}} an\+Item)
+\begin{DoxyCompactList}\small\item\em Constructeur pour créer une arme à partir des dégâts et d\textquotesingle{}un objet item. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_armes_ab563a2e830598e3f3fa92c0159f07ac5}{get\+Its\+Damage}} ()
+\begin{DoxyCompactList}\small\item\em Obtient les dégâts infligés par l\textquotesingle{}arme. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_items}{Items}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_items_acfb4e9caa93c9b3fdf2e528fbcb66111}{Items}} (const \mbox{\hyperlink{class_items}{Items}} \&an\+Item)
+\begin{DoxyCompactList}\small\item\em Constructeur par copie de la classe \doxylink{class_items}{Items}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_items_abcde82ea9e99cccfe8fd6ec7ada72067}{Items}} (std\+::string a\+Name, QRect a\+Sprite, std\+::string a\+Type)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_items}{Items}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_items_afa78ed904fb484f27b9518a465dece13}{Items}} (std\+::string a\+Name, QRect a\+Sprite, std\+::string a\+Type, int a\+Capacity, int a\+Quantity, bool \mbox{\hyperlink{class_items_aebdaebe35dce7527ae30545e2535efd3}{is\+On\+The\+Floor}}=false)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_items}{Items}. \end{DoxyCompactList}\item 
+QRect \mbox{\hyperlink{class_items_a7fbfbb086c07decbd9e9ade7cadf5a34}{get\+Its\+QRect}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le rectangle délimitant le sprite de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_items_a85ad9edd0b6e94444c33e4a95d6b80d9}{get\+Its\+Name}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le nom de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_items_aa2440afd51381d24f2de4ae8621914b8}{get\+Its\+Type}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le type de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_items_ad7fbdb0d8595a65916d5f210381688b0}{get\+Its\+Quantity}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer la quantité actuelle de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_items_a6d354d12e450d36f56c55e41a6d7fc76}{get\+Its\+Capacity}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer la capacité maximale de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_items_a84048a5456eafe35a08a875701c72a6d}{set\+Its\+Quantity}} (int a\+Quantity)
+\begin{DoxyCompactList}\small\item\em Setter pour définir la quantité actuelle de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_items_aa4cd1fce3415d1d19b51966f94ea65e0}{set\+Position}} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Définit la position de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_items_aebdaebe35dce7527ae30545e2535efd3}{is\+On\+The\+Floor}} ()
+\begin{DoxyCompactList}\small\item\em Indique si l\textquotesingle{}objet est sur le sol. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_items_a2a00032c795e11440d70f42fd5083f38}{set\+Its\+On\+The\+Floor}} (bool a\+State)
+\begin{DoxyCompactList}\small\item\em Setter pour définir si l\textquotesingle{}objet est sur le sol. \end{DoxyCompactList}\item 
+QPixmap \mbox{\hyperlink{class_items_a0dc954f0bb2e2fb818c46ab2ab28469d}{get\+Its\+Model}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le modèle graphique de l\textquotesingle{}objet. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_armes}{Armes}}}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_armes_a59cfcb33f7bba362aa8f2928ccc452d4}{its\+Damage}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_items}{Items}}}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{class_items_a0455fca06e434247d223299eb916d279}{its\+Name}}
+\item 
+QRect \mbox{\hyperlink{class_items_a60b3b1fff4a57202143e28168c1dc8dd}{its\+Sprite}}
+\item 
+std\+::string \mbox{\hyperlink{class_items_a01be684820b3d439e383ef985eb13c5b}{its\+Type}}
+\item 
+int \mbox{\hyperlink{class_items_a1fbe54f857c28e9c0554ee35e12c40ea}{its\+Capacity}} = 1
+\item 
+int \mbox{\hyperlink{class_items_ab4424b602bef8c6f0bfacb30a2c202d3}{its\+Quantity}} = 1
+\item 
+bool \mbox{\hyperlink{class_items_a6e8822a190a9f47e3312c0f8717c09ed}{its\+On\+The\+Floor}} = false
+\item 
+QPixmap \mbox{\hyperlink{class_items_a9fe9f31a0003192018ccc9d07b22781d}{its\+Model}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant une arme à distance dans le jeu. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy La classe \doxylink{class_dist}{Dist} hérite de la classe \doxylink{class_armes}{Armes} et ajoute des fonctionnalités spécifiques aux armes à distance, telles que la vitesse et les munitions. 
+\end{DoxyAuthor}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_dist_acc09a2e76aa0d2c7ed57212796356465}\index{Dist@{Dist}!Dist@{Dist}}
+\index{Dist@{Dist}!Dist@{Dist}}
+\doxysubsubsection{\texorpdfstring{Dist()}{Dist()}}
+{\footnotesize\ttfamily \label{class_dist_acc09a2e76aa0d2c7ed57212796356465} 
+Dist\+::\+Dist (\begin{DoxyParamCaption}\item[{std\+::string}]{a\+Name}{, }\item[{QRect}]{a\+Sprite}{, }\item[{float}]{a\+Speed}{, }\item[{int}]{a\+Damage}{, }\item[{std\+::string}]{a\+Type}{ = {\ttfamily "{}DistWeapon"{}}}\end{DoxyParamCaption})}
+
+
+
+Constructeur pour créer une arme à distance avec un nom, un sprite, une vitesse, des dégâts et un type. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Name} & Le nom de l\textquotesingle{}arme. \\
+\hline
+{\em a\+Sprite} & Le sprite représentant l\textquotesingle{}arme. \\
+\hline
+{\em a\+Speed} & La vitesse de l\textquotesingle{}arme. \\
+\hline
+{\em a\+Damage} & Les dégâts infligés par l\textquotesingle{}arme. \\
+\hline
+{\em a\+Type} & Le type de l\textquotesingle{}arme (par défaut "{}\+Dist\+Weapon"{}). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_dist_abdf4aa52a518fbc19dc855ec8536f47d}\index{Dist@{Dist}!````~Dist@{\texorpdfstring{$\sim$}{\string~}Dist}}
+\index{````~Dist@{\texorpdfstring{$\sim$}{\string~}Dist}!Dist@{Dist}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Dist()}{\string~Dist()}}
+{\footnotesize\ttfamily \label{class_dist_abdf4aa52a518fbc19dc855ec8536f47d} 
+Dist\+::\texorpdfstring{$\sim$}{\string~}\+Dist (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Destructeur de la classe \doxylink{class_dist}{Dist}. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy Libère la mémoire allouée pour les munitions de l\textquotesingle{}arme à distance. 
+\end{DoxyAuthor}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_dist_a302b34ac31beed1c4a25b86e988ce567}\index{Dist@{Dist}!getItsAmmo@{getItsAmmo}}
+\index{getItsAmmo@{getItsAmmo}!Dist@{Dist}}
+\doxysubsubsection{\texorpdfstring{getItsAmmo()}{getItsAmmo()}}
+{\footnotesize\ttfamily \label{class_dist_a302b34ac31beed1c4a25b86e988ce567} 
+\mbox{\hyperlink{class_munitions}{Munitions}} \texorpdfstring{$\ast$}{*} Dist\+::get\+Its\+Ammo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient un pointeur vers les munitions de l\textquotesingle{}arme à distance. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Pointeur vers les munitions. 
+\end{DoxyReturn}
+\Hypertarget{class_dist_a7ed1e0ba88187fc3d53a5449667dc436}\index{Dist@{Dist}!getItsSpeed@{getItsSpeed}}
+\index{getItsSpeed@{getItsSpeed}!Dist@{Dist}}
+\doxysubsubsection{\texorpdfstring{getItsSpeed()}{getItsSpeed()}}
+{\footnotesize\ttfamily \label{class_dist_a7ed1e0ba88187fc3d53a5449667dc436} 
+float Dist\+::get\+Its\+Speed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la vitesse de l\textquotesingle{}arme à distance. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+La vitesse de l\textquotesingle{}arme à distance. 
+\end{DoxyReturn}
+\Hypertarget{class_dist_a4faf8672aa89878faff60ac974b5913b}\index{Dist@{Dist}!setItsAmmo@{setItsAmmo}}
+\index{setItsAmmo@{setItsAmmo}!Dist@{Dist}}
+\doxysubsubsection{\texorpdfstring{setItsAmmo()}{setItsAmmo()}}
+{\footnotesize\ttfamily \label{class_dist_a4faf8672aa89878faff60ac974b5913b} 
+void Dist\+::set\+Its\+Ammo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_munitions}{Munitions}} \texorpdfstring{$\ast$}{*}}]{a\+Ammo}{}\end{DoxyParamCaption})}
+
+
+
+Définit les munitions de l\textquotesingle{}arme à distance. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Ammo} & Pointeur vers les munitions à définir. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+dist.\+h\item 
+dist.\+cpp\end{DoxyCompactItemize}

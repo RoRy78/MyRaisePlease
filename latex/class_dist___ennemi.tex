@@ -1,0 +1,521 @@
+\doxysection{Dist\+\_\+\+Ennemi Class Reference}
+\hypertarget{class_dist___ennemi}{}\label{class_dist___ennemi}\index{Dist\_Ennemi@{Dist\_Ennemi}}
+
+
+Classe représentant un ennemi à distance dans le jeu.  
+
+
+
+
+{\ttfamily \#include $<$dist\+\_\+ennemi.\+h$>$}
+
+Inheritance diagram for Dist\+\_\+\+Ennemi\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_dist___ennemi}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_dist___ennemi_a6049ead760922b67a6f7ce0308f65df0}{Dist\+\_\+\+Ennemi}} (int ID, int damage, QRect a\+Avatar, float a\+Speed, int a\+Health, int nb\+Badge)
+\begin{DoxyCompactList}\small\item\em Constructeur pour créer un ennemi à distance avec des attributs spécifiques. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_dist___ennemi_a56140ba92779c7379889b16b8b48ddb8}{update\+Position}} (\mbox{\hyperlink{class_hero}{Hero}} \texorpdfstring{$\ast$}{*}a\+Hero, std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}some\+Obstacles)
+\begin{DoxyCompactList}\small\item\em Met à jour la position de l\textquotesingle{}ennemi en fonction du héros et des obstacles. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_dist___ennemi_ac1ec3566022bd8d3e3434cea96844bc6}{attack}} (\mbox{\hyperlink{class_hero}{Hero}} \texorpdfstring{$\ast$}{*}a\+Hero, std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}some\+Obstacles)
+\begin{DoxyCompactList}\small\item\em Fait attaquer l\textquotesingle{}ennemi sur un héros et des obstacles. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_dist___ennemi_a66fe616779bbf7e26d4a10e40ccc3a21}{hero\+Detection}} (\mbox{\hyperlink{class_hero}{Hero}} \texorpdfstring{$\ast$}{*}a\+Hero)
+\begin{DoxyCompactList}\small\item\em Détecte la présence d\textquotesingle{}un héros. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_dist___ennemi_a05a2b667247813f6797b8ea0ec3408ac}{add\+\_\+point}} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Ajoute un point au chemin de l\textquotesingle{}ennemi. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_dist___ennemi_acea624bb42cf53fa572ba74deeeed8ef}{start\+Its\+Hurt\+Timer}} ()
+\begin{DoxyCompactList}\small\item\em Démarre le timer de blessure de l\textquotesingle{}ennemi. \end{DoxyCompactList}\item 
+qint64 \mbox{\hyperlink{class_dist___ennemi_ab7dc41e3cf935eedafeeb14a13c5e27b}{its\+Time\+Hurt\+Elapsed}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le temps écoulé depuis que l\textquotesingle{}ennemi a été blessé. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_dist___ennemi_acba1a5efee31c32108d49ccc771a3813}{get\+Its\+Direction}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la direction actuelle de l\textquotesingle{}ennemi. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_dist___ennemi_acd843305834d361fe22c7dbb93c89b7b}{Is\+Attacking}} ()
+\begin{DoxyCompactList}\small\item\em Vérifie si l\textquotesingle{}ennemi est en train d\textquotesingle{}attaquer. \end{DoxyCompactList}\item 
+QElapsed\+Timer \mbox{\hyperlink{class_dist___ennemi_a2ad8031a71e9f0e816f41fd0529352b7}{get\+Its\+Hurt\+Timer}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le timer de blessure de l\textquotesingle{}ennemi. \end{DoxyCompactList}\item 
+ennemi\+Hurt\+State \mbox{\hyperlink{class_dist___ennemi_afad66c9b64c8332e5ab9cd43d834f013}{is\+Hurt}} ()
+\begin{DoxyCompactList}\small\item\em Obtient l\textquotesingle{}état de blessure de l\textquotesingle{}ennemi. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_dist___ennemi_a76075ece934815518815b3f68ec18f79}{get\+Its\+Detection\+Timer}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le timer de détection de l\textquotesingle{}ennemi. \end{DoxyCompactList}\item 
+QRect \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_dist___ennemi_a64556c77694d30b5d340efab6873606a}{get\+Its\+Projo}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le rectangle représentant le projectile de l\textquotesingle{}ennemi. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_dist___ennemi_a02f721bcca8cc6dc19b8c1e0f1beeb93}{set\+Is\+Attacking}} (bool attacking)
+\begin{DoxyCompactList}\small\item\em Définit si l\textquotesingle{}ennemi est en train d\textquotesingle{}attaquer. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_dist___ennemi_ad97dfea961dcd1d15affe7eccab0cf02}{set\+Its\+Hurt}} (ennemi\+Hurt\+State hurt\+State)
+\begin{DoxyCompactList}\small\item\em Définit l\textquotesingle{}état de blessure de l\textquotesingle{}ennemi. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_dist___ennemi_acb9964515abc80481bbf1150c2c072c9}{set\+Its\+Etat}} ()
+\begin{DoxyCompactList}\small\item\em Définit l\textquotesingle{}état actuel de l\textquotesingle{}ennemi. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_dist___ennemi_a7151bb32a1e783c71f03122e20cacbe3}{update\+Projo}} (\mbox{\hyperlink{class_hero}{Hero}} \texorpdfstring{$\ast$}{*}a\+Hero, std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}some\+Obstacles)
+\begin{DoxyCompactList}\small\item\em Met à jour les projectiles de l\textquotesingle{}ennemi en fonction du héros et des obstacles. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_dist___ennemi_ae3c72d6c843a20d77f5abb8a8e035f5a}{is\+Shooting}} ()
+\begin{DoxyCompactList}\small\item\em Vérifie si l\textquotesingle{}ennemi est en train de tirer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_ennemi}{Ennemi}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_ennemi_a48598e89ee747c4801f1a1ef16201809}{Ennemi}} (int ID, int damage, QRect a\+Avatar, float a\+Speed, int a\+Health, int a\+Nb\+Badge=10)
+\begin{DoxyCompactList}\small\item\em Constructeur pour créer un ennemi avec des attributs spécifiques. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_items}{Items}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_ennemi_a5cdb0be5a39e2f0e31f1b944e14aef6e}{drop\+Items}} ()
+\begin{DoxyCompactList}\small\item\em Lâche des objets lors de la mort de l\textquotesingle{}ennemi. \end{DoxyCompactList}\item 
+etat \mbox{\hyperlink{class_ennemi_a440acc92399fed0083493f4980b67ec2}{get\+Its\+Etat}} ()
+\begin{DoxyCompactList}\small\item\em Obtient l\textquotesingle{}état actuel de l\textquotesingle{}ennemi (mort ou vivant). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_ennemi_af4327d844181660ec102249c182c9856}{get\+Its\+ID}} ()
+\begin{DoxyCompactList}\small\item\em Obtient l\textquotesingle{}identifiant unique de l\textquotesingle{}ennemi. \end{DoxyCompactList}\item 
+virtual int \mbox{\hyperlink{class_ennemi_a3b1162cb533d73886e13ee666ea9e870}{get\+Its\+Badge}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le nombre de badges de l\textquotesingle{}ennemi. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_avatar}{Avatar}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_avatar_af181b5e403e6581c7c60cf3083f58320}{Avatar}} (QRect a\+Avatar, float a\+Speed, int a\+Health)
+\begin{DoxyCompactList}\small\item\em Constructeur pour créer un avatar avec une position, une vitesse et des points de santé. \end{DoxyCompactList}\item 
+QRect \mbox{\hyperlink{class_avatar_a63d408870f2d9d12ce06a1c313d87f7f}{get\+Its\+Avatar}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le rectangle représentant la position et la taille de l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_avatar_a116bd169f6029e2d18588a36d00251f0}{get\+Its\+Health}} ()
+\begin{DoxyCompactList}\small\item\em Obtient les points de santé de l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_avatar_a352ce3856d0da1858dd319b7b6f031f4}{get\+Hurt}} (int a\+Damage)
+\begin{DoxyCompactList}\small\item\em Inflige des dégâts à l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_avatar_adf67020231204b2871b8e6b277fd752e}{set\+Its\+Speed}} (int a\+Multiplier)
+\begin{DoxyCompactList}\small\item\em Définit la vitesse de l\textquotesingle{}avatar avec un multiplicateur. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_ennemi}{Ennemi}}}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_ennemi_ae71ca2afc388cdf6ee4193006a09cae6}{its\+ID}}
+\item 
+int \mbox{\hyperlink{class_ennemi_afc6ca0b62a315e63fd8062cdcb753af5}{its\+Damage}}
+\item 
+int \mbox{\hyperlink{class_ennemi_a1cd84b877a0ad2fbc543782f08a163cf}{its\+Health}}
+\item 
+etat \mbox{\hyperlink{class_ennemi_a62ac522bb910fb0c27993e852c1e9dea}{its\+Etat}}
+\item 
+int \mbox{\hyperlink{class_ennemi_a0e984a89903943b6ba8bd35b59251ce2}{its\+Badge}}
+\item 
+int \mbox{\hyperlink{class_ennemi_ab475b7d47926f096277d39400f56ff90}{nb\+Of\+Drop}}
+\item 
+bool \mbox{\hyperlink{class_ennemi_abe8f5923d00bf6f0138adf2614a798da}{has\+Dropped}} = false
+\item 
+QElapsed\+Timer \mbox{\hyperlink{class_ennemi_a98797d1cfba77ebd97acab93e3bb823c}{its\+Hurt\+Timer}}
+\item 
+ennemi\+Hurt\+State \mbox{\hyperlink{class_ennemi_a489fe1eed4d7dc9bb359068f3abd4760}{hurt}} = E\+\_\+\+SAFE
+\item 
+QRect \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_ennemi_aeaf7205284e2d40a593a1e6b164bdb75}{its\+Projo}} = nullptr
+\item 
+std\+::vector$<$ \mbox{\hyperlink{class_items}{Items}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_ennemi_af2e73d48611f81e8bc30e0acd1c25e50}{its\+Items\+List}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_avatar}{Avatar}}}
+\begin{DoxyCompactItemize}
+\item 
+QRect \mbox{\hyperlink{class_avatar_a81c5d6bfdf2122300c96cd9d1a7cbdfc}{its\+Avatar}}
+\item 
+float \mbox{\hyperlink{class_avatar_ae2a3b4f542bbebe25247ccfdd9c1db56}{its\+Speed}}
+\item 
+int \mbox{\hyperlink{class_avatar_a4693df780ac87f0fddb6ecc15f57d9de}{its\+Health}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant un ennemi à distance dans le jeu. 
+
+La classe \doxylink{class_dist___ennemi}{Dist\+\_\+\+Ennemi} hérite de la classe \doxylink{class_ennemi}{Ennemi} et ajoute des fonctionnalités spécifiques aux ennemis attaquant à distance, telles que la gestion des projectiles et des attaques à distance. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_dist___ennemi_a6049ead760922b67a6f7ce0308f65df0}\index{Dist\_Ennemi@{Dist\_Ennemi}!Dist\_Ennemi@{Dist\_Ennemi}}
+\index{Dist\_Ennemi@{Dist\_Ennemi}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{Dist\_Ennemi()}{Dist\_Ennemi()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_a6049ead760922b67a6f7ce0308f65df0} 
+Dist\+\_\+\+Ennemi\+::\+Dist\+\_\+\+Ennemi (\begin{DoxyParamCaption}\item[{int}]{ID}{, }\item[{int}]{damage}{, }\item[{QRect}]{a\+Avatar}{, }\item[{float}]{a\+Speed}{, }\item[{int}]{a\+Health}{, }\item[{int}]{nb\+Badge}{}\end{DoxyParamCaption})}
+
+
+
+Constructeur pour créer un ennemi à distance avec des attributs spécifiques. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em ID} & Identifiant de l\textquotesingle{}ennemi. \\
+\hline
+{\em damage} & Dégâts infligés par l\textquotesingle{}ennemi. \\
+\hline
+{\em a\+Avatar} & Rectangle représentant la position et la taille de l\textquotesingle{}ennemi. \\
+\hline
+{\em a\+Speed} & Vitesse de déplacement de l\textquotesingle{}ennemi. \\
+\hline
+{\em a\+Health} & Points de santé de l\textquotesingle{}ennemi. \\
+\hline
+{\em nb\+Badge} & Nombre de badges de l\textquotesingle{}ennemi. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_dist___ennemi_a05a2b667247813f6797b8ea0ec3408ac}\index{Dist\_Ennemi@{Dist\_Ennemi}!add\_point@{add\_point}}
+\index{add\_point@{add\_point}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{add\_point()}{add\_point()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_a05a2b667247813f6797b8ea0ec3408ac} 
+void Dist\+\_\+\+Ennemi\+::add\+\_\+point (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int}]{y}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Ajoute un point au chemin de l\textquotesingle{}ennemi. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Coordonnée x du point. \\
+\hline
+{\em y} & Coordonnée y du point. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_a8f2302a218dd316c091720e1c38587c7}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_ac1ec3566022bd8d3e3434cea96844bc6}\index{Dist\_Ennemi@{Dist\_Ennemi}!attack@{attack}}
+\index{attack@{attack}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{attack()}{attack()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_ac1ec3566022bd8d3e3434cea96844bc6} 
+void Dist\+\_\+\+Ennemi\+::attack (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_hero}{Hero}} \texorpdfstring{$\ast$}{*}}]{a\+Hero}{, }\item[{std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}}]{some\+Obstacles}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Fait attaquer l\textquotesingle{}ennemi sur un héros et des obstacles. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Hero} & Pointeur vers le héros à attaquer. \\
+\hline
+{\em some\+Obstacles} & Liste des obstacles présents. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_a8b96fd49d2798d315fa05a5cdd5bd22f}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_a76075ece934815518815b3f68ec18f79}\index{Dist\_Ennemi@{Dist\_Ennemi}!getItsDetectionTimer@{getItsDetectionTimer}}
+\index{getItsDetectionTimer@{getItsDetectionTimer}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{getItsDetectionTimer()}{getItsDetectionTimer()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_a76075ece934815518815b3f68ec18f79} 
+int Dist\+\_\+\+Ennemi\+::get\+Its\+Detection\+Timer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Obtient le timer de détection de l\textquotesingle{}ennemi. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Le timer de détection. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_af46f66ec58ecfdc23dec920d15e27ba0}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_acba1a5efee31c32108d49ccc771a3813}\index{Dist\_Ennemi@{Dist\_Ennemi}!getItsDirection@{getItsDirection}}
+\index{getItsDirection@{getItsDirection}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{getItsDirection()}{getItsDirection()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_acba1a5efee31c32108d49ccc771a3813} 
+int Dist\+\_\+\+Ennemi\+::get\+Its\+Direction (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Obtient la direction actuelle de l\textquotesingle{}ennemi. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+La direction de l\textquotesingle{}ennemi. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_aeca287abb607f967975ffee97286980a}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_a2ad8031a71e9f0e816f41fd0529352b7}\index{Dist\_Ennemi@{Dist\_Ennemi}!getItsHurtTimer@{getItsHurtTimer}}
+\index{getItsHurtTimer@{getItsHurtTimer}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{getItsHurtTimer()}{getItsHurtTimer()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_a2ad8031a71e9f0e816f41fd0529352b7} 
+QElapsed\+Timer Dist\+\_\+\+Ennemi\+::get\+Its\+Hurt\+Timer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Obtient le timer de blessure de l\textquotesingle{}ennemi. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Le timer de blessure. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_aa247d2fd26c7632d343181f0098a50f6}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_a64556c77694d30b5d340efab6873606a}\index{Dist\_Ennemi@{Dist\_Ennemi}!getItsProjo@{getItsProjo}}
+\index{getItsProjo@{getItsProjo}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{getItsProjo()}{getItsProjo()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_a64556c77694d30b5d340efab6873606a} 
+QRect \texorpdfstring{$\ast$}{*} Dist\+\_\+\+Ennemi\+::get\+Its\+Projo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Obtient le rectangle représentant le projectile de l\textquotesingle{}ennemi. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Pointeur vers le rectangle du projectile. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_a73591e1e5212befae34ee9775fdaced3}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_a66fe616779bbf7e26d4a10e40ccc3a21}\index{Dist\_Ennemi@{Dist\_Ennemi}!heroDetection@{heroDetection}}
+\index{heroDetection@{heroDetection}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{heroDetection()}{heroDetection()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_a66fe616779bbf7e26d4a10e40ccc3a21} 
+bool Dist\+\_\+\+Ennemi\+::hero\+Detection (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_hero}{Hero}} \texorpdfstring{$\ast$}{*}}]{a\+Hero}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Détecte la présence d\textquotesingle{}un héros. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Hero} & Pointeur vers le héros. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True si le héros est détecté, false sinon. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_ab835894b454a844b8416fe411f4abbcf}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_acd843305834d361fe22c7dbb93c89b7b}\index{Dist\_Ennemi@{Dist\_Ennemi}!IsAttacking@{IsAttacking}}
+\index{IsAttacking@{IsAttacking}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{IsAttacking()}{IsAttacking()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_acd843305834d361fe22c7dbb93c89b7b} 
+bool Dist\+\_\+\+Ennemi\+::\+Is\+Attacking (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Vérifie si l\textquotesingle{}ennemi est en train d\textquotesingle{}attaquer. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+True si l\textquotesingle{}ennemi attaque, false sinon. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_a58de27b6bc854992403c4e49670ac02e}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_afad66c9b64c8332e5ab9cd43d834f013}\index{Dist\_Ennemi@{Dist\_Ennemi}!isHurt@{isHurt}}
+\index{isHurt@{isHurt}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{isHurt()}{isHurt()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_afad66c9b64c8332e5ab9cd43d834f013} 
+ennemi\+Hurt\+State Dist\+\_\+\+Ennemi\+::is\+Hurt (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Obtient l\textquotesingle{}état de blessure de l\textquotesingle{}ennemi. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}état de blessure de l\textquotesingle{}ennemi. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_ad945eeccf91ab59a57dd91f04ef272f5}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_ae3c72d6c843a20d77f5abb8a8e035f5a}\index{Dist\_Ennemi@{Dist\_Ennemi}!isShooting@{isShooting}}
+\index{isShooting@{isShooting}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{isShooting()}{isShooting()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_ae3c72d6c843a20d77f5abb8a8e035f5a} 
+bool Dist\+\_\+\+Ennemi\+::is\+Shooting (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Vérifie si l\textquotesingle{}ennemi est en train de tirer. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+True si l\textquotesingle{}ennemi tire, false sinon. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_a7ba9446165318654755058eb53f0befb}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_ab7dc41e3cf935eedafeeb14a13c5e27b}\index{Dist\_Ennemi@{Dist\_Ennemi}!itsTimeHurtElapsed@{itsTimeHurtElapsed}}
+\index{itsTimeHurtElapsed@{itsTimeHurtElapsed}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{itsTimeHurtElapsed()}{itsTimeHurtElapsed()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_ab7dc41e3cf935eedafeeb14a13c5e27b} 
+qint64 Dist\+\_\+\+Ennemi\+::its\+Time\+Hurt\+Elapsed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Obtient le temps écoulé depuis que l\textquotesingle{}ennemi a été blessé. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Temps écoulé en millisecondes. 
+\end{DoxyReturn}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_aabbdd2061dc99525f55bdc4d5dc08602}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_a02f721bcca8cc6dc19b8c1e0f1beeb93}\index{Dist\_Ennemi@{Dist\_Ennemi}!setIsAttacking@{setIsAttacking}}
+\index{setIsAttacking@{setIsAttacking}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{setIsAttacking()}{setIsAttacking()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_a02f721bcca8cc6dc19b8c1e0f1beeb93} 
+void Dist\+\_\+\+Ennemi\+::set\+Is\+Attacking (\begin{DoxyParamCaption}\item[{bool}]{attacking}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Définit si l\textquotesingle{}ennemi est en train d\textquotesingle{}attaquer. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em attacking} & True si l\textquotesingle{}ennemi attaque, false sinon. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_abc941fe2b332befa568f43705fae295d}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_acb9964515abc80481bbf1150c2c072c9}\index{Dist\_Ennemi@{Dist\_Ennemi}!setItsEtat@{setItsEtat}}
+\index{setItsEtat@{setItsEtat}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{setItsEtat()}{setItsEtat()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_acb9964515abc80481bbf1150c2c072c9} 
+void Dist\+\_\+\+Ennemi\+::set\+Its\+Etat (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Définit l\textquotesingle{}état actuel de l\textquotesingle{}ennemi. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_a760f2d310fa999d034049fae5a3b7aac}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_ad97dfea961dcd1d15affe7eccab0cf02}\index{Dist\_Ennemi@{Dist\_Ennemi}!setItsHurt@{setItsHurt}}
+\index{setItsHurt@{setItsHurt}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{setItsHurt()}{setItsHurt()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_ad97dfea961dcd1d15affe7eccab0cf02} 
+void Dist\+\_\+\+Ennemi\+::set\+Its\+Hurt (\begin{DoxyParamCaption}\item[{ennemi\+Hurt\+State}]{hurt\+State}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Définit l\textquotesingle{}état de blessure de l\textquotesingle{}ennemi. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em hurt\+State} & L\textquotesingle{}état de blessure de l\textquotesingle{}ennemi. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_ae50eca84bcf7a190245a73f082665a6e}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_acea624bb42cf53fa572ba74deeeed8ef}\index{Dist\_Ennemi@{Dist\_Ennemi}!startItsHurtTimer@{startItsHurtTimer}}
+\index{startItsHurtTimer@{startItsHurtTimer}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{startItsHurtTimer()}{startItsHurtTimer()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_acea624bb42cf53fa572ba74deeeed8ef} 
+void Dist\+\_\+\+Ennemi\+::start\+Its\+Hurt\+Timer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Démarre le timer de blessure de l\textquotesingle{}ennemi. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_a4c95d13dbfa9e73f41e3cfa13fe9ae36}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_a56140ba92779c7379889b16b8b48ddb8}\index{Dist\_Ennemi@{Dist\_Ennemi}!updatePosition@{updatePosition}}
+\index{updatePosition@{updatePosition}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{updatePosition()}{updatePosition()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_a56140ba92779c7379889b16b8b48ddb8} 
+void Dist\+\_\+\+Ennemi\+::update\+Position (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_hero}{Hero}} \texorpdfstring{$\ast$}{*}}]{a\+Hero}{, }\item[{std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}}]{some\+Obstacles}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Met à jour la position de l\textquotesingle{}ennemi en fonction du héros et des obstacles. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Hero} & Pointeur vers le héros. \\
+\hline
+{\em some\+Obstacles} & Liste des obstacles présents. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_ade4340a2fee5ae8314a4644c89760a5e}{Ennemi}}.
+
+\Hypertarget{class_dist___ennemi_a7151bb32a1e783c71f03122e20cacbe3}\index{Dist\_Ennemi@{Dist\_Ennemi}!updateProjo@{updateProjo}}
+\index{updateProjo@{updateProjo}!Dist\_Ennemi@{Dist\_Ennemi}}
+\doxysubsubsection{\texorpdfstring{updateProjo()}{updateProjo()}}
+{\footnotesize\ttfamily \label{class_dist___ennemi_a7151bb32a1e783c71f03122e20cacbe3} 
+void Dist\+\_\+\+Ennemi\+::update\+Projo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_hero}{Hero}} \texorpdfstring{$\ast$}{*}}]{a\+Hero}{, }\item[{std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}}]{some\+Obstacles}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Met à jour les projectiles de l\textquotesingle{}ennemi en fonction du héros et des obstacles. 
+
+\begin{DoxyAuthor}{Author}
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Hero} & Pointeur vers le héros. \\
+\hline
+{\em some\+Obstacles} & Liste des obstacles présents. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{class_ennemi_a7d6357341bc2342ec5545e1b6f03ff4d}{Ennemi}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+dist\+\_\+ennemi.\+h\item 
+dist\+\_\+ennemi.\+cpp\end{DoxyCompactItemize}
