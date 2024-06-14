@@ -18,20 +18,11 @@ GUI::GUI(GAME *aGame, QWidget *parent)
     // Create and start the timer for updating the animation of the hero
     animationTimer = new QTimer(this);
     connect(animationTimer, SIGNAL(timeout()), this, SLOT(animate()));
-
     animationTimer->start(200); // Update every 200 milliseconds.
 
     inventoryMenu = new Inventaire(itsGame);
-    qDebug()<<"ratio de l'inventaire";
     pauseMenu = new Pause(itsGameTime);
-    qDebug()<<"ratio de menu pause";
-
     shopMenu = new Shop(itsGame);
-    qDebug()<<"ratio de menu shop";
-
-    itsGameTime = new QElapsedTimer;
-    qDebug()<<"ratio de timer";
-
 }
 
 GUI::~GUI()
@@ -726,7 +717,7 @@ void GUI::drawDeath(QPainter *aPainter)
     aPainter->drawText(rect5, Qt::AlignCenter, tr("Vous êtes mort..."));
     aPainter->drawText(rect4, Qt::AlignCenter, tr("Appuyez sur Entrée pour relancer le jeu"));
 
-    string score = "SCORE : "+to_string(itsGame->getItsHero()->getItsScore()*(300/(itsTotalGameTime/1000)+1));
+    string score = "SCORE : "+to_string(itsGame->getItsHero()->getItsScore());
     aPainter->drawText(rect6, Qt::AlignCenter, QString::fromStdString(score));
 
 }

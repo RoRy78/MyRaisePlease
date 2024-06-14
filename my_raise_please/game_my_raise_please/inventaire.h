@@ -1,10 +1,6 @@
 #ifndef INVENTAIRE_H
 #define INVENTAIRE_H
 
-#include <QWidget>
-#include <QLabel>
-#include <QPushButton>
-#include <QKeyEvent>
 #include "include.h"
 #include "gui.h"
 

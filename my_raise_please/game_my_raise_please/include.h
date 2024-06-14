@@ -1,6 +1,20 @@
 #ifndef INCLUDE_H
 #define INCLUDE_H
 
+#ifdef QT_GUI_LIB
+#include <QWidget>
+#include <QFontDatabase>
+#include <QPushButton>
+#include <QKeyEvent>
+#include <QVBoxLayout>
+#include <QMessageBox>
+#include <QApplication>
+#include <QPainter>
+#include <QTransform>
+#include <QIcon>
+#include <QLabel>
+#endif
+
 #include <QDebug>
 #include <QElapsedTimer>
 #include <QRect>
@@ -9,21 +23,10 @@
 #include <QPoint>
 #include <QTimer>
 #include <QObject>
-#include <QWidget>
-#include <QFontDatabase>
 #include <cstdlib>
-#include <QPushButton>
-#include <QKeyEvent>
-#include <QVBoxLayout>
-#include <QMessageBox>
-#include <QApplication>
-#include <QPainter>
 #include <QString>
-#include <QTransform>
 #include <time.h>
-#include <QIcon>
 #include <QTimer>
-
 #include <vector>
 #include <list>
 #include <map>

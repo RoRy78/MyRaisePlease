@@ -6,7 +6,7 @@
 #include "menu.h"
 #include "inventaire.h"
 #include "game.h"
-#include <shop.h>
+#include "shop.h"
 #include "ennemi.h"
 
 const string damage = "Dégats : ";

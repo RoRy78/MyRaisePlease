@@ -1,4 +1,5 @@
 #include "inventaire.h"
+#include "include.h"
 
 Inventaire::Inventaire(GAME *aGame, QWidget *parent): QWidget(parent), itsGame(aGame)
 {

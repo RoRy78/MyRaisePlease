@@ -1,11 +1,7 @@
 #ifndef SHOP_H
 #define SHOP_H
 
-#include <QWidget>
-#include <QPushButton>
-#include <QKeyEvent>
-#include <QLabel>
-#include <QFontDatabase>
+#include "include.h"
 #include "gui.h"
 
 class GAME;
