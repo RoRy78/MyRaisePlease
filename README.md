@@ -32,5 +32,5 @@ An error message may appear because the software is not verified, so you must go
 - **P**: Start/close pause
 - **Left click**: Melee attack
 - **Right click**: Ranged attack
-- **M ** :  Launch/close the merchant (when you are near)
+- **M** :  Launch/close the merchant (when you are near)
 ```
