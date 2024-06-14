@@ -1,0 +1,103 @@
+\doxysection{Munitions Class Reference}
+\hypertarget{class_munitions}{}\label{class_munitions}\index{Munitions@{Munitions}}
+
+
+Classe représentant les munitions dans le jeu.  
+
+
+
+
+{\ttfamily \#include $<$munitions.\+h$>$}
+
+Inheritance diagram for Munitions\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_munitions}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_munitions_a80b55688a7d7974b16f7d7b5d4f7a4dc}{Munitions}} (int a\+Damage, \mbox{\hyperlink{class_items}{Items}} an\+Item)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_munitions}{Munitions}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_items}{Items}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_items_acfb4e9caa93c9b3fdf2e528fbcb66111}{Items}} (const \mbox{\hyperlink{class_items}{Items}} \&an\+Item)
+\begin{DoxyCompactList}\small\item\em Constructeur par copie de la classe \doxylink{class_items}{Items}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_items_abcde82ea9e99cccfe8fd6ec7ada72067}{Items}} (std\+::string a\+Name, QRect a\+Sprite, std\+::string a\+Type)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_items}{Items}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_items_afa78ed904fb484f27b9518a465dece13}{Items}} (std\+::string a\+Name, QRect a\+Sprite, std\+::string a\+Type, int a\+Capacity, int a\+Quantity, bool \mbox{\hyperlink{class_items_aebdaebe35dce7527ae30545e2535efd3}{is\+On\+The\+Floor}}=false)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_items}{Items}. \end{DoxyCompactList}\item 
+QRect \mbox{\hyperlink{class_items_a7fbfbb086c07decbd9e9ade7cadf5a34}{get\+Its\+QRect}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le rectangle délimitant le sprite de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_items_a85ad9edd0b6e94444c33e4a95d6b80d9}{get\+Its\+Name}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le nom de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_items_aa2440afd51381d24f2de4ae8621914b8}{get\+Its\+Type}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le type de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_items_ad7fbdb0d8595a65916d5f210381688b0}{get\+Its\+Quantity}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer la quantité actuelle de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_items_a6d354d12e450d36f56c55e41a6d7fc76}{get\+Its\+Capacity}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer la capacité maximale de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_items_a84048a5456eafe35a08a875701c72a6d}{set\+Its\+Quantity}} (int a\+Quantity)
+\begin{DoxyCompactList}\small\item\em Setter pour définir la quantité actuelle de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_items_aa4cd1fce3415d1d19b51966f94ea65e0}{set\+Position}} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Définit la position de l\textquotesingle{}objet. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_items_aebdaebe35dce7527ae30545e2535efd3}{is\+On\+The\+Floor}} ()
+\begin{DoxyCompactList}\small\item\em Indique si l\textquotesingle{}objet est sur le sol. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_items_a2a00032c795e11440d70f42fd5083f38}{set\+Its\+On\+The\+Floor}} (bool a\+State)
+\begin{DoxyCompactList}\small\item\em Setter pour définir si l\textquotesingle{}objet est sur le sol. \end{DoxyCompactList}\item 
+QPixmap \mbox{\hyperlink{class_items_a0dc954f0bb2e2fb818c46ab2ab28469d}{get\+Its\+Model}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le modèle graphique de l\textquotesingle{}objet. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_items}{Items}}}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{class_items_a0455fca06e434247d223299eb916d279}{its\+Name}}
+\item 
+QRect \mbox{\hyperlink{class_items_a60b3b1fff4a57202143e28168c1dc8dd}{its\+Sprite}}
+\item 
+std\+::string \mbox{\hyperlink{class_items_a01be684820b3d439e383ef985eb13c5b}{its\+Type}}
+\item 
+int \mbox{\hyperlink{class_items_a1fbe54f857c28e9c0554ee35e12c40ea}{its\+Capacity}} = 1
+\item 
+int \mbox{\hyperlink{class_items_ab4424b602bef8c6f0bfacb30a2c202d3}{its\+Quantity}} = 1
+\item 
+bool \mbox{\hyperlink{class_items_a6e8822a190a9f47e3312c0f8717c09ed}{its\+On\+The\+Floor}} = false
+\item 
+QPixmap \mbox{\hyperlink{class_items_a9fe9f31a0003192018ccc9d07b22781d}{its\+Model}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant les munitions dans le jeu. 
+
+Cette classe hérite de la classe \doxylink{class_items}{Items} et encapsule les attributs spécifiques aux munitions. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_munitions_a80b55688a7d7974b16f7d7b5d4f7a4dc}\index{Munitions@{Munitions}!Munitions@{Munitions}}
+\index{Munitions@{Munitions}!Munitions@{Munitions}}
+\doxysubsubsection{\texorpdfstring{Munitions()}{Munitions()}}
+{\footnotesize\ttfamily \label{class_munitions_a80b55688a7d7974b16f7d7b5d4f7a4dc} 
+Munitions\+::\+Munitions (\begin{DoxyParamCaption}\item[{int}]{a\+Damage}{, }\item[{\mbox{\hyperlink{class_items}{Items}}}]{an\+Item}{}\end{DoxyParamCaption})}
+
+
+
+Constructeur de la classe \doxylink{class_munitions}{Munitions}. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Damage} & Dommage infligé par les munitions. \\
+\hline
+{\em an\+Item} & Objet de base auquel les munitions sont associées. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+munitions.\+h\item 
+munitions.\+cpp\end{DoxyCompactItemize}

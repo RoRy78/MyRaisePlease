@@ -1,0 +1,34 @@
+\doxysection{marchand.\+h}
+\hypertarget{marchand_8h_source}{}\label{marchand_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MARCHAND\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MARCHAND\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}items.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}avatar.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}include.h"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_marchand}{Marchand}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_avatar}{Avatar}}}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00016\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00017\ \ \ \ \ std::string\ itsName;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{int}\ itsEtage;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{int}\ itsSalle;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00020\ \ \ \ \ std::vector<std::pair<Items,\ int>>\ *\ itsSellings;\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{class_marchand_a9f633ab787803fc8440d6601ecc8ca37}{Marchand}}(QRect\ aRect,\ \textcolor{keywordtype}{float}\ aSpeed,\ \textcolor{keywordtype}{int}\ aHealth);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_marchand_a3732b5d88ca46055c823f4d22f9ea055}{addASelling}}(\mbox{\hyperlink{class_items}{Items}}\ anItem,\ \textcolor{keywordtype}{int}\ aPrice);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_marchand_a3398eebf90cde0ddacf796eb859e2fca}{setItsEtage}}(\textcolor{keywordtype}{int}\ anEtage);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_marchand_a09375adf7d154aa774b032ea33b61c6e}{setItsSalle}}(\textcolor{keywordtype}{int}\ aSalle);}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_marchand_ad4fca5f518ccaa1a8e8bb0a0b84992a3}{getItsEtage}}();}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_marchand_a26c1a7832bdac4dc8624c031d0f4f393}{getItsSalle}}();}
+\DoxyCodeLine{00067\ \};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MARCHAND\_H}}
+
+\end{DoxyCode}

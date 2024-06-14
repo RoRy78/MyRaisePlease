@@ -1,0 +1,191 @@
+\doxysection{GUI Class Reference}
+\hypertarget{class_g_u_i}{}\label{class_g_u_i}\index{GUI@{GUI}}
+
+
+Interface graphique principale du jeu.  
+
+
+
+
+{\ttfamily \#include $<$gui.\+h$>$}
+
+Inheritance diagram for GUI\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_g_u_i}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_g_u_i_aec3f7c661d6766e2aafb5eaf8d8baf18}{animate}} ()
+\begin{DoxyCompactList}\small\item\em Slot pour l\textquotesingle{}animation de l\textquotesingle{}interface graphique. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_g_u_i_aa2953da866aa8cb77db1dc67362d237b}{GUI}} (\mbox{\hyperlink{class_g_a_m_e}{GAME}} \texorpdfstring{$\ast$}{*}a\+Game, QWidget \texorpdfstring{$\ast$}{*}parent=nullptr)
+\begin{DoxyCompactList}\small\item\em Constructeur pour initialiser l\textquotesingle{}interface graphique avec un objetchg de jeu. \end{DoxyCompactList}\item 
+\Hypertarget{class_g_u_i_ac9cae2328dcb5d83bdfaeca49a2eb695}\label{class_g_u_i_ac9cae2328dcb5d83bdfaeca49a2eb695} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+GUI} ()
+\begin{DoxyCompactList}\small\item\em Destructeur pour nettoyer les ressources de l\textquotesingle{}interface graphique. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_g_u_i_aa3200f9b2ef777509ac636174392e065}{paint\+Event}} (QPaint\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Redéfinition de l\textquotesingle{}événement de peinture pour dessiner les composants de l\textquotesingle{}interface. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_g_u_i_afd9a9f7c1a34f6b632a12c2e6469f6ba}{key\+Press\+Event}} (QKey\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Redéfinition de l\textquotesingle{}événement de pression de touche pour gérer l\textquotesingle{}entrée utilisateur. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_g_u_i_a298fd96997575cfc4c678ef1f628a551}{key\+Release\+Event}} (QKey\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Redéfinition de l\textquotesingle{}événement de libération de touche pour gérer l\textquotesingle{}entrée utilisateur. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_g_u_i_a2ded63f37b77c27f6808a5abbe8e4453}{mouse\+Release\+Event}} (QMouse\+Event \texorpdfstring{$\ast$}{*}event) override
+\begin{DoxyCompactList}\small\item\em Redéfinition de l\textquotesingle{}événement de libération de souris pour gérer l\textquotesingle{}entrée utilisateur. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface graphique principale du jeu. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+
+Wilson Maillard 
+
+Arthur Promis 
+
+Jules Lengronne 
+
+Esteban Guy Cette classe gère l\textquotesingle{}interface utilisateur et interagit avec la logique de jeu. 
+\end{DoxyAuthor}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_g_u_i_aa2953da866aa8cb77db1dc67362d237b}\index{GUI@{GUI}!GUI@{GUI}}
+\index{GUI@{GUI}!GUI@{GUI}}
+\doxysubsubsection{\texorpdfstring{GUI()}{GUI()}}
+{\footnotesize\ttfamily \label{class_g_u_i_aa2953da866aa8cb77db1dc67362d237b} 
+GUI\+::\+GUI (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_g_a_m_e}{GAME}} \texorpdfstring{$\ast$}{*}}]{a\+Game}{, }\item[{QWidget \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})}
+
+
+
+Constructeur pour initialiser l\textquotesingle{}interface graphique avec un objetchg de jeu. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Game} & Objet \doxylink{class_g_a_m_e}{GAME} gérant la logique du jeu. \\
+\hline
+{\em parent} & Widget parent optionnel. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_g_u_i_aec3f7c661d6766e2aafb5eaf8d8baf18}\index{GUI@{GUI}!animate@{animate}}
+\index{animate@{animate}!GUI@{GUI}}
+\doxysubsubsection{\texorpdfstring{animate}{animate}}
+{\footnotesize\ttfamily \label{class_g_u_i_aec3f7c661d6766e2aafb5eaf8d8baf18} 
+void GUI\+::animate (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Slot pour l\textquotesingle{}animation de l\textquotesingle{}interface graphique. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\Hypertarget{class_g_u_i_afd9a9f7c1a34f6b632a12c2e6469f6ba}\index{GUI@{GUI}!keyPressEvent@{keyPressEvent}}
+\index{keyPressEvent@{keyPressEvent}!GUI@{GUI}}
+\doxysubsubsection{\texorpdfstring{keyPressEvent()}{keyPressEvent()}}
+{\footnotesize\ttfamily \label{class_g_u_i_afd9a9f7c1a34f6b632a12c2e6469f6ba} 
+void GUI\+::key\+Press\+Event (\begin{DoxyParamCaption}\item[{QKey\+Event \texorpdfstring{$\ast$}{*}}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Redéfinition de l\textquotesingle{}événement de pression de touche pour gérer l\textquotesingle{}entrée utilisateur. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+
+Arthur Promis 
+
+Jules Lengronne 
+
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em event} & L\textquotesingle{}événement de touche. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_g_u_i_a298fd96997575cfc4c678ef1f628a551}\index{GUI@{GUI}!keyReleaseEvent@{keyReleaseEvent}}
+\index{keyReleaseEvent@{keyReleaseEvent}!GUI@{GUI}}
+\doxysubsubsection{\texorpdfstring{keyReleaseEvent()}{keyReleaseEvent()}}
+{\footnotesize\ttfamily \label{class_g_u_i_a298fd96997575cfc4c678ef1f628a551} 
+void GUI\+::key\+Release\+Event (\begin{DoxyParamCaption}\item[{QKey\+Event \texorpdfstring{$\ast$}{*}}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Redéfinition de l\textquotesingle{}événement de libération de touche pour gérer l\textquotesingle{}entrée utilisateur. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+
+Arthur Promis 
+
+Jules Lengronne 
+
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em event} & L\textquotesingle{}événement de touche. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_g_u_i_a2ded63f37b77c27f6808a5abbe8e4453}\index{GUI@{GUI}!mouseReleaseEvent@{mouseReleaseEvent}}
+\index{mouseReleaseEvent@{mouseReleaseEvent}!GUI@{GUI}}
+\doxysubsubsection{\texorpdfstring{mouseReleaseEvent()}{mouseReleaseEvent()}}
+{\footnotesize\ttfamily \label{class_g_u_i_a2ded63f37b77c27f6808a5abbe8e4453} 
+void GUI\+::mouse\+Release\+Event (\begin{DoxyParamCaption}\item[{QMouse\+Event \texorpdfstring{$\ast$}{*}}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Redéfinition de l\textquotesingle{}événement de libération de souris pour gérer l\textquotesingle{}entrée utilisateur. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em event} & L\textquotesingle{}événement de souris. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_g_u_i_aa3200f9b2ef777509ac636174392e065}\index{GUI@{GUI}!paintEvent@{paintEvent}}
+\index{paintEvent@{paintEvent}!GUI@{GUI}}
+\doxysubsubsection{\texorpdfstring{paintEvent()}{paintEvent()}}
+{\footnotesize\ttfamily \label{class_g_u_i_aa3200f9b2ef777509ac636174392e065} 
+void GUI\+::paint\+Event (\begin{DoxyParamCaption}\item[{QPaint\+Event \texorpdfstring{$\ast$}{*}}]{event}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Redéfinition de l\textquotesingle{}événement de peinture pour dessiner les composants de l\textquotesingle{}interface. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+
+Wilson Maillard 
+
+Arthur Promis 
+
+Jules Lengronne 
+
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em event} & L\textquotesingle{}événement de peinture. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+gui.\+h\item 
+gui.\+cpp\end{DoxyCompactItemize}

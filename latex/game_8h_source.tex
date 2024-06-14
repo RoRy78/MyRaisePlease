@@ -1,0 +1,80 @@
+\doxysection{game.\+h}
+\hypertarget{game_8h_source}{}\label{game_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ GAME\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ GAME\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}include.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}etage.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}hero.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}obstacle.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{enum}\ GameState\ \{}
+\DoxyCodeLine{00014\ \ \ \ \ Home,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00015\ \ \ \ \ Playing,\ \ \ \ }
+\DoxyCodeLine{00016\ \ \ \ \ Paused,\ \ \ \ \ }
+\DoxyCodeLine{00017\ \ \ \ \ Inventory,\ \ }
+\DoxyCodeLine{00018\ \ \ \ \ Shopping,\ \ \ }
+\DoxyCodeLine{00019\ \ \ \ \ gameOver\ \ \ \ }
+\DoxyCodeLine{00020\ \};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_g_a_m_e}{GAME}}\ :\ \textcolor{keyword}{public}\ QObject}
+\DoxyCodeLine{00029\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ itsWidth;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{int}\ itsHeight;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00035\ \ \ \ \ std::vector<etage*>\ *\ itsEtages;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{class_hero}{Hero}}\ *\ itsHero;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00037\ \ \ \ \ std::list<Obstacle\ *>*\ itsObstacles;\ \ \ \ }
+\DoxyCodeLine{00038\ \ \ \ \ QTimer*\ itsTimer;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{int}\ itsCurrentEtage;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{int}\ itsCurrentSalle;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ GameState\ currentState;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//MusicManager\ *musicPlayer;\ \ \ \ \ \ \ \ \ \ \ \ /**<\ Gestionnaire\ de\ musique\ pour\ le\ jeu.\ */}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00054\ \ \ \ \ \mbox{\hyperlink{class_g_a_m_e_aab7d8907631ca808f4f34958f817f40d}{GAME}}(QObject*\ anObject\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00059\ \ \ \ \ \mbox{\hyperlink{class_g_a_m_e_ad107989279e97754933652a379b3ba78}{\string~GAME}}();}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_g_a_m_e_a83fa51d6f237521d0f9f76ae7fc75ccc}{getItsWidth}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_g_a_m_e_a22fe58176d0468c4247b4c3a0bf313ae}{getItsHeight}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_g_a_m_e_aa54756f489670df9990b887401029417}{getItsCurrentEtage}}();}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_g_a_m_e_a800020d67be8f4f769da5e1a3be969cf}{getItsCurrentSalle}}();}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00094\ \ \ \ \ \mbox{\hyperlink{class_hero}{Hero}}*\ \mbox{\hyperlink{class_g_a_m_e_adfd5690ba893c1775c77c6aea3dbce95}{getItsHero}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00101\ \ \ \ \ std::vector<etage*>\ *\ \mbox{\hyperlink{class_g_a_m_e_a0858b922a2e1cff1e0ff5b5ea3c57f43}{getItsEtages}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00108\ \ \ \ \ QTimer*\ \mbox{\hyperlink{class_g_a_m_e_a3529bb6d6b8683071e5e680a504a3eac}{getItsTimer}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_a_m_e_a330fa1b3c92f45f2b047d093fea6cb2a}{showInventory}}();}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_a_m_e_a4e4732288806a090e180b15a225ec806}{pauseGame}}();}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_a_m_e_a3d7faec25b998778caaf5e0e583d8246}{resumeGame}}();}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_a_m_e_ad0f148c928d50d15c843be846f2eaf0c}{goToShop}}();}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_a_m_e_a3f7851514df16fdf2eb2a7e9b3fb28af}{goToHomePage}}();}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_a_m_e_ab3679b56ec5b38127732aa64dd15573b}{startGame}}();}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_a_m_e_a77136b951851d5b829e3b723a5deb3f2}{togglePause}}();}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00157\ \ \ \ \ GameState\ \mbox{\hyperlink{class_g_a_m_e_ab71e23f314b2f0f7f9743f68292f8c28}{getItsMenu}}();}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_a_m_e_aca84fe2bf90d2a82e5b09cf11b64a79f}{resetGame}}();}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keywordtype}{void}\ gameLoop();}
+\DoxyCodeLine{00170\ \};}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GAME\_H}}
+
+\end{DoxyCode}

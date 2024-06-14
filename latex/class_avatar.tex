@@ -1,0 +1,170 @@
+\doxysection{Avatar Class Reference}
+\hypertarget{class_avatar}{}\label{class_avatar}\index{Avatar@{Avatar}}
+
+
+Classe représentant un avatar dans le jeu.  
+
+
+
+
+{\ttfamily \#include $<$avatar.\+h$>$}
+
+Inheritance diagram for Avatar\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_avatar}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_avatar_af181b5e403e6581c7c60cf3083f58320}{Avatar}} (QRect a\+Avatar, float a\+Speed, int a\+Health)
+\begin{DoxyCompactList}\small\item\em Constructeur pour créer un avatar avec une position, une vitesse et des points de santé. \end{DoxyCompactList}\item 
+QRect \mbox{\hyperlink{class_avatar_a63d408870f2d9d12ce06a1c313d87f7f}{get\+Its\+Avatar}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le rectangle représentant la position et la taille de l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_avatar_a116bd169f6029e2d18588a36d00251f0}{get\+Its\+Health}} ()
+\begin{DoxyCompactList}\small\item\em Obtient les points de santé de l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_avatar_a352ce3856d0da1858dd319b7b6f031f4}{get\+Hurt}} (int a\+Damage)
+\begin{DoxyCompactList}\small\item\em Inflige des dégâts à l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_avatar_adf67020231204b2871b8e6b277fd752e}{set\+Its\+Speed}} (int a\+Multiplier)
+\begin{DoxyCompactList}\small\item\em Définit la vitesse de l\textquotesingle{}avatar avec un multiplicateur. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+QRect \mbox{\hyperlink{class_avatar_a81c5d6bfdf2122300c96cd9d1a7cbdfc}{its\+Avatar}}
+\item 
+float \mbox{\hyperlink{class_avatar_ae2a3b4f542bbebe25247ccfdd9c1db56}{its\+Speed}}
+\item 
+int \mbox{\hyperlink{class_avatar_a4693df780ac87f0fddb6ecc15f57d9de}{its\+Health}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant un avatar dans le jeu. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne La classe \doxylink{class_avatar}{Avatar} gère les attributs et comportements de base d\textquotesingle{}un avatar, tels que sa position, sa vitesse et sa santé. 
+\end{DoxyAuthor}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_avatar_af181b5e403e6581c7c60cf3083f58320}\index{Avatar@{Avatar}!Avatar@{Avatar}}
+\index{Avatar@{Avatar}!Avatar@{Avatar}}
+\doxysubsubsection{\texorpdfstring{Avatar()}{Avatar()}}
+{\footnotesize\ttfamily \label{class_avatar_af181b5e403e6581c7c60cf3083f58320} 
+Avatar\+::\+Avatar (\begin{DoxyParamCaption}\item[{QRect}]{a\+Avatar}{, }\item[{float}]{a\+Speed}{, }\item[{int}]{a\+Health}{}\end{DoxyParamCaption})}
+
+
+
+Constructeur pour créer un avatar avec une position, une vitesse et des points de santé. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Avatar} & Rectangle représentant la position et la taille de l\textquotesingle{}avatar. \\
+\hline
+{\em a\+Speed} & Vitesse de déplacement de l\textquotesingle{}avatar. \\
+\hline
+{\em a\+Health} & Points de santé de l\textquotesingle{}avatar. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_avatar_a352ce3856d0da1858dd319b7b6f031f4}\index{Avatar@{Avatar}!getHurt@{getHurt}}
+\index{getHurt@{getHurt}!Avatar@{Avatar}}
+\doxysubsubsection{\texorpdfstring{getHurt()}{getHurt()}}
+{\footnotesize\ttfamily \label{class_avatar_a352ce3856d0da1858dd319b7b6f031f4} 
+void Avatar\+::get\+Hurt (\begin{DoxyParamCaption}\item[{int}]{a\+Damage}{}\end{DoxyParamCaption})}
+
+
+
+Inflige des dégâts à l\textquotesingle{}avatar. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Damage} & La quantité de dégâts à infliger. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_avatar_a63d408870f2d9d12ce06a1c313d87f7f}\index{Avatar@{Avatar}!getItsAvatar@{getItsAvatar}}
+\index{getItsAvatar@{getItsAvatar}!Avatar@{Avatar}}
+\doxysubsubsection{\texorpdfstring{getItsAvatar()}{getItsAvatar()}}
+{\footnotesize\ttfamily \label{class_avatar_a63d408870f2d9d12ce06a1c313d87f7f} 
+QRect Avatar\+::get\+Its\+Avatar (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient le rectangle représentant la position et la taille de l\textquotesingle{}avatar. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Le rectangle de l\textquotesingle{}avatar. 
+\end{DoxyReturn}
+\Hypertarget{class_avatar_a116bd169f6029e2d18588a36d00251f0}\index{Avatar@{Avatar}!getItsHealth@{getItsHealth}}
+\index{getItsHealth@{getItsHealth}!Avatar@{Avatar}}
+\doxysubsubsection{\texorpdfstring{getItsHealth()}{getItsHealth()}}
+{\footnotesize\ttfamily \label{class_avatar_a116bd169f6029e2d18588a36d00251f0} 
+int Avatar\+::get\+Its\+Health (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient les points de santé de l\textquotesingle{}avatar. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Les points de santé de l\textquotesingle{}avatar. 
+\end{DoxyReturn}
+\Hypertarget{class_avatar_adf67020231204b2871b8e6b277fd752e}\index{Avatar@{Avatar}!setItsSpeed@{setItsSpeed}}
+\index{setItsSpeed@{setItsSpeed}!Avatar@{Avatar}}
+\doxysubsubsection{\texorpdfstring{setItsSpeed()}{setItsSpeed()}}
+{\footnotesize\ttfamily \label{class_avatar_adf67020231204b2871b8e6b277fd752e} 
+void Avatar\+::set\+Its\+Speed (\begin{DoxyParamCaption}\item[{int}]{a\+Multiplier}{}\end{DoxyParamCaption})}
+
+
+
+Définit la vitesse de l\textquotesingle{}avatar avec un multiplicateur. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Multiplier} & Le multiplicateur pour la vitesse de l\textquotesingle{}avatar. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_avatar_a81c5d6bfdf2122300c96cd9d1a7cbdfc}\index{Avatar@{Avatar}!itsAvatar@{itsAvatar}}
+\index{itsAvatar@{itsAvatar}!Avatar@{Avatar}}
+\doxysubsubsection{\texorpdfstring{itsAvatar}{itsAvatar}}
+{\footnotesize\ttfamily \label{class_avatar_a81c5d6bfdf2122300c96cd9d1a7cbdfc} 
+QRect Avatar\+::its\+Avatar\hspace{0.3cm}{\ttfamily [protected]}}
+
+Rectangle représentant la position et la taille de l\textquotesingle{}avatar. \Hypertarget{class_avatar_a4693df780ac87f0fddb6ecc15f57d9de}\index{Avatar@{Avatar}!itsHealth@{itsHealth}}
+\index{itsHealth@{itsHealth}!Avatar@{Avatar}}
+\doxysubsubsection{\texorpdfstring{itsHealth}{itsHealth}}
+{\footnotesize\ttfamily \label{class_avatar_a4693df780ac87f0fddb6ecc15f57d9de} 
+int Avatar\+::its\+Health\hspace{0.3cm}{\ttfamily [protected]}}
+
+Points de santé de l\textquotesingle{}avatar. \Hypertarget{class_avatar_ae2a3b4f542bbebe25247ccfdd9c1db56}\index{Avatar@{Avatar}!itsSpeed@{itsSpeed}}
+\index{itsSpeed@{itsSpeed}!Avatar@{Avatar}}
+\doxysubsubsection{\texorpdfstring{itsSpeed}{itsSpeed}}
+{\footnotesize\ttfamily \label{class_avatar_ae2a3b4f542bbebe25247ccfdd9c1db56} 
+float Avatar\+::its\+Speed\hspace{0.3cm}{\ttfamily [protected]}}
+
+Vitesse de déplacement de l\textquotesingle{}avatar. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+avatar.\+h\item 
+avatar.\+cpp\end{DoxyCompactItemize}

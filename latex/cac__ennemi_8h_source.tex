@@ -1,0 +1,64 @@
+\doxysection{cac\+\_\+ennemi.\+h}
+\hypertarget{cac__ennemi_8h_source}{}\label{cac__ennemi_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CAC\_ENNEMI\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CAC\_ENNEMI\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}include.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}ennemi.h"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_ca_c___ennemi}{CaC\_Ennemi}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_ennemi}{Ennemi}}}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00016\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{int}\ direction;\ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{bool}\ isAttacking;\ }
+\DoxyCodeLine{00019\ \ \ \ \ std::vector<QPoint>\ chemin;\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{int}\ currentIndex;\ }
+\DoxyCodeLine{00021\ \ \ \ \ QElapsedTimer\ attackCooldownTimer;\ }
+\DoxyCodeLine{00022\ \ \ \ \ QElapsedTimer\ detectionTimer;\ }
+\DoxyCodeLine{00023\ \ \ \ \ QElapsedTimer\ detectionCooldownTimer;\ }
+\DoxyCodeLine{00024\ \ \ \ \ QElapsedTimer\ itsHurtTimer;\ }
+\DoxyCodeLine{00025\ \ \ \ \ ennemiHurtState\ hurt\ =\ E\_SAFE;\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00038\ \ \ \ \ \mbox{\hyperlink{class_ca_c___ennemi_a55a5b6217f052186e9b66f9bea3844ee}{CaC\_Ennemi}}(\textcolor{keywordtype}{int}\ ID,\ \textcolor{keywordtype}{int}\ damage,\ QRect\ aAvatar,\ \textcolor{keywordtype}{float}\ aSpeed,\ \textcolor{keywordtype}{int}\ aHealth,\ \textcolor{keywordtype}{int}\ nbBadge);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_ca_c___ennemi_a6ed1350bf8323439e7d89dceecf4629c}{updatePosition}}(\mbox{\hyperlink{class_hero}{Hero}}\ *aHero,\ std::list<Obstacle*>\ *\ someObstacles);}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_ca_c___ennemi_a7454686d81c1010d9fd148c24b63dfaa}{attack}}(\mbox{\hyperlink{class_hero}{Hero}}*\ aHero,\ std::list<Obstacle*>\ *\ someObstacles);}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_ca_c___ennemi_ab413b02d962069b943ea7148e26c402a}{heroDetection}}(\mbox{\hyperlink{class_hero}{Hero}}*\ aHero);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_ca_c___ennemi_ad8edd590289c2669c6badc6c20c8e6bc}{add\_point}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_ca_c___ennemi_a34f3ac10199f0ef1e1459ac3924eecbe}{startItsHurtTimer}}();}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00083\ \ \ \ \ qint64\ \mbox{\hyperlink{class_ca_c___ennemi_ab653e68036d3d4d7c4a7ee22d2f5d8c2}{itsTimeHurtElapsed}}();}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{comment}{//\ Getters}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_ca_c___ennemi_a898f9c791bf45b521b973de220c5e5db}{getItsDirection}}();}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_ca_c___ennemi_a7327bdb75fa6b1f9a3fb08bd8ce879d4}{IsAttacking}}();}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00106\ \ \ \ \ QElapsedTimer\ \mbox{\hyperlink{class_ca_c___ennemi_ae01d92e5afaaaad7f28c854cf8072728}{getItsHurtTimer}}();}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00113\ \ \ \ \ ennemiHurtState\ \mbox{\hyperlink{class_ca_c___ennemi_a397d2a7250cedef3aed7c6d1a9527dee}{isHurt}}();}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_ca_c___ennemi_abf74976980490e2e701953be07710657}{getItsDetectionTimer}}();}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{comment}{//\ Setters}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_ca_c___ennemi_a298b7b770e32351fa31db989dbccd055}{setIsAttacking}}(\textcolor{keywordtype}{bool}\ attacking);}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_ca_c___ennemi_ad236a147ea09cbf86918410f19da9f6a}{setItsHurt}}(ennemiHurtState\ hurtState);}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_ca_c___ennemi_a13db4f095c024f6b8f4d19f92a554b22}{setItsEtat}}();}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_ca_c___ennemi_a98866a5127f34754c6ba9056cc36e848}{updateProjo}}(\mbox{\hyperlink{class_hero}{Hero}}\ *aHero,\ std::list<Obstacle\ *>\ *someObstacles);}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_ca_c___ennemi_ab1ac2f15cea8315e0423956abbed9abe}{isShooting}}();}
+\DoxyCodeLine{00158\ \};}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CAC\_ENNEMI\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,60 @@
+\doxysection{boss.\+h}
+\hypertarget{boss_8h_source}{}\label{boss_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ BOSS\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ BOSS\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}include.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}ennemi.h"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{enum}\ typeOfAttack\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ cac,\ \ }
+\DoxyCodeLine{00013\ \ \ \ \ dist,\ }
+\DoxyCodeLine{00014\ \ \ \ \ none\ \ }
+\DoxyCodeLine{00015\ \};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_boss}{Boss}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_ennemi}{Ennemi}}}
+\DoxyCodeLine{00025\ \{}
+\DoxyCodeLine{00026\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{int}\ direction;\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{bool}\ isAttacking;\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{bool}\ IsShooting\ =\ \textcolor{keyword}{false};\ }
+\DoxyCodeLine{00030\ \ \ \ \ QElapsedTimer\ attackCooldownTimer;\ }
+\DoxyCodeLine{00031\ \ \ \ \ std::vector<QPoint>\ chemin;\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ currentIndex;\ }
+\DoxyCodeLine{00033\ \ \ \ \ QElapsedTimer\ detectionTimer;\ }
+\DoxyCodeLine{00034\ \ \ \ \ QElapsedTimer\ detectionCooldownTimer;\ }
+\DoxyCodeLine{00035\ \ \ \ \ typeOfAttack\ itsAttack;\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{int}\ itsProjoDirection;\ }
+\DoxyCodeLine{00038\ \ \ \ \ dir\ itsDirection\ =\ UP;\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00051\ \ \ \ \ \mbox{\hyperlink{class_boss_af13bf1fe7de2eb129b769bb3b32f4073}{Boss}}(\textcolor{keywordtype}{int}\ ID,\ \textcolor{keywordtype}{int}\ damage,\ QRect\ aAvatar,\ \textcolor{keywordtype}{float}\ aSpeed,\ \textcolor{keywordtype}{int}\ aHealth,\ \textcolor{keywordtype}{int}\ nbBadge);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_boss_a0c277c4f783641b8e7fd040e402e49ab}{add\_point}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_boss_afaaeaee577e4d7d6df9baa846b5f04b3}{setItsEtat}}();}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_boss_aa1853722527e7b580a1fe06022ba6693}{attack}}(\mbox{\hyperlink{class_hero}{Hero}}*\ aHero,\ std::list<Obstacle*>\ *\ someObstacles);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_boss_a73ef77435bcb09fd5484170f0348bcd1}{updatePosition}}(\mbox{\hyperlink{class_hero}{Hero}}\ *aHero,\ std::list<Obstacle*>\ *\ someObstacles);}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_boss_a8136a76bcaa83f15a4d4fef1d0ad0c7c}{heroDetection}}(\mbox{\hyperlink{class_hero}{Hero}}*\ aHero);}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_boss_aadcd5bb36d3a6af10748972d0b65a5c3}{setIsAttacking}}(\textcolor{keywordtype}{bool}\ attacking);}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_boss_a4223e426023de9c6264afdf8f072a2de}{IsAttacking}}();}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_boss_a09983f76d0d98897351e84663e7df08c}{getItsDirection}}();}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_boss_adee84ab9925734e7ab3e76b77fb0482c}{isShooting}}();}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00124\ \ \ \ \ typeOfAttack\ \mbox{\hyperlink{class_boss_a465fcabe46903051f4a6895109496903}{getItsAttack}}();}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_boss_a8048e871d2b03b018e5ae8aa268520d6}{updateProjo}}(\mbox{\hyperlink{class_hero}{Hero}}\ *aHero,\ std::list<Obstacle\ *>\ *someObstacles);}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00139\ \ \ \ \ QRect*\ \mbox{\hyperlink{class_boss_adbf47cd41e1c89eb57b0ef115f1dded2}{getItsProjo}}();}
+\DoxyCodeLine{00140\ \};}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ BOSS\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,909 @@
+\doxysection{Hero Class Reference}
+\hypertarget{class_hero}{}\label{class_hero}\index{Hero@{Hero}}
+
+
+Représente le personnage principal du jeu.  
+
+
+
+
+{\ttfamily \#include $<$hero.\+h$>$}
+
+Inheritance diagram for Hero\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_hero}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_hero_ab5920677a4b5cb59d6f513922d037dca}\label{class_hero_ab5920677a4b5cb59d6f513922d037dca} 
+{\bfseries Hero} ()
+\begin{DoxyCompactList}\small\item\em Constructeur par défaut du héros. \end{DoxyCompactList}\item 
+\Hypertarget{class_hero_a5aeef41ede5a80dc29c5acd7b553c4da}\label{class_hero_a5aeef41ede5a80dc29c5acd7b553c4da} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Hero} ()
+\begin{DoxyCompactList}\small\item\em Destructeur du héros pour nettoyer les ressources. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_ac0063e6e8d28aa6cd5aef9a5dd4c2c0e}{update\+Position}} (std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}some\+Obstacles, std\+::vector$<$ \mbox{\hyperlink{class_items}{Items}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}some\+Items, \mbox{\hyperlink{class_marchand}{Marchand}} \texorpdfstring{$\ast$}{*}a\+Marchand, bool salle\+State)
+\begin{DoxyCompactList}\small\item\em Met à jour la position du héros en fonction des obstacles, des objets et du marchand. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_aaed48f20d750508ed714326b27704b3c}{is\+Obstacle\+Moveable}} (std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}some\+Obstacles, \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*}obstacle)
+\begin{DoxyCompactList}\small\item\em Vérifie si un obstacle est déplaçable. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_ace5123b8f156f046bde519be2e90e93b}{update\+Projo\+Position}} (std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}some\+Obstacles, std\+::list$<$ \mbox{\hyperlink{class_ennemi}{Ennemi}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}some\+Ennemies)
+\begin{DoxyCompactList}\small\item\em Met à jour la position du projectile du héros en fonction des obstacles et des ennemis. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_aca130d70ec0e4780cc2731cc013b97d5}{melee\+\_\+attack}} (std\+::list$<$ \mbox{\hyperlink{class_ennemi}{Ennemi}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}some\+Ennemies)
+\begin{DoxyCompactList}\small\item\em Déclenche une attaque au corps à corps contre les ennemis. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a2e8b64b82e4bdb1a443069cb9fa87374}{distance\+\_\+attack}} ()
+\begin{DoxyCompactList}\small\item\em Déclenche une attaque à distance. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_ac40ec72babebbff927db7483f564f493}{move\+Up}} (bool enable)
+\begin{DoxyCompactList}\small\item\em Active ou désactive le mouvement vers le haut. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a5532e110ab2a656246b8f36382c5faf6}{move\+Down}} (bool enable)
+\begin{DoxyCompactList}\small\item\em Active ou désactive le mouvement vers le bas. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a45300ac1712533dc43ff0947b54fc291}{move\+Right}} (bool enable)
+\begin{DoxyCompactList}\small\item\em Active ou désactive le mouvement vers la droite. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a9686c6202e9b09f0d1c7777f613d581b}{move\+Left}} (bool enable)
+\begin{DoxyCompactList}\small\item\em Active ou désactive le mouvement vers la gauche. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a01f1c4312f3b28212b885aef196952c2}{set\+Its\+Animation}} (animation animation)
+\begin{DoxyCompactList}\small\item\em Définit l\textquotesingle{}animation actuelle du héros. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_hero_a769b9919065f24b5fd84e2dd322cff9c}{get\+Its\+XSpeed}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la vitesse horizontale du héros. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_hero_a8db38673b4f4ede6e54d8b532eff12c1}{get\+Its\+YSpeed}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la vitesse verticale du héros. \end{DoxyCompactList}\item 
+dir \mbox{\hyperlink{class_hero_a8a33e9e609867a803041293856698ff5}{get\+Its\+Direction}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la direction actuelle du héros. \end{DoxyCompactList}\item 
+animation \mbox{\hyperlink{class_hero_a0ccda275e6471cacfb616146d442e258}{get\+Its\+Animation}} ()
+\begin{DoxyCompactList}\small\item\em Obtient l\textquotesingle{}animation actuelle du héros. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_hero_a4be371eefc39be989a5b1062ad5e908a}{get\+Its\+Max\+Health}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la santé maximale du héros. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_hero_abe33a74e2191d84e7ff17ae287bd66e2}{get\+Its\+Hero\+Badge}} ()
+\begin{DoxyCompactList}\small\item\em Obtient les badges du héros. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_hero_adb8d0cc0e7b9b6479408a12ca0b62198}{get\+Its\+Score}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le score du héro. \end{DoxyCompactList}\item 
+hurt\+State \mbox{\hyperlink{class_hero_a46f5f87f8ade1547bd652ad324f71cbe}{is\+Hurt}} ()
+\begin{DoxyCompactList}\small\item\em Obtient l\textquotesingle{}état de blessure du héros. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_consommable}{Consommable}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_hero_aa4f4e8eb0a2ce83c9918e3edb7b40739}{get\+Its\+Conso\+Equipped}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le consommable équipé par le héros. \end{DoxyCompactList}\item 
+QElapsed\+Timer \mbox{\hyperlink{class_hero_a21725969f89a013b31533354b06bd01d}{get\+Its\+Timer}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le timer du héros. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a888509c8dc383265e7ddebf635574451}{start\+Its\+Timer}} ()
+\begin{DoxyCompactList}\small\item\em Démarre le timer du héros. \end{DoxyCompactList}\item 
+qint64 \mbox{\hyperlink{class_hero_aeb7f77e9a653b6f8fb59a73c2b0afead}{its\+Time\+Elapsed}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le temps écoulé depuis le début du timer du héros. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_aa1758c77336f6f5884034b547c9b61fa}{set\+Its\+Attacking}} (bool \mbox{\hyperlink{class_hero_a46f18fffba225cd3f47397467a557244}{is\+Attacking}})
+\begin{DoxyCompactList}\small\item\em Définit l\textquotesingle{}état d\textquotesingle{}attaque du héros. \end{DoxyCompactList}\item 
+QElapsed\+Timer \mbox{\hyperlink{class_hero_a81edd8169ab526705d3564693474ecc5}{get\+Its\+Attack\+Timer}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le timer d\textquotesingle{}attaque du héros. \end{DoxyCompactList}\item 
+qint64 \mbox{\hyperlink{class_hero_a9bb6f390cb15f2c4633db173092e5d39}{its\+Attack\+Time\+Elapsed}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le temps écoulé depuis la dernière attaque du héros. \end{DoxyCompactList}\item 
+\Hypertarget{class_hero_ac1daf59f9b58881e8e9af0d7f557093e}\label{class_hero_ac1daf59f9b58881e8e9af0d7f557093e} 
+void {\bfseries invalidate\+Its\+Attack\+Timer} ()
+\begin{DoxyCompactList}\small\item\em Invalide le timer d\textquotesingle{}attaque du héros. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a59fdb1411be5fdf2290831904eadfe27}{set\+Its\+Direction}} (dir direction)
+\begin{DoxyCompactList}\small\item\em Définit la direction du héros. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a029785e405a41abd89db853d27dce628}{set\+Its\+Health}} (int damage)
+\begin{DoxyCompactList}\small\item\em Définit la santé du héros après avoir subi des dégâts. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a9f4c82c4ab16dd09251c0329d0603001}{set\+Its\+Hurt}} (hurt\+State hurt\+State)
+\begin{DoxyCompactList}\small\item\em Définit l\textquotesingle{}état de blessure du héros. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a3a7f04743d0f6bda0e8458d4813024f6}{set\+Its\+Hero\+Badge}} (int amount)
+\begin{DoxyCompactList}\small\item\em Définit le badge du héros. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a0d07205f8d2afabcf4a03768ef99ed9e}{use\+Consommable}} ()
+\begin{DoxyCompactList}\small\item\em Utilise un consommable. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a570c3bdde7f56080d41366e76f40d996}{collect}} (\mbox{\hyperlink{class_items}{Items}} \texorpdfstring{$\ast$}{*}item)
+\begin{DoxyCompactList}\small\item\em Collecte un item (objet). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_hero_a46f18fffba225cd3f47397467a557244}{is\+Attacking}} ()
+\begin{DoxyCompactList}\small\item\em Vérifie si le héros est en train d\textquotesingle{}attaquer. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_hero_abb6aa8a2aa41d9954d9b3f4f00e867f3}{is\+Shooting}} ()
+\begin{DoxyCompactList}\small\item\em Vérifie si le héros est en train de tirer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_hero_a4d5b0d3ac8f60753c0ea9fdcc2bd6646}{is\+Changing\+Salle}} ()
+\begin{DoxyCompactList}\small\item\em Vérifie si le héros est en train de changer de salle. \end{DoxyCompactList}\item 
+QRect \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_hero_a299bd2a22e9db6e2eeb1ec0af8eb58a7}{get\+Its\+Projo}} ()
+\begin{DoxyCompactList}\small\item\em Récupère le projectile actuellement utilisé par le héros. \end{DoxyCompactList}\item 
+dir \mbox{\hyperlink{class_hero_ac892e3654137d6704a4b57737060aed8}{get\+Its\+Projo\+Dir}} ()
+\begin{DoxyCompactList}\small\item\em Récupère la direction du projectile utilisé par le héros. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_hero_a8ff279d41f95eca9ba9ab296143c30ff}{is\+Close\+To\+Merchant}} ()
+\begin{DoxyCompactList}\small\item\em Vérifie si le héros est proche d\textquotesingle{}un marchand. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_a1ba72159f871cd4d350da3bf5c10ba26}{set\+Its\+Close\+To\+Merchant}} (bool enable)
+\begin{DoxyCompactList}\small\item\em Définit si le héros est proche d\textquotesingle{}un marchand. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_ca_c}{CaC}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_hero_aa56486e6dec09a794bed7b279237881f}{get\+Its\+Cac\+Weapon}} ()
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}arme de corps à corps équipée par le héros. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_dist}{Dist}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_hero_a75b97a9c7efbd7df206f8e202feb68ef}{get\+Its\+Dist\+Weapon}} ()
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}arme à distance équipée par le héros. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{class_dist}{Dist}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{class_hero_a1d099e8781f9bd0d0e32ebac5caf63a7}{get\+Its\+List\+Of\+Dist\+Weapon}} ()
+\begin{DoxyCompactList}\small\item\em Récupère la liste des armes à distance disponibles pour le héros. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{class_ca_c}{CaC}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{class_hero_ace104d96a67fd748db0360aaf8edc614}{get\+Its\+List\+Of\+Ca\+CWeapons}} ()
+\begin{DoxyCompactList}\small\item\em Récupère la liste des armes de corps à corps disponibles pour le héros. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_acf15a048fe822f76cdd2670cca82f3e6}{set\+Its\+Ca\+CWeapon\+Equipped}} (\mbox{\hyperlink{class_ca_c}{CaC}} \texorpdfstring{$\ast$}{*}cac\+Weapon)
+\begin{DoxyCompactList}\small\item\em Définit l\textquotesingle{}arme de corps à corps équipée par le héros. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_hero_aabfa9870289d5b5b58e0376ecc5a541a}{set\+Its\+Dist\+Weapon\+Equipped}} (\mbox{\hyperlink{class_dist}{Dist}} \texorpdfstring{$\ast$}{*}dist\+Weapon)
+\begin{DoxyCompactList}\small\item\em Définit l\textquotesingle{}arme à distance équipée par le héros. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_avatar}{Avatar}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_avatar_af181b5e403e6581c7c60cf3083f58320}{Avatar}} (QRect a\+Avatar, float a\+Speed, int a\+Health)
+\begin{DoxyCompactList}\small\item\em Constructeur pour créer un avatar avec une position, une vitesse et des points de santé. \end{DoxyCompactList}\item 
+QRect \mbox{\hyperlink{class_avatar_a63d408870f2d9d12ce06a1c313d87f7f}{get\+Its\+Avatar}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le rectangle représentant la position et la taille de l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_avatar_a116bd169f6029e2d18588a36d00251f0}{get\+Its\+Health}} ()
+\begin{DoxyCompactList}\small\item\em Obtient les points de santé de l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_avatar_a352ce3856d0da1858dd319b7b6f031f4}{get\+Hurt}} (int a\+Damage)
+\begin{DoxyCompactList}\small\item\em Inflige des dégâts à l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_avatar_adf67020231204b2871b8e6b277fd752e}{set\+Its\+Speed}} (int a\+Multiplier)
+\begin{DoxyCompactList}\small\item\em Définit la vitesse de l\textquotesingle{}avatar avec un multiplicateur. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_avatar}{Avatar}}}
+\begin{DoxyCompactItemize}
+\item 
+QRect \mbox{\hyperlink{class_avatar_a81c5d6bfdf2122300c96cd9d1a7cbdfc}{its\+Avatar}}
+\item 
+float \mbox{\hyperlink{class_avatar_ae2a3b4f542bbebe25247ccfdd9c1db56}{its\+Speed}}
+\item 
+int \mbox{\hyperlink{class_avatar_a4693df780ac87f0fddb6ecc15f57d9de}{its\+Health}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Représente le personnage principal du jeu. 
+
+Cette classe gère les actions, les armes équipées, la santé et les interactions du héros. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_hero_a570c3bdde7f56080d41366e76f40d996}\index{Hero@{Hero}!collect@{collect}}
+\index{collect@{collect}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{collect()}{collect()}}
+{\footnotesize\ttfamily \label{class_hero_a570c3bdde7f56080d41366e76f40d996} 
+void Hero\+::collect (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_items}{Items}} \texorpdfstring{$\ast$}{*}}]{item}{}\end{DoxyParamCaption})}
+
+
+
+Collecte un item (objet). 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em item} & L\textquotesingle{}objet à collecter. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_a2e8b64b82e4bdb1a443069cb9fa87374}\index{Hero@{Hero}!distance\_attack@{distance\_attack}}
+\index{distance\_attack@{distance\_attack}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{distance\_attack()}{distance\_attack()}}
+{\footnotesize\ttfamily \label{class_hero_a2e8b64b82e4bdb1a443069cb9fa87374} 
+void Hero\+::distance\+\_\+attack (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Déclenche une attaque à distance. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\Hypertarget{class_hero_a0ccda275e6471cacfb616146d442e258}\index{Hero@{Hero}!getItsAnimation@{getItsAnimation}}
+\index{getItsAnimation@{getItsAnimation}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsAnimation()}{getItsAnimation()}}
+{\footnotesize\ttfamily \label{class_hero_a0ccda275e6471cacfb616146d442e258} 
+animation Hero\+::get\+Its\+Animation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient l\textquotesingle{}animation actuelle du héros. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Animation actuelle du héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a81edd8169ab526705d3564693474ecc5}\index{Hero@{Hero}!getItsAttackTimer@{getItsAttackTimer}}
+\index{getItsAttackTimer@{getItsAttackTimer}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsAttackTimer()}{getItsAttackTimer()}}
+{\footnotesize\ttfamily \label{class_hero_a81edd8169ab526705d3564693474ecc5} 
+QElapsed\+Timer Hero\+::get\+Its\+Attack\+Timer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient le timer d\textquotesingle{}attaque du héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Timer d\textquotesingle{}attaque du héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_aa56486e6dec09a794bed7b279237881f}\index{Hero@{Hero}!getItsCacWeapon@{getItsCacWeapon}}
+\index{getItsCacWeapon@{getItsCacWeapon}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsCacWeapon()}{getItsCacWeapon()}}
+{\footnotesize\ttfamily \label{class_hero_aa56486e6dec09a794bed7b279237881f} 
+\mbox{\hyperlink{class_ca_c}{CaC}} \texorpdfstring{$\ast$}{*} Hero\+::get\+Its\+Cac\+Weapon (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Récupère l\textquotesingle{}arme de corps à corps équipée par le héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+
+Esteban Guy 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}arme de corps à corps équipée. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_aa4f4e8eb0a2ce83c9918e3edb7b40739}\index{Hero@{Hero}!getItsConsoEquipped@{getItsConsoEquipped}}
+\index{getItsConsoEquipped@{getItsConsoEquipped}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsConsoEquipped()}{getItsConsoEquipped()}}
+{\footnotesize\ttfamily \label{class_hero_aa4f4e8eb0a2ce83c9918e3edb7b40739} 
+\mbox{\hyperlink{class_consommable}{Consommable}} \texorpdfstring{$\ast$}{*} Hero\+::get\+Its\+Conso\+Equipped (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient le consommable équipé par le héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+\doxylink{class_consommable}{Consommable} équipé par le héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a8a33e9e609867a803041293856698ff5}\index{Hero@{Hero}!getItsDirection@{getItsDirection}}
+\index{getItsDirection@{getItsDirection}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsDirection()}{getItsDirection()}}
+{\footnotesize\ttfamily \label{class_hero_a8a33e9e609867a803041293856698ff5} 
+dir Hero\+::get\+Its\+Direction (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la direction actuelle du héros. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Direction actuelle du héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a75b97a9c7efbd7df206f8e202feb68ef}\index{Hero@{Hero}!getItsDistWeapon@{getItsDistWeapon}}
+\index{getItsDistWeapon@{getItsDistWeapon}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsDistWeapon()}{getItsDistWeapon()}}
+{\footnotesize\ttfamily \label{class_hero_a75b97a9c7efbd7df206f8e202feb68ef} 
+\mbox{\hyperlink{class_dist}{Dist}} \texorpdfstring{$\ast$}{*} Hero\+::get\+Its\+Dist\+Weapon (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Récupère l\textquotesingle{}arme à distance équipée par le héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}arme à distance équipée. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_abe33a74e2191d84e7ff17ae287bd66e2}\index{Hero@{Hero}!getItsHeroBadge@{getItsHeroBadge}}
+\index{getItsHeroBadge@{getItsHeroBadge}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsHeroBadge()}{getItsHeroBadge()}}
+{\footnotesize\ttfamily \label{class_hero_abe33a74e2191d84e7ff17ae287bd66e2} 
+int Hero\+::get\+Its\+Hero\+Badge (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient les badges du héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Badges du héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_ace104d96a67fd748db0360aaf8edc614}\index{Hero@{Hero}!getItsListOfCaCWeapons@{getItsListOfCaCWeapons}}
+\index{getItsListOfCaCWeapons@{getItsListOfCaCWeapons}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsListOfCaCWeapons()}{getItsListOfCaCWeapons()}}
+{\footnotesize\ttfamily \label{class_hero_ace104d96a67fd748db0360aaf8edc614} 
+std\+::vector$<$ \mbox{\hyperlink{class_ca_c}{CaC}} \texorpdfstring{$\ast$}{*} $>$ Hero\+::get\+Its\+List\+Of\+Ca\+CWeapons (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Récupère la liste des armes de corps à corps disponibles pour le héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+La liste des armes de corps à corps. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a1d099e8781f9bd0d0e32ebac5caf63a7}\index{Hero@{Hero}!getItsListOfDistWeapon@{getItsListOfDistWeapon}}
+\index{getItsListOfDistWeapon@{getItsListOfDistWeapon}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsListOfDistWeapon()}{getItsListOfDistWeapon()}}
+{\footnotesize\ttfamily \label{class_hero_a1d099e8781f9bd0d0e32ebac5caf63a7} 
+std\+::vector$<$ \mbox{\hyperlink{class_dist}{Dist}} \texorpdfstring{$\ast$}{*} $>$ Hero\+::get\+Its\+List\+Of\+Dist\+Weapon (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Récupère la liste des armes à distance disponibles pour le héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+La liste des armes à distance. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a4be371eefc39be989a5b1062ad5e908a}\index{Hero@{Hero}!getItsMaxHealth@{getItsMaxHealth}}
+\index{getItsMaxHealth@{getItsMaxHealth}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsMaxHealth()}{getItsMaxHealth()}}
+{\footnotesize\ttfamily \label{class_hero_a4be371eefc39be989a5b1062ad5e908a} 
+int Hero\+::get\+Its\+Max\+Health (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la santé maximale du héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Santé maximale du héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a299bd2a22e9db6e2eeb1ec0af8eb58a7}\index{Hero@{Hero}!getItsProjo@{getItsProjo}}
+\index{getItsProjo@{getItsProjo}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsProjo()}{getItsProjo()}}
+{\footnotesize\ttfamily \label{class_hero_a299bd2a22e9db6e2eeb1ec0af8eb58a7} 
+QRect \texorpdfstring{$\ast$}{*} Hero\+::get\+Its\+Projo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Récupère le projectile actuellement utilisé par le héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Le rectangle représentant le projectile. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_ac892e3654137d6704a4b57737060aed8}\index{Hero@{Hero}!getItsProjoDir@{getItsProjoDir}}
+\index{getItsProjoDir@{getItsProjoDir}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsProjoDir()}{getItsProjoDir()}}
+{\footnotesize\ttfamily \label{class_hero_ac892e3654137d6704a4b57737060aed8} 
+dir Hero\+::get\+Its\+Projo\+Dir (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Récupère la direction du projectile utilisé par le héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+La direction du projectile. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_adb8d0cc0e7b9b6479408a12ca0b62198}\index{Hero@{Hero}!getItsScore@{getItsScore}}
+\index{getItsScore@{getItsScore}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsScore()}{getItsScore()}}
+{\footnotesize\ttfamily \label{class_hero_adb8d0cc0e7b9b6479408a12ca0b62198} 
+int Hero\+::get\+Its\+Score (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient le score du héro. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+score du héro. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a21725969f89a013b31533354b06bd01d}\index{Hero@{Hero}!getItsTimer@{getItsTimer}}
+\index{getItsTimer@{getItsTimer}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsTimer()}{getItsTimer()}}
+{\footnotesize\ttfamily \label{class_hero_a21725969f89a013b31533354b06bd01d} 
+QElapsed\+Timer Hero\+::get\+Its\+Timer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient le timer du héros. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Timer du héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a769b9919065f24b5fd84e2dd322cff9c}\index{Hero@{Hero}!getItsXSpeed@{getItsXSpeed}}
+\index{getItsXSpeed@{getItsXSpeed}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsXSpeed()}{getItsXSpeed()}}
+{\footnotesize\ttfamily \label{class_hero_a769b9919065f24b5fd84e2dd322cff9c} 
+int Hero\+::get\+Its\+XSpeed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la vitesse horizontale du héros. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Vitesse horizontale du héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a8db38673b4f4ede6e54d8b532eff12c1}\index{Hero@{Hero}!getItsYSpeed@{getItsYSpeed}}
+\index{getItsYSpeed@{getItsYSpeed}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{getItsYSpeed()}{getItsYSpeed()}}
+{\footnotesize\ttfamily \label{class_hero_a8db38673b4f4ede6e54d8b532eff12c1} 
+int Hero\+::get\+Its\+YSpeed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la vitesse verticale du héros. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Vitesse verticale du héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a46f18fffba225cd3f47397467a557244}\index{Hero@{Hero}!isAttacking@{isAttacking}}
+\index{isAttacking@{isAttacking}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{isAttacking()}{isAttacking()}}
+{\footnotesize\ttfamily \label{class_hero_a46f18fffba225cd3f47397467a557244} 
+bool Hero\+::is\+Attacking (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Vérifie si le héros est en train d\textquotesingle{}attaquer. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+true si le héros est en train d\textquotesingle{}attaquer, sinon false. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a4d5b0d3ac8f60753c0ea9fdcc2bd6646}\index{Hero@{Hero}!isChangingSalle@{isChangingSalle}}
+\index{isChangingSalle@{isChangingSalle}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{isChangingSalle()}{isChangingSalle()}}
+{\footnotesize\ttfamily \label{class_hero_a4d5b0d3ac8f60753c0ea9fdcc2bd6646} 
+int Hero\+::is\+Changing\+Salle (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Vérifie si le héros est en train de changer de salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+0 si le héros ne change pas de salle, sinon le numéro de la salle. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a8ff279d41f95eca9ba9ab296143c30ff}\index{Hero@{Hero}!isCloseToMerchant@{isCloseToMerchant}}
+\index{isCloseToMerchant@{isCloseToMerchant}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{isCloseToMerchant()}{isCloseToMerchant()}}
+{\footnotesize\ttfamily \label{class_hero_a8ff279d41f95eca9ba9ab296143c30ff} 
+bool Hero\+::is\+Close\+To\+Merchant (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Vérifie si le héros est proche d\textquotesingle{}un marchand. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+true si le héros est proche d\textquotesingle{}un marchand, sinon false. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a46f5f87f8ade1547bd652ad324f71cbe}\index{Hero@{Hero}!isHurt@{isHurt}}
+\index{isHurt@{isHurt}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{isHurt()}{isHurt()}}
+{\footnotesize\ttfamily \label{class_hero_a46f5f87f8ade1547bd652ad324f71cbe} 
+hurt\+State Hero\+::is\+Hurt (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient l\textquotesingle{}état de blessure du héros. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+État de blessure du héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_aaed48f20d750508ed714326b27704b3c}\index{Hero@{Hero}!isObstacleMoveable@{isObstacleMoveable}}
+\index{isObstacleMoveable@{isObstacleMoveable}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{isObstacleMoveable()}{isObstacleMoveable()}}
+{\footnotesize\ttfamily \label{class_hero_aaed48f20d750508ed714326b27704b3c} 
+void Hero\+::is\+Obstacle\+Moveable (\begin{DoxyParamCaption}\item[{std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}}]{some\+Obstacles}{, }\item[{\mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*}}]{obstacle}{}\end{DoxyParamCaption})}
+
+
+
+Vérifie si un obstacle est déplaçable. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+
+Arthur Promis 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em some\+Obstacles} & Liste des obstacles. \\
+\hline
+{\em obstacle} & \doxylink{class_obstacle}{Obstacle} à vérifier. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_abb6aa8a2aa41d9954d9b3f4f00e867f3}\index{Hero@{Hero}!isShooting@{isShooting}}
+\index{isShooting@{isShooting}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{isShooting()}{isShooting()}}
+{\footnotesize\ttfamily \label{class_hero_abb6aa8a2aa41d9954d9b3f4f00e867f3} 
+bool Hero\+::is\+Shooting (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Vérifie si le héros est en train de tirer. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+true si le héros est en train de tirer, sinon false. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_a9bb6f390cb15f2c4633db173092e5d39}\index{Hero@{Hero}!itsAttackTimeElapsed@{itsAttackTimeElapsed}}
+\index{itsAttackTimeElapsed@{itsAttackTimeElapsed}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{itsAttackTimeElapsed()}{itsAttackTimeElapsed()}}
+{\footnotesize\ttfamily \label{class_hero_a9bb6f390cb15f2c4633db173092e5d39} 
+qint64 Hero\+::its\+Attack\+Time\+Elapsed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient le temps écoulé depuis la dernière attaque du héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Temps écoulé depuis la dernière attaque du héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_aeb7f77e9a653b6f8fb59a73c2b0afead}\index{Hero@{Hero}!itsTimeElapsed@{itsTimeElapsed}}
+\index{itsTimeElapsed@{itsTimeElapsed}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{itsTimeElapsed()}{itsTimeElapsed()}}
+{\footnotesize\ttfamily \label{class_hero_aeb7f77e9a653b6f8fb59a73c2b0afead} 
+qint64 Hero\+::its\+Time\+Elapsed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient le temps écoulé depuis le début du timer du héros. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Temps écoulé depuis le début du timer du héros. 
+\end{DoxyReturn}
+\Hypertarget{class_hero_aca130d70ec0e4780cc2731cc013b97d5}\index{Hero@{Hero}!melee\_attack@{melee\_attack}}
+\index{melee\_attack@{melee\_attack}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{melee\_attack()}{melee\_attack()}}
+{\footnotesize\ttfamily \label{class_hero_aca130d70ec0e4780cc2731cc013b97d5} 
+void Hero\+::melee\+\_\+attack (\begin{DoxyParamCaption}\item[{std\+::list$<$ \mbox{\hyperlink{class_ennemi}{Ennemi}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}}]{some\+Ennemies}{}\end{DoxyParamCaption})}
+
+
+
+Déclenche une attaque au corps à corps contre les ennemis. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+
+Esteban Guy 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em some\+Ennemies} & Liste des ennemis. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_a5532e110ab2a656246b8f36382c5faf6}\index{Hero@{Hero}!moveDown@{moveDown}}
+\index{moveDown@{moveDown}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{moveDown()}{moveDown()}}
+{\footnotesize\ttfamily \label{class_hero_a5532e110ab2a656246b8f36382c5faf6} 
+void Hero\+::move\+Down (\begin{DoxyParamCaption}\item[{bool}]{enable}{}\end{DoxyParamCaption})}
+
+
+
+Active ou désactive le mouvement vers le bas. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em enable} & Vrai pour activer, faux pour désactiver. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_a9686c6202e9b09f0d1c7777f613d581b}\index{Hero@{Hero}!moveLeft@{moveLeft}}
+\index{moveLeft@{moveLeft}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{moveLeft()}{moveLeft()}}
+{\footnotesize\ttfamily \label{class_hero_a9686c6202e9b09f0d1c7777f613d581b} 
+void Hero\+::move\+Left (\begin{DoxyParamCaption}\item[{bool}]{enable}{}\end{DoxyParamCaption})}
+
+
+
+Active ou désactive le mouvement vers la gauche. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em enable} & Vrai pour activer, faux pour désactiver. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_a45300ac1712533dc43ff0947b54fc291}\index{Hero@{Hero}!moveRight@{moveRight}}
+\index{moveRight@{moveRight}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{moveRight()}{moveRight()}}
+{\footnotesize\ttfamily \label{class_hero_a45300ac1712533dc43ff0947b54fc291} 
+void Hero\+::move\+Right (\begin{DoxyParamCaption}\item[{bool}]{enable}{}\end{DoxyParamCaption})}
+
+
+
+Active ou désactive le mouvement vers la droite. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em enable} & Vrai pour activer, faux pour désactiver. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_ac40ec72babebbff927db7483f564f493}\index{Hero@{Hero}!moveUp@{moveUp}}
+\index{moveUp@{moveUp}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{moveUp()}{moveUp()}}
+{\footnotesize\ttfamily \label{class_hero_ac40ec72babebbff927db7483f564f493} 
+void Hero\+::move\+Up (\begin{DoxyParamCaption}\item[{bool}]{enable}{}\end{DoxyParamCaption})}
+
+
+
+Active ou désactive le mouvement vers le haut. 
+
+Activer le mouvement vers le haut.
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em enable} & Vrai pour activer, faux pour désactiver.\\
+\hline
+\end{DoxyParams}
+@function move\+Up \Hypertarget{class_hero_a01f1c4312f3b28212b885aef196952c2}\index{Hero@{Hero}!setItsAnimation@{setItsAnimation}}
+\index{setItsAnimation@{setItsAnimation}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{setItsAnimation()}{setItsAnimation()}}
+{\footnotesize\ttfamily \label{class_hero_a01f1c4312f3b28212b885aef196952c2} 
+void Hero\+::set\+Its\+Animation (\begin{DoxyParamCaption}\item[{animation}]{animation}{}\end{DoxyParamCaption})}
+
+
+
+Définit l\textquotesingle{}animation actuelle du héros. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em animation} & Animation à définir. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_aa1758c77336f6f5884034b547c9b61fa}\index{Hero@{Hero}!setItsAttacking@{setItsAttacking}}
+\index{setItsAttacking@{setItsAttacking}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{setItsAttacking()}{setItsAttacking()}}
+{\footnotesize\ttfamily \label{class_hero_aa1758c77336f6f5884034b547c9b61fa} 
+void Hero\+::set\+Its\+Attacking (\begin{DoxyParamCaption}\item[{bool}]{is\+Attacking}{}\end{DoxyParamCaption})}
+
+
+
+Définit l\textquotesingle{}état d\textquotesingle{}attaque du héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em is\+Attacking} & Vrai pour indiquer une attaque, faux sinon. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_acf15a048fe822f76cdd2670cca82f3e6}\index{Hero@{Hero}!setItsCaCWeaponEquipped@{setItsCaCWeaponEquipped}}
+\index{setItsCaCWeaponEquipped@{setItsCaCWeaponEquipped}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{setItsCaCWeaponEquipped()}{setItsCaCWeaponEquipped()}}
+{\footnotesize\ttfamily \label{class_hero_acf15a048fe822f76cdd2670cca82f3e6} 
+void Hero\+::set\+Its\+Ca\+CWeapon\+Equipped (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_ca_c}{CaC}} \texorpdfstring{$\ast$}{*}}]{cac\+Weapon}{}\end{DoxyParamCaption})}
+
+
+
+Définit l\textquotesingle{}arme de corps à corps équipée par le héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em cac\+Weapon} & L\textquotesingle{}arme de corps à corps à équiper. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_a1ba72159f871cd4d350da3bf5c10ba26}\index{Hero@{Hero}!setItsCloseToMerchant@{setItsCloseToMerchant}}
+\index{setItsCloseToMerchant@{setItsCloseToMerchant}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{setItsCloseToMerchant()}{setItsCloseToMerchant()}}
+{\footnotesize\ttfamily \label{class_hero_a1ba72159f871cd4d350da3bf5c10ba26} 
+void Hero\+::set\+Its\+Close\+To\+Merchant (\begin{DoxyParamCaption}\item[{bool}]{enable}{}\end{DoxyParamCaption})}
+
+
+
+Définit si le héros est proche d\textquotesingle{}un marchand. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em enable} & true pour indiquer que le héros est proche d\textquotesingle{}un marchand, sinon false. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_a59fdb1411be5fdf2290831904eadfe27}\index{Hero@{Hero}!setItsDirection@{setItsDirection}}
+\index{setItsDirection@{setItsDirection}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{setItsDirection()}{setItsDirection()}}
+{\footnotesize\ttfamily \label{class_hero_a59fdb1411be5fdf2290831904eadfe27} 
+void Hero\+::set\+Its\+Direction (\begin{DoxyParamCaption}\item[{dir}]{direction}{}\end{DoxyParamCaption})}
+
+
+
+Définit la direction du héros. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em direction} & La nouvelle direction du héros. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_aabfa9870289d5b5b58e0376ecc5a541a}\index{Hero@{Hero}!setItsDistWeaponEquipped@{setItsDistWeaponEquipped}}
+\index{setItsDistWeaponEquipped@{setItsDistWeaponEquipped}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{setItsDistWeaponEquipped()}{setItsDistWeaponEquipped()}}
+{\footnotesize\ttfamily \label{class_hero_aabfa9870289d5b5b58e0376ecc5a541a} 
+void Hero\+::set\+Its\+Dist\+Weapon\+Equipped (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_dist}{Dist}} \texorpdfstring{$\ast$}{*}}]{dist\+Weapon}{}\end{DoxyParamCaption})}
+
+
+
+Définit l\textquotesingle{}arme à distance équipée par le héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em dist\+Weapon} & L\textquotesingle{}arme à distance à équiper. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_a029785e405a41abd89db853d27dce628}\index{Hero@{Hero}!setItsHealth@{setItsHealth}}
+\index{setItsHealth@{setItsHealth}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{setItsHealth()}{setItsHealth()}}
+{\footnotesize\ttfamily \label{class_hero_a029785e405a41abd89db853d27dce628} 
+void Hero\+::set\+Its\+Health (\begin{DoxyParamCaption}\item[{int}]{damage}{}\end{DoxyParamCaption})}
+
+
+
+Définit la santé du héros après avoir subi des dégâts. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em damage} & Les dégâts infligés au héros. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_a3a7f04743d0f6bda0e8458d4813024f6}\index{Hero@{Hero}!setItsHeroBadge@{setItsHeroBadge}}
+\index{setItsHeroBadge@{setItsHeroBadge}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{setItsHeroBadge()}{setItsHeroBadge()}}
+{\footnotesize\ttfamily \label{class_hero_a3a7f04743d0f6bda0e8458d4813024f6} 
+void Hero\+::set\+Its\+Hero\+Badge (\begin{DoxyParamCaption}\item[{int}]{amount}{}\end{DoxyParamCaption})}
+
+
+
+Définit le badge du héros. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em amount} & La quantité de badges à définir. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_a9f4c82c4ab16dd09251c0329d0603001}\index{Hero@{Hero}!setItsHurt@{setItsHurt}}
+\index{setItsHurt@{setItsHurt}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{setItsHurt()}{setItsHurt()}}
+{\footnotesize\ttfamily \label{class_hero_a9f4c82c4ab16dd09251c0329d0603001} 
+void Hero\+::set\+Its\+Hurt (\begin{DoxyParamCaption}\item[{hurt\+State}]{hurt\+State}{}\end{DoxyParamCaption})}
+
+
+
+Définit l\textquotesingle{}état de blessure du héros. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em hurt\+State} & Le nouvel état de blessure du héros. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_a888509c8dc383265e7ddebf635574451}\index{Hero@{Hero}!startItsTimer@{startItsTimer}}
+\index{startItsTimer@{startItsTimer}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{startItsTimer()}{startItsTimer()}}
+{\footnotesize\ttfamily \label{class_hero_a888509c8dc383265e7ddebf635574451} 
+void Hero\+::start\+Its\+Timer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Démarre le timer du héros. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\Hypertarget{class_hero_ac0063e6e8d28aa6cd5aef9a5dd4c2c0e}\index{Hero@{Hero}!updatePosition@{updatePosition}}
+\index{updatePosition@{updatePosition}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{updatePosition()}{updatePosition()}}
+{\footnotesize\ttfamily \label{class_hero_ac0063e6e8d28aa6cd5aef9a5dd4c2c0e} 
+void Hero\+::update\+Position (\begin{DoxyParamCaption}\item[{std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}}]{some\+Obstacles}{, }\item[{std\+::vector$<$ \mbox{\hyperlink{class_items}{Items}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}}]{some\+Items}{, }\item[{\mbox{\hyperlink{class_marchand}{Marchand}} \texorpdfstring{$\ast$}{*}}]{a\+Marchand}{, }\item[{bool}]{salle\+State}{}\end{DoxyParamCaption})}
+
+
+
+Met à jour la position du héros en fonction des obstacles, des objets et du marchand. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+
+Wilson Maillard 
+
+Arthur Promis 
+
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em some\+Obstacles} & Liste des obstacles. \\
+\hline
+{\em some\+Items} & Liste des objets. \\
+\hline
+{\em a\+Marchand} & \doxylink{class_marchand}{Marchand}. \\
+\hline
+{\em salle\+State} & État de la salle. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_ace5123b8f156f046bde519be2e90e93b}\index{Hero@{Hero}!updateProjoPosition@{updateProjoPosition}}
+\index{updateProjoPosition@{updateProjoPosition}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{updateProjoPosition()}{updateProjoPosition()}}
+{\footnotesize\ttfamily \label{class_hero_ace5123b8f156f046bde519be2e90e93b} 
+void Hero\+::update\+Projo\+Position (\begin{DoxyParamCaption}\item[{std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}}]{some\+Obstacles}{, }\item[{std\+::list$<$ \mbox{\hyperlink{class_ennemi}{Ennemi}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}}]{some\+Ennemies}{}\end{DoxyParamCaption})}
+
+
+
+Met à jour la position du projectile du héros en fonction des obstacles et des ennemis. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em some\+Obstacles} & Liste des obstacles. \\
+\hline
+{\em some\+Ennemies} & Liste des ennemis. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_hero_a0d07205f8d2afabcf4a03768ef99ed9e}\index{Hero@{Hero}!useConsommable@{useConsommable}}
+\index{useConsommable@{useConsommable}!Hero@{Hero}}
+\doxysubsubsection{\texorpdfstring{useConsommable()}{useConsommable()}}
+{\footnotesize\ttfamily \label{class_hero_a0d07205f8d2afabcf4a03768ef99ed9e} 
+void Hero\+::use\+Consommable (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Utilise un consommable. 
+
+\begin{DoxyAuthor}{Author}
+Wilson Maillard 
+\end{DoxyAuthor}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+hero.\+h\item 
+hero.\+cpp\end{DoxyCompactItemize}

@@ -8,7 +8,7 @@
 #include "game.h"
 #include <shop.h>
 #include "ennemi.h"
-
+#include "musicmanager.h"
 const string damage = "Dégats : ";
 
 /**
@@ -36,7 +36,8 @@ private:
     class Shop* shopMenu;        /**< Menu du magasin. */
     bool accueilActive = true;   /**< Indicateur pour l'écran d'accueil actif. */
     QElapsedTimer * itsGameTime;   /**< Chronomètre de partie. */
-    qint64 itsTotalGameTime = 0;     /**< Contient le temps de jeu, en excluant les pause. */
+    qint64 itsTotalGameTime = 0;    /**< Contient le temps de jeu, en excluant les pause. */
+    MusicManager *musicPlayer;
     bool itsGameState = true;           /**< Si la partie est fini ou non. */
 
 public:

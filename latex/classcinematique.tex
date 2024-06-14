@@ -1,0 +1,157 @@
+\doxysection{cinematique Class Reference}
+\hypertarget{classcinematique}{}\label{classcinematique}\index{cinematique@{cinematique}}
+
+
+Classe représentant une cinématique dans le jeu.  
+
+
+
+
+{\ttfamily \#include $<$cinematique.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classcinematique_a1a2c6b067a03a4052a9a01a397e9f891}\label{classcinematique_a1a2c6b067a03a4052a9a01a397e9f891} 
+{\bfseries cinematique} ()
+\begin{DoxyCompactList}\small\item\em Constructeur par défaut de la classe cinematique. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classcinematique_a89b167c1e5b4799f6811ecc99c54a61f}{set\+Character}} (std\+::string character)
+\begin{DoxyCompactList}\small\item\em Définit le personnage actuel de la cinématique. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classcinematique_aa2e6b660a3fa67009eaf84b963d8cdfe}{add\+Replica}} (std\+::string replica)
+\begin{DoxyCompactList}\small\item\em Ajoute une réplique à la cinématique. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classcinematique_a66b5b90e71593933139f71e201e21944}{get\+Its\+Bool}} ()
+\begin{DoxyCompactList}\small\item\em Obtient l\textquotesingle{}état booléen de la cinématique. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classcinematique_acbdffa329951122ec66998a1fad6e322}{get\+Its\+Replica}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la réplique actuelle de la cinématique. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classcinematique_a047ec7cba07d0c9da64429cb16e129d1}{get\+Its\+Character}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le nom du personnage actuel de la cinématique. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classcinematique_a9a2dcd801ab5116db04135709c5e7267}{next\+Replica}} ()
+\begin{DoxyCompactList}\small\item\em Passe à la réplique suivante dans la cinématique. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant une cinématique dans le jeu. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+
+Jules Lengronne La classe cinematique gère les dialogues et interactions cinématiques entre les personnages. 
+\end{DoxyAuthor}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classcinematique_aa2e6b660a3fa67009eaf84b963d8cdfe}\index{cinematique@{cinematique}!addReplica@{addReplica}}
+\index{addReplica@{addReplica}!cinematique@{cinematique}}
+\doxysubsubsection{\texorpdfstring{addReplica()}{addReplica()}}
+{\footnotesize\ttfamily \label{classcinematique_aa2e6b660a3fa67009eaf84b963d8cdfe} 
+void cinematique\+::add\+Replica (\begin{DoxyParamCaption}\item[{std\+::string}]{replica}{}\end{DoxyParamCaption})}
+
+
+
+Ajoute une réplique à la cinématique. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em replica} & Texte de la réplique. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classcinematique_a66b5b90e71593933139f71e201e21944}\index{cinematique@{cinematique}!getItsBool@{getItsBool}}
+\index{getItsBool@{getItsBool}!cinematique@{cinematique}}
+\doxysubsubsection{\texorpdfstring{getItsBool()}{getItsBool()}}
+{\footnotesize\ttfamily \label{classcinematique_a66b5b90e71593933139f71e201e21944} 
+bool cinematique\+::get\+Its\+Bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient l\textquotesingle{}état booléen de la cinématique. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}état booléen de la cinématique. 
+\end{DoxyReturn}
+\Hypertarget{classcinematique_a047ec7cba07d0c9da64429cb16e129d1}\index{cinematique@{cinematique}!getItsCharacter@{getItsCharacter}}
+\index{getItsCharacter@{getItsCharacter}!cinematique@{cinematique}}
+\doxysubsubsection{\texorpdfstring{getItsCharacter()}{getItsCharacter()}}
+{\footnotesize\ttfamily \label{classcinematique_a047ec7cba07d0c9da64429cb16e129d1} 
+std\+::string cinematique\+::get\+Its\+Character (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient le nom du personnage actuel de la cinématique. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Le nom du personnage. 
+\end{DoxyReturn}
+\Hypertarget{classcinematique_acbdffa329951122ec66998a1fad6e322}\index{cinematique@{cinematique}!getItsReplica@{getItsReplica}}
+\index{getItsReplica@{getItsReplica}!cinematique@{cinematique}}
+\doxysubsubsection{\texorpdfstring{getItsReplica()}{getItsReplica()}}
+{\footnotesize\ttfamily \label{classcinematique_acbdffa329951122ec66998a1fad6e322} 
+std\+::string cinematique\+::get\+Its\+Replica (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la réplique actuelle de la cinématique. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+La réplique actuelle. 
+\end{DoxyReturn}
+\Hypertarget{classcinematique_a9a2dcd801ab5116db04135709c5e7267}\index{cinematique@{cinematique}!nextReplica@{nextReplica}}
+\index{nextReplica@{nextReplica}!cinematique@{cinematique}}
+\doxysubsubsection{\texorpdfstring{nextReplica()}{nextReplica()}}
+{\footnotesize\ttfamily \label{classcinematique_a9a2dcd801ab5116db04135709c5e7267} 
+void cinematique\+::next\+Replica (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Passe à la réplique suivante dans la cinématique. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+
+Jules Lengronne 
+\end{DoxyAuthor}
+\Hypertarget{classcinematique_a89b167c1e5b4799f6811ecc99c54a61f}\index{cinematique@{cinematique}!setCharacter@{setCharacter}}
+\index{setCharacter@{setCharacter}!cinematique@{cinematique}}
+\doxysubsubsection{\texorpdfstring{setCharacter()}{setCharacter()}}
+{\footnotesize\ttfamily \label{classcinematique_a89b167c1e5b4799f6811ecc99c54a61f} 
+void cinematique\+::set\+Character (\begin{DoxyParamCaption}\item[{std\+::string}]{character}{}\end{DoxyParamCaption})}
+
+
+
+Définit le personnage actuel de la cinématique. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em character} & Nom du personnage. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+cinematique.\+h\item 
+cinematique.\+cpp\end{DoxyCompactItemize}

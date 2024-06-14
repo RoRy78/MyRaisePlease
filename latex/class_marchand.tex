@@ -1,0 +1,185 @@
+\doxysection{Marchand Class Reference}
+\hypertarget{class_marchand}{}\label{class_marchand}\index{Marchand@{Marchand}}
+
+
+Classe représentant un marchand dans le jeu.  
+
+
+
+
+{\ttfamily \#include $<$marchand.\+h$>$}
+
+Inheritance diagram for Marchand\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_marchand}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_marchand_a9f633ab787803fc8440d6601ecc8ca37}{Marchand}} (QRect a\+Rect, float a\+Speed, int a\+Health)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_marchand}{Marchand}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_marchand_a3732b5d88ca46055c823f4d22f9ea055}{add\+ASelling}} (\mbox{\hyperlink{class_items}{Items}} an\+Item, int a\+Price)
+\begin{DoxyCompactList}\small\item\em Ajoute un article à la liste des articles vendus par le marchand avec un prix associé. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_marchand_a3398eebf90cde0ddacf796eb859e2fca}{set\+Its\+Etage}} (int an\+Etage)
+\begin{DoxyCompactList}\small\item\em Setter pour définir l\textquotesingle{}étage où se trouve le marchand. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_marchand_a09375adf7d154aa774b032ea33b61c6e}{set\+Its\+Salle}} (int a\+Salle)
+\begin{DoxyCompactList}\small\item\em Setter pour définir la salle où se trouve le marchand. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_marchand_ad4fca5f518ccaa1a8e8bb0a0b84992a3}{get\+Its\+Etage}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le numéro de l\textquotesingle{}étage où se trouve le marchand. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_marchand_a26c1a7832bdac4dc8624c031d0f4f393}{get\+Its\+Salle}} ()
+\begin{DoxyCompactList}\small\item\em Getter pour récupérer le numéro de la salle où se trouve le marchand. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{class_avatar}{Avatar}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_avatar_af181b5e403e6581c7c60cf3083f58320}{Avatar}} (QRect a\+Avatar, float a\+Speed, int a\+Health)
+\begin{DoxyCompactList}\small\item\em Constructeur pour créer un avatar avec une position, une vitesse et des points de santé. \end{DoxyCompactList}\item 
+QRect \mbox{\hyperlink{class_avatar_a63d408870f2d9d12ce06a1c313d87f7f}{get\+Its\+Avatar}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le rectangle représentant la position et la taille de l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_avatar_a116bd169f6029e2d18588a36d00251f0}{get\+Its\+Health}} ()
+\begin{DoxyCompactList}\small\item\em Obtient les points de santé de l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_avatar_a352ce3856d0da1858dd319b7b6f031f4}{get\+Hurt}} (int a\+Damage)
+\begin{DoxyCompactList}\small\item\em Inflige des dégâts à l\textquotesingle{}avatar. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_avatar_adf67020231204b2871b8e6b277fd752e}{set\+Its\+Speed}} (int a\+Multiplier)
+\begin{DoxyCompactList}\small\item\em Définit la vitesse de l\textquotesingle{}avatar avec un multiplicateur. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{class_avatar}{Avatar}}}
+\begin{DoxyCompactItemize}
+\item 
+QRect \mbox{\hyperlink{class_avatar_a81c5d6bfdf2122300c96cd9d1a7cbdfc}{its\+Avatar}}
+\item 
+float \mbox{\hyperlink{class_avatar_ae2a3b4f542bbebe25247ccfdd9c1db56}{its\+Speed}}
+\item 
+int \mbox{\hyperlink{class_avatar_a4693df780ac87f0fddb6ecc15f57d9de}{its\+Health}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant un marchand dans le jeu. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne Cette classe hérite de la classe \doxylink{class_avatar}{Avatar} et encapsule les attributs et méthodes spécifiques au marchand. 
+\end{DoxyAuthor}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_marchand_a9f633ab787803fc8440d6601ecc8ca37}\index{Marchand@{Marchand}!Marchand@{Marchand}}
+\index{Marchand@{Marchand}!Marchand@{Marchand}}
+\doxysubsubsection{\texorpdfstring{Marchand()}{Marchand()}}
+{\footnotesize\ttfamily \label{class_marchand_a9f633ab787803fc8440d6601ecc8ca37} 
+Marchand\+::\+Marchand (\begin{DoxyParamCaption}\item[{QRect}]{a\+Rect}{, }\item[{float}]{a\+Speed}{, }\item[{int}]{a\+Health}{}\end{DoxyParamCaption})}
+
+
+
+Constructeur de la classe \doxylink{class_marchand}{Marchand}. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Rect} & Rectangle définissant l\textquotesingle{}avatar du marchand. \\
+\hline
+{\em a\+Speed} & Vitesse du marchand. \\
+\hline
+{\em a\+Health} & Points de vie du marchand. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_marchand_a3732b5d88ca46055c823f4d22f9ea055}\index{Marchand@{Marchand}!addASelling@{addASelling}}
+\index{addASelling@{addASelling}!Marchand@{Marchand}}
+\doxysubsubsection{\texorpdfstring{addASelling()}{addASelling()}}
+{\footnotesize\ttfamily \label{class_marchand_a3732b5d88ca46055c823f4d22f9ea055} 
+void Marchand\+::add\+ASelling (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_items}{Items}}}]{an\+Item}{, }\item[{int}]{a\+Price}{}\end{DoxyParamCaption})}
+
+
+
+Ajoute un article à la liste des articles vendus par le marchand avec un prix associé. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em an\+Item} & Article à vendre. \\
+\hline
+{\em a\+Price} & Prix de l\textquotesingle{}article. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_marchand_ad4fca5f518ccaa1a8e8bb0a0b84992a3}\index{Marchand@{Marchand}!getItsEtage@{getItsEtage}}
+\index{getItsEtage@{getItsEtage}!Marchand@{Marchand}}
+\doxysubsubsection{\texorpdfstring{getItsEtage()}{getItsEtage()}}
+{\footnotesize\ttfamily \label{class_marchand_ad4fca5f518ccaa1a8e8bb0a0b84992a3} 
+int Marchand\+::get\+Its\+Etage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter pour récupérer le numéro de l\textquotesingle{}étage où se trouve le marchand. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+int Numéro de l\textquotesingle{}étage. 
+\end{DoxyReturn}
+\Hypertarget{class_marchand_a26c1a7832bdac4dc8624c031d0f4f393}\index{Marchand@{Marchand}!getItsSalle@{getItsSalle}}
+\index{getItsSalle@{getItsSalle}!Marchand@{Marchand}}
+\doxysubsubsection{\texorpdfstring{getItsSalle()}{getItsSalle()}}
+{\footnotesize\ttfamily \label{class_marchand_a26c1a7832bdac4dc8624c031d0f4f393} 
+int Marchand\+::get\+Its\+Salle (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Getter pour récupérer le numéro de la salle où se trouve le marchand. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+int Numéro de la salle. 
+\end{DoxyReturn}
+\Hypertarget{class_marchand_a3398eebf90cde0ddacf796eb859e2fca}\index{Marchand@{Marchand}!setItsEtage@{setItsEtage}}
+\index{setItsEtage@{setItsEtage}!Marchand@{Marchand}}
+\doxysubsubsection{\texorpdfstring{setItsEtage()}{setItsEtage()}}
+{\footnotesize\ttfamily \label{class_marchand_a3398eebf90cde0ddacf796eb859e2fca} 
+void Marchand\+::set\+Its\+Etage (\begin{DoxyParamCaption}\item[{int}]{an\+Etage}{}\end{DoxyParamCaption})}
+
+
+
+Setter pour définir l\textquotesingle{}étage où se trouve le marchand. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em an\+Etage} & Numéro de l\textquotesingle{}étage. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_marchand_a09375adf7d154aa774b032ea33b61c6e}\index{Marchand@{Marchand}!setItsSalle@{setItsSalle}}
+\index{setItsSalle@{setItsSalle}!Marchand@{Marchand}}
+\doxysubsubsection{\texorpdfstring{setItsSalle()}{setItsSalle()}}
+{\footnotesize\ttfamily \label{class_marchand_a09375adf7d154aa774b032ea33b61c6e} 
+void Marchand\+::set\+Its\+Salle (\begin{DoxyParamCaption}\item[{int}]{a\+Salle}{}\end{DoxyParamCaption})}
+
+
+
+Setter pour définir la salle où se trouve le marchand. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em a\+Salle} & Numéro de la salle. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+marchand.\+h\item 
+marchand.\+cpp\end{DoxyCompactItemize}

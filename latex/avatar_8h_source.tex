@@ -1,0 +1,36 @@
+\doxysection{avatar.\+h}
+\hypertarget{avatar_8h_source}{}\label{avatar_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ AVATAR\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ AVATAR\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}include.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{enum}\ dir\ \{}
+\DoxyCodeLine{00011\ \ \ \ \ RIGHT,\ }
+\DoxyCodeLine{00012\ \ \ \ \ DOWN,\ \ }
+\DoxyCodeLine{00013\ \ \ \ \ LEFT,\ \ }
+\DoxyCodeLine{00014\ \ \ \ \ UP\ \ \ \ \ }
+\DoxyCodeLine{00016\ \};}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_avatar}{Avatar}}}
+\DoxyCodeLine{00026\ \{}
+\DoxyCodeLine{00027\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00028\ \ \ \ \ QRect\ \mbox{\hyperlink{class_avatar_a81c5d6bfdf2122300c96cd9d1a7cbdfc}{itsAvatar}};\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_avatar_ae2a3b4f542bbebe25247ccfdd9c1db56}{itsSpeed}};\ \ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_avatar_a4693df780ac87f0fddb6ecc15f57d9de}{itsHealth}};\ \ \ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00039\ \ \ \ \ \mbox{\hyperlink{class_avatar_af181b5e403e6581c7c60cf3083f58320}{Avatar}}(QRect\ aAvatar,\ \textcolor{keywordtype}{float}\ aSpeed,\ \textcolor{keywordtype}{int}\ aHealth);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00046\ \ \ \ \ QRect\ \mbox{\hyperlink{class_avatar_a63d408870f2d9d12ce06a1c313d87f7f}{getItsAvatar}}();}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_avatar_a116bd169f6029e2d18588a36d00251f0}{getItsHealth}}();}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_avatar_a352ce3856d0da1858dd319b7b6f031f4}{getHurt}}(\textcolor{keywordtype}{int}\ aDamage);}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_avatar_adf67020231204b2871b8e6b277fd752e}{setItsSpeed}}(\textcolor{keywordtype}{int}\ aMultiplier);}
+\DoxyCodeLine{00068\ \};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ AVATAR\_H}}
+
+\end{DoxyCode}

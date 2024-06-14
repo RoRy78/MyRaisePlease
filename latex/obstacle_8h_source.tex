@@ -1,0 +1,34 @@
+\doxysection{obstacle.\+h}
+\hypertarget{obstacle_8h_source}{}\label{obstacle_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ OBSTACLE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ OBSTACLE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}include.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{enum}\ State\{}
+\DoxyCodeLine{00013\ \ \ \ \ FIXED,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00014\ \ \ \ \ MOVEABLE,\ \ \ \ }
+\DoxyCodeLine{00015\ \ \ \ \ THROUGH,\ \ \ \ \ }
+\DoxyCodeLine{00016\ \ \ \ \ MERCHANT,\ \ \ \ }
+\DoxyCodeLine{00017\ \ \ \ \ DETECTION\ \ \ \ }
+\DoxyCodeLine{00018\ \};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_obstacle}{Obstacle}}}
+\DoxyCodeLine{00027\ \{}
+\DoxyCodeLine{00028\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00029\ \ \ \ \ QRect\ itsAvatar;\ }
+\DoxyCodeLine{00030\ \ \ \ \ State\ itsState;\ \ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_obstacle_a2f2b3a01703a60631e003d2ba3f1465b}{Obstacle}}(State\ aState,\ \textcolor{keywordtype}{int}\ aX,\ \textcolor{keywordtype}{int}\ aY,\ \textcolor{keywordtype}{int}\ aWidth,\ \textcolor{keywordtype}{int}\ aHeight);}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ QRect\ \mbox{\hyperlink{class_obstacle_a0290ba779bc395daf9779f0a24152b1f}{getRect}}();}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ State\ \mbox{\hyperlink{class_obstacle_a2a250f98bdaa1116b2366b64339447c1}{getItsState}}();}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_obstacle_a661cc8c4c9f020fcac911d0175f19711}{moveObstacle}}(\textcolor{keywordtype}{int}\ aX,\ \textcolor{keywordtype}{int}\ aY);}
+\DoxyCodeLine{00065\ \ \ \ \ \};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ OBSTACLE\_H}}
+
+\end{DoxyCode}

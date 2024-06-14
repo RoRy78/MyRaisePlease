@@ -1,0 +1,62 @@
+\doxysection{shop.\+h}
+\hypertarget{shop_8h_source}{}\label{shop_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SHOP\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SHOP\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <QWidget>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <QPushButton>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <QKeyEvent>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <QLabel>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <QFontDatabase>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}gui.h"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_g_a_m_e}{GAME}};}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_shop}{Shop}}\ :\ \textcolor{keyword}{public}\ QWidget}
+\DoxyCodeLine{00017\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{class_shop_ad4d5f2236f7bc2df430dd2eee9f763d0}{Shop}}(\mbox{\hyperlink{class_g_a_m_e}{GAME}}\ *\ aGame,\ QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_shop_ac950de88e9d30dea1d9c88afe43d1c84}{update}}();}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_shop_abaeec9f48543bb352cb873cc5d15f570}{keyPressEvent}}(QKeyEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{class_g_a_m_e}{GAME}}\ *itsGame;\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00046\ \ \ \ \ QPushButton\ *buy1;\ \ \ \ \ \ }
+\DoxyCodeLine{00047\ \ \ \ \ QPushButton\ *buy2;\ \ \ \ \ \ }
+\DoxyCodeLine{00048\ \ \ \ \ QPushButton\ *buy3;\ \ \ \ \ \ }
+\DoxyCodeLine{00049\ \ \ \ \ QPushButton\ *quitToMenuButton;\ \ }
+\DoxyCodeLine{00050\ \ \ \ \ QLabel\ *coinsLabel;\ \ \ \ \ }
+\DoxyCodeLine{00052\ \ \ \ \ QLabel\ *price1;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00053\ \ \ \ \ QLabel\ *price2;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00054\ \ \ \ \ QLabel\ *price3;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00055\ \ \ \ \ QLabel\ *firstItem;\ \ \ \ \ \ }
+\DoxyCodeLine{00056\ \ \ \ \ QLabel\ *secondItem;\ \ \ \ \ }
+\DoxyCodeLine{00057\ \ \ \ \ QLabel\ *thirdItem;\ \ \ \ \ \ }
+\DoxyCodeLine{00058\ \ \ \ \ QLabel\ *bulleDeTexte;\ \ \ }
+\DoxyCodeLine{00059\ \ \ \ \ QLabel\ *title;\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00060\ \ \ \ \ QLabel\ *characterLabel;\ }
+\DoxyCodeLine{00062\ \ \ \ \ QVBoxLayout\ *mainLayout;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ QVBoxLayout\ *topLayout;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00064\ \ \ \ \ QHBoxLayout\ *characterLayout;\ \ \ }
+\DoxyCodeLine{00065\ \ \ \ \ QGridLayout\ *gridLayout;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00066\ \ \ \ \ QHBoxLayout\ *coinsLayout;\ \ \ \ \ \ \ }
+\DoxyCodeLine{00067\ \ \ \ \ QHBoxLayout\ *bottomLayout;\ \ \ \ \ \ }
+\DoxyCodeLine{00069\ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{void}\ buyFirstItem();}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{void}\ buySecondItem();}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{void}\ buyThirdItem();}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{void}\ quitToMenuClicked();}
+\DoxyCodeLine{00093\ \};}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ SHOP\_H}}
+
+\end{DoxyCode}

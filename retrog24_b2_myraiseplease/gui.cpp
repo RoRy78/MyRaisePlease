@@ -21,6 +21,12 @@ GUI::GUI(GAME *aGame, QWidget *parent)
 
     animationTimer->start(200); // Update every 200 milliseconds.
 
+    musicPlayer = new MusicManager();
+    musicPlayer->addMusicTitle(QUrl("qrc:/playlist/Succession_Theme(8-bit).wav"));
+    musicPlayer->addMusicTitle(QUrl("qrc:/playlist/Succession_ Strings 808 Beat Loop.wav"));
+    std::vector<QUrl> titles = musicPlayer->getMusicTitles();
+    musicPlayer->playBackgroundMusic(titles[1]);
+
     inventoryMenu = new Inventaire(itsGame);
     qDebug()<<"ratio de l'inventaire";
     pauseMenu = new Pause(itsGameTime);
@@ -90,6 +96,8 @@ void GUI::keyPressEvent(QKeyEvent * event)
 {
 
     if (accueilActive && event->key() == Qt::Key_Return) {
+        std::vector<QUrl> titles = musicPlayer->getMusicTitles();
+        musicPlayer->changeMusic(titles[0]);
         accueilActive = false;
         itsGameTime->start();
         update();

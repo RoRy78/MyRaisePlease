@@ -1,0 +1,314 @@
+\doxysection{Salle Class Reference}
+\hypertarget{class_salle}{}\label{class_salle}\index{Salle@{Salle}}
+
+
+Classe représentant une salle dans le jeu.  
+
+
+
+
+{\ttfamily \#include $<$salle.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_salle_ab1ac9d86b717f1571b92869f8d16c222}{Salle}} (int number, bool enemies\+Clear, std\+::vector$<$ std\+::vector$<$ Cell\+Type $>$ $>$ cells, std\+::map$<$ std\+::string, int $>$ doors)
+\begin{DoxyCompactList}\small\item\em Constructeur de la classe \doxylink{class_salle}{Salle}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_salle_a83965e9d53402b97a563a967239a0089}{get\+Its\+State}} ()
+\begin{DoxyCompactList}\small\item\em Obtient l\textquotesingle{}état des ennemis dans la salle. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_salle_a14a909b048a4ccb9648236f0fd53bfa1}{get\+Its\+Number}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le numéro de la salle. \end{DoxyCompactList}\item 
+std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_salle_acc2c05a6d601f8aa498e85d8b6fa6a93}{get\+Its\+Obstacles}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la liste des obstacles dans la salle. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ Cell\+Type $>$ $>$ \mbox{\hyperlink{class_salle_ad3cb39fda411e2446ae040f9a863b4ea}{get\+Its\+Cells}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la matrice des types de cellules dans la salle. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{class_items}{Items}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_salle_a94449be552787e3066b6f5f13229cbb8}{get\+Its\+Items}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la liste des items dans la salle. \end{DoxyCompactList}\item 
+std\+::map$<$ std\+::string, int $>$ \mbox{\hyperlink{class_salle_a3c8019f9e4e2a22494b76c7ca65364ec}{get\+Its\+Doors}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la map des portes dans la salle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_salle_a808432527417dfc09f22325f2360b5be}{update\+Ennemies}} ()
+\begin{DoxyCompactList}\small\item\em Met à jour l\textquotesingle{}état des ennemis dans la salle. \end{DoxyCompactList}\item 
+std\+::list$<$ \mbox{\hyperlink{class_ennemi}{Ennemi}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_salle_a8218e0893d52e3046af133f412aa32be}{get\+Its\+Ennemis}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la liste des ennemis dans la salle. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_marchand}{Marchand}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_salle_acd42d52d95507be76d1d8e3eb0fc8282}{get\+Its\+Marchand}} ()
+\begin{DoxyCompactList}\small\item\em Obtient le marchand présent dans la salle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_salle_aeb8b5a5c2c5d842750d10d14f9cb4e01}{set\+Its\+Cinematique}} (\mbox{\hyperlink{classcinematique}{cinematique}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classcinematique}{cinematique}})
+\begin{DoxyCompactList}\small\item\em Définit la cinématique associée à la salle. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classcinematique}{cinematique}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_salle_a2903354bafae304d51c64dbb6d632004}{get\+Its\+Cinematique}} ()
+\begin{DoxyCompactList}\small\item\em Obtient la cinématique associée à la salle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_salle_a11cacacc206fe9d655357f2cdd40875a}{set\+Its\+Ennemis}} (std\+::list$<$ \mbox{\hyperlink{class_ennemi}{Ennemi}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}ennemis)
+\begin{DoxyCompactList}\small\item\em Définit la liste des ennemis présents dans la salle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_salle_a68e655a9ad7b25150ae1080755cc1f3c}{set\+Its\+Marchand}} (\mbox{\hyperlink{class_marchand}{Marchand}} \texorpdfstring{$\ast$}{*}its\+Marchand)
+\begin{DoxyCompactList}\small\item\em Définit le marchand présent dans la salle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_salle_afccd9123fc1389ad90f18cfe43fd9c01}{set\+An\+Item}} (\mbox{\hyperlink{class_items}{Items}} \texorpdfstring{$\ast$}{*}an\+Item)
+\begin{DoxyCompactList}\small\item\em Ajoute un item dans its\+Items. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe représentant une salle dans le jeu. 
+
+Une salle contient des obstacles, des ennemis, des items, des cellules avec des types spécifiques, des portes, et peut éventuellement inclure une cinématique et un marchand. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_salle_ab1ac9d86b717f1571b92869f8d16c222}\index{Salle@{Salle}!Salle@{Salle}}
+\index{Salle@{Salle}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{Salle()}{Salle()}}
+{\footnotesize\ttfamily \label{class_salle_ab1ac9d86b717f1571b92869f8d16c222} 
+Salle\+::\+Salle (\begin{DoxyParamCaption}\item[{int}]{number}{, }\item[{bool}]{enemies\+Clear}{, }\item[{std\+::vector$<$ std\+::vector$<$ Cell\+Type $>$ $>$}]{cells}{, }\item[{std\+::map$<$ std\+::string, int $>$}]{doors}{}\end{DoxyParamCaption})}
+
+
+
+Constructeur de la classe \doxylink{class_salle}{Salle}. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em number} & Numéro de la salle. \\
+\hline
+{\em enemies\+Clear} & Indique si tous les ennemis ont été éliminés dans la salle. \\
+\hline
+{\em cells} & Matrice représentant les types de cellules dans la salle. \\
+\hline
+{\em doors} & Map des portes de la salle avec leurs états. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_salle_ad3cb39fda411e2446ae040f9a863b4ea}\index{Salle@{Salle}!getItsCells@{getItsCells}}
+\index{getItsCells@{getItsCells}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{getItsCells()}{getItsCells()}}
+{\footnotesize\ttfamily \label{class_salle_ad3cb39fda411e2446ae040f9a863b4ea} 
+std\+::vector$<$ vector$<$ Cell\+Type $>$ $>$ Salle\+::get\+Its\+Cells (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la matrice des types de cellules dans la salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Matrice des types de cellules. 
+\end{DoxyReturn}
+\Hypertarget{class_salle_a2903354bafae304d51c64dbb6d632004}\index{Salle@{Salle}!getItsCinematique@{getItsCinematique}}
+\index{getItsCinematique@{getItsCinematique}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{getItsCinematique()}{getItsCinematique()}}
+{\footnotesize\ttfamily \label{class_salle_a2903354bafae304d51c64dbb6d632004} 
+\mbox{\hyperlink{classcinematique}{cinematique}} \texorpdfstring{$\ast$}{*} Salle\+::get\+Its\+Cinematique (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la cinématique associée à la salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Pointeur vers l\textquotesingle{}objet cinematique (peut être nullptr si aucune cinématique associée). 
+\end{DoxyReturn}
+\Hypertarget{class_salle_a3c8019f9e4e2a22494b76c7ca65364ec}\index{Salle@{Salle}!getItsDoors@{getItsDoors}}
+\index{getItsDoors@{getItsDoors}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{getItsDoors()}{getItsDoors()}}
+{\footnotesize\ttfamily \label{class_salle_a3c8019f9e4e2a22494b76c7ca65364ec} 
+std\+::map$<$ string, int $>$ Salle\+::get\+Its\+Doors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la map des portes dans la salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Map des portes avec leurs états. 
+\end{DoxyReturn}
+\Hypertarget{class_salle_a8218e0893d52e3046af133f412aa32be}\index{Salle@{Salle}!getItsEnnemis@{getItsEnnemis}}
+\index{getItsEnnemis@{getItsEnnemis}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{getItsEnnemis()}{getItsEnnemis()}}
+{\footnotesize\ttfamily \label{class_salle_a8218e0893d52e3046af133f412aa32be} 
+std\+::list$<$ \mbox{\hyperlink{class_ennemi}{Ennemi}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*} Salle\+::get\+Its\+Ennemis (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la liste des ennemis dans la salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Liste des ennemis. 
+\end{DoxyReturn}
+\Hypertarget{class_salle_a94449be552787e3066b6f5f13229cbb8}\index{Salle@{Salle}!getItsItems@{getItsItems}}
+\index{getItsItems@{getItsItems}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{getItsItems()}{getItsItems()}}
+{\footnotesize\ttfamily \label{class_salle_a94449be552787e3066b6f5f13229cbb8} 
+std\+::vector$<$ \mbox{\hyperlink{class_items}{Items}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*} Salle\+::get\+Its\+Items (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la liste des items dans la salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Liste des items. 
+\end{DoxyReturn}
+\Hypertarget{class_salle_acd42d52d95507be76d1d8e3eb0fc8282}\index{Salle@{Salle}!getItsMarchand@{getItsMarchand}}
+\index{getItsMarchand@{getItsMarchand}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{getItsMarchand()}{getItsMarchand()}}
+{\footnotesize\ttfamily \label{class_salle_acd42d52d95507be76d1d8e3eb0fc8282} 
+\mbox{\hyperlink{class_marchand}{Marchand}} \texorpdfstring{$\ast$}{*} Salle\+::get\+Its\+Marchand (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient le marchand présent dans la salle. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Pointeur vers le marchand (peut être nullptr si aucun marchand dans la salle). 
+\end{DoxyReturn}
+\Hypertarget{class_salle_a14a909b048a4ccb9648236f0fd53bfa1}\index{Salle@{Salle}!getItsNumber@{getItsNumber}}
+\index{getItsNumber@{getItsNumber}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{getItsNumber()}{getItsNumber()}}
+{\footnotesize\ttfamily \label{class_salle_a14a909b048a4ccb9648236f0fd53bfa1} 
+int Salle\+::get\+Its\+Number (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient le numéro de la salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Numéro de la salle. 
+\end{DoxyReturn}
+\Hypertarget{class_salle_acc2c05a6d601f8aa498e85d8b6fa6a93}\index{Salle@{Salle}!getItsObstacles@{getItsObstacles}}
+\index{getItsObstacles@{getItsObstacles}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{getItsObstacles()}{getItsObstacles()}}
+{\footnotesize\ttfamily \label{class_salle_acc2c05a6d601f8aa498e85d8b6fa6a93} 
+std\+::list$<$ \mbox{\hyperlink{class_obstacle}{Obstacle}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*} Salle\+::get\+Its\+Obstacles (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient la liste des obstacles dans la salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+Liste des obstacles. 
+\end{DoxyReturn}
+\Hypertarget{class_salle_a83965e9d53402b97a563a967239a0089}\index{Salle@{Salle}!getItsState@{getItsState}}
+\index{getItsState@{getItsState}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{getItsState()}{getItsState()}}
+{\footnotesize\ttfamily \label{class_salle_a83965e9d53402b97a563a967239a0089} 
+bool Salle\+::get\+Its\+State (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Obtient l\textquotesingle{}état des ennemis dans la salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+\begin{DoxyReturn}{Returns}
+true si tous les ennemis ont été éliminés, sinon false. 
+\end{DoxyReturn}
+\Hypertarget{class_salle_afccd9123fc1389ad90f18cfe43fd9c01}\index{Salle@{Salle}!setAnItem@{setAnItem}}
+\index{setAnItem@{setAnItem}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{setAnItem()}{setAnItem()}}
+{\footnotesize\ttfamily \label{class_salle_afccd9123fc1389ad90f18cfe43fd9c01} 
+void Salle\+::set\+An\+Item (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_items}{Items}} \texorpdfstring{$\ast$}{*}}]{an\+Item}{}\end{DoxyParamCaption})}
+
+
+
+Ajoute un item dans its\+Items. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em an\+Item} & \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_salle_aeb8b5a5c2c5d842750d10d14f9cb4e01}\index{Salle@{Salle}!setItsCinematique@{setItsCinematique}}
+\index{setItsCinematique@{setItsCinematique}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{setItsCinematique()}{setItsCinematique()}}
+{\footnotesize\ttfamily \label{class_salle_aeb8b5a5c2c5d842750d10d14f9cb4e01} 
+void Salle\+::set\+Its\+Cinematique (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classcinematique}{cinematique}} \texorpdfstring{$\ast$}{*}}]{cinematique}{}\end{DoxyParamCaption})}
+
+
+
+Définit la cinématique associée à la salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em cinematique} & Pointeur vers l\textquotesingle{}objet cinematique associé à la salle. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_salle_a11cacacc206fe9d655357f2cdd40875a}\index{Salle@{Salle}!setItsEnnemis@{setItsEnnemis}}
+\index{setItsEnnemis@{setItsEnnemis}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{setItsEnnemis()}{setItsEnnemis()}}
+{\footnotesize\ttfamily \label{class_salle_a11cacacc206fe9d655357f2cdd40875a} 
+void Salle\+::set\+Its\+Ennemis (\begin{DoxyParamCaption}\item[{std\+::list$<$ \mbox{\hyperlink{class_ennemi}{Ennemi}} \texorpdfstring{$\ast$}{*} $>$ \texorpdfstring{$\ast$}{*}}]{ennemis}{}\end{DoxyParamCaption})}
+
+
+
+Définit la liste des ennemis présents dans la salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em ennemis} & Liste des ennemis à définir. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_salle_a68e655a9ad7b25150ae1080755cc1f3c}\index{Salle@{Salle}!setItsMarchand@{setItsMarchand}}
+\index{setItsMarchand@{setItsMarchand}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{setItsMarchand()}{setItsMarchand()}}
+{\footnotesize\ttfamily \label{class_salle_a68e655a9ad7b25150ae1080755cc1f3c} 
+void Salle\+::set\+Its\+Marchand (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_marchand}{Marchand}} \texorpdfstring{$\ast$}{*}}]{its\+Marchand}{}\end{DoxyParamCaption})}
+
+
+
+Définit le marchand présent dans la salle. 
+
+\begin{DoxyAuthor}{Author}
+Jules Lengronne 
+\end{DoxyAuthor}
+
+\begin{DoxyParams}{Parameters}
+{\em its\+Marchand} & Pointeur vers le marchand à définir. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_salle_a808432527417dfc09f22325f2360b5be}\index{Salle@{Salle}!updateEnnemies@{updateEnnemies}}
+\index{updateEnnemies@{updateEnnemies}!Salle@{Salle}}
+\doxysubsubsection{\texorpdfstring{updateEnnemies()}{updateEnnemies()}}
+{\footnotesize\ttfamily \label{class_salle_a808432527417dfc09f22325f2360b5be} 
+void Salle\+::update\+Ennemies (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Met à jour l\textquotesingle{}état des ennemis dans la salle. 
+
+\begin{DoxyAuthor}{Author}
+Awen Quillien 
+\end{DoxyAuthor}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+salle.\+h\item 
+salle.\+cpp\end{DoxyCompactItemize}
