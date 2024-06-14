@@ -7,7 +7,7 @@
 /**
  * @class CaC
  * @brief Classe représentant une arme de corps à corps dans le jeu.
- *
+ * @author Wilson Maillard
  * La classe CaC hérite de la classe Armes et ajoute des fonctionnalités spécifiques
  * aux armes de corps à corps, telles que la portée de l'arme.
  */
@@ -18,7 +18,7 @@ private:
 public:
     /**
      * @brief Constructeur pour créer une arme de corps à corps avec un nom, un sprite, une portée et des dégâts.
-     *
+     * @author Wilson Maillard
      * @param aName Le nom de l'arme.
      * @param aSprite Le sprite représentant l'arme.
      * @param aRange La portée de l'arme.
@@ -29,7 +29,7 @@ public:
 
     /**
      * @brief Obtient la portée de l'arme de corps à corps.
-     *
+     * @author Wilson Maillard
      * @return La portée de l'arme.
      */
     int getItsRange();

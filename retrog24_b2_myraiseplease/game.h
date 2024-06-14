@@ -44,7 +44,11 @@ private:
 public:
     /**
      * @brief Constructeur pour initialiser le jeu.
-     *
+     * @author Awen Quillien
+     * @author Wilson Maillard
+     * @author Arthur Promis
+     * @author Jules Lengronne
+     * @author Esteban Guy
      * @param anObject Objet parent optionnel.
      */
     GAME(QObject* anObject = nullptr);
@@ -56,55 +60,56 @@ public:
 
     /**
      * @brief Obtient la largeur de l'écran de jeu.
-     *
+     * @author Arthur Promis
      * @return La largeur de l'écran.
      */
     int getItsWidth() const;
 
     /**
      * @brief Obtient la hauteur de l'écran de jeu.
-     *
+     * @author Arthur Promis
      * @return La hauteur de l'écran.
      */
     int getItsHeight() const;
 
     /**
      * @brief Obtient l'indice de l'étage actuel.
-     *
+     * @author Awen Quillien
      * @return L'indice de l'étage.
      */
     int getItsCurrentEtage();
 
     /**
      * @brief Obtient l'indice de la salle actuelle.
-     *
+     * @author Awen Quillien
      * @return L'indice de la salle.
      */
     int getItsCurrentSalle();
 
     /**
      * @brief Obtient le pointeur vers le héros du jeu.
-     *
+     * @author Jules Lengronne
      * @return Pointeur vers le héros.
      */
     Hero* getItsHero() const;
 
     /**
      * @brief Obtient la liste des étages du jeu.
-     *
+     * @author Awen Quillien
      * @return Pointeur vers la liste des étages.
      */
     std::vector<etage*> * getItsEtages() const;
 
     /**
      * @brief Obtient le timer utilisé pour la boucle de jeu.
-     *
+     * @author esteban guy
      * @return Pointeur vers le timer.
      */
     QTimer* getItsTimer() const;
 
     /**
      * @brief Affiche l'inventaire du joueur.
+     * @author Esteban Guy
      */
     void showInventory();
 

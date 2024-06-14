@@ -17,7 +17,7 @@ enum typeOfAttack {
 /**
  * @class Boss
  * @brief Classe représentant un boss dans le jeu.
- *
+ * @author Esteban Guy
  * La classe Boss hérite de la classe Ennemi et ajoute des fonctionnalités spécifiques aux boss,
  * telles que les attaques et la détection de héros.
  */

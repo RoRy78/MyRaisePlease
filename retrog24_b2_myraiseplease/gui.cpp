@@ -44,7 +44,6 @@ void GUI::paintEvent(QPaintEvent *event)
     drawMarchand(&painter, aSalle->getItsMarchand());
     drawHero(&painter);
 
-    //Uncomment to see the obstacles hit box
     drawObstacle(&painter, itsGame->getItsEtages()->at(itsGame->getItsCurrentEtage())->getItsSalles()->at(itsGame->getItsCurrentSalle())->getItsObstacles());
 
     drawEnnemi(&painter, aSalle->getItsEnnemis());
@@ -61,7 +60,6 @@ void GUI::paintEvent(QPaintEvent *event)
             itsGameState = false;
         }
         drawDeath(&painter);
-        //itsGame->resetGame();
     }
 
     for(Ennemi* anEnnemi: *aSalle->getItsEnnemis())
@@ -280,16 +278,13 @@ void GUI::drawHero(QPainter *aPainter)
         cout << "Erreur de chargement de l'image" << endl;
     }
 
-    // checking state of an ennemy attack
     if(!(itsGame->getItsHero()->isHurt()==SAFE))
     {
-        // hero just attacked
         if(itsGame->getItsHero()->isHurt()==HURTING)
         {
             itsGame->getItsHero()->startItsTimer();
             itsGame->getItsHero()->setItsHurt(HURT);
         }
-        // hero waiting 1 second to stop the animation
         else if (itsGame->getItsHero()->isHurt()==HURT)
         {
             if (itsGame->getItsHero()->itsTimeElapsed() > 500)
@@ -488,7 +483,6 @@ void GUI::drawEnnemi(QPainter *aPainter, std::list<Ennemi *> *ennemis)
 
             aPainter->drawPixmap(ennemiRect, pixmap);
 
-            // Check if the enemy is attacking and draw the projectile
             if (ennemi->isShooting())
             {
                 aPainter->setBrush(Qt::SolidPattern);
@@ -509,11 +503,6 @@ void GUI::drawMarchand(QPainter *aPainter, Marchand * aMarchand)
         QRect marchandQRect = aMarchand->getItsAvatar();
         aPainter->drawPixmap(marchandQRect, pixmap);
     }
-}
-
-void GUI::drawMunition(QPainter *aPainter)
-{
-
 }
 
 void GUI::drawDoor(QPainter *aPainter)
@@ -710,15 +699,6 @@ void GUI::drawStats(QPainter *aPainter, std::list<Ennemi *> *ennemis)
        }
    }
 
-//    for (Ennemi* ennemi : *ennemis)
-//    {
-//        aPainter->setPen(QPen(Qt::black, 2));
-//        QFont gameFont(family, 25);
-//        std::string itsHealth = to_string(ennemi->getItsDetectionTimer());
-//        QRect rect(ennemi->getItsAvatar().x()-20, ennemi->getItsAvatar().y()-20, 100, 100);
-//        aPainter->drawText(rect, Qt::AlignCenter, tr(itsHealth.c_str()));
-//    }
-
    shopMenu->update();
 
 }
@@ -733,8 +713,12 @@ void GUI::drawDeath(QPainter *aPainter)
 
     QRect rect5(50, 0, itsGame->getItsWidth()/2, itsGame->getItsHeight());
     QRect rect4(50, 0, itsGame->getItsWidth()/2 + 200, itsGame->getItsHeight() + 200);
+    QRect rect6(50, 0, itsGame->getItsWidth()/2 + 400, itsGame->getItsHeight() + 400);
     aPainter->drawText(rect5, Qt::AlignCenter, tr("Vous êtes mort..."));
     aPainter->drawText(rect4, Qt::AlignCenter, tr("Appuyez sur Entrée pour relancer le jeu"));
+
+    string score = "SCORE : "+to_string(itsGame->getItsHero()->getItsScore()*(300/(itsTotalGameTime/1000)+1));
+    aPainter->drawText(rect6, Qt::AlignCenter, QString::fromStdString(score));
 
 }
 
@@ -775,33 +759,27 @@ void GUI::drawCinematique(QPainter *aPainter)
 
 void GUI::drawAccueil(QPainter *aPainter)
 {
+    QPixmap pixmap;
+    if (!pixmap.load(":/images/Logo.png")) {
+        exit(EXIT_FAILURE);
+    }
 
-        QPixmap pixmap;
-        if (!pixmap.load(":/images/Logo.png")) {
-            exit(EXIT_FAILURE);
-        }
+    QRect back(0, 0, width(), height());
+    aPainter->setPen(QPen(Qt::black));
+    aPainter->setBrush(QBrush(Qt::black));
 
-        QRect back(0, 0, width(), height());
-        aPainter->setPen(QPen(Qt::black));
-        aPainter->setBrush(QBrush(Qt::black));
+    aPainter->drawRect(back);
+    aPainter->drawPixmap(450, 0, height(), height(), pixmap);
 
-        aPainter->drawRect(back);
-        aPainter->drawPixmap(450, 0, height(), height(), pixmap);
-
-        int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
-        QString family = QFontDatabase::applicationFontFamilies(fontId).at(0);
-        QFont gameFont(family, 90);
-        aPainter->setFont(gameFont);
-        aPainter->setPen(Qt::white);
-
-
-        QRect instructionRect(0, 850, width(), 100);
-        aPainter->drawText(instructionRect, Qt::AlignCenter, "Appuyez sur Entrée pour commencer");
+    int fontId = QFontDatabase::addApplicationFont(":/images/fonts/Tiny5-Regular.ttf");
+    QString family = QFontDatabase::applicationFontFamilies(fontId).at(0);
+    QFont gameFont(family, 90);
+    aPainter->setFont(gameFont);
+    aPainter->setPen(Qt::white);
 
 
-
-
-
+    QRect instructionRect(0, 850, width(), 100);
+    aPainter->drawText(instructionRect, Qt::AlignCenter, "Appuyez sur Entrée pour commencer");
 }
 
 void GUI::drawFin(QPainter *aPainter)
@@ -826,8 +804,6 @@ void GUI::drawFin(QPainter *aPainter)
     QRect instructionRect6(0, 850, width(), 100);
 
     string score = "SCORE : "+to_string(itsGame->getItsHero()->getItsScore()*(300/(itsTotalGameTime/1000)+1));
-
-    qDebug() << itsGame->getItsHero()->getItsScore() << itsTotalGameTime;
 
     aPainter->drawText(instructionRect, Qt::AlignCenter, "BRAVO!");
     aPainter->drawText(instructionRect2, Qt::AlignCenter, "VOUS AVEZ BATTU LE BOSS FINAL");

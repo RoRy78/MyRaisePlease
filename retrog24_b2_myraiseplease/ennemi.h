@@ -33,18 +33,18 @@ enum ennemiHurtState {
  * La classe Ennemi hérite de la classe Avatar et définit les caractéristiques générales
  * d'un ennemi, telles que son identifiant, ses dégâts, sa santé, etc.
  */
-    class Ennemi : public Avatar
-    {
-        protected:
-            int itsID;                      /**< Identifiant unique de l'ennemi. */
-        int itsDamage;                  /**< Dégâts infligés par l'ennemi. */
-        int itsHealth;                  /**< Points de santé de l'ennemi. */
+class Ennemi : public Avatar
+{
+protected:
+    int itsID;                      /**< Identifiant unique de l'ennemi. */
+    int itsDamage;                  /**< Dégâts infligés par l'ennemi. */
+    int itsHealth;                  /**< Points de santé de l'ennemi. */
     etat itsEtat;                   /**< État actuel de l'ennemi (mort ou vivant). */
     int itsBadge;                   /**< Nombre de badges de l'ennemi. */
-        int nbOfDrop;                   /**< Nombre d'objets à lâcher lors de la mort de l'ennemi. */
-        bool hasDropped = false;        /**< Indique si l'ennemi a déjà lâché ses objets. */
-        QElapsedTimer itsHurtTimer;     /**< Timer pour gérer l'état de blessure de l'ennemi. */
-        ennemiHurtState hurt = E_SAFE;  /**< État de blessure de l'ennemi. */
+    int nbOfDrop;                   /**< Nombre d'objets à lâcher lors de la mort de l'ennemi. */
+    bool hasDropped = false;        /**< Indique si l'ennemi a déjà lâché ses objets. */
+    QElapsedTimer itsHurtTimer;     /**< Timer pour gérer l'état de blessure de l'ennemi. */
+    ennemiHurtState hurt = E_SAFE;  /**< État de blessure de l'ennemi. */
     QRect * itsProjo = nullptr;     /**< Rectangle représentant le projectile de l'ennemi. */
     std::vector<Items *> * itsItemsList; /**< Liste des objets portés par l'ennemi. */
 

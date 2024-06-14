@@ -7,7 +7,7 @@
 /**
  * @class Armes
  * @brief Classe représentant une arme dans le jeu.
- *
+ * @author Wilson Maillard
  * La classe Armes hérite de la classe Items et ajoute des fonctionnalités spécifiques aux armes,
  * telles que les dégâts qu'elles peuvent infliger.
  */
@@ -18,7 +18,7 @@ protected:
 public:
     /**
      * @brief Constructeur pour créer une arme avec un nom, un sprite, des dégâts et un type.
-     *
+     * @author Wilson Maillard
      * @param aName Le nom de l'arme.
      * @param aSprite Le sprite représentant l'arme.
      * @param aDamage Les dégâts infligés par l'arme.
@@ -28,7 +28,7 @@ public:
 
     /**
      * @brief Constructeur pour créer une arme à partir des dégâts et d'un objet item.
-     *
+     * @author Wilson Maillard
      * @param aDamage Les dégâts infligés par l'arme.
      * @param anItem L'objet item à partir duquel créer l'arme.
      */
@@ -36,7 +36,7 @@ public:
 
     /**
      * @brief Obtient les dégâts infligés par l'arme.
-     *
+     * @author Wilson Maillard
      * @return Les dégâts de l'arme.
      */
     int getItsDamage();

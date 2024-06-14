@@ -3,7 +3,7 @@
 Pause::Pause(QElapsedTimer * anElapsedTimer, QWidget *parent): QWidget(parent), GUITimer(anElapsedTimer)
 {
     resumeButton = new QPushButton("CONTINUER", this);
-    optionsButton = new QPushButton("OPTIONS", this);
+    optionsButton = new QPushButton("TOUCHES", this);
     quitToMenuButton = new QPushButton("QUITTER", this);
 
     QHBoxLayout *resumeButtonLayout = new QHBoxLayout();
@@ -61,5 +61,3 @@ void Pause::keyPressEvent(QKeyEvent *event)
         QWidget::keyPressEvent(event); // Appel de la méthode de base pour gérer d'autres touches
     }
 }
-
-//void resumeGameSignal()

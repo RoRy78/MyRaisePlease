@@ -140,47 +140,8 @@ void Salle::setAnItem(Items * anItem)
 
 void Salle::updateEnnemies()
 {
-    // int nbOfDead = 0;
-    // for (Ennemi* ennemy : *itsEnnemis)
-    // {
-    //     //if(ennemy->getItsEtat())
-    //     //{
-    //         //cout<<"vie de l'ennemy "<<ennemy->getItsID()<<" : "<<ennemy->getItsHealth()<<endl;
-    //         if(ennemy->getItsHealth() <= 0)
-    //         {
-    //             ennemy->setItsEtat();
-    //             itsItems->push_back(ennemy->dropItems());
-    //             nbOfDead++;
-    //         }
-    //     //}
-    //         //itsEnnemis->remove(ennemy);
-    // }
-    // if (nbOfDead == itsEnnemis->size())
-    // {
-    //     itsEnemiesClear=true;
-    // }
-
-    // int nbOfDead = 0;
-    // for (auto it = itsEnnemis->begin(); it != itsEnnemis->end();) {
-    //     Ennemi* ennemy = *it;
-    //     if (ennemy->getItsHealth() <= 0) {
-    //         ennemy->setItsEtat();
-    //         auto droppedItem = ennemy->dropItems();
-    //         if (droppedItem != nullptr) {
-    //             itsItems->push_back(droppedItem);
-    //         }
-    //         it = itsEnnemis->erase(it);  // Remove dead enemy from the list
-    //         nbOfDead++;
-    //     } else {
-    //         ++it;
-    //     }
-    // }
-    // if (nbOfDead == itsEnnemis->size()) {
-    //     itsEnemiesClear = true;
-    // }
-
     int nbOfDead = 0;
-    for (Ennemi * ennemy : * itsEnnemis/*auto it = itsEnnemis->begin(); it != itsEnnemis->end();*/) {
+    for (Ennemi * ennemy : * itsEnnemis) {
         if(ennemy->getItsID() != 0)
         {
             if (ennemy->getItsHealth() <= 0) {
@@ -188,7 +149,7 @@ void Salle::updateEnnemies()
                 auto droppedItem = ennemy->dropItems();
                 if (droppedItem != nullptr) {
                     itsItems->push_back(droppedItem);
-                }  // Remove dead enemy from the list
+                }
                 nbOfDead++;
             }
         }

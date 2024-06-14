@@ -393,14 +393,11 @@ void Hero::melee_attack(std::list<Ennemi*> * someEnnemies)
             vect.push_back(QRect(itsAvatar.x()-TILE, itsAvatar.y()-8, TILE, TILE));
             vect.push_back(QRect(itsAvatar.x()-8, itsAvatar.y()-TILE, TILE, TILE));
 
-            // Create a fictive avatar to simulate the range
             QRect fictiveAvatar = vect.at(itsDirection);
 
             itsAttacking = true;
             itsAttackTimer.start();
-            // Find the intersection between the fictive avatar and the obstacle
             QRect intersection = fictiveAvatar.intersected(ennemy->getItsAvatar());
-            // Continue adjusting position until no collision is detected
             if(!intersection.isEmpty())
             {
                 ennemy->getHurt(itsCaCWeaponEquipped->getItsDamage());
@@ -612,16 +609,6 @@ void Hero::collect(Items * item)
             }
         }
     }
-}
-
-void Hero::interact()
-{
-
-}
-
-void Hero::buy()
-{
-
 }
 
 dir Hero::getItsProjoDir()

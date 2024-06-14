@@ -18,7 +18,7 @@ private:
 public:
     /**
      * @brief Constructeur de la classe Munitions.
-     *
+     * @author Wilson Maillard
      * @param aDamage Dommage infligé par les munitions.
      * @param anItem Objet de base auquel les munitions sont associées.
      */
